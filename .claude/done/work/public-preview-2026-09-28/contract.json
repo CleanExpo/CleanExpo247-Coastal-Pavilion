@@ -1,0 +1,52 @@
+{
+  "schema": "done/1",
+  "work_id": "public-preview-2026-09-28",
+  "goal": "A public preview of the CleanExpo247 3D hall on Vercel (team unite-group, project cleanexpo247-hall) that anyone can open without a claude.ai login. Custom domain, Stripe and CRM enquiries are OUT of scope (founder-gated, next items).",
+  "artifact": "https://cleanexpo247-hall.vercel.app",
+  "criteria": [
+    {
+      "id": "C1",
+      "required": true,
+      "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+      "recipe": {
+        "run": "\"C:\\Program Files\\Python311\\python.exe\" .claude\\done\bin\\check_live.py C1",
+        "expect_exit": 0,
+        "expect_stdout_contains": "PASS:C1",
+        "timeout_s": 120
+      }
+    },
+    {
+      "id": "C2",
+      "required": true,
+      "statement": "A story film is served as real video/mp4",
+      "recipe": {
+        "run": "\"C:\\Program Files\\Python311\\python.exe\" .claude\\done\bin\\check_live.py C2",
+        "expect_exit": 0,
+        "expect_stdout_contains": "PASS:C2",
+        "timeout_s": 180
+      }
+    },
+    {
+      "id": "C3",
+      "required": true,
+      "statement": "The 3D model files are served",
+      "recipe": {
+        "run": "\"C:\\Program Files\\Python311\\python.exe\" .claude\\done\bin\\check_live.py C3",
+        "expect_exit": 0,
+        "expect_stdout_contains": "PASS:C3",
+        "timeout_s": 120
+      }
+    },
+    {
+      "id": "C4",
+      "required": true,
+      "statement": "The preview is hidden from search engines and shows no claude.ai-only wording",
+      "recipe": {
+        "run": "\"C:\\Program Files\\Python311\\python.exe\" .claude\\done\bin\\check_live.py C4",
+        "expect_exit": 0,
+        "expect_stdout_contains": "PASS:C4",
+        "timeout_s": 120
+      }
+    }
+  ]
+}
