@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/trade-hall", "destination": "/index.html" },
+    { "source": "/trade-hall/", "destination": "/index.html" },
+    { "source": "/trade-hall/:path*", "destination": "/:path*" }
+  ]
+}
