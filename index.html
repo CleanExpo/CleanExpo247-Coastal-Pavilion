@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
 </head>
 <body>
 <title>NRPG Trade Hall</title>
@@ -150,7 +151,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 <section id="build">
   <h2>Build your booth</h2>
-  <p class="sub">Pick a pod, fill in your details and press Preview to walk straight to it. Save puts it in the hall for every visitor. Leads from your booth land on the dashboard below.</p>
+  <p class="sub">Pick a pod, fill in your details and press Preview to walk straight to it. Saving booths opens when the hall launches. Leads from your booth will land on the dashboard below.</p>
   <form class="build" id="builder" novalidate>
     <label>Pod<select id="b-slot"></select></label>
     <label>Booth colour<input id="b-col" type="color" value="#2A3D5F"></label>
@@ -614,7 +615,7 @@ function walkTo(i){const b=B3[i];if(!started){document.getElementById('gate').hi
   P.sit=null;me.sit=false;P.x=b.s*4.3;P.z=b.zc;P.yaw=b.s>0?Math.PI/2:-Math.PI/2;me.g.rotation.y=P.yaw;stage.scrollIntoView({behavior:'smooth',block:'center'});cv.focus({preventScroll:true});}
 function builderState(){const off=!LIVE.db,ro=LIVE.db&&LIVE.canWrite===false;FV('b-save').disabled=!!(off||ro);
   FV('b-files').hidden=!LIVE.assets;FV('b-files-note').hidden=!!LIVE.assets;
-  bStatus.textContent=off?'Saving needs the live hall (open it from its claude.ai link). Preview still works.':ro?'Your access is view-only. Ask the hall owner for Contributor access to save a booth.':'';}
+  bStatus.textContent=off?'Saving booths opens when the hall launches. Preview works now.':ro?'Your access is view-only. Ask the hall owner for Contributor access to save a booth.':'';}
 bForm.addEventListener('submit',async e=>{e.preventDefault();const i=+bSlot.value,B=BOOTHS[i],f=formBooth();
   if(!f.name){bStatus.textContent='Add a business name first.';return;}
   if(B.owner&&LIVE.uid&&B.owner!==LIVE.uid&&!LIVE.canEdit){bStatus.textContent='This pod belongs to another exhibitor. Pick a free pod.';return;}
