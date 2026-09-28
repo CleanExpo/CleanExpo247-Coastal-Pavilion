@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<title>NRPG Trade Hall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#0F1626; --steel:#1A2638; --navy:#2A3D5F; --line:#33465F;
+  --emerald:#059669; --emerald-hi:#34C08F; --amber:#F2B33D;
+  --paper:#EEF2F0; --muted:#9AA8B6; --danger:#E26A5A;
+  --display:"Archivo",Impact,"Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+[hidden]{display:none!important}
+html,body{background:var(--night);color:var(--paper)}
+body{font-family:var(--body);font-size:16px;line-height:1.55;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:1180px;margin:0 auto}
+a{color:var(--emerald-hi)}
+header.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;padding-block:22px 14px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+h1{font-family:var(--display);font-stretch:78%;font-weight:900;font-size:clamp(40px,7vw,84px);line-height:.95;letter-spacing:-.01em;margin:6px 0 0;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--emerald-hi)}
+.lede{max-width:62ch;color:var(--muted);margin:10px 0 0}
+h2{font-family:var(--display);font-stretch:85%;font-weight:800;font-size:clamp(26px,3.4vw,38px);text-transform:uppercase;margin:0 0 6px;text-wrap:balance}
+h3{font-family:var(--display);font-stretch:95%;font-weight:700;font-size:19px;margin:0 0 4px}
+section{padding-block:40px 8px}
+.sub{color:var(--muted);max-width:66ch;margin:0 0 20px}
+
+/* ---- 3D stage ---- */
+.stage{position:relative;margin-top:18px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#101a2a;aspect-ratio:16/9;max-width:100%;min-height:420px}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.hud{position:absolute;pointer-events:none;font-family:var(--mono);font-size:12px}
+.hud.zone{left:12px;top:12px;background:rgba(15,22,38,.82);border-left:3px solid var(--emerald);padding:8px 12px;max-width:60%}
+.hud.zone b{display:block;font-family:var(--display);font-stretch:85%;font-size:20px;letter-spacing:.01em;color:var(--paper);text-transform:uppercase}
+.hud.zone i{font-style:normal;color:var(--muted)}
+.hud.pass{left:12px;bottom:12px;background:rgba(15,22,38,.82);padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 180px)}
+.stamp{border:1px solid var(--line);color:var(--muted);padding:2px 6px;border-radius:3px;white-space:nowrap}
+.stamp.on{border-color:var(--amber);color:var(--night);background:var(--amber)}
+.hud.map{right:12px;top:12px;width:150px;height:150px;background:rgba(15,22,38,.82);border:1px solid var(--line)}
+.hud.map canvas{width:150px;height:150px}
+.hud.hint{left:50%;bottom:62px;transform:translateX(-50%);background:var(--amber);color:var(--night);padding:6px 12px;border-radius:3px;font-weight:500;white-space:nowrap}
+.hud.card{right:12px;bottom:12px;width:min(300px,calc(100% - 24px));background:var(--paper);color:var(--night);padding:14px 16px;border-top:4px solid var(--emerald);font-family:var(--body);font-size:14px;pointer-events:auto}
+.hud.card h3{color:var(--night)}
+.hud.card .ex{font-family:var(--mono);font-size:11px;color:#5b6773;text-transform:uppercase;letter-spacing:.06em}
+.hud.card button{margin-top:8px}
+.help{position:absolute;right:12px;bottom:12px;font-family:var(--mono);font-size:11px;color:var(--muted);background:rgba(15,22,38,.82);padding:6px 8px;pointer-events:none}
+.gate{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,rgba(42,61,95,.55),rgba(15,22,38,.92));text-align:center;padding:16px}
+.badge{background:var(--paper);color:var(--night);width:min(300px,86%);border-radius:10px;padding:0 0 16px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden}
+.badge .lan{height:14px;background:repeating-linear-gradient(90deg,var(--emerald) 0 18px,var(--amber) 18px 26px)}
+.badge .org{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:14px;color:#44505c}
+.badge .nm{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:34px;line-height:1;margin:8px 0 2px;text-transform:uppercase}
+.badge .role{display:inline-block;background:var(--emerald);color:#fff;font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:2px;letter-spacing:.08em}
+button{font:600 14px var(--body);background:var(--amber);color:var(--night);border:0;border-radius:4px;padding:10px 16px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--emerald-hi);outline-offset:2px}
+button.ghost{background:transparent;color:var(--paper);border:1px solid var(--line)}
+.joy{position:absolute;left:18px;bottom:64px;width:96px;height:96px;border-radius:50%;border:1px solid rgba(238,242,240,.3);background:rgba(15,22,38,.4);display:none;touch-action:none}
+.joy i{position:absolute;left:34px;top:34px;width:28px;height:28px;border-radius:50%;background:rgba(242,179,61,.85)}
+@media (pointer:coarse){.joy{display:block}.help{display:none}}
+
+/* ---- report ---- */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+.code{font-family:var(--mono);font-size:13px;font-weight:500}
+.keep .code{color:var(--emerald-hi)} .drop .code{color:var(--danger)}
+.list small{display:block;color:var(--muted);font-size:13px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.n{font-family:var(--mono)}
+tr.win td{background:rgba(5,150,105,.12)}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:2px}
+.pill.g{background:var(--emerald);color:#fff}.pill.a{background:var(--amber);color:var(--night)}.pill.r{background:#5a2a28;color:#ffd9d3}
+.rules{counter-reset:r;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.rule{background:var(--steel);padding:18px}
+.rule .code{color:var(--amber)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sw{width:128px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.sw div{height:46px;border-radius:3px;border:1px solid var(--line);margin-bottom:4px}
+.note{border-left:3px solid var(--amber);padding:10px 14px;background:var(--steel);max-width:78ch}
+.steps{display:grid;gap:0;border-top:1px solid var(--line)}
+.steps div{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+footer{margin-top:40px;color:var(--muted);font-size:13px;font-family:var(--mono)}
+.hud.rz{right:12px;top:212px;pointer-events:auto;position:absolute;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:3px;background:#0f1626;cursor:pointer}
+.hud.rz .blob1,.hud.rz .blob2{position:absolute;width:70px;height:70px;border-radius:50%;filter:blur(14px);opacity:.75;animation:rzb 6s ease-in-out infinite alternate}
+.hud.rz .blob1{background:#059669;left:-18px;top:-26px}
+.hud.rz .blob2{background:#F2B33D;right:-22px;bottom:-34px;animation-delay:-3s}
+.hud.rz .inner{position:relative;margin:2px;padding:5px 10px;background:rgba(15,22,38,.86);border-radius:2px;font:500 12px var(--mono);color:var(--paper)}
+.hud.rz[aria-pressed=true] .inner{background:rgba(5,150,105,.55)}
+.hud.rz:disabled{opacity:.5;cursor:default}
+@keyframes rzb{to{transform:translate(26px,14px) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.hud.rz .blob1,.hud.rz .blob2{animation:none}}
+.hud.snd{right:12px;top:172px;pointer-events:auto;font:500 12px var(--mono);background:rgba(15,22,38,.82);color:var(--paper);border:1px solid var(--line);padding:6px 10px;border-radius:3px}
+.hud.card .prods{margin:8px 0 4px;padding-left:18px}.hud.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hud.card form.lead{display:grid;gap:4px}.hud.card label{font:500 12px var(--mono);color:#44505c;margin-top:4px}
+.hud.card input,.hud.card textarea{font:14px var(--body);padding:7px 8px;border:1px solid #9AA8B6;border-radius:3px;background:#fff;color:#0F1626;width:100%;box-sizing:border-box}
+.hud.card .st{margin:4px 0 0;font-size:13px;color:#0F1626}
+.hud.card{max-height:calc(100% - 24px);overflow:auto}
+.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 22px;background:var(--steel);border:1px solid var(--line);padding:20px;border-radius:4px}
+.build label{display:grid;gap:5px;font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.build input,.build select,.build textarea{font:15px var(--body);color:var(--paper);background:var(--night);border:1px solid var(--line);border-radius:3px;padding:9px 10px;text-transform:none;letter-spacing:0;width:100%;box-sizing:border-box}
+.build input[type=color]{padding:2px;height:40px}.build .full{grid-column:1/-1}.build .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.build input:focus-visible,.build select:focus-visible,.build textarea:focus-visible{outline:2px solid var(--emerald-hi);outline-offset:1px}
+#b-status{color:var(--amber);font-size:14px;margin:0}.note{color:var(--muted)}.kpi{font-family:var(--display);font-stretch:85%;font-weight:800;font-size:26px;margin:0 0 12px}
+.zchips{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:12px;margin-bottom:8px}#dash h3{margin-top:22px}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="eyebrow">CleanExpo247 · Disaster Recovery hall · Concept v0.1 · 27 Sep 2026</div>
+    <h1>NRPG Trade <span>Hall</span></h1>
+    <p class="lede">A walk-through expo for the restoration trade. It is built like a working depot, not a glass tech venue. Walk it below, then read what we kept and dropped from the reference video.</p>
+  </div>
+</header>
+
+<div class="stage" id="stage">
+  <canvas id="c" tabindex="0" aria-label="3D trade hall. Use W A S D or arrow keys to walk, drag to look, E to interact."></canvas>
+  <div class="hud zone" id="zone"><b>Arrival Plaza</b><i>Outside the hall</i></div>
+  <div class="hud map"><canvas id="map" width="300" height="300"></canvas></div>
+  <div class="hud pass" id="pass"></div>
+  <div class="hud hint" id="hint" hidden></div>
+  <div class="hud card" id="card" hidden></div>
+  <div class="help" id="help">WASD / arrows walk · Shift run · drag to look · E interact</div>
+  <button class="hud snd" id="snd" type="button" aria-pressed="false">Room sound: off</button>
+  <button class="hud rz button" id="rz" type="button" aria-pressed="false"><div class="blob1"></div><div class="blob2"></div><div class="inner">Realism: off</div></button>
+  <div class="joy" id="joy"><i></i></div>
+  <div class="gate" id="gate">
+    <div class="badge">
+      <div class="lan"></div>
+      <div class="org">National Restoration Professionals Group</div>
+      <div class="nm">Trade Visitor</div>
+      <span class="role">NRPG MEMBER · DAY PASS</span>
+      <p style="margin:12px 16px 12px;font-size:13px;color:#44505c">Seven zones. Collect a stamp in each one.<br>WASD or arrows to walk · drag to look · E to interact</p>
+      <button id="enter">Enter the hall</button>
+    </div>
+  </div>
+</div>
+
+<section id="build">
+  <h2>Build your booth</h2>
+  <p class="sub">Pick a pod, fill in your details and press Preview to walk straight to it. Save puts it in the hall for every visitor. Leads from your booth land on the dashboard below.</p>
+  <form class="build" id="builder" novalidate>
+    <label>Pod<select id="b-slot"></select></label>
+    <label>Booth colour<input id="b-col" type="color" value="#2A3D5F"></label>
+    <label class="full">Business name<input id="b-name" maxlength="40" autocomplete="organization"></label>
+    <label class="full">One-line description<input id="b-tag" maxlength="60"></label>
+    <label class="full">What you offer the trade<textarea id="b-blurb" rows="3" maxlength="220"></textarea></label>
+    <label>Product 1<input id="b-p1" maxlength="40"></label>
+    <label>Product 2<input id="b-p2" maxlength="40"></label>
+    <label>Product 3<input id="b-p3" maxlength="40"></label>
+    <div id="b-files" class="full" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 22px" hidden>
+      <label>Logo (PNG, JPG or WebP, up to 2 MB)<input id="b-logo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <label>Booth video (MP4, up to 20 MB)<input id="b-video" type="file" accept="video/mp4,video/webm"></label>
+    </div>
+    <p id="b-files-note" class="full note" style="margin:0">Logo and video uploads open for the hall owner and editors. Send your files to the hall owner to add them.</p>
+    <div class="full acts"><button id="b-save" type="submit">Save booth</button><button id="b-preview" type="button" class="ghost">Preview in the hall</button><p id="b-status" role="status"></p></div>
+  </form>
+</section>
+
+<section id="dashboard">
+  <h2>Exhibitor dashboard</h2>
+  <p class="sub">Booth visits, visitors and callback requests, live. A visit counts once per visitor per session, when they walk up to the counter.</p>
+  <div id="dash"></div>
+</section>
+
+<section>
+  <h2>The reference, scored</h2>
+  <p class="sub">Nate Herk gave Opus 5.5 one prompt: turn a recorded virtual event into a 3D conference you can walk in. He ran it at six effort levels. These are his numbers, read off his results table at 22:30 in the video.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Effort</th><th>Run time</th><th>API cost</th><th>Tokens</th><th>Checks</th><th>What the frames show</th></tr></thead>
+    <tbody>
+      <tr><td>Low</td><td class="n">16m 43s</td><td class="n">$3.91</td><td class="n">191.3K</td><td class="n">22</td><td>Wrong brand. Glare. Still images posing as video. People vanish. <span class="pill r">reject</span></td></tr>
+      <tr><td>Medium</td><td class="n">1h 13m</td><td class="n">$12.44</td><td class="n">419.2K</td><td class="n">23</td><td>On brand. Real video in rooms. Dark neon void, half-empty seats. <span class="pill a">ok</span></td></tr>
+      <tr><td>High</td><td class="n">1h 7m</td><td class="n">$16.31</td><td class="n">509.3K</td><td class="n">22</td><td>Speaker flags, sliding doors, passport, captions, afterparty. Some glitches. <span class="pill a">strong</span></td></tr>
+      <tr class="win"><td>Extra</td><td class="n">1h 31m</td><td class="n">$25.92</td><td class="n">733.7K</td><td class="n">34</td><td>Daylit lobby, timber walls, sit in any seat, chat to people. His winner. <span class="pill g">winner</span></td></tr>
+      <tr><td>Max</td><td class="n">2h 28m</td><td class="n">$50.38</td><td class="n">1.18M</td><td class="n">51</td><td>Best booths and stage. Bad walk cycle, shadow popping, glitches. <span class="pill r">overpaid</span></td></tr>
+      <tr><td>Ultracode</td><td class="n">1h 35m</td><td class="n">$18.69</td><td class="n">606.2K</td><td class="n">42</td><td>Guided tasks, photo you can save. Empty stage, no chat, stuck walking. <span class="pill a">mixed</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub" style="margin-top:12px">The lesson for our build: the dearest run was not the best. Extra effort gave the best feel at half the cost of Max.</p>
+</section>
+
+<section class="grid2">
+  <div class="keep">
+    <h2>Keep</h2>
+    <ul class="list">
+      <li><span class="code">K1</span><div>Real recorded video in every room<small>It starts when you walk in, as in Ultracode. Seminars and supplier demos play here.</small></div></li>
+      <li><span class="code">K2</span><div>Sit in any seat<small>Extra's best moment. You attend the session instead of watching a picture of one.</small></div></li>
+      <li><span class="code">K3</span><div>Talk to the people<small>Press E and a rep or member answers. Supplier leads start here.</small></div></li>
+      <li><span class="code">K4</span><div>A passport of zones visited<small>From High. It shows exhibitors which halls you walked, so it is booth analytics.</small></div></li>
+      <li><span class="code">K5</span><div>Badge-gated rooms<small>VIP wristbands in the video. For us: member-only lounge, buyer rooms, Standards Chamber.</small></div></li>
+      <li><span class="code">K6</span><div>Live captions on stage<small>High did this. It helps on a noisy job site and for accessibility.</small></div></li>
+      <li><span class="code">K7</span><div>Booths with a rep and a slide wall<small>Max's booths looked the most real. Suppliers pay for this.</small></div></li>
+      <li><span class="code">K8</span><div>Photo wall with a saved picture<small>A social share for every visitor.</small></div></li>
+    </ul>
+  </div>
+  <div class="drop">
+    <h2>Avoid</h2>
+    <ul class="list">
+      <li><span class="code">X1</span><div>People who vanish or jitter<small>Low. Crowds must stay put and move smoothly.</small></div></li>
+      <li><span class="code">X2</span><div>Still images dressed as video<small>Low. If it is not playing, label it as a poster.</small></div></li>
+      <li><span class="code">X3</span><div>Glare and blown-out screens<small>Low and Medium. Screens stay under the room light level.</small></div></li>
+      <li><span class="code">X4</span><div>Neon void and a random city<small>Every run defaulted to a dark tech venue. Our trade works in warehouses and on sites.</small></div></li>
+      <li><span class="code">X5</span><div>Bad walk cycle, popping shadows<small>Max. Walking must feel solid before anything else ships.</small></div></li>
+      <li><span class="code">X6</span><div>Walking through walls, getting stuck<small>Extra and Ultracode. Every wall and booth needs collision.</small></div></li>
+      <li><span class="code">X7</span><div>Maps with no labels<small>Extra and Max. Every zone on the map is named.</small></div></li>
+      <li><span class="code">X8</span><div>Filler props and copy-paste banners<small>Beach balls and identical flags. Every object should earn its place.</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Our style: the depot</h2>
+  <p class="sub">Restoration people work out of depots, on sites and in insurance paperwork. The hall looks like their world, dressed for a show day.</p>
+  <div class="rules">
+    <div class="rule"><span class="code">S1</span><h3>Steel and daylight</h3>Exposed roof trusses, a roof-light strip, polished concrete floor. No neon void.</div>
+    <div class="rule"><span class="code">S2</span><h3>Wayfinding on the floor</h3>Emerald walk-lines, like site safety lines, lead to each zone. Amber marks where to stop.</div>
+    <div class="rule"><span class="code">S3</span><h3>Booths as modular pods</h3>Frame-built pods with a back wall, a counter and a rep. One master booth can appear in every sector hall.</div>
+    <div class="rule"><span class="code">S4</span><h3>Hi-vis people</h3>Visitors wear an emerald vest with an amber stripe. Reps wear navy. You can tell who is who at a glance.</div>
+    <div class="rule"><span class="code">S5</span><h3>Signs you read from 30 m</h3>Condensed, heavy, upper-case zone signs hung from the trusses. The same names appear on the map.</div>
+    <div class="rule"><span class="code">S6</span><h3>Screens stay dim</h3>Screens glow a little, never flare. Text stays readable at walking distance.</div>
+    <div class="rule"><span class="code">S7</span><h3>Nothing fake</h3>Every screen is real video, a labelled poster or real data. No invented crowds cheering.</div>
+    <div class="rule"><span class="code">S8</span><h3>Physics first</h3>Solid collision and a steady camera come before any decoration.</div>
+  </div>
+  <div class="swatches">
+    <div class="sw"><div style="background:#0F1626"></div>Night #0F1626</div>
+    <div class="sw"><div style="background:#2A3D5F"></div>NRPG navy #2A3D5F</div>
+    <div class="sw"><div style="background:#059669"></div>NRPG emerald #059669</div>
+    <div class="sw"><div style="background:#F2B33D"></div>Safety amber #F2B33D</div>
+    <div class="sw"><div style="background:#8E959B"></div>Concrete #8E959B</div>
+    <div class="sw"><div style="background:#EEF2F0"></div>Paper #EEF2F0</div>
+  </div>
+  <p class="sub" style="margin-top:12px">Colours come from the NRPG brand file (<span class="code">Synthex/packages/brand-config/src/brands/nrpg.design.md</span>). Type: Archivo Condensed for signs, IBM Plex Sans for reading.</p>
+</section>
+
+<section>
+  <h2>The seven zones</h2>
+  <p class="sub">The zones follow the June 2026 Trade World plan, trimmed to what one hall needs first. The walk order follows Phill's 2022 CleanExpo247 storyboard: city view, foyer, booths, education.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Zone</th><th>Job</th><th>What it earns</th></tr></thead>
+    <tbody>
+      <tr><td>Arrival Plaza</td><td>City view, hall front, entry doors</td><td>First impression, sponsor flags</td></tr>
+      <tr><td>Foyer</td><td>Info desk, Honour Board (20+ years in the industry), industry calendar</td><td>Member sign-ups, sponsor placement</td></tr>
+      <tr><td>Supplier Boulevard</td><td>Six booth pods with a rep and a slide wall</td><td>Exhibitor subscriptions, lead routing</td></tr>
+      <tr><td>Demo Theatre</td><td>Seated sessions, CARSI lessons, RestoreAssist workflows</td><td>Demo packages, course leads</td></tr>
+      <tr><td>Standards Chamber</td><td>Draft guidance, consultation, version history</td><td>Authority, member retention</td></tr>
+      <tr><td>Awards Gallery</td><td>Nominations, winners, sponsor walls</td><td>Award sponsorship</td></tr>
+      <tr><td>Member Lounge</td><td>Peer talk, replays, templates, members only</td><td>Membership value</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Where this stands</h2>
+  <div class="note">The June 2026 plan set a public beta of this hall for day 90, around 7 September 2026. That date passed with no code built. This page is the first built piece. The booths are examples until a supplier saves their own, and no real supplier is shown yet.</div>
+  <div class="steps" style="margin-top:18px">
+    <div><span class="code">Done</span><span>Booth builder, saved booths, callback requests, visit tracking, exhibitor dashboard, recorded videos in the theatre and CARSI booth, jointed people (v2, 28 Sep 2026).</span></div>
+    <div><span class="code">v6</span><span>Conference wing (28 Sep 2026): CARSI Theatre playing six CARSI course intros, two breakout rooms with speakers at podiums, two meeting rooms, a Live Demo Area with real Carpet Cleaners Warehouse equipment, an after party with bar and DJ, gum trees and utes outside. People now stay on the floor. The CARSI course intros use an AI presenter, and each screen says so.</span></div>
+    <div><span class="code">v7</span><span>Realism (28 Sep 2026): seated people sit upright, room carpets show their colour, the after party is a dark room lit by coloured lights. New Realism button adds soft contact shadows (ambient occlusion); it is off by default because it costs frame rate.</span></div>
+    <div><span class="code">v8</span><span>Presentation (28 Sep 2026): a pull-apart LGR dehumidifier in the Live Demo Area names each part and walks through the drying steps on a loop; a motion screen beside it animates the drying cycle (illustration, not live readings); every booth has a lit floor edge, a lit header trim and a roll-up banner drawn from its own details.</span></div>
+    <div><span class="code">v9</span><span>Rendering (28 Sep 2026): ring headers hang over every booth with its name, three touchscreen directory kiosks mark "you are here", glowing floor rings sit under the lounge tables and the schematic, and Realism mode now adds a glow to lit edges and screens.</span></div>
+    <div><span class="code">v10</span><span>Lighting (28 Sep 2026): every booth wall has three arm spotlights with soft light pools, and the directory kiosks show "you are here" in large type with the other zones in two columns.</span></div>
+    <div><span class="code">v11</span><span>Realism (28 Sep 2026): high-bay lights under the roof trusses, a soft shadow under every person, and a camera finish (vignette and fine grain) in Realism mode.</span></div>
+    <div><span class="code">v12</span><span>Brands and story films (28 Sep 2026): real logos from each brand's website on the info desk, at the Live Demo Area and the CARSI Theatre door. Four 60-second CleanExpo247 story films play in the foyer, Live Demo Area, meeting rooms, breakout rooms and After Party. Film footage is AI-generated (Higgsfield) and each screen says so.</span></div>
+    <div><span class="code">v13</span><span>Level 2 and more doors (28 Sep 2026): stairs from the Live Demo Area climb to a new upper floor with a coffee bar, a lunch area and Live Demo Stage 2. New doors link the Awards Gallery to the CARSI Theatre, the CARSI Theatre to the After Party, Breakout 1 to Breakout 2, and Breakout 1 to the Live Demo Area. All equipment and chemicals come from Carpet Cleaners Warehouse, with live links to buy each product on ccwonline.com.au. Lounge and party seating now faces its tables.</span></div>
+    <div><span class="code">Next 1</span><span>Offer two pilot suppliers a master booth. The pitch page is ready to send.</span></div>
+    <div><span class="code">Next 2</span><span>Add captions to the theatre videos (K6) and sound to the booths.</span></div>
+    <div><span class="code">Next 3</span><span>Show other live visitors and let them chat, once suppliers are paying.</span></div>
+  </div>
+</section>
+
+<footer>Reference: "I Had Opus 5.5 Build me the Same App at Every Effort Level", Nate Herk, YouTube QCkHIyEPIYo. Frames reviewed at 22 timestamps from 2:30 to 25:00.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script>
+(async function(){
+const stage=document.getElementById('stage'), cv=document.getElementById('c');
+if(!window.THREE){stage.querySelector('.gate p').textContent='The 3D engine did not load. Check your connection and reload.';return;}
+const T=THREE;
+try{await Promise.race([Promise.all([document.fonts.load('900 40px "Archivo"'),document.fonts.load('500 20px "IBM Plex Sans"')]),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
+const R=new T.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;R.physicallyCorrectLights=false; R.shadowMap.enabled=true; R.shadowMap.type=T.PCFSoftShadowMap;
+const S=new T.Scene(); S.background=new T.Color(0xbfcbd6); S.fog=new T.Fog(0xbfcbd6,70,190);
+{const pm=new T.PMREMGenerator(R),es=new T.Scene();es.add(new T.Mesh(new T.BoxGeometry(24,10,24),new T.MeshBasicMaterial({color:0x262b31,side:T.BackSide})));[[0,4.9,0,14,.1,4,1.6],[-11.9,3.5,0,.1,2.5,16,.5],[11.9,3.5,0,.1,2.5,16,.5],[0,3.5,-11.9,16,2.5,.1,.4]].forEach(([x,y,z,w,h,d,k])=>{const p=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(k,k*.97,k*.92)}));p.position.set(x,y,z);es.add(p);});S.environment=pm.fromScene(es,.04).texture;pm.dispose();}
+const cam=new T.PerspectiveCamera(58,16/9,0.05,400);
+
+/* ---------- helpers ---------- */
+let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const solids=[], occluders=[], inter=[], SOL2=[];
+function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');try{x.fontStretch='condensed'}catch(e){}fn(x,w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();t._c=c;t._x=x;return t;}
+const F=(wt,px)=>`${wt} ${px}px "Archivo", Impact, "Arial Narrow", sans-serif`;
+const FB=(wt,px)=>`${wt} ${px}px "IBM Plex Sans", system-ui, sans-serif`;
+const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.8,metalness:.05},o));
+function box(w,h,d,x,y,z,mat,o={}){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=o.cast!==false;m.receiveShadow=true;S.add(m);
+  if(o.solid!==false&&y-h/2<1.2){const s={x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2,m};solids.push(s);m._solid=s;}
+  if(h>=2.6)occluders.push(m);return m;}
+function plane(w,h,x,y,z,ry,t,dim=0.86){const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,color:new T.Color(dim,dim,dim)}));m.position.set(x,y,z);m.rotation.y=ry;S.add(m);return m;}
+function segs(a,b,gaps){const out=[];let s=a;gaps.slice().sort((p,q)=>p[0]-q[0]).forEach(g=>{if(g[0]>s)out.push([s,g[0]]);s=Math.max(s,g[1]);});if(b>s)out.push([s,b]);return out;}
+function wallX(x,z0,z1,h,mat,gaps=[]){segs(z0,z1,gaps).forEach(([a,b])=>box(.3,h,b-a,x,h/2,(a+b)/2,mat));}
+function wallZ(z,x0,x1,h,mat,gaps=[]){segs(x0,x1,gaps).forEach(([a,b])=>box(b-a,h,.3,(a+b)/2,h/2,z,mat));}
+function sign(txt,sub,w,h,x,y,z,ry,bg='#2A3D5F'){const t=tex(1024,Math.round(1024*h/w),(c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle='#059669';c.fillRect(0,H-14,W,14);c.fillStyle='#EEF2F0';c.textAlign='center';c.textBaseline='middle';let px=Math.min(H*.52,150);c.font=F(900,px);while(c.measureText(txt).width>W*.9&&px>20){px-=4;c.font=F(900,px);}c.fillText(txt,W/2,sub?H*.42:H*.5);if(sub){c.fillStyle='#F2B33D';c.font=F(600,Math.round(H*.16));c.fillText(sub,W/2,H*.78);}});
+  const m=plane(w,h,x,y,z,ry,t,.95);const b=m.clone();b.rotation.y=ry+Math.PI;S.add(b);return m;}
+function panel(lines,w,h,x,y,z,ry,head='#059669'){const t=tex(768,Math.round(768*h/w),(c,W,H)=>{c.fillStyle='#EEF2F0';c.fillRect(0,0,W,H);c.fillStyle=head;c.fillRect(0,0,W,H*.2);c.fillStyle='#fff';c.font=F(800,H*.11);c.textBaseline='middle';c.fillText(lines[0],28,H*.1);c.fillStyle='#0F1626';c.font=FB(500,Math.max(18,H*.07));lines.slice(1).forEach((l,i)=>c.fillText(l,28,H*.32+i*H*.12));});return plane(w,h,x,y,z,ry,t,.9);}
+function addInt(x,z,r,label,act){const o={x,z,r,label,act};inter.push(o);return o;}
+
+/* ---------- materials ---------- */
+const concrete=tex(512,512,(c,W,H)=>{c.fillStyle='#8E959B';c.fillRect(0,0,W,H);for(let i=0;i<9000;i++){const v=120+rnd()*40|0;c.fillStyle=`rgba(${v},${v+4},${v+8},.18)`;c.fillRect(rnd()*W,rnd()*H,2,2);}c.strokeStyle='rgba(60,66,72,.35)';c.lineWidth=2;c.strokeRect(0,0,W,H);});
+concrete.wrapS=concrete.wrapT=T.RepeatWrapping;concrete.repeat.set(10,8);
+const pavers=tex(256,256,(c,W,H)=>{c.fillStyle='#A9AEB0';c.fillRect(0,0,W,H);c.strokeStyle='#8C9294';c.lineWidth=3;for(let i=0;i<=4;i++){c.beginPath();c.moveTo(0,i*64);c.lineTo(W,i*64);c.stroke();}for(let r=0;r<4;r++)for(let i=0;i<=2;i++){const x=i*128+(r%2)*64;c.beginPath();c.moveTo(x,r*64);c.lineTo(x,r*64+64);c.stroke();}});
+pavers.wrapS=pavers.wrapT=T.RepeatWrapping;pavers.repeat.set(60,60);
+const tin=tex(256,256,(c,W,H)=>{for(let x=0;x<W;x+=16){const g=c.createLinearGradient(x,0,x+16,0);g.addColorStop(0,'#AEB6BC');g.addColorStop(.5,'#D3D8DB');g.addColorStop(1,'#AEB6BC');c.fillStyle=g;c.fillRect(x,0,16,H);}});
+tin.wrapS=tin.wrapT=T.RepeatWrapping;tin.repeat.set(8,1);
+const mWall=M(0xffffff,{map:tin,roughness:.7,metalness:.25}), mPart=M(0x2A3D5F,{roughness:.6}), mSteel=M(0x3b4552,{metalness:.6,roughness:.4}), mAmber=M(0xF2B33D), mEm=M(0x059669), mWhite=M(0xEEF2F0), mDark=M(0x1A2638), mTimber=M(0xA0703F,{roughness:.7});
+
+/* ---------- ground, hall shell ---------- */
+const g0=new T.Mesh(new T.PlaneGeometry(260,260),M(0xffffff,{map:pavers,roughness:.95}));g0.rotation.x=-Math.PI/2;g0.receiveShadow=true;S.add(g0);
+const fl=new T.Mesh(new T.PlaneGeometry(60,50),M(0xffffff,{map:concrete,roughness:.45,metalness:.1}));fl.rotation.x=-Math.PI/2;fl.position.set(0,.01,-15);fl.receiveShadow=true;S.add(fl);
+wallX(-30,-40,10,9,mWall);wallX(30,-40,10,9,mWall);wallZ(-40,-30,30,9,mWall,[[-11,-9],[-4,0]]);box(2,5.8,.3,-10,6.1,-40,mWall,{solid:false});box(4,5.4,.3,-2,6.3,-40,mWall,{solid:false});wallZ(10,-30,30,9,mWall,[[-4,4]]);
+box(8,5.8,.3,0,6.1,10,mWall,{solid:false});
+const roof=new T.Mesh(new T.BoxGeometry(60.6,.3,50.6),M(0x4a525b));roof.position.set(0,9.15,-15);roof.receiveShadow=true;S.add(roof);
+const sky=new T.Mesh(new T.PlaneGeometry(4,48),new T.MeshBasicMaterial({color:0xe9f1f6}));sky.rotation.x=Math.PI/2;sky.position.set(0,8.98,-15);S.add(sky);
+for(let z=8;z>=-38;z-=6){box(60,.22,.22,0,8.6,z,mSteel,{solid:false,cast:false});box(60,.14,.14,0,7.7,z,mSteel,{solid:false,cast:false});for(let x=-27;x<=27;x+=6){const d=new T.Mesh(new T.BoxGeometry(.08,1.2,.08),mSteel);d.position.set(x,8.15,z);d.rotation.z=.6;S.add(d);}}
+/* partitions */
+wallX(-12,-22,0,3.2,mPart,[[-21.6,-18.6]]);wallX(12,-22,0,3.2,mPart,[[-21.6,-18.6]]);
+wallZ(-22,-30,-12,3.2,mPart,[[-22,-18]]);wallZ(-22,12,30,3.2,mPart);wallZ(-22,-12,12,3.2,mPart,[[-4,4]]);
+wallX(0,-40,-22,3.2,mPart,[[-33,-29]]);
+/* facade and doors */
+sign('NRPG TRADE HALL','CLEANEXPO247 · DISASTER RECOVERY HALL',18,4.2,0,6.4,10.2,0);
+const glass=new T.MeshStandardMaterial({color:0x9fc7d6,transparent:true,opacity:.35,roughness:.1,metalness:.3});
+const doorL=box(4,3.2,.1,-2,1.6,10,glass,{solid:false,cast:false}),doorR=box(4,3.2,.1,2,1.6,10,glass,{solid:false,cast:false});
+let doorOpen=0;
+/* walk lines and stop marks (S2) */
+function line(x0,z0,x1,z1,mat=mEm,w=.2){const L=Math.hypot(x1-x0,z1-z0);const m=new T.Mesh(new T.PlaneGeometry(w,L),mat);m.rotation.x=-Math.PI/2;m.rotation.z=-Math.atan2(x1-x0,z1-z0)+Math.PI;m.position.set((x0+x1)/2,.03,(z0+z1)/2);S.add(m);}
+const mLine=new T.MeshBasicMaterial({color:0x059669}),mStop=new T.MeshBasicMaterial({color:0xF2B33D});
+line(0,24,0,4.6,mLine);line(0,1.4,0,-22,mLine);line(-24,-20,24,-20,mLine);line(-24,-30,24,-30,mLine);
+[[12,-20],[-12,-20],[-2,-22],[2,-22],[0,10]].forEach(([x,z])=>{const m=new T.Mesh(new T.PlaneGeometry(1.1,1.1),mStop);m.rotation.x=-Math.PI/2;m.position.set(x,.035,z);S.add(m);});
+
+/* ---------- people ---------- */
+const mSkin=[M(0xE2B99A),M(0xC68B63),M(0x8D5A3B),M(0xF0CDB2)],mTrou=M(0x2B3340),mNavy=M(0x2A3D5F),mShirt=[M(0xDDE3E6),M(0x6F7B82),M(0x9DB3C7)];
+/* A6: jointed people (hips, knees, shoulders, elbows) with shared geometry */
+const GEO={thigh:new T.CylinderGeometry(.085,.072,.44,10),shin:new T.CylinderGeometry(.068,.055,.44,10),foot:new T.BoxGeometry(.11,.07,.24),
+  torso:new T.CylinderGeometry(.23,.19,.58,14),band:new T.CylinderGeometry(.235,.225,.06,14),upper:new T.CylinderGeometry(.058,.05,.3,8),fore:new T.CylinderGeometry(.05,.044,.28,8),
+  hand:new T.SphereGeometry(.05,8,6),head:new T.SphereGeometry(.13,16,12),neck:new T.CylinderGeometry(.05,.055,.1,8),hair:new T.SphereGeometry(.137,16,8,0,Math.PI*2,0,Math.PI/2.1),
+  hat:new T.SphereGeometry(.155,16,8,0,Math.PI*2,0,Math.PI/2),brim:new T.CylinderGeometry(.19,.19,.02,16)};
+const mHair=[M(0x2b1d14),M(0x5a3a22),M(0x8a8f96),M(0x1a1a1a),M(0xb8894a)],mShoe=M(0x22262b);
+function person(kind){const g=new T.Group();const skin=mSkin[(rnd()*4)|0];
+  const top=kind==='rep'?mNavy:kind==='me'?mEm:(rnd()<.6?mEm:mShirt[(rnd()*3)|0]),sleeve=top===mEm?mShirt[0]:top;
+  const part=(geo,m,x,y,z,p,cast)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=!!cast;p.add(o);return o;};
+  const piv=(p,x,y,z=0)=>{const q=new T.Group();q.position.set(x,y,z);p.add(q);return q;};
+  const sc=kind==='me'?1:.93+rnd()*.12;g.scale.setScalar(sc);
+  const pelvis=piv(g,0,.95);const torso=piv(pelvis,0,0);
+  const tm=part(GEO.torso,top,0,.31,0,torso,true);tm.scale.z=.62;
+  if(top===mEm){[.2,.36].forEach(y=>{const b=part(GEO.band,mAmber,0,y,0,torso);b.scale.z=.64;});}
+  part(GEO.neck,skin,0,.64,0,torso);const head=piv(torso,0,.8);part(GEO.head,skin,0,0,0,head,true).scale.y=1.12;
+  if(kind==='me'){part(GEO.hat,mAmber,0,.03,0,head);part(GEO.brim,mAmber,0,.03,.02,head);}else{part(GEO.hair,mHair[(rnd()*5)|0],0,.02,-.012,head);}
+  const leg=x=>{const hip=piv(pelvis,x,0);part(GEO.thigh,mTrou,0,-.22,0,hip,true);const knee=piv(hip,0,-.44);part(GEO.shin,mTrou,0,-.22,0,knee,true);part(GEO.foot,mShoe,0,-.47,.05,knee);return[hip,knee];};
+  const arm=x=>{const sh=piv(torso,x,.54);sh.rotation.z=x>0?.08:-.08;part(GEO.upper,sleeve,0,-.15,0,sh);const el=piv(sh,0,-.3);part(GEO.fore,skin,0,-.14,0,el);part(GEO.hand,skin,0,-.3,0,el);return[sh,el];};
+  const [hL,kL]=leg(-.1),[hR,kR]=leg(.1),[sL,eL]=arm(-.28),[sR,eR]=arm(.28);
+  S.add(g);return{g,pelvis,torso,hL,kL,hR,kR,sL,eL,sR,eR,ph:rnd()*6,sit:false};}
+function animate(p,sp,dt){
+  if(p.sit){p.pelvis.position.y=.5;p.hL.rotation.x=p.hR.rotation.x=-1.5;p.kL.rotation.x=p.kR.rotation.x=1.45;p.sL.rotation.x=p.sR.rotation.x=-.25;p.eL.rotation.x=p.eR.rotation.x=-.9;p.torso.rotation.set(-.04,0,0);return;}
+  const moving=sp>.05,a=moving?Math.min(sp/1.8,1.35):0;p.ph+=dt*(moving?2.2+sp*1.6:1.1);const s=Math.sin(p.ph),c=Math.cos(p.ph);
+  if(moving){p.hL.rotation.x=-s*.5*a;p.hR.rotation.x=s*.5*a;p.kL.rotation.x=(Math.max(0,c)*.95+.06)*a;p.kR.rotation.x=(Math.max(0,-c)*.95+.06)*a;
+    p.sL.rotation.x=s*.45*a;p.sR.rotation.x=-s*.45*a;p.eL.rotation.x=p.eR.rotation.x=-.35*a-.1;
+    p.pelvis.position.y=.95-.03*a+Math.abs(c)*.035*a;p.torso.rotation.set(.05*a,s*.12*a,0);}
+  else{const b=Math.sin(p.ph)*.012;p.hL.rotation.x=p.hR.rotation.x=0;p.kL.rotation.x=p.kR.rotation.x=.03;p.sL.rotation.x=p.sR.rotation.x=b*2;p.eL.rotation.x=p.eR.rotation.x=-.12;p.pelvis.position.y=.95;p.torso.rotation.set(b,0,0);}}
+
+const LINES=['Cat 3 water job in Ipswich last week. Four days to dry the subfloor.','Has anyone tried the new moisture mapping template?','The First 24 Hours draft is up in the Standards Chamber.','I came for the drying demo at two.','Twenty-two years on the tools. Still learning at these things.','Insurers want photos at every stage now. The software helps.','Our crew needs more mould remediation training this year.','Grab a coffee in the lounge if you are a member.'];
+const REP=['Ask me about the live demo in the theatre.','Take a spec sheet. I can book you a site trial.','We ship Australia-wide, 230 V gear only.'];
+const npcs=[];
+function npc(kind,x,z,area,yaw){const p=person(kind);p.g.position.set(x,0,z);p.g.rotation.y=yaw||0;const n={p,area,t:null,wait:rnd()*3,stuck:0,kind,line:kind==='rep'?REP[(rnd()*REP.length)|0]:LINES[(rnd()*LINES.length)|0],hold:0};npcs.push(n);return n;}
+
+/* ---------- plaza (arrival) ---------- */
+const CATS=['WATER','FIRE & SMOKE','MOULD','CONTENTS','CARPET','BIOHAZARD'];
+CATS.forEach((c,i)=>{const s=i%2?1:-1,z=26-Math.floor(i/2)*5,x=s*9;box(.12,6,.12,x,3,z,mSteel,{cast:true});sign(c,'NRPG SECTOR',3,1.2,x-s*.1,5.2,z,-Math.PI/2*s,i%3===1?'#059669':'#2A3D5F');});
+[[-16,20],[16,28],[-18,30],[18,16]].forEach(([x,z])=>{box(.3,2,.3,x,1,z,mTimber);const c=new T.Mesh(new T.ConeGeometry(1.6,4,10),M(0x3F6B4F));c.position.set(x,3.8,z);c.castShadow=true;S.add(c);});
+[[-5,17],[5,17]].forEach(([x,z])=>{box(2.4,.45,.6,x,.45,z,mTimber);});
+/* service van (subject detail) */
+(function(){const x=15,z=22;box(2.1,2.3,4.2,x,1.55,z-.6,mWhite);box(2.1,1.5,1.4,x,1.15,z+2.2,mWhite);box(2.12,.35,4.22,x,1.1,z-.6,mEm,{solid:false});
+  const w=new T.MeshStandardMaterial({color:0x1a1a1a});[[-1,-2],[1,-2],[-1,2],[1,2]].forEach(([a,b])=>{const c=new T.Mesh(new T.CylinderGeometry(.4,.4,.3,16),w);c.rotation.z=Math.PI/2;c.position.set(x+a*1.02,.4,z+b-.2);S.add(c);});
+  const lv=tex(512,160,(c,W,H)=>{c.fillStyle='#EEF2F0';c.fillRect(0,0,W,H);c.fillStyle='#2A3D5F';c.font=F(900,56);c.fillText('WATER · FIRE · MOULD',16,70);c.fillStyle='#6F7B82';c.font=FB(500,26);c.fillText('Example crew van · 24/7 response',16,120);});
+  plane(3.6,1.1,x-1.06,1.9,z-.6,-Math.PI/2,lv,.95);})();
+/* skyline (low-rise, muted) */
+for(let i=0;i<34;i++){const x=-110+i*6.6+rnd()*2,h=6+rnd()*22,z=75+rnd()*25;box(5+rnd()*3,h,5,x,h/2,z,M(0x9aa8b6),{solid:false,cast:false});}
+
+/* ---------- foyer ---------- */
+box(6,1.1,1.2,0,.55,3,mTimber);box(6.2,.08,1.4,0,1.14,3,mWhite,{solid:false});
+sign('INFO DESK','MEMBER WRISTBANDS HERE',2.4,.75,0,1.75,3.62,0);
+npc('rep',0,1.9,null,0);
+addInt(0,4.3,1.8,'Collect member wristband',()=>member());
+panel(['HONOUR BOARD','20+ years in the industry','Example: 32 yrs · Water damage, QLD','Example: 27 yrs · Fire restoration, NSW','Example: 24 yrs · Carpet & textiles, VIC','Nominations open at the info desk'],8,4.4,-29.8,3,5,Math.PI/2,'#2A3D5F');
+addInt(-28.6,5,2.4,'Read the Honour Board',()=>card('Honour Board','Example names','Members with 20 or more years in the trade. In the live hall this lists real, verified members.'));
+panel(['INDUSTRY CALENDAR','Mon  Demo Theatre · Drying science','Tue  Standards Chamber · Consultation','Wed  CARSI · IICRC exam prep','Thu  Supplier Boulevard · Product launch','Fri  Member Lounge · Question Time'],8,4.4,29.8,3,5,-Math.PI/2);
+addInt(28.6,5,2.4,'Read the calendar',()=>card('Industry Calendar','Example week','Sessions run every weekday. Members get a reminder before each one starts.'));
+sign('SUPPLIER BOULEVARD','BOOTHS · DEMOS · SPEC SHEETS',9,2,0,6,-.5,0);
+
+/* ---------- supplier boulevard: 6 data-driven booth pods (S3, K7, A1) ---------- */
+const BOOTHS=[
+ {name:'RestoreAssist',tagline:'Job and claim reporting software',blurb:'Moisture maps, photos and scope in one report for the insurer. Book a walkthrough in the Demo Theatre.',colour:'#059669',products:['Moisture mapping','Photo evidence log','Insurer-ready report'],label:'Unite-Group product'},
+ {name:'CARSI',tagline:'IICRC CEC accredited provider',blurb:'Courses in water, fire and mould restoration. Ask about the next intake and IICRC exam prep.',colour:'#2A3D5F',products:['Water damage course','Mould remediation course','IICRC exam prep'],label:'Unite-Group product'},
+ {name:'CCW Drying Equipment',tagline:'Dehumidifiers and air movers',blurb:'Drying gear from the Carpet Cleaners Warehouse catalogue. Ask a CCW rep for stock, specs and a site trial.',colour:'#007CC3',products:['Dri-Eaz LGR 7000XLi Dehumidifier','XPOWER X-400 Air Mover','Razorback MaxxAir Axial Air Mover'],shop:[['Dri-Eaz LGR 7000XLi Dehumidifier','dri-eaz-dehumidifier-lgr-7000xl-230volt'],['XPOWER X-400 Air Mover','xpower-airmover-x400-1-2hp'],['Razorback MaxxAir AAM Axial Air Mover','razorback-maxxair-aam-axial-air-mover']],label:'Carpet Cleaners Warehouse · ccwonline.com.au'},
+ {name:'CCW Moisture Meters',tagline:'Meters and probes',blurb:'Moisture meters from the Carpet Cleaners Warehouse catalogue, with a live reading demo on the counter.',colour:'#007CC3',products:['Delmhorst TotalCheck 3 in 1','Delmhorst TechCheck Plus 2 in 1','Delmhorst 21-E Deep Wall Probe'],shop:[['Delmhorst TotalCheck 3 in 1','delmhorst-totalcheck-with-case-rh-t-sensor-cable'],['Delmhorst TechCheck Plus 2 in 1','delmhorst-techcheck-plus-with-case'],['Delmhorst 21-E Deep Wall Probe','delmhorst-21-e-deep-wall-probe-with-3-25inch-penetration']],label:'Carpet Cleaners Warehouse · ccwonline.com.au'},
+ {name:'CCW Chemicals',tagline:'Disinfectants and cleaning chemicals',blurb:'Chemicals from the Carpet Cleaners Warehouse catalogue. Safety data sheets are available from CCW.',colour:'#007CC3',products:['Benefect Decon 30 Disinfectant','Benefect Botanical Disinfectant','Benefect Atomic Fire & Soot Degreaser'],shop:[['Benefect Decon 30 Disinfectant 3.78L','benefect-decon-30-disinfectant-cleaner-gal'],['Benefect Botanical Disinfectant 1 Gal','benefect-original-botanical-disinfectant-gal'],['Benefect Atomic Fire & Soot Degreaser','benefect-atomic-fire-soot-degreaser-gal']],label:'Carpet Cleaners Warehouse · ccwonline.com.au'},
+ {name:'Booth Available',tagline:'Master booth · shows in every sector hall',blurb:'One booth appears in the Disaster Recovery, IAQ, Carpet and Facility halls. Leads route to you.',colour:'#F2B33D',products:['Your product','Your service','Your offer'],label:'Exhibitor offer · concept'}];
+const B3=[];
+function wrapText(c,txt,x,y,maxW,lh,maxLines){const w=String(txt||'').split(/\s+/);let l='',n=0;for(const word of w){if(c.measureText(l+word).width>maxW&&l){c.fillText(l.trim(),x,y);y+=lh;l='';if(++n>=maxLines)return y;}l+=word+' ';}if(l)c.fillText(l.trim(),x,y);return y+lh;}
+function paintBooth(i){const B=BOOTHS[i],b=B3[i],col=/^#[0-9a-f]{6}$/i.test(B.colour||'')?B.colour:'#2A3D5F',half=!!b.vid;
+  let c=b.head._x,W=1024,H=186;c.setTransform(2,0,0,2,0,0);c.fillStyle=col==='#F2B33D'?'#2A3D5F':col;c.fillRect(0,0,W,H);c.fillStyle='#F2B33D';c.fillRect(0,H-12,W,12);c.fillStyle='#EEF2F0';c.textAlign='center';c.textBaseline='middle';
+  let px=110;c.font=F(900,px);const nm=(B.name||'').toUpperCase();while(c.measureText(nm).width>W*.9&&px>30){px-=4;c.font=F(900,px);}c.fillText(nm,W/2,H*.48);c.textAlign='left';c.textBaseline='alphabetic';b.head.needsUpdate=true;
+  c=b.wall._x;W=768;H=512;c.setTransform(2,0,0,2,0,0);const tw=half?W*.5:W;c.fillStyle='#0F1626';c.fillRect(0,0,W,H);c.fillStyle=col;c.fillRect(0,0,14,H);
+  let y=100;if(b.logoImg){const r=Math.min(260/b.logoImg.width,90/b.logoImg.height);c.fillStyle='#EEF2F0';c.fillRect(34,24,b.logoImg.width*r+16,b.logoImg.height*r+16);c.drawImage(b.logoImg,42,32,b.logoImg.width*r,b.logoImg.height*r);y=160;}
+  c.fillStyle='#EEF2F0';c.font=F(900,half?44:62);y=wrapText(c,B.name,40,y,tw-60,56,2);c.fillStyle='#F2B33D';c.font=F(600,half?22:28);y=wrapText(c,(B.tagline||'').toUpperCase(),40,y+2,tw-60,30,2);
+  c.fillStyle='#C9D2DA';c.font=FB(400,half?19:24);y=wrapText(c,B.blurb,40,y+10,tw-60,half?26:32,half?5:4);
+  c.fillStyle='#EEF2F0';c.font=FB(600,half?18:22);(B.products||[]).filter(Boolean).slice(0,3).forEach(p=>{c.fillStyle=col;c.fillRect(40,y-14,10,10);c.fillStyle='#EEF2F0';c.fillText(p,60,y);y+=half?26:30;});
+  c.fillStyle='#6F7B82';c.font=FB(500,18);c.fillText((B.label||'').toUpperCase(),40,H-26);b.wall.needsUpdate=true;
+  const cc=new T.Color(col);b.top.material.color.copy(cc);b.carpet.material.color.copy(cc).multiplyScalar(.55);}
+BOOTHS.forEach((B,i)=>{const s=i%2?1:-1,zc=[-4,-9.5,-15][Math.floor(i/2)],xo=s*10.5;
+  box(.2,3,4.6,xo,1.5,zc,mDark);
+  [-2.25,2.25].forEach(d=>box(.12,3.3,.12,s*6.6,1.65,zc+d,mSteel,{solid:false}));
+  box(4,.12,.12,s*8.6,3.25,zc-2.25,mSteel,{solid:false});box(4,.12,.12,s*8.6,3.25,zc+2.25,mSteel,{solid:false});
+  const head=tex(2048,372,()=>{}),wall=tex(1536,1024,()=>{});
+  const hm=plane(4.4,.8,s*6.62,3.05,zc,-s*Math.PI/2,head,.95);const hb=hm.clone();hb.rotation.y=-s*Math.PI/2+Math.PI;hb.position.x+=s*.02;S.add(hb);
+  plane(4.3,2.8,xo-s*.11,1.7,zc,-s*Math.PI/2,wall,.88);
+  const carpet=new T.Mesh(new T.PlaneGeometry(4,4.6),M(0x2A3D5F));carpet.rotation.x=-Math.PI/2;carpet.position.set(s*8.5,.02,zc);carpet.receiveShadow=true;S.add(carpet);
+  box(.7,1,2.4,s*7.2,.5,zc,mWhite);const top=box(.72,.06,2.42,s*7.2,1.02,zc,M(0x059669),{solid:false});
+  const vp=new T.Mesh(new T.PlaneGeometry(2.05,1.15),new T.MeshBasicMaterial({color:0xd8d8d8}));vp.position.set(xo-s*.13,1.95,zc+s*1.05);vp.rotation.y=-s*Math.PI/2;vp.visible=false;S.add(vp);
+  B3[i]={s,zc,head,wall,carpet,top,vp,vid:null,logoImg:null,px:s*6.3};
+  npc('rep',s*8.2,zc+.6,null,-s*Math.PI/2);
+  addInt(s*6.3,zc,1.9,'Visit the '+B.name+' booth',()=>boothCard(i));
+  paintBooth(i);});
+function boothLabel(i){const o=inter.find(o=>o.booth===i);if(o)o.label='Visit the '+BOOTHS[i].name+' booth';}
+inter.slice(-6).forEach((o,k)=>o.booth=k);
+
+/* ---------- demo theatre ---------- */
+sign('DEMO THEATRE','SEATED SESSIONS · LIVE DEMOS',5,1.3,11.8,4.3,-20.1,-Math.PI/2);
+box(4.5,.6,10,27.2,.3,-9.5,mDark);
+const SL=[['SAMPLE SESSION','Category 3 water: the first 24 hours','Caption: "Isolate, extract, then map the moisture."'],['SAMPLE SESSION','Drying science for timber floors','Caption: "Read the subfloor before you set the dehu."'],['SAMPLE SESSION','Writing a report the insurer accepts','Caption: "Photos at every stage, with meter readings."']];
+let slide=0;const scr=tex(1024,576,()=>{});
+function drawSlide(){const c=scr._x,W=1024,H=576,s=SL[slide];c.fillStyle='#1A2638';c.fillRect(0,0,W,H);c.fillStyle='#059669';c.fillRect(0,0,W,10);c.fillStyle='#F2B33D';c.font=F(700,30);c.fillText(s[0]+' · POSTER, RECORDING LOADS HERE',48,80);c.fillStyle='#EEF2F0';c.font=F(900,68);const w=s[1].split(' ');let l='',y=200;w.forEach(x=>{if(c.measureText(l+x).width>W-100){c.fillText(l,48,y);l='';y+=78;}l+=x+' ';});c.fillText(l,48,y);c.fillStyle='rgba(0,0,0,.6)';c.fillRect(0,H-90,W,90);c.fillStyle='#fff';c.font=FB(500,30);c.fillText(s[2],48,H-35);scr.needsUpdate=true;}
+drawSlide();const theatreScreen=plane(9,5.06,29.8,4.6,-9.5,-Math.PI/2,scr,.82);
+const seats=[];const mSeat=M(0x2A3D5F);
+[15.5,17.5,19.5,21.5].forEach(x=>{box(.6,.45,15.4,x,.22,-9.5,mSeat,{cast:false});box(.12,.9,15.4,x-.3,.45,-9.5,mSeat,{solid:false,cast:false});
+  for(let z=-16.7;z<=-2.2;z+=1.45){const st={x:x+.05,z,used:rnd()<.55};seats.push(st);
+   if(st.used){const n=npc('visitor',st.x,st.z,null,Math.PI/2);n.p.sit=true;n.seat=true;}}});
+npc('rep',27.5,-9.5,null,-Math.PI/2).presenter=true;
+
+/* ---------- standards chamber ---------- */
+sign('STANDARDS CHAMBER','DRAFT GUIDANCE · CONSULTATION',5,1.3,-11.8,4.3,-20.1,Math.PI/2);
+box(1.6,.8,8,-21,.4,-10,mTimber);
+const STD=[['DRAFT v0.1','First 24 Hours Protocol','What a crew must record before','drying starts. Comments open.'],['CONSULTATION','Moisture mapping evidence','Which readings an insurer needs,','and how often. Example only.'],['VERSION HISTORY','Every change, dated and signed','Committee notes stay public so','members can see why it changed.']];
+STD.forEach((d,i)=>{const z=-5-i*6;panel(d,4.6,3,-29.8,2.2,z,Math.PI/2,'#2A3D5F');addInt(-28.4,z,2.2,'Read: '+d[1],()=>card(d[1],d[0]+' · example content',d[2]+' '+d[3]));});
+
+/* ---------- awards gallery ---------- */
+sign('AWARDS GALLERY','',3.6,.9,-2,4.1,-21.8,0);
+const AW=['Innovation Award','Apprentice of the Year','Supplier of the Year','Lifetime Service'];
+AW.forEach((a,i)=>{const x=-25+i*6,z=-31;box(1,1.1,1,x,.55,z,mWhite);const cup=new T.Mesh(new T.CylinderGeometry(.22,.1,.5,16),M(0xD4A531,{metalness:.8,roughness:.25}));cup.position.set(x,1.4,z);cup.castShadow=true;S.add(cup);
+  panel([a.toUpperCase(),'2026 nominations open','Winner announced at the','Christmas Question Time'],4,2.6,x,2.3,-39.8,0,'#F2B33D');addInt(x,z+1.2,1.8,'See: '+a,()=>card(a,'Nominations open · example','Members nominate peers. A panel of judges picks the winner, and the sponsor wall goes up here.'));});
+
+/* ---------- member lounge (badge gated, K5) ---------- */
+sign('MEMBER LOUNGE','MEMBERS ONLY',3.6,.9,2,4.1,-21.8,0);
+const tape=M(0xF2B33D,{emissive:0x3a2a00});
+const gates=[box(4,1.1,.15,2,.55,-22,tape),box(.15,1.1,4,0,.55,-31,tape)];
+/* lounge seating: every sofa and armchair faces its table or the replay screen */
+[[11,-31.5],[16.5,-36],[21.5,-27.5]].forEach(([x,z])=>{box(3,.5,1,x,.25,z,M(0x3F5C7A));box(3,.8,.3,x,.6,z+.5,M(0x3F5C7A));});
+[[11,-33.8],[21.5,-29.5]].forEach(([x,z])=>box(1.4,.42,.9,x,.21,z,mTimber));
+box(5,1.1,1,24,.55,-37.5,mTimber);
+panel(['REPLAY LIBRARY','Question Time · Aug 2026','Mould after the floods · panel','Pricing a large loss · workshop','Templates: scope, JSA, sign-off'],7,3.6,15,2.4,-39.8,0,'#059669');
+addInt(15,-38,2.2,'Browse replays',()=>card('Replay Library','Members only','Recordings of past sessions and the templates members use every week.'));
+
+/* ---------- wandering crowd (fixes X1: nobody vanishes) ---------- */
+const AREAS={plaza:[-13,13,13,31],foyer:[-26,26,1,8.5],blvd:[-3,3,-20,-1],awards:[-27,-3,-38,-24],lounge:[4,27,-38,-24],standards:[-27,-15,-20,-2]};
+[['plaza',5],['foyer',4],['blvd',5],['awards',3],['lounge',4],['standards',3]].forEach(([a,n])=>{for(let i=0;i<n;i++){const r=AREAS[a];npc('visitor',r[0]+rnd()*(r[1]-r[0]),r[2]+rnd()*(r[3]-r[2]),a,rnd()*6);}});
+
+/* ---------- lights (fixed shadow box: no popping, X5) ---------- */
+S.add(new T.HemisphereLight(0xe6eef5,0x5d646b,.45));
+const sun=new T.DirectionalLight(0xfff3e0,.95);sun.position.set(-30,60,40);sun.target.position.set(0,0,-40);S.add(sun.target);
+sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.normalBias=.02;Object.assign(sun.shadow.camera,{left:-72,right:72,top:72,bottom:-72,near:10,far:200});sun.shadow.bias=-.0006;S.add(sun);
+roof.castShadow=false;sky.castShadow=false;
+[[0,-5],[0,-15],[20,-10],[-20,-10],[15,-31],[-15,-31],[0,5]].forEach(([x,z])=>{const l=new T.PointLight(0xfff1dc,.35,26,2);l.position.set(x,7,z);S.add(l);});
+
+/* ---------- player ---------- */
+const me=person('me');const P={x:0,y:0,lv:0,z:27,yaw:Math.PI,pitch:.32,sit:null,sp:0};me.g.position.set(P.x,0,P.z);me.g.rotation.y=Math.PI;
+const keys=new Set();let started=false,member_=false;
+const ZN={plaza:['Arrival Plaza','Outside the hall'],foyer:['Foyer','Info desk · Honour Board · calendar'],blvd:['Supplier Boulevard','Six booth pods'],theatre:['Demo Theatre','Take a seat, press E'],standards:['Standards Chamber','Draft guidance and consultation'],awards:['Awards Gallery','Nominations and winners'],lounge:['Member Lounge','Members only']};
+const ORDER=['plaza','foyer','blvd','theatre','standards','awards','lounge'];const seen=new Set();
+function zoneAt(x,z){if(z>10)return'plaza';if(z>0)return'foyer';if(z>-22)return x<-12?'standards':x>12?'theatre':'blvd';return x<0?'awards':'lounge';}
+const passEl=document.getElementById('pass'),zoneEl=document.getElementById('zone'),hintEl=document.getElementById('hint'),cardEl=document.getElementById('card');
+function drawPass(){passEl.replaceChildren(...ORDER.map(k=>{const s=document.createElement('span');s.className='stamp'+(seen.has(k)?' on':'');s.textContent=ZN[k][0];return s;}));}
+let curZone='';function setZone(z){if(z===curZone)return;curZone=z;zoneEl.replaceChildren();const b=document.createElement('b');b.textContent=ZN[z][0];const i=document.createElement('i');i.textContent=ZN[z][1];zoneEl.append(b,i);if(started&&!seen.has(z)){seen.add(z);drawPass();}}
+function card(title,ex,body,lead){cardEl.replaceChildren();const e=document.createElement('div');e.className='ex';e.textContent=ex;const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.style.margin='4px 0 0';p.textContent=body;cardEl.append(e,h,p);
+  const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap';if(lead){const b=document.createElement('button');b.textContent='Request a callback';b.onclick=()=>{b.textContent='Noted in your passport';b.disabled=true;};row.append(b);}
+  const x=document.createElement('button');x.className='ghost';x.style.color='#0F1626';x.style.borderColor='#9AA8B6';x.textContent='Close';x.onclick=()=>{cardEl.hidden=true;cv.focus();};row.append(x);cardEl.append(row);cardEl.hidden=false;}
+function member(){if(member_){card('Member wristband','Already on your wrist','The Member Lounge is open to you. It is at the back right of the hall.');return;}
+  member_=true;gates.forEach(g=>{g.visible=false;const i=solids.indexOf(g._solid);if(i>=0)solids.splice(i,1);});card('Member wristband','Collected','You can now enter the Member Lounge at the back right of the hall. In the live hall this checks your NRPG sign-in.');}
+seats.filter(s=>!s.used).forEach(s=>addInt(s.x-.9,s.z,1.1,'Take a seat',()=>{P.sit=s;me.sit=true;P.x=s.x;P.z=s.z;P.yaw=Math.PI/2;}));
+
+/* ---------- collision (X6) ---------- */
+function collide(o,r){for(let k=0;k<2;k++)for(const s of (o.lv?SOL2:solids)){const cx=Math.max(s.x0,Math.min(o.x,s.x1)),cz=Math.max(s.z0,Math.min(o.z,s.z1));let dx=o.x-cx,dz=o.z-cz;const d2=dx*dx+dz*dz;if(d2<r*r){if(d2>1e-8){const d=Math.sqrt(d2);o.x+=dx/d*(r-d);o.z+=dz/d*(r-d);}else{const px=Math.min(o.x-s.x0,s.x1-o.x),pz=Math.min(o.z-s.z0,s.z1-o.z);if(px<pz)o.x=o.x-s.x0<s.x1-o.x?s.x0-r:s.x1+r;else o.z=o.z-s.z0<s.z1-o.z?s.z0-r:s.z1+r;}}}
+  if(doorOpen<.7&&o.z<10.4&&o.z>9.6&&Math.abs(o.x)<4)o.z=o.z>10?10.4:9.6;o.x=Math.max(-45,Math.min(45,o.x));o.z=Math.max(-91.5,Math.min(34,o.z));}
+
+/* ---------- input ---------- */
+addEventListener('keydown',e=>{if(!started||document.activeElement!==cv)return;const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='e'){act();return;}keys.add(k);});
+addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
+let drag=null;cv.addEventListener('pointerdown',e=>{cv.focus();drag={x:e.clientX,y:e.clientY,id:e.pointerId};});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;P.yaw-=(e.clientX-drag.x)*.006;P.pitch=Math.max(.05,Math.min(.9,P.pitch+(e.clientY-drag.y)*.004));drag.x=e.clientX;drag.y=e.clientY;});
+addEventListener('pointerup',()=>drag=null);
+const joy=document.getElementById('joy'),knob=joy.firstElementChild;let jv={x:0,y:0},jid=null;
+joy.addEventListener('pointerdown',e=>{jid=e.pointerId;joy.setPointerCapture(jid);e.stopPropagation();});
+joy.addEventListener('pointermove',e=>{if(e.pointerId!==jid)return;const r=joy.getBoundingClientRect();let x=(e.clientX-r.left-48)/40,y=(e.clientY-r.top-48)/40;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l;}jv={x,y};knob.style.transform=`translate(${x*30}px,${y*30}px)`;});
+const jend=()=>{jid=null;jv={x:0,y:0};knob.style.transform='';};joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend);
+hintEl.style.pointerEvents='auto';hintEl.style.cursor='pointer';hintEl.addEventListener('click',()=>act());
+let near=null;function act(){if(P.sit){P.sit=null;me.sit=false;P.x-=1;return;}if(near)near.act();}
+document.getElementById('enter').addEventListener('click',()=>{document.getElementById('gate').hidden=true;document.getElementById('help').hidden=true;started=true;seen.add('plaza');drawPass();cv.focus();});
+
+/* ---------- minimap (X7: every zone labelled) ---------- */
+const mc=document.getElementById('map').getContext('2d');const MX=x=>(x+64)/128*300,MZ=z=>(z+94)/128*300;
+const base=document.createElement('canvas');base.width=base.height=300;(function(){const c=base.getContext('2d');c.fillStyle='rgba(15,22,38,.9)';c.fillRect(0,0,300,300);
+  const R=[['foyer',-30,30,0,10],['blvd',-12,12,-22,0],['standards',-30,-12,-22,0],['theatre',12,30,-22,0],['awards',-30,0,-40,-22],['lounge',0,30,-40,-22],['carsi',-30,-4,-66,-40],['party',-30,-4,-92,-66],['blvd',-4,0,-92,-40],['break1',0,15,-54,-40],['break2',0,15,-68,-54],['meet1',0,15,-76,-68],['meet2',0,15,-84,-76],['walk',0,15,-92,-84],['demo',15,30,-92,-40]];
+  R.forEach(([k,x0,x1,z0,z1])=>{c.fillStyle=k==='blvd'?'rgba(5,150,105,.28)':'rgba(42,61,95,.7)';c.fillRect(MX(x0)+1,MZ(z0)+1,MX(x1)-MX(x0)-2,MZ(z1)-MZ(z0)-2);});
+  c.fillStyle='#EEF2F0';c.font='600 11px "IBM Plex Mono",monospace';c.textAlign='center';
+  [['FOYER',0,5],['BOULEVARD',0,-11],['STANDARDS',-21,-11],['THEATRE',21,-11],['AWARDS',-15,-31],['LOUNGE',15,-31],['PLAZA',0,24],['CARSI',-17,-53],['PARTY',-17,-79],['BRK 1',7.5,-47],['BRK 2',7.5,-61],['MEET',7.5,-76],['DEMO',22.5,-66]].forEach(([t,x,z])=>c.fillText(t,MX(x),MZ(z)+5));
+  c.strokeStyle='#9AA8B6';c.lineWidth=2;c.strokeRect(MX(-30),MZ(-92),MX(30)-MX(-30),MZ(10)-MZ(-92));})();
+function drawMap(){mc.drawImage(base,0,0);mc.fillStyle='rgba(238,242,240,.55)';npcs.forEach(n=>{const p=n.p.g.position;mc.fillRect(MX(p.x)-1.5,MZ(p.z)-1.5,3,3);});
+  mc.save();mc.translate(MX(P.x),MZ(P.z));mc.rotate(-P.yaw+Math.PI);mc.fillStyle='#F2B33D';mc.beginPath();mc.moveTo(0,-9);mc.lineTo(6,6);mc.lineTo(-6,6);mc.closePath();mc.fill();mc.restore();}
+
+
+/* ---------- live layer: saved booths, leads, visits, video (A1, A2, A3, A5) ---------- */
+const LIVE={db:null,user:null,assets:null,uid:null,canEdit:false,canWrite:null,me:{zones:[],booths:{},leads:[]},visitors:[],timer:null};
+let chain=Promise.resolve();const sessionBooth=new Set();let soundOn=false;
+const el=(tag,props={},kids=[])=>{const e=document.createElement(tag);for(const k in props){if(k==='text')e.textContent=props[k];else if(k==='cls')e.className=props[k];else e.setAttribute(k,props[k]);}kids.forEach(x=>e.append(x));return e;};
+function writeMe(){if(!LIVE.db||!LIVE.uid)return Promise.reject({code:'off'});const body=JSON.parse(JSON.stringify(Object.assign({},LIVE.me,{updatedAt:new Date().toISOString()})));
+  const p=chain.then(()=>LIVE.db.doc('visitors/'+LIVE.uid).set(body));chain=p.catch(()=>{});return p;}
+function scheduleMe(){if(!LIVE.db||!LIVE.uid)return;clearTimeout(LIVE.timer);LIVE.timer=setTimeout(()=>writeMe().catch(()=>{}),2500);}
+function closeBtn(){const x=el('button',{cls:'ghost',text:'Close'});x.style.color='#0F1626';x.style.borderColor='#9AA8B6';x.onclick=()=>{cardEl.hidden=true;cv.focus();};return x;}
+function boothCard(i){const B=BOOTHS[i];cardEl.replaceChildren(el('div',{cls:'ex',text:B.label||'Exhibitor booth'}),el('h3',{text:B.name}),el('p',{text:[B.tagline,B.blurb].filter(Boolean).join('. ')}),
+  el('ul',{cls:'prods'},(B.products||[]).filter(Boolean).map(p=>el('li',{text:p}))),...(Array.isArray(B.shop)?[shopEl(B.shop)]:[]),
+  el('div',{cls:'row'},[Object.assign(el('button',{text:'Request a callback'}),{onclick:()=>leadForm(i)}),closeBtn()]));cardEl.hidden=false;}
+function leadForm(i){const B=BOOTHS[i];const st=el('p',{cls:'st',role:'status'});
+  const f=el('form',{cls:'lead'},[el('div',{cls:'ex',text:'Callback from '+B.name}),
+    el('label',{for:'lf-name',text:'Your name'}),el('input',{id:'lf-name',required:'',maxlength:'60',autocomplete:'name'}),
+    el('label',{for:'lf-biz',text:'Business'}),el('input',{id:'lf-biz',maxlength:'80',autocomplete:'organization'}),
+    el('label',{for:'lf-contact',text:'Phone or email'}),el('input',{id:'lf-contact',required:'',maxlength:'80'}),
+    el('label',{for:'lf-note',text:'What do you need?'}),el('textarea',{id:'lf-note',rows:'2',maxlength:'280'}),
+    el('div',{cls:'row'},[el('button',{type:'submit',text:'Send to exhibitor'}),closeBtn()]),st]);
+  f.addEventListener('submit',async e=>{e.preventDefault();const g=id=>f.querySelector('#'+id).value.trim();const lead={slot:i,booth:B.name,name:g('lf-name'),business:g('lf-biz'),contact:g('lf-contact'),note:g('lf-note'),zones:[...seen],at:new Date().toISOString()};
+    if(!LIVE.db||!LIVE.uid){st.textContent='Online enquiries open when the hall launches. This is a preview.';return;}
+    const btn=f.querySelector('button[type=submit]');btn.disabled=true;st.textContent='Sending…';LIVE.me.leads.push(lead);clearTimeout(LIVE.timer);
+    try{await writeMe();st.textContent='Sent. It is on the exhibitor dashboard now.';btn.textContent='Sent';}
+    catch(err){LIVE.me.leads.pop();btn.disabled=false;st.textContent=err&&err.code==='invalid_argument'?'Your access to this hall is view-only, so details cannot be saved. Ask the hall owner for Contributor access.':'That did not save. Try again in a minute.';}});
+  cardEl.replaceChildren(f);cardEl.hidden=false;f.querySelector('input').focus();}
+
+/* booth data from the store */
+function cleanBooth(d){const s=(v,n)=>typeof v==='string'?v.slice(0,n):'';return{name:s(d.name,40)||'Booth',tagline:s(d.tagline,60),blurb:s(d.blurb,220),colour:/^#[0-9a-f]{6}$/i.test(d.colour||'')?d.colour:'#2A3D5F',
+  products:Array.isArray(d.products)?d.products.slice(0,3).map(p=>s(p,40)):[],label:s(d.label,60)||'Exhibitor booth',logo:/^[0-9a-f]{32}$/.test(d.logo||'')?d.logo:null,video:/^[0-9a-f]{32}$/.test(d.video||'')?d.video:null,owner:s(d.owner,200)||null};}
+function makeVideo(id,loop){const v=document.createElement('video');v.muted=true;v.loop=!!loop;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.src='/_blob/'+id;return v;}
+function applyBooth(i,d){const B=BOOTHS[i],b=B3[i],n=cleanBooth(d);const oldLogo=B.logo,oldVid=B.video;Object.assign(B,n);
+  if(n.logo!==oldLogo){b.logoImg=null;if(n.logo){const img=new Image();img.onload=()=>{b.logoImg=img;paintBooth(i);};img.src='/_blob/'+n.logo;}}
+  if(n.video!==oldVid){if(b.vid){b.vid.pause();b.vid.removeAttribute('src');b.vid.load();}b.vid=null;b.vp.visible=false;
+    if(n.video){const v=makeVideo(n.video,true);const t=new T.VideoTexture(v);t.encoding=T.sRGBEncoding;b.vp.material.map=t;b.vp.material.needsUpdate=true;b.vp.visible=true;b.vid=v;}}
+  paintBooth(i);boothLabel(i);if(typeof fillBuilder==='function'&&+bSlot.value===i&&!builderDirty)fillBuilder();}
+
+/* theatre playlist */
+let playlist=[],pIdx=0,tVid=null,tTex=null;
+function setPlaylist(list){playlist=(list||[]).filter(x=>x&&/^[0-9a-f]{32}$/.test(x.id)).slice(0,12);if(!playlist.length){if(tVid)tVid.pause();theatreScreen.material.map=scr;theatreScreen.material.needsUpdate=true;return;}
+  if(!tVid){tVid=makeVideo(playlist[0].id,false);tVid.addEventListener('ended',()=>{pIdx=(pIdx+1)%playlist.length;tVid.src='/_blob/'+playlist[pIdx].id;tVid.play().catch(()=>{});});tTex=new T.VideoTexture(tVid);tTex.encoding=T.sRGBEncoding;}
+  pIdx=Math.min(pIdx,playlist.length-1);theatreScreen.material.map=tTex;theatreScreen.material.needsUpdate=true;theatreScreen.material.color.setScalar(.95);}
+const sndBtn=document.getElementById('snd');sndBtn.addEventListener('click',()=>{soundOn=!soundOn;sndBtn.textContent=soundOn?'Room sound: on':'Room sound: off';sndBtn.setAttribute('aria-pressed',soundOn);if(tVid&&curZone==='theatre'){tVid.muted=!soundOn;tVid.play().catch(()=>{});}cv.focus();});
+
+function liveTick(){
+  B3.forEach((b,i)=>{const d=Math.hypot(P.x-b.px,P.z-b.zc);if(started&&d<3&&!sessionBooth.has(i)){sessionBooth.add(i);const k='slot'+i;LIVE.me.booths[k]=(LIVE.me.booths[k]||0)+1;scheduleMe();}
+    if(b.vid){const want=started&&d<11;if(want&&b.vid.paused)b.vid.play().catch(()=>{});else if(!want&&!b.vid.paused)b.vid.pause();}});
+  if(started&&seen.size>LIVE.me.zones.length){const z=new Set(LIVE.me.zones);let add=false;seen.forEach(k=>{if(!z.has(k)){z.add(k);add=true;}});if(add){LIVE.me.zones=[...z];scheduleMe();}}
+  if(tVid){const inT=started&&curZone==='theatre';if(inT&&tVid.paused)tVid.play().catch(()=>{});else if(!inT&&!tVid.paused)tVid.pause();tVid.muted=!(soundOn&&inT);
+    if(inT&&playlist[pIdx]){const i=zoneEl.querySelector('i');const t='Now showing: '+playlist[pIdx].title;if(i&&i.textContent!==t)i.textContent=t;}}}
+
+/* exhibitor dashboard (A3) */
+function renderDash(){const box=document.getElementById('dash');if(!box)return;
+  if(!LIVE.db){box.replaceChildren(el('p',{cls:'note',text:'The dashboard fills in on the live hall. This view has no saved data.'}));return;}
+  if(!LIVE.canEdit){box.replaceChildren(el('p',{cls:'note',text:'Only the hall owner and editors can see exhibitor results.'}));return;}
+  const V=LIVE.visitors,rows=BOOTHS.map((B,i)=>{const k='slot'+i;let visits=0,uniq=0,leads=0;V.forEach(v=>{const n=(v.booths&&+v.booths[k])||0;visits+=n;if(n)uniq++;leads+=(v.leads||[]).filter(l=>l.slot===i).length;});return{B,visits,uniq,leads};});
+  const zc={};V.forEach(v=>(v.zones||[]).forEach(z=>zc[z]=(zc[z]||0)+1));
+  const tb=el('table',{},[el('thead',{},[el('tr',{},['Booth','Visits','Visitors','Callbacks'].map(h=>el('th',{text:h})))]),el('tbody',{},rows.map(r=>el('tr',{},[el('td',{text:r.B.name}),el('td',{cls:'n',text:String(r.visits)}),el('td',{cls:'n',text:String(r.uniq)}),el('td',{cls:'n',text:String(r.leads)})])))]);
+  const zones=el('div',{cls:'zchips'},ORDER.map(k=>el('span',{cls:'stamp'+(zc[k]?' on':''),text:ZN[k][0]+' · '+(zc[k]||0)})));
+  const all=[];V.forEach(v=>(v.leads||[]).forEach(l=>all.push(l)));all.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  const lt=all.length?el('table',{},[el('thead',{},[el('tr',{},['When','Booth','Name','Business','Contact','Note'].map(h=>el('th',{text:h})))]),el('tbody',{},all.slice(0,100).map(l=>el('tr',{},[el('td',{cls:'n',text:String(l.at||'').slice(0,16).replace('T',' ')}),el('td',{text:l.booth||''}),el('td',{text:l.name||''}),el('td',{text:l.business||''}),el('td',{text:l.contact||''}),el('td',{text:l.note||''})])))]):el('p',{cls:'note',text:'No callback requests yet.'});
+  box.replaceChildren(el('p',{cls:'kpi',text:V.length+' visitors · '+all.length+' callback requests'}),el('div',{cls:'tbl'},[tb]),el('h3',{text:'Zones visited'}),zones,el('h3',{text:'Callback requests'}),el('div',{cls:'tbl'},[lt]));}
+
+/* booth builder (A1) */
+const bForm=document.getElementById('builder'),bSlot=document.getElementById('b-slot'),bStatus=document.getElementById('b-status');let builderDirty=false;
+BOOTHS.forEach((B,i)=>bSlot.append(el('option',{value:String(i),text:'Pod '+(i+1)+' · '+(i%2?'right':'left')+' side'})));
+const FV=id=>document.getElementById(id);
+function fillBuilder(){const B=BOOTHS[+bSlot.value];FV('b-name').value=B.name||'';FV('b-tag').value=B.tagline||'';FV('b-blurb').value=B.blurb||'';FV('b-col').value=/^#[0-9a-f]{6}$/i.test(B.colour||'')?B.colour:'#2A3D5F';
+  [0,1,2].forEach(k=>FV('b-p'+(k+1)).value=(B.products||[])[k]||'');FV('b-logo').value='';FV('b-video').value='';builderDirty=false;}
+function formBooth(){return{name:FV('b-name').value.trim(),tagline:FV('b-tag').value.trim(),blurb:FV('b-blurb').value.trim(),colour:FV('b-col').value,products:[1,2,3].map(k=>FV('b-p'+k).value.trim())};}
+bSlot.addEventListener('change',fillBuilder);bForm.addEventListener('input',()=>builderDirty=true);fillBuilder();
+FV('b-preview').addEventListener('click',()=>{const i=+bSlot.value;const keep={logo:BOOTHS[i].logo,video:BOOTHS[i].video,label:BOOTHS[i].label,owner:BOOTHS[i].owner};applyBooth(i,Object.assign({},keep,formBooth()));walkTo(i);bStatus.textContent='Preview only. Save to keep it.';});
+function walkTo(i){const b=B3[i];if(!started){document.getElementById('gate').hidden=true;document.getElementById('help').hidden=true;started=true;seen.add('plaza');drawPass();}
+  P.sit=null;me.sit=false;P.x=b.s*4.3;P.z=b.zc;P.yaw=b.s>0?Math.PI/2:-Math.PI/2;me.g.rotation.y=P.yaw;stage.scrollIntoView({behavior:'smooth',block:'center'});cv.focus({preventScroll:true});}
+function builderState(){const off=!LIVE.db,ro=LIVE.db&&LIVE.canWrite===false;FV('b-save').disabled=!!(off||ro);
+  FV('b-files').hidden=!LIVE.assets;FV('b-files-note').hidden=!!LIVE.assets;
+  bStatus.textContent=off?'Saving needs the live hall (open it from its claude.ai link). Preview still works.':ro?'Your access is view-only. Ask the hall owner for Contributor access to save a booth.':'';}
+bForm.addEventListener('submit',async e=>{e.preventDefault();const i=+bSlot.value,B=BOOTHS[i],f=formBooth();
+  if(!f.name){bStatus.textContent='Add a business name first.';return;}
+  if(B.owner&&LIVE.uid&&B.owner!==LIVE.uid&&!LIVE.canEdit){bStatus.textContent='This pod belongs to another exhibitor. Pick a free pod.';return;}
+  const save=FV('b-save');save.disabled=true;bStatus.textContent='Saving…';
+  try{let logo=B.logo||null,video=B.video||null;
+    const lf=FV('b-logo').files[0],vf=FV('b-video').files[0];
+    if(LIVE.assets&&lf){if(lf.size>2*1024*1024)throw{msg:'The logo is over 2 MB. Use a smaller PNG or JPG.'};bStatus.textContent='Uploading logo…';logo=(await LIVE.assets.upload(lf)).id;}
+    if(LIVE.assets&&vf){if(vf.size>20*1024*1024)throw{msg:'The video is over 20 MB. Export a shorter or smaller MP4.'};bStatus.textContent='Uploading video…';video=(await LIVE.assets.upload(vf)).id;}
+    const doc=Object.assign(f,{logo,video,label:/Unite-Group/.test(B.label||'')?B.label:'Exhibitor booth',owner:B.owner||LIVE.uid||null,updatedAt:new Date().toISOString()});
+    await LIVE.db.doc('booths/slot'+i).set(doc);builderDirty=false;bStatus.textContent='Saved. Everyone in the hall now sees this booth.';walkTo(i);}
+  catch(err){bStatus.textContent=err&&err.msg?err.msg:err&&err.code==='invalid_argument'?'Your access is view-only, so the booth was not saved.':err&&err.code==='unsupported_type'?'That file type is not allowed. Use PNG, JPG or WebP for logos and MP4 for video.':'The booth did not save. Try again in a minute.';}
+  finally{save.disabled=!!(!LIVE.db||LIVE.canWrite===false);}});
+
+/* connect to the live store when the viewer provides one */
+(async()=>{builderState();renderDash();const C=window.claude;if(!C||!C.use)return;
+  const [db,user]=await Promise.all([C.use('db'),C.use('user')]);LIVE.db=db;LIVE.user=user;
+  if(user){try{LIVE.uid=await user.id();LIVE.canEdit=await user.canEdit();LIVE.canWrite=await user.can('data.write');}catch(e){}}
+  if(LIVE.canEdit){try{LIVE.assets=await C.use('assets');}catch(e){}}
+  builderState();renderDash();if(!db)return;
+  db.collection('booths').onSnapshot(s=>s.docs.forEach(d=>{const m=/^slot([0-5])$/.exec(d.id);if(m&&d.exists)applyBooth(+m[1],d.data());}),()=>{});
+  db.doc('media/theatre').onSnapshot(d=>{if(d.exists)setPlaylist(d.data().playlist);},()=>{});
+  if(LIVE.uid){try{const d=await db.doc('visitors/'+LIVE.uid).get();if(d.exists){const x=d.data();LIVE.me={zones:[...(x.zones||[])],booths:Object.assign({},x.booths||{}),leads:[...(x.leads||[])],firstSeen:x.firstSeen||new Date().toISOString()};}else LIVE.me.firstSeen=new Date().toISOString();}catch(e){}}
+  if(LIVE.canEdit)db.collection('visitors').onSnapshot(s=>{LIVE.visitors=s.docs.filter(d=>d.exists).map(d=>d.data());renderDash();},()=>{});})();
+
+/* ---------- conference wing: CARSI Theatre, breakouts, meeting rooms, CCW live demos, after party ---------- */
+const WPROPS=[],SCR=[],PARTY=[];
+const wfl=new T.Mesh(new T.PlaneGeometry(60,52),M(0xffffff,{map:concrete,roughness:.5,metalness:.08}));wfl.rotation.x=-Math.PI/2;wfl.position.set(0,.012,-66);wfl.receiveShadow=true;S.add(wfl);
+wallX(-30,-92,-40,9,mWall);wallX(30,-92,-40,9,mWall);wallZ(-92,-30,30,9,mWall);
+const wroof=new T.Mesh(new T.BoxGeometry(60.6,.3,52.6),M(0x4a525b));wroof.position.set(0,9.15,-66);S.add(wroof);
+for(let z=-44;z>=-90;z-=6){box(60,.22,.22,0,8.6,z,mSteel,{solid:false,cast:false});box(60,.14,.14,0,7.7,z,mSteel,{solid:false,cast:false});}
+[[-17,-53],[-17,-79],[7.5,-60],[22.5,-52],[22.5,-76]].forEach(([x,z])=>{const l=new T.PointLight(0xfff1dc,.3,22,2);l.position.set(x,6.5,z);S.add(l);});
+/* room walls */
+wallX(-4,-92,-40,3.6,mPart,[[-62,-58],[-71,-67]]);
+wallX(0,-92,-40,3.6,mPart,[[-49,-46],[-63,-60],[-73.5,-71],[-81.5,-79],[-91.7,-86]]);
+wallZ(-66,-30,-4,3.6,mPart,[[-10.5,-8]]);[-54,-68,-76,-84].forEach(z=>wallZ(z,0,15,3.6,mPart,z===-54?[[.6,2.8]]:[]));wallX(15,-84,-40,3.6,mPart,[[-52.6,-50.4]]);
+function rug(x0,x1,z0,z1,c,r=.95){const m=new T.Mesh(new T.PlaneGeometry(x1-x0,z1-z0),M(c,{roughness:r,envMapIntensity:.22}));m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,.02,(z0+z1)/2);m.receiveShadow=true;S.add(m);return m;}
+rug(-30,-4,-66,-40,0x22314d);rug(-30,-4,-92,-66,0x15131d,.6);rug(0,15,-68,-40,0x4d5b6b);rug(0,15,-84,-68,0x8a6a48,.7);rug(-4,0,-92,-40,0x3a4656);
+/* signs: hall entrance and doors */
+sign('CONFERENCE WING','CARSI THEATRE · BREAKOUTS · LIVE DEMOS · AFTER PARTY',7.6,1.5,-2,5.3,-39.8,0);
+[['CARSI THEATRE','ACCREDITED TRAINING',-3.8,-60,Math.PI/2,'#2A3D5F'],['AFTER PARTY','BAR · DJ · DANCE FLOOR',-3.8,-69,Math.PI/2,'#3B1F5C'],
+ ['BREAKOUT 1','STRUCTURAL DRYING',-.2,-47.5,-Math.PI/2,'#2A3D5F'],['BREAKOUT 2','MOULD REMEDIATION',-.2,-61.5,-Math.PI/2,'#2A3D5F'],
+ ['MEETING ROOM 1','BOOKABLE',-.2,-72.3,-Math.PI/2,'#3F5C7A'],['MEETING ROOM 2','BOOKABLE',-.2,-80.3,-Math.PI/2,'#3F5C7A'],['LIVE DEMO AREA','CCW EQUIPMENT',-.2,-88.8,-Math.PI/2,'#059669']]
+ .forEach(([a,b,x,z,ry,bg])=>sign(a,b,3.4,.85,x,3.12,z,ry,bg));
+/* video screens that play when you are in the room (K1). Course intros use an AI presenter: disclosed on the caption. */
+const CARSI=[['wrt','CARSI Water Restoration Practitioner'],['drying','CARSI Structural Drying Practitioner'],['mould','CARSI Mould Remediation Practitioner'],['fire','CARSI Fire & Smoke Restoration Practitioner'],['psychro','CARSI Psychrometry & Building Science for Drying'],['cat3','CARSI Contaminated-Water Practitioner']];
+function fitText(c,t,px,wt,maxW,fnt){c.font=fnt(wt,px);while(c.measureText(t).width>maxW&&px>12){px-=2;c.font=fnt(wt,px);}}
+function roomScreen(w,h,x,y,z,ry,list,zones){const post=tex(1024,Math.round(1024*h/w),(c,W,H)=>{c.fillStyle='#0F1626';c.fillRect(0,0,W,H);c.fillStyle='#059669';c.fillRect(0,0,W,12);c.fillStyle='#EEF2F0';c.textAlign='center';c.font=F(900,110);c.fillText('CARSI',W/2,H*.45);c.fillStyle='#F2B33D';c.font=F(600,40);c.fillText('COURSE INTRO LOADS HERE',W/2,H*.58);});
+  const m=plane(w,h,x,y,z,ry,post,.85),cap=tex(1024,110,()=>{});plane(w,w*110/1024,x,y-h/2-w*55/1024-.02,z,ry,cap,.95);
+  const s={m,post,cap,list,zones,i:0,v:null,vt:null};SCR.push(s);drawCap(s);return s;}
+function drawCap(s){const c=s.cap._x,W=1024,H=110,t=s.list[s.i][1];c.textAlign='left';c.fillStyle='#0F1626';c.fillRect(0,0,W,H);c.fillStyle='#059669';c.fillRect(0,0,12,H);c.textBaseline='middle';
+  c.fillStyle='#EEF2F0';fitText(c,'NOW SHOWING · '+t.toUpperCase(),38,800,W-60,F);c.fillText('NOW SHOWING · '+t.toUpperCase(),30,38);c.fillStyle='#F2B33D';c.font=FB(500,26);c.fillText('CARSI course intro · AI presenter · carsi.com.au',30,82);c.textBaseline='alphabetic';s.cap.needsUpdate=true;}
+function screenTick(s){const on=started&&s.zones.includes(curZone);
+  if(on&&!s.v){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.crossOrigin='anonymous';v.src='media/'+s.list[0][0]+'.mp4';
+    v.addEventListener('ended',()=>{s.i=(s.i+1)%s.list.length;v.src='media/'+s.list[s.i][0]+'.mp4';v.play().catch(()=>{});drawCap(s);});
+    v.addEventListener('playing',()=>{if(!s.vt){s.vt=new T.VideoTexture(v);s.vt.encoding=T.sRGBEncoding;}s.m.material.map=s.vt;s.m.material.needsUpdate=true;});s.v=v;}
+  if(!s.v)return;if(on&&s.v.paused)s.v.play().catch(()=>{});else if(!on&&!s.v.paused)s.v.pause();s.v.muted=!(soundOn&&on);
+  if(on){const i=zoneEl.querySelector('i'),t='Now showing: '+s.list[s.i][1];if(i&&i.textContent!==t)i.textContent=t;}}
+
+/* seat rows: chair props, seated crowd, and a "Take a seat" spot on each empty chair */
+function seatRows(xs,z0,z1,step,ry,camYaw,fill,skip){xs.forEach(x=>{for(let z=z0;z<=z1+1e-6;z+=step){if(skip&&skip(z))continue;
+  WPROPS.push(['hallchair',.92,x,z,ry,{solid:false}]);const st={x,z,ry,yaw:camYaw};
+  if(rnd()<fill){const n=npc('visitor',x,z,null,ry);n.p.sit=true;n.seat=true;}
+  else addInt(x+Math.sin(ry)*.9,z+Math.cos(ry)*.9,1,'Take a seat',()=>{P.sit=st;me.sit=true;P.x=st.x;P.z=st.z;P.yaw=st.yaw;});}});}
+function speaker(x,z,yaw){const n=npc('rep',x,z,null,yaw);n.p.talk=true;n.presenter=true;return n;}
+npcs.filter(n=>n.presenter).forEach(n=>n.p.talk=true);
+
+/* CARSI Theatre (x -30..-4, z -66..-40): screen on the west wall, stage, podium, speaker, raked rows */
+box(3.6,.45,22,-28,.225,-53,mDark);
+roomScreen(6.2,5.8,-29.75,4.35,-53,Math.PI/2,CARSI,['carsi']);
+panel(['CARSI','IICRC CEC accredited provider','Water · Mould · Fire · Drying','Courses at carsi.com.au'],3.4,3.6,-29.75,3.2,-59.2,Math.PI/2,'#2A3D5F');
+panel(['TODAY','10:00 Water Restoration','11:30 Structural Drying','14:00 Mould Remediation'],3.4,3.6,-29.75,3.2,-46.8,Math.PI/2,'#059669');
+WPROPS.push(['podium',1.15,-26.8,-47.5,Math.PI/2]);speaker(-27.6,-47.5,Math.PI/2).p.g.position.y=.45;
+seatRows([-22.5,-20.5,-18.5,-16.5,-14.5],-62,-44,1.2,-Math.PI/2,-Math.PI/2,.42,z=>Math.abs(z+53)<.7);
+
+/* Breakout rooms: screen on the east wall, podium, speaker, four rows */
+[[-47,[CARSI[1],CARSI[4]],'break1'],[-61,[CARSI[2],CARSI[5]],'break2']].forEach(([c,list,zk])=>{
+  roomScreen(2.5,2.35,14.8,2.05,c,-Math.PI/2,list,[zk]);
+  WPROPS.push(['podium',1.1,12.4,c+3.2,-Math.PI/2]);speaker(13.2,c+3.2,-Math.PI/2);
+  seatRows([3.5,5.2,6.9,8.6],c-5,c+4.6,1.2,Math.PI/2,Math.PI/2,.45);});
+
+/* Meeting rooms */
+[[-72,'MEETING ROOM 1'],[-80,'MEETING ROOM 2']].forEach(([c,t])=>{WPROPS.push(['mtable',0,7.5,c,0,{w:3}]);
+  panel([t,'Bookable for exhibitors','30-minute slots · 6 seats','Book at the info desk'],2.8,1.5,14.8,1.8,c,-Math.PI/2,'#3F5C7A');
+  const a=npc('visitor',4.2,c+1.6,null,Math.PI*.75),b=speaker(10.8,c-1.6,-Math.PI/4);b.presenter=false;a.p.fem=true;});
+
+/* CCW Live Demo Area (x 15..30, z -92..-40): real equipment from ccwonline.com.au */
+sign('LIVE DEMO AREA','CARPET CLEANERS WAREHOUSE · CCWONLINE.COM.AU',9,1.6,22.5,7,-43.2,Math.PI);
+const DEMO=[[-47,[['tm',0,22.5,0,{w:2.4}]],'Sapphire Scientific 370EFI Truckmount','Truckmount package · live wand demo'],
+ [-56,[['vpro',1.15,20.2,.4],['tractx',1,24.8,-.4]],'VPro Gemini + Razorback TractX','Portable extraction · side by side'],
+ [-65,[['polystar',1.15,20.2,.5],['aam',.6,24.8,-.3]],'Polystar Orbital + Razorback AAM Pro','Encapsulation · axial drying'],
+ [-74,[['velo',.32,21.4,.3],['velo',.32,23.6,-.3],['aam',.6,22.5,Math.PI]],'Dri-Eaz Velo low-profile drying','Wet carpet drying bay']];
+DEMO.forEach(([z,items,t,sub])=>{rug(18.3,26.7,z-3.3,z+3.3,0xb9a88a,.98);rug(20,25,z-2,z+1.2,0x7d6c52,.6);
+  items.forEach(([n,h,x,ry,o])=>WPROPS.push([n,h,x,z-.4,ry,o||{}]));
+  panel([t,sub,'Live demo · CCW rep on hand','Ask for a site trial'],3,1.6,15.3,1.7,z,Math.PI/2,'#059669');
+  addInt(22.5,z+2.2,2.2,'Watch the '+t+' demo',()=>card(t,'Live demo · Carpet Cleaners Warehouse',sub+'. A CCW rep runs this demo on the hour. Products shown are real CCW catalogue items.',true));
+  speaker(22.5+(z%2?1.8:-1.8),z+2.4,Math.PI);});
+WPROPS.push(['ute',0,22.5,-86.5,Math.PI/2,{w:5.2}]);panel(['TRUCKMOUNT BAY','Van and ute fit-outs','Ask CCW about packages'],3,1.4,29.7,1.7,-86.5,-Math.PI/2,'#059669');
+AREAS.demo=[16.5,29,-83,-43];AREAS.spine=[-3.5,-.5,-90,-42];
+for(let i=0;i<6;i++)npc('visitor',17+rnd()*11,-82+rnd()*38,'demo',rnd()*6);for(let i=0;i<3;i++)npc('visitor',-2,-88+rnd()*44,'spine',rnd()*6);
+
+/* After Party (x -30..-4, z -92..-66): dance floor, DJ, bar, drinks. The sponsor slot is sellable. */
+const tiles=[];for(let i=0;i<6;i++)for(let j=0;j<6;j++){const m=new T.Mesh(new T.PlaneGeometry(1.36,1.36),new T.MeshBasicMaterial({color:0x222222}));m.rotation.x=-Math.PI/2;m.position.set(-20.5+i*1.4,.03,-84.5+j*1.4);S.add(m);tiles.push(m);}
+const pl=[0xff3ea5,0x2ec5ff].map((c,i)=>{const l=new T.PointLight(c,1.4,14,2);l.position.set(-20+i*6,3.2,-80);S.add(l);return l;});
+sign('AFTER PARTY','SPONSOR SLOT AVAILABLE · ASK AT THE INFO DESK',5,1.08,-17,2.95,-91.7,0,'#3B1F5C');
+WPROPS.push(['dj',0,-17,-89.6,0,{w:2}],['speaker',1.9,-21.2,-90.2,.35],['speaker',1.9,-12.8,-90.2,-.35],['bar',0,-28.4,-76,Math.PI/2,{w:3.4}]);
+[-77.5,-76.5,-75.5,-74.5].forEach(z=>WPROPS.push(['stool',.78,-27,z,0]));
+[[-7,-70,-2.4],[-7,-73.5,-.53],[-9.5,-71.8,1.6]].forEach(([x,z,r])=>WPROPS.push(['chair',.85,x,z,r]));
+npc('rep',-17,-90.9,null,0).presenter=true;{const b=npc('rep',-29.4,-76,null,Math.PI/2);b.presenter=true;}
+for(let i=0;i<9;i++){const n=npc('visitor',-19.8+rnd()*6.8,-83.8+rnd()*6.8,null,rnd()*6);n.p.dance=true;}
+for(let i=0;i<6;i++){const n=npc('visitor',-25.5+rnd()*2,-80+rnd()*8,null,-Math.PI/2+(rnd()-.5));n.p.drink=true;n.p.fem=rnd()<.5;}
+
+/* Surroundings: gum trees, parked utes, street lights, sky */
+S.children.filter(m=>m.isMesh&&m.geometry.type==='ConeGeometry').forEach(m=>m.visible=false);
+[[-16,20],[16,28],[-18,30],[18,16],[-27,14],[27,14],[-28,33],[28,33],[-9,38],[9,38]].forEach(([x,z])=>WPROPS.push(['tree',8+rnd()*2,x,z,rnd()*6,{solid:false}]));
+[[-23.5,20.5],[-23.5,24.5],[-23.5,28.5],[23.5,24],[23.5,28]].forEach(([x,z],i)=>WPROPS.push(['ute',0,x,z,x<0?Math.PI/2:-Math.PI/2,{w:5.2}]));
+[[-4.5,14],[4.5,14],[-4.5,21],[4.5,21],[-4.5,28],[4.5,28]].forEach(([x,z])=>WPROPS.push(['lamp',5,x,z,x<0?0:Math.PI,{solid:false}]));
+{const t=tex(16,256,(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5d8fc4');g.addColorStop(.48,'#a9c7e0');g.addColorStop(.52,'#dfe8ee');g.addColorStop(1,'#cfd8de');c.fillStyle=g;c.fillRect(0,0,W,H);});
+  const d=new T.Mesh(new T.SphereGeometry(190,32,16),new T.MeshBasicMaterial({map:t,side:T.BackSide,fog:false}));d.position.set(0,-20,-20);S.add(d);}
+
+/* zones for the wing */
+Object.assign(ZN,{carsi:['CARSI Theatre','IICRC CEC accredited training'],party:['After Party','Bar · DJ · dance floor'],spine:['Conference Wing','Theatre, breakouts, meeting rooms, live demos'],
+  break1:['Breakout 1','Structural drying session'],break2:['Breakout 2','Mould remediation session'],meet1:['Meeting Room 1','Bookable · 6 seats'],meet2:['Meeting Room 2','Bookable · 6 seats'],demo:['Live Demo Area','Carpet Cleaners Warehouse equipment']});
+ORDER.push('carsi','break1','break2','demo','party');
+const _zoneAt=zoneAt;zoneAt=function(x,z){if(z>=-40)return _zoneAt(x,z);if(x<-4)return z>-66?'carsi':'party';if(x<0)return'spine';if(x<15){if(z>-54)return'break1';if(z>-68)return'break2';if(z>-76)return'meet1';if(z>-84)return'meet2';return'demo';}return'demo';};
+const _liveTick=liveTick;liveTick=function(){_liveTick();SCR.forEach(screenTick);
+  if(Math.abs(P.x+17)<16&&P.z<-60){const t=performance.now()/1000;tiles.forEach((m,i)=>m.material.color.setHSL(((i*.137+t*.12)%1),.8,(Math.sin(t*4+i)>.2)?.5:.18));pl.forEach((l,i)=>l.color.setHSL((t*.1+i*.5)%1,.9,.55));}};
+
+/* ---------- real 3D people and props (V1, V2). Block people stay as the fallback if a model fails to load. ---------- */
+const MOD={},CL={};
+function glb(n,k=0){return new Promise(r=>{if(!T.GLTFLoader)return r(null);if(!k)setTimeout(()=>r(null),60000);new T.GLTFLoader().load('models/'+n+'.json',g=>r(g),undefined,()=>setTimeout(()=>r(k<3?glb(n,k+1):null),400*(k+1)));});}
+function rest(g){const m={};g.scene.traverse(o=>{if(o.name)m[o.name]={q:o.quaternion.clone(),p:o.position.clone()};});return m;}
+/* retarget: carry each bone's motion relative to its rest pose from one rig to another (all rigs share bone names) */
+function retarget(clip,A,B){const c=clip.clone(),x=new T.Quaternion();c.tracks=c.tracks.filter(t=>!/\.scale$/.test(t.name)).map(t=>{const i=t.name.lastIndexOf('.'),bn=t.name.slice(0,i),pr=t.name.slice(i+1),a=A[bn],b=B[bn];if(!a||!b||A===B)return t;const v=t.values.slice();
+  if(pr==='quaternion'){const k=b.q.clone().multiply(a.q.clone().invert());for(let j=0;j<v.length;j+=4){x.fromArray(v,j);x.premultiply(k);x.toArray(v,j);}}
+  else if(pr==='position'){for(let j=0;j<v.length;j+=3){v[j]+=b.p.x-a.p.x;v[j+1]+=b.p.y-a.p.y;v[j+2]+=b.p.z-a.p.z;}}
+  const n=t.clone();n.values=v;return n;});return c;}
+function skin(p,kind){if(p.sk)return;const key=kind==='rep'?'rep':kind==='me'?'tech':(p.fem?'pm':'tech'),src=MOD[key],cs=CL[key];if(!src||!cs||(p.sit&&!cs.sit))return;
+  const o=T.SkeletonUtils.clone(src.scene);o.traverse(m=>{if(m.isMesh){m.castShadow=true;}});
+  p.g.children.forEach(c=>c.visible=false);p.g.add(o);
+  const mx=new T.AnimationMixer(o),walk=mx.clipAction(cs.walk),idle=mx.clipAction(p.talk&&cs.talk||p.dance&&cs.dance||p.drink&&cs.drink||cs.idle);
+  walk.play();idle.play();walk.time=rnd()*walk.getClip().duration;idle.time=rnd()*idle.getClip().duration;walk.setEffectiveWeight(0);
+  let sit=null;if(cs.sit){sit=mx.clipAction(cs.sit);sit.play();sit.setEffectiveWeight(0);sit.time=rnd()*sit.getClip().duration;}
+  const ft=[];o.traverse(b=>{if(b.isBone&&/^(Left|Right)(Foot|ToeBase)$/.test(b.name))ft.push(b);});
+  const up=[];o.traverse(b=>{if(b.isBone&&/^(Spine|Spine01|Spine02|neck)$/.test(b.name))up.push([b,b.quaternion.clone()]);});
+  p.sk={o,mx,walk,idle,sit,w:0,ft,up,gy:0,g0:true};}
+/* ground lock: after each pose update, put the lowest toe on the floor so nobody floats, sinks or drops in */
+const _gv=new T.Vector3();
+function ground(k,dt){k.o.position.y=0;k.o.updateMatrixWorld(true);let lo=1e9;k.ft.forEach(b=>{b.getWorldPosition(_gv);lo=Math.min(lo,/Toe/.test(b.name)?_gv.y:_gv.y-.08);});
+  if(lo>1e8)return;const want=(k.o.parent?k.o.parent.position.y:0)+.04-lo;k.gy=k.g0?want:k.gy+(want-k.gy)*Math.min(1,dt*12);k.g0=false;k.o.position.y=k.gy;}
+const _animate=animate;
+const _cv=new T.Vector3();
+animate=function(p,sp,dt){const k=p.sk;if(!k)return _animate(p,sp,dt);
+  if(p!==me){p.g.getWorldPosition(_cv);const far=(_cv.x-P.x)**2+(_cv.z-P.z)**2>1764;p.g.visible=!far;if(far)return;}
+  if(p.sit&&k.sit){k.walk.setEffectiveWeight(0);k.idle.setEffectiveWeight(0);k.sit.setEffectiveWeight(1);k.mx.update(dt);k.up.forEach(([b,q])=>b.quaternion.slerp(q,.7));k.o.position.y=0;k.g0=true;return;}
+  if(k.sit)k.sit.setEffectiveWeight(0);
+  k.w+=((sp>.1?1:0)-k.w)*Math.min(1,dt*6);k.walk.setEffectiveWeight(k.w);k.idle.setEffectiveWeight(1-k.w);
+  k.walk.timeScale=sp>.1?Math.min(2.4,Math.max(.7,sp/1.25)):1;k.mx.update(dt);ground(k,dt);};
+function place(n,h,x,z,ry,o={}){const src=MOD[n];if(!src)return null;const m=src.scene.clone();
+  m.traverse(c=>{if(c.isMesh){c.castShadow=true;c.receiveShadow=true;}});
+  let b=new T.Box3().setFromObject(m);const sz=b.getSize(new T.Vector3());m.scale.setScalar(o.w?o.w/Math.max(sz.x,sz.z):h/sz.y);
+  m.rotation.y=ry||0;m.position.set(x,0,z);S.add(m);m.updateMatrixWorld(true);b=new T.Box3().setFromObject(m);m.position.y-=b.min.y;if(o.y)m.position.y+=o.y;
+  if(o.solid!==false)(o.y?SOL2:solids).push({x0:b.min.x,x1:b.max.x,z0:b.min.z,z1:b.max.z,m});return m;}
+(async()=>{try{
+  const N=['tech','pm','rep','idle_m','idle_f','sit_m','dehu','mover','scrubber','counter','chair','plant','talk','dance','drink','tm','vpro','polystar','aam','velo','tractx','podium','bar','dj','mtable','hallchair','tree','ute','lamp','speaker','stool'],G=await Promise.all(N.map(glb));
+  N.forEach((n,i)=>MOD[n]=G[i]);if(!MOD.pm)MOD.pm=MOD.tech;if(!MOD.rep)MOD.rep=MOD.tech;
+  if(MOD.tech&&MOD.idle_m&&T.SkeletonUtils){
+    const RS={};['tech','pm','rep','idle_m','idle_f','sit_m','talk','dance','drink'].forEach(n=>{if(MOD[n])RS[n]=rest(MOD[n]);});
+    const clipOf=(n,to)=>MOD[n]&&MOD[n].animations[0]?retarget(MOD[n].animations[0],RS[n],RS[to]):null;
+    const still=c=>{if(c)c.tracks=c.tracks.filter(t=>!/\.position$/.test(t.name));return c;};
+    CL.tech={walk:clipOf('tech','tech'),idle:still(clipOf('idle_m','tech')),sit:clipOf('sit_m','tech')};
+    CL.pm={walk:clipOf('pm','pm'),idle:still(clipOf(MOD.idle_f?'idle_f':'idle_m','pm')),sit:clipOf('sit_m','pm')};
+    CL.rep={walk:clipOf('tech','rep'),idle:still(clipOf('idle_m','rep')),sit:clipOf('sit_m','rep')};
+    ['tech','pm','rep'].forEach(k=>{CL[k].talk=still(clipOf('talk',k));CL[k].dance=still(clipOf('dance',k));CL[k].drink=still(clipOf('drink',k));});
+    npcs.forEach(n=>{n.p.fem=rnd()<.45;skin(n.p,n.kind);});skin(me,'me');}
+  /* booth counters: keep the block counter's collision, swap the look */
+  if(MOD.counter)B3.forEach(b=>{const x=b.s*7.2;S.children.filter(m=>m.isMesh&&Math.abs(m.position.x-x)<.01&&Math.abs(m.position.z-b.zc)<.01&&m.position.y<1.1).forEach(m=>m.visible=false);
+    place('counter',0,x,b.zc,-b.s*Math.PI/2,{w:2.4,solid:false});});
+  /* drying equipment booth (pod 3) and antimicrobials booth (pod 5) */
+  const pod=i=>B3[i]&&{x:B3[i].s,z:B3[i].zc};
+  let q=pod(2);if(q){place('dehu',1,q.x*9.6,q.z-1.4,-q.x*Math.PI/2);place('dehu',1,q.x*9.6,q.z-.3,-q.x*Math.PI/2);place('mover',.5,q.x*8.9,q.z+1.6,-q.x*Math.PI/2+.5);place('mover',.5,q.x*9.7,q.z+1.2,-q.x*Math.PI/2);}
+  q=pod(4);if(q){place('scrubber',.85,q.x*9.6,q.z-1.3,-q.x*Math.PI/2);place('scrubber',.85,q.x*9.6,q.z+1.3,-q.x*Math.PI/2);}
+  /* plants in the foyer and lounge, armchairs in the lounge */
+  [[-8,8.6],[8,8.6],[-27,2],[27,2],[5,-23.6],[27,-24],[5.5,-38.5],[-11,-1],[11,-1]].forEach(([x,z])=>place('plant',1.7,x,z,rnd()*6));
+  [[8.3,-33.8,Math.PI/2],[13.7,-33.8,-Math.PI/2],[10,-35.9,0],[12,-35.9,0],[20,-31.4,0],[23,-31.4,0]].forEach(([x,z,r])=>place('chair',.85,x,z,r));
+  /* conference wing props */
+  if(typeof WPROPS!=='undefined')WPROPS.forEach(a=>place(...a));
+  console.log('[models] loaded',Object.keys(MOD).filter(k=>MOD[k]).length);}catch(e){console.error('[models]',e&&e.stack||e);}
+})();
+
+/* ---------- v7 realism: dark after party, Realism toggle (ambient occlusion) ---------- */
+/* After Party: dark liners on the inner walls and a low dark ceiling, so the coloured lights carry the room */
+{const mNight=M(0x0d0b14,{roughness:.9,envMapIntensity:.05});
+ [[.02,3.5,26,-29.83,1.76,-79,Math.PI/2],[.02,3.5,26,-4.17,1.76,-79,-Math.PI/2]].forEach(([_,h,w,x,y,z,ry])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),mNight);m.position.set(x,y,z);m.rotation.y=ry;m.receiveShadow=true;S.add(m);});
+ [[-91.83,0],[-66.17,Math.PI]].forEach(([z,ry])=>{const m=new T.Mesh(new T.PlaneGeometry(26,3.5),mNight);m.position.set(-17,1.76,z);m.rotation.y=ry;S.add(m);});
+ const c=new T.Mesh(new T.PlaneGeometry(26,26),M(0x07060b,{roughness:1,envMapIntensity:0}));c.rotation.x=Math.PI/2;c.position.set(-17,3.62,-79);S.add(c);
+ pl.forEach(l=>{l.intensity=3.4;l.distance=20;});}
+/* Realism toggle: loads the ambient occlusion scripts on first use; off by default */
+const RZ={on:false,c:null,busy:false},rzBtn=document.getElementById('rz'),rzLbl=rzBtn&&rzBtn.querySelector('.inner');
+function rzSet(t,on){if(rzLbl)rzLbl.textContent=t;if(rzBtn)rzBtn.setAttribute('aria-pressed',on);}
+function rzLoad(){const base='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/';
+  return ['shaders/CopyShader.js','math/SimplexNoise.js','shaders/SSAOShader.js','postprocessing/EffectComposer.js','postprocessing/ShaderPass.js','postprocessing/SSAOPass.js']
+   .reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=base+f;s.onload=ok;s.onerror=()=>no(f);document.head.appendChild(s);})),Promise.resolve());}
+function rzBuild(){const w=cv.clientWidth,h=cv.clientHeight,rt=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType});
+  const c=new T.EffectComposer(R,rt);c.setPixelRatio(R.getPixelRatio());c.setSize(w,h);
+  const ao=new T.SSAOPass(S,cam,w,h);ao.beautyRenderTarget.texture.type=T.HalfFloatType;ao.kernelRadius=1.2;ao.minDistance=.00005;ao.maxDistance=.006;c.addPass(ao);
+  /* tone map + sRGB at the end, because the renderer only does this when drawing straight to the screen */
+  const fin=new T.ShaderPass({uniforms:{tDiffuse:{value:null},ex:{value:R.toneMappingExposure}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'uniform sampler2D tDiffuse;uniform float ex;varying vec2 vUv;vec3 aces(vec3 c){c*=ex/.6;mat3 a=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777);mat3 b=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);c=a*c;vec3 x=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.4329510)+.238081);return clamp(b*x,0.,1.);}vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}void main(){vec4 t=texture2D(tDiffuse,vUv);gl_FragColor=vec4(srgb(aces(t.rgb)),1.);}'});
+  c.addPass(fin);RZ.c=c;RZ.w=w;RZ.h=h;}
+function rzRender(){const w=cv.clientWidth,h=cv.clientHeight;if(w!==RZ.w||h!==RZ.h){RZ.c.setSize(w,h);RZ.w=w;RZ.h=h;}RZ.c.render();}
+if(rzBtn)rzBtn.addEventListener('click',()=>{if(RZ.busy)return;
+  if(RZ.c){RZ.on=!RZ.on;rzSet(RZ.on?'Realism: on':'Realism: off',RZ.on);return;}
+  RZ.busy=true;rzSet('Realism: loading…',false);
+  rzLoad().then(()=>{rzBuild();RZ.on=true;rzSet('Realism: on',true);}).catch(f=>{console.warn('[realism] load failed',f);rzSet('Realism unavailable',false);rzBtn.disabled=true;}).finally(()=>RZ.busy=false);});
+
+/* ---------- v8 presentation: exploded dehumidifier, drying-cycle motion screen, booth LED edges and roll-ups ---------- */
+const glow=c=>new T.MeshBasicMaterial({color:c,toneMapped:false});
+function strip(x0,z0,x1,z1,col,y=.025){const L=Math.hypot(x1-x0,z1-z0),m=new T.Mesh(new T.BoxGeometry(L,.03,.06),glow(col));m.position.set((x0+x1)/2,y,(z0+z1)/2);m.rotation.y=-Math.atan2(z1-z0,x1-x0);S.add(m);return m;}
+/* booth presentation: LED floor edge, lit header trim, roll-up banner painted from the booth's own data */
+const RU=[];
+function drawIcon(c,i,x,y,s,col){c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=col;c.lineWidth=3/s*1.2;c.lineJoin='round';const L=(a)=>{c.beginPath();a.forEach(([px,py],k)=>k?c.lineTo(px,py):c.moveTo(px,py));c.stroke();};
+  if(i===0){L([[-90,-50],[90,-50],[90,50],[-90,50],[-90,-50]]);L([[-110,60],[110,60],[120,75],[-120,75],[-110,60]]);L([[-70,20],[-40,-10],[-10,10],[30,-30],[70,0]]);}
+  else if(i===1){L([[-100,-20],[0,-60],[100,-20],[0,20],[-100,-20]]);L([[-60,0],[-60,50],[0,75],[60,50],[60,0]]);L([[100,-20],[100,40]]);}
+  else if(i===2){L([[-60,-80],[60,-80],[60,80],[-60,80],[-60,-80]]);for(let k=-50;k<=10;k+=12)L([[-45,k],[45,k]]);c.beginPath();c.arc(0,45,22,0,7);c.stroke();L([[-40,-95],[40,-95]]);L([[-40,80],[-40,95]]);L([[40,80],[40,95]]);}
+  else if(i===3){L([[-40,-90],[40,-90],[40,60],[-40,60],[-40,-90]]);L([[-25,-70],[25,-70],[25,-20],[-25,-20],[-25,-70]]);L([[-15,60],[-15,100]]);L([[15,60],[15,100]]);c.beginPath();c.arc(0,20,14,0,7);c.stroke();}
+  else if(i===4){L([[-30,-40],[30,-40],[40,100],[-40,100],[-30,-40]]);L([[-15,-40],[-15,-70],[35,-70],[55,-55]]);L([[60,-60],[90,-75]]);L([[60,-50],[95,-50]]);L([[60,-40],[90,-25]]);}
+  else{c.setLineDash([10,8]);L([[-80,-70],[80,-70],[80,70],[-80,70],[-80,-70]]);c.setLineDash([]);c.font=F(800,34);c.fillStyle=col;c.textAlign='center';c.fillText('YOUR PRODUCT',0,12);}
+  c.restore();}
+function paintBanner(i){const r=RU[i];if(!r)return;const B=BOOTHS[i],col=/^#[0-9a-f]{6}$/i.test(B.colour||'')?B.colour:'#2A3D5F',c=r.t._x,W=512,H=1200;
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,col);g.addColorStop(.55,'#172238');g.addColorStop(1,'#0F1626');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(238,242,240,.35)';c.lineWidth=2;c.beginPath();c.moveTo(30,70);c.lineTo(W-120,70);c.lineTo(W-90,40);c.lineTo(W-30,40);c.stroke();
+  c.fillStyle='rgba(238,242,240,.8)';c.font=FB(600,20);c.textAlign='left';c.fillText('NRPG TRADE HALL',30,56);
+  c.fillStyle='#EEF2F0';c.font=F(900,64);let y=wrapText(c,(B.name||'').toUpperCase(),30,170,W-60,64,3);
+  c.fillStyle='#F2B33D';c.font=F(700,28);y=wrapText(c,(B.tagline||'').toUpperCase(),30,y+6,W-60,32,2);
+  drawIcon(c,Math.min(i,5),W/2,y+190,1.35,'rgba(120,220,255,.95)');
+  c.strokeStyle='rgba(120,220,255,.25)';c.lineWidth=1;for(let k=0;k<6;k++){c.beginPath();c.moveTo(40,y+80+k*44);c.lineTo(W-40,y+80+k*44);c.stroke();}
+  y+=400;c.fillStyle='rgba(15,22,38,.75)';c.fillRect(0,y-20,W,H-y+20);
+  (B.products||[]).filter(Boolean).slice(0,3).forEach((p,k)=>{c.strokeStyle=col==='#2A3D5F'?'#F2B33D':col;c.lineWidth=3;c.strokeRect(34,y+k*84,48,48);c.fillStyle='#EEF2F0';c.font=FB(600,26);wrapText(c,p,100,y+k*84+32,W-130,28,2);});
+  c.fillStyle='#8B97A0';c.font=FB(500,16);wrapText(c,(B.label||'').toUpperCase(),30,H-40,W-60,20,2);r.t.needsUpdate=true;}
+B3.forEach((b,i)=>{const s=b.s,zc=b.zc,col=new T.Color(BOOTHS[i].colour||'#2A3D5F');
+  strip(s*6.45,zc-2.3,s*6.45,zc+2.3,col);strip(s*6.45,zc-2.3,s*10.4,zc-2.3,col);strip(s*6.45,zc+2.3,s*10.4,zc+2.3,col);
+  const trim=new T.Mesh(new T.BoxGeometry(.05,.04,4.4),glow(0xF2B33D));trim.position.set(s*6.6,2.62,zc);S.add(trim);
+  const t=tex(512,1200,()=>{}),bx=s*6.95,bz=zc+1.85,ry=-s*Math.PI/2;
+  const ban=new T.Mesh(new T.PlaneGeometry(.82,1.92),new T.MeshBasicMaterial({map:t,color:new T.Color(.92,.92,.92)}));ban.position.set(bx,1.1,bz);ban.rotation.y=ry;S.add(ban);
+  box(.22,.08,.9,bx+s*.02,.04,bz,mSteel,{solid:false,cast:false});box(.05,.04,.86,bx,2.07,bz,mSteel,{solid:false,cast:false});
+  RU[i]={t,strips:[],col};paintBanner(i);});
+const _paintBooth=paintBooth;paintBooth=function(i){_paintBooth(i);paintBanner(i);};
+
+/* exploded LGR dehumidifier on a plinth in the Live Demo Area */
+const XD={g:new T.Group(),parts:[],tags:[],fan:null,drops:[],t0:performance.now()};
+{const X=22.5,Z=-80.8;box(2.4,.3,2.4,X,.15,Z,mDark);[[-1.2,-1.2,1.2,-1.2],[1.2,-1.2,1.2,1.2],[1.2,1.2,-1.2,1.2],[-1.2,1.2,-1.2,-1.2]].forEach(([a,b,c2,d])=>strip(X+a,Z+b,X+c2,Z+d,0x5fd3ff,.31));
+ XD.g.position.set(X,.3,Z);XD.g.scale.setScalar(2.3);XD.g.rotation.y=-Math.PI/4;S.add(XD.g);
+ const navy=M(0x1b2a44,{metalness:.35,roughness:.45}),amber=M(0xF2B33D,{metalness:.2,roughness:.5}),edge=new T.LineBasicMaterial({color:0x5fd3ff,transparent:true,opacity:.9}),copper=M(0xb87333,{metalness:.7,roughness:.35});
+ function part(name,geo,mat,pos,off,rot){const m=new T.Mesh(geo,mat);m.castShadow=true;const e=new T.LineSegments(new T.EdgesGeometry(geo,25),edge);m.add(e);m.position.set(...pos);if(rot)m.rotation.set(...rot);XD.g.add(m);XD.parts.push({m,p:new T.Vector3(...pos),o:new T.Vector3(...off),name});return m;}
+ part('Base pan and wheels',new T.BoxGeometry(.7,.06,.55),navy,[0,.03,0],[0,0,0]);
+ part('Casing (left half)',new T.BoxGeometry(.03,.84,.55),amber,[-.335,.48,0],[-.55,0,0]);
+ part('Casing (right half)',new T.BoxGeometry(.03,.84,.55),amber,[.335,.48,0],[.55,0,0]);
+ part('Lid and carry handle',new T.BoxGeometry(.7,.04,.55),amber,[0,.92,0],[0,.55,0]);
+ part('Front grille',new T.BoxGeometry(.64,.46,.02),navy,[0,.62,.27],[0,0,.85]);
+ part('Air filter',new T.BoxGeometry(.6,.42,.03),M(0xe8e2d0),[0,.62,.22],[0,0,.58]);
+ part('Evaporator coil (cold)',new T.BoxGeometry(.58,.4,.07),copper,[0,.62,.14],[0,.08,.32]);
+ part('Condenser coil (hot)',new T.BoxGeometry(.58,.4,.07),copper,[0,.62,.02],[0,.2,.05]);
+ XD.fan=part('Blower wheel',new T.CylinderGeometry(.16,.16,.12,18,1,true),navy,[0,.62,-.16],[0,0,-.62],[Math.PI/2,0,0]);
+ part('Compressor',new T.CylinderGeometry(.09,.1,.22,16),M(0x2f3b4f,{metalness:.6,roughness:.4}),[-.16,.17,-.1],[-.45,0,-.3]);
+ part('Condensate pump',new T.BoxGeometry(.2,.1,.18),navy,[.18,.12,.1],[.45,0,.35]);
+ part('Control board',new T.BoxGeometry(.22,.12,.02),M(0x0f5132),[.18,.84,.27],[.35,.45,.55]);
+ [[-.28,.03,.22],[.28,.03,.22],[-.28,.03,-.22],[.28,.03,-.22]].forEach(p=>{const w=new T.Mesh(new T.CylinderGeometry(.035,.035,.03,12),M(0x111111));w.rotation.z=Math.PI/2;w.position.set(p[0],p[1]-.02,p[2]);XD.g.add(w);});
+ XD.parts.forEach(pt=>{if(pt.name.startsWith('Base'))return;const tt=tex(512,96,(c,W,H)=>{c.fillStyle='rgba(15,22,38,.9)';c.fillRect(0,0,W,H);c.fillStyle='#5fd3ff';c.fillRect(0,0,8,H);c.fillStyle='#EEF2F0';c.font=FB(600,34);c.textBaseline='middle';c.fillText(pt.name,24,H/2);});
+   const sp=new T.Sprite(new T.SpriteMaterial({map:tt,transparent:true,opacity:0,depthTest:false}));sp.scale.set(.62,.116,1);sp.renderOrder=5;XD.g.add(sp);XD.tags.push({sp,pt});});
+ for(let k=0;k<6;k++){const d=new T.Mesh(new T.SphereGeometry(.012,8,6),new T.MeshBasicMaterial({color:0x7fd8ff,transparent:true,opacity:.9}));d.visible=false;XD.g.add(d);XD.drops.push(d);}
+ sign('INSIDE AN LGR DEHUMIDIFIER','HOW RESTORATION DRYING WORKS · PULL-APART VIEW',4.6,.95,X,5.05,Z-1.6,0,'#0F1626');
+ XD.cap=tex(1024,150,()=>{});plane(3.2,.47,X,4.3,Z-1.62,0,XD.cap,.95);
+ addInt(X,Z+1.6,2.2,'How an LGR dehumidifier works',()=>card('Inside an LGR dehumidifier','Pull-apart view · generic unit, no brand',
+   'A fan pulls wet air through the filter and across the cold evaporator coil. Water condenses on the coil and runs to the pump. The same air then crosses the hot condenser coil and leaves warm and dry. Warm dry air pulls more moisture out of wet materials. Real units from Carpet Cleaners Warehouse run on the demo stations in this area.',true));}
+const XSTEP=['Assembled unit','Casing opens','Air path: filter, then cold coil','Cold coil: water condenses and drains','Hot coil: air leaves warm and dry','Closing up'];
+let xLast=-1;function xCap(k){if(k===xLast)return;xLast=k;const c=XD.cap._x,W=1024,H=150;c.fillStyle='#0F1626';c.fillRect(0,0,W,H);c.fillStyle='#5fd3ff';c.fillRect(0,0,12,H);c.fillStyle='#F2B33D';c.font=F(800,40);c.textBaseline='middle';c.fillText('STEP '+(k+1)+' OF '+XSTEP.length,34,44);c.fillStyle='#EEF2F0';c.font=FB(600,40);c.fillText(XSTEP[k],34,104);XD.cap.needsUpdate=true;}
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function xTick(){const now=performance.now(),t=((now-XD.t0)/1000)%14;
+  const e=t<2?0:t<4?ease((t-2)/2):t<10?1:t<12?1-ease((t-10)/2):0;
+  XD.parts.forEach(pt=>pt.m.position.copy(pt.p).addScaledVector(pt.o,e));
+  XD.tags.forEach(({sp,pt})=>{sp.position.copy(pt.m.position).add(new T.Vector3(0,.12,0));sp.material.opacity=Math.max(0,Math.min(1,(e-.6)/.4));});
+  XD.fan.rotation.y+=.02+.25*e;
+  XD.drops.forEach((d,k)=>{d.visible=e>.9;if(!d.visible)return;const ph=((now/900)+k/6)%1,c=XD.parts[6].m.position;d.position.set(c.x-.24+k*.095,c.y-.2-ph*.3,c.z+.02);d.material.opacity=1-ph;});
+  xCap(t<2?0:t<4?1:t<6.5?2:t<8.5?3:t<10?4:5);}
+
+/* motion graphic screen: the drying cycle as moving air and water (illustration) */
+const MG={t:tex(1024,576,()=>{}),last:0};
+{const X=27.3,Z=-80.8;box(.1,1.3,.1,X+.12,.65,Z,mSteel,{solid:false});box(.6,.05,.6,X+.12,.025,Z,mSteel,{solid:false,cast:false});
+ const scr=new T.Mesh(new T.PlaneGeometry(2.6,1.46),new T.MeshBasicMaterial({map:MG.t,toneMapped:false}));scr.position.set(X,2.05,Z);scr.rotation.y=-Math.PI/2;S.add(scr);
+ box(.06,1.56,2.7,X+.05,2.05,Z,mDark,{solid:false});}
+function mgDraw(now){const c=MG.t._x,W=1024,H=576,t=now/1000;c.fillStyle='#0B1220';c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(95,211,255,.08)';c.lineWidth=1;for(let x=0;x<W;x+=32){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}for(let y=0;y<H;y+=32){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+  c.fillStyle='#EEF2F0';c.font=F(900,40);c.textBaseline='alphabetic';c.fillText('THE DRYING CYCLE',36,64);c.fillStyle='#8B97A0';c.font=FB(500,20);c.fillText('Illustration · not live readings',36,94);
+  const st=[[120,'WET AIR IN','#7fb7ff'],[350,'COLD COIL','#5fd3ff'],[590,'HOT COIL','#ff8a3d'],[850,'WARM DRY AIR','#F2B33D']];
+  c.strokeStyle='rgba(238,242,240,.35)';c.lineWidth=3;c.beginPath();c.moveTo(60,300);c.lineTo(980,300);c.stroke();
+  st.forEach(([x,l,col],k)=>{c.fillStyle=col;c.globalAlpha=.18;c.fillRect(x-70,200,140,200);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x-70,200,140,200);if(k===1||k===2){for(let f=0;f<9;f++){c.beginPath();c.moveTo(x-55+f*14,215);c.lineTo(x-55+f*14,385);c.stroke();}}
+    c.fillStyle=col;c.font=F(800,24);c.textAlign='center';c.fillText(l,x,440);c.textAlign='left';});
+  for(let k=0;k<26;k++){const ph=(t*.18+k/26)%1,x=60+ph*920,y=300+Math.sin(ph*18+k)*60*(1-ph*.3),wet=x<350,hot=x>590;c.fillStyle=wet?'#7fb7ff':hot?'#F2B33D':'#5fd3ff';c.globalAlpha=.85;c.beginPath();c.arc(x,y,wet?7:5,0,7);c.fill();}
+  c.globalAlpha=1;for(let k=0;k<5;k++){const ph=(t*.7+k/5)%1;c.fillStyle='#5fd3ff';c.beginPath();c.arc(330+k*10,400+ph*110,5,0,7);c.fill();}
+  c.fillStyle='#5fd3ff';c.font=F(700,22);c.fillText('WATER TO PUMP',290,540);
+  const rhIn=78,rhOut=Math.round(40+6*Math.sin(t*.8)),tIn=22,tOut=(31+Math.sin(t*.6)).toFixed(1);
+  c.fillStyle='#EEF2F0';c.font=FB(600,24);c.fillText('IN  '+tIn+'°C · '+rhIn+'% RH',60,150);c.textAlign='right';c.fillText('OUT  '+tOut+'°C · '+rhOut+'% RH',990,150);c.textAlign='left';
+  MG.t.needsUpdate=true;}
+const _liveTick2=liveTick;liveTick=function(){_liveTick2();const near=Math.hypot(P.x-22.5,P.z+80.8)<25;if(!near)return;xTick();const now=performance.now();if(now-MG.last>33){MG.last=now;mgDraw(now);}};
+xTick();mgDraw(performance.now());
+
+/* ---------- v9 rendering: hanging ring headers, kiosks, floor halos, bloom in Realism ---------- */
+const GLOWS=[];function glowR(c){const m=new T.MeshBasicMaterial({color:c,toneMapped:false});m._base=m.color.clone();GLOWS.push(m);return m;}
+/* ring headers over each booth, painted from the booth's data */
+const RINGS=[];
+function paintRing(i){const r=RINGS[i];if(!r)return;const B=BOOTHS[i],col=/^#[0-9a-f]{6}$/i.test(B.colour||'')?B.colour:'#2A3D5F',c=r.t._x,W=2048,H=256;
+  c.fillStyle=col==='#F2B33D'?'#2A3D5F':col;c.fillRect(0,0,W,H);c.fillStyle='#F2B33D';c.fillRect(0,0,W,10);c.fillRect(0,H-10,W,10);
+  c.fillStyle='#EEF2F0';c.textAlign='center';c.textBaseline='middle';const nm=(B.name||'').toUpperCase();
+  for(let k=0;k<3;k++){const cx=W*(k+.5)/3;let px=120;c.font=F(900,px);while(c.measureText(nm).width>W/3*.86&&px>30){px-=4;c.font=F(900,px);}c.fillText(nm,cx,H/2+4);}
+  c.textAlign='left';c.textBaseline='alphabetic';r.t.needsUpdate=true;}
+B3.forEach((b,i)=>{const x=b.s*8.5,z=b.zc,y=6.2,g=new T.Group();g.position.set(x,y,z);S.add(g);
+  const t=tex(2048,256,()=>{});t.wrapS=T.RepeatWrapping;
+  const band=new T.Mesh(new T.CylinderGeometry(1.5,1.5,.7,48,1,true),new T.MeshBasicMaterial({map:t,color:new T.Color(.92,.92,.92)}));g.add(band);
+  const inner=new T.Mesh(new T.CylinderGeometry(1.48,1.48,.7,48,1,true),M(0x141c2b,{side:T.BackSide}));g.add(inner);
+  [.36,-.36].forEach(dy=>{const e=new T.Mesh(new T.TorusGeometry(1.5,.028,6,64),glowR(0xF2B33D));e.rotation.x=Math.PI/2;e.position.y=dy;g.add(e);});
+  [0,2.09,4.19].forEach(a=>{const cb=new T.Mesh(new T.CylinderGeometry(.008,.008,2.4,4),mSteel);cb.position.set(Math.cos(a)*1.4,1.55,Math.sin(a)*1.4);g.add(cb);});
+  RINGS[i]={t,g};paintRing(i);});
+const _paintBooth2=paintBooth;paintBooth=function(i){_paintBooth2(i);paintRing(i);};
+/* floor halo rings: lounge tables and the schematic plinth */
+function halo(x,z,r,col){[r,r*.72].forEach((rr,k)=>{const m=new T.Mesh(new T.RingGeometry(rr-.03,rr,64),glowR(col));m.rotation.x=-Math.PI/2;m.position.set(x,.03+k*.001,z);S.add(m);});}
+halo(11,-34.3,1.9,0xEEF2F0);halo(21.5,-31.8,1.7,0xEEF2F0);halo(22.5,-80.8,2.1,0x5fd3ff);
+/* touchscreen kiosks with a hall directory; "you are here" per kiosk */
+function kioskPaint(t,here){const c=t._x,W=512,H=720;c.fillStyle='#0F1626';c.fillRect(0,0,W,H);c.fillStyle='#059669';c.fillRect(0,0,W,96);
+  c.fillStyle='#EEF2F0';c.font=F(900,44);c.textBaseline='middle';c.fillText('HALL DIRECTORY',28,50);c.textBaseline='alphabetic';
+  const list=ORDER.filter(k=>ZN[k]);list.forEach((k,j)=>{const y=150+j*(540/list.length);const me2=k===here;
+    if(me2){c.fillStyle='rgba(242,179,61,.18)';c.fillRect(16,y-30,W-32,40);}
+    c.fillStyle=me2?'#F2B33D':'#EEF2F0';c.font=FB(me2?700:500,26);c.fillText(ZN[k][0],32,y);if(me2){c.font=FB(700,18);c.textAlign='right';c.fillText('YOU ARE HERE',W-28,y);c.textAlign='left';}});
+  c.fillStyle='#8B97A0';c.font=FB(500,18);c.fillText('Press E for the full list',28,H-24);t.needsUpdate=true;}
+function kiosk(x,z,ry,here){box(.42,1.0,.32,x,.5,z,mDark,{cast:true});
+  const hd=new T.Group();hd.position.set(x,1.25,z);hd.rotation.y=ry;S.add(hd);
+  const bez=new T.Mesh(new T.BoxGeometry(.62,.84,.05),M(0x111823,{metalness:.4,roughness:.4}));bez.rotation.x=-.35;hd.add(bez);
+  const t=tex(512,720,()=>{});t._here=here;const sc=new T.Mesh(new T.PlaneGeometry(.56,.78),new T.MeshBasicMaterial({map:t,toneMapped:false}));sc.rotation.x=-.35;sc.position.set(0,.01,.03);hd.add(sc);
+  const lip=new T.Mesh(new T.BoxGeometry(.44,.02,.34),glowR(0x059669));lip.position.set(x,1.005,z);S.add(lip);
+  kioskPaint(t,here);
+  addInt(x+Math.sin(ry)*.8,z+Math.cos(ry)*.8,1.3,'Use the hall directory',()=>card('Hall directory','You are here: '+ZN[here][0],ORDER.filter(k=>ZN[k]).map(k=>ZN[k][0]+' · '+ZN[k][1]).join(' ; '),true));}
+kiosk(-6,6.2,0,'foyer');kiosk(-6.4,-37.6,0,'awards');kiosk(17.2,-88.6,Math.PI/2,'demo');
+/* bloom in Realism mode only: loads two more scripts, lit parts get brighter while it is on */
+const _rzLoad=rzLoad;rzLoad=()=>_rzLoad().then(()=>['shaders/LuminosityHighPassShader.js','postprocessing/UnrealBloomPass.js'].reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/'+f;s.onload=ok;s.onerror=()=>no(f);document.head.appendChild(s);})),Promise.resolve()));
+const _rzBuild=rzBuild;rzBuild=function(){_rzBuild();const b=new T.UnrealBloomPass(new T.Vector2(cv.clientWidth,cv.clientHeight),.55,.35,.82);RZ.c.insertPass(b,1);RZ.bloom=b;};
+S.traverse(o=>{const m=o.material;if(o.isMesh&&m&&m.isMeshBasicMaterial&&m.toneMapped===false&&!m.map&&!GLOWS.includes(m)){m._base=m.color.clone();GLOWS.push(m);}});
+let glowOn=false;const _liveTick3=liveTick;liveTick=function(){_liveTick3();const want=!!(RZ.on&&RZ.c);if(want!==glowOn){glowOn=want;GLOWS.forEach(m=>m.color.copy(m._base).multiplyScalar(want?1.6:1));}};
+
+/* ---------- v10 rendering: booth arm spotlights with faked light pools, readable kiosks ---------- */
+/* light pool texture: soft radial falloff, drawn once and shared */
+const poolTex=tex(256,256,(c,W,H)=>{const g=c.createRadialGradient(W/2,H*.2,4,W/2,H*.45,W*.55);g.addColorStop(0,'rgba(255,240,210,.55)');g.addColorStop(.5,'rgba(255,236,200,.18)');g.addColorStop(1,'rgba(255,236,200,0)');c.fillStyle=g;c.fillRect(0,0,W,H);});
+const coneTex=tex(64,256,(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,244,220,.32)');g.addColorStop(1,'rgba(255,244,220,0)');c.fillStyle=g;c.fillRect(0,0,W,H);});
+const mPool=new T.MeshBasicMaterial({map:poolTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false});
+const mCone=new T.MeshBasicMaterial({map:coneTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,toneMapped:false});
+const mLamp=glowR(0xfff1d6);
+B3.forEach(b=>{const s=b.s,xw=b.s*10.5-s*.12,ry=-s*Math.PI/2;
+  [-1.4,0,1.4].forEach(dz=>{const z=b.zc+dz;
+    const arm=new T.Mesh(new T.CylinderGeometry(.012,.012,.55,6),mSteel);arm.rotation.z=Math.PI/2;arm.position.set(xw-s*.27,3.2,z);S.add(arm);
+    const head=new T.Mesh(new T.CylinderGeometry(.05,.07,.14,10),M(0x1d232b,{metalness:.5,roughness:.4}));head.position.set(xw-s*.54,3.16,z);head.rotation.z=s*.9;S.add(head);
+    const lens=new T.Mesh(new T.CircleGeometry(.05,12),mLamp);lens.position.set(xw-s*.5,3.1,z);lens.rotation.set(0,ry,0);S.add(lens);
+    const cone=new T.Mesh(new T.ConeGeometry(.55,1.5,16,1,true),mCone);cone.position.set(xw-s*.3,2.4,z);cone.rotation.z=s*.35;S.add(cone);
+    const pool=new T.Mesh(new T.PlaneGeometry(1.5,1.9),mPool);pool.position.set(xw-s*.02,2.2,z);pool.rotation.y=ry;S.add(pool);});});
+/* kiosks: two columns, larger type */
+kioskPaint=function(t,here){const c=t._x,W=512,H=720;c.fillStyle='#0F1626';c.fillRect(0,0,W,H);c.fillStyle='#059669';c.fillRect(0,0,W,96);
+  c.fillStyle='#EEF2F0';c.font=F(900,46);c.textBaseline='middle';c.fillText('HALL DIRECTORY',28,50);
+  c.fillStyle='#F2B33D';c.font=FB(700,28);c.fillText('YOU ARE HERE:',28,140);c.font=F(900,42);c.fillText((ZN[here]||[''])[0].toUpperCase(),28,186);
+  const list=ORDER.filter(k=>ZN[k]&&k!==here),half=Math.ceil(list.length/2);
+  list.forEach((k,j)=>{const col=j<half?0:1,row=col?j-half:j,x=28+col*246,y=262+row*62;c.fillStyle='#1A2638';c.fillRect(x-8,y-24,236,50);c.fillStyle='#EEF2F0';c.font=FB(600,23);
+    let txt=ZN[k][0];while(c.measureText(txt).width>218&&txt.length>4)txt=txt.slice(0,-2)+'…';c.fillText(txt,x,y);});
+  c.fillStyle='#8B97A0';c.font=FB(500,20);c.fillText('Press E for the full list',28,H-28);c.textBaseline='alphabetic';t.needsUpdate=true;};
+S.traverse(o=>{if(o.isMesh&&o.material&&o.material.map&&o.material.map._c&&o.material.map._c.width===512&&o.material.map._c.height===720&&o.material.map._here)kioskPaint(o.material.map,o.material.map._here);});
+
+/* ---------- v11 realism: high-bay lights, contact shadows, camera finish ---------- */
+/* high-bay LED fixtures under the trusses: one instanced housing + one instanced glowing lens */
+{const spots=[];for(let z=8;z>=-38;z-=6)for(let x=-24;x<=24;x+=8)spots.push([x,z]);for(let z=-44;z>=-90;z-=6)for(let x=-26;x<=26;x+=8)spots.push([x,z]);
+ const hg=new T.CylinderGeometry(.22,.34,.28,14,1,true),lg=new T.CircleGeometry(.3,18);lg.rotateX(Math.PI/2);
+ const hm=new T.InstancedMesh(hg,M(0x2a3038,{metalness:.6,roughness:.4,side:T.DoubleSide}),spots.length),lm=new T.InstancedMesh(lg,glowR(0xfff4e0),spots.length);
+ const d=new T.Object3D();spots.forEach(([x,z],i)=>{d.position.set(x,7.42,z);d.updateMatrix();hm.setMatrixAt(i,d.matrix);d.position.y=7.285;d.updateMatrix();lm.setMatrixAt(i,d.matrix);});
+ S.add(hm);S.add(lm);window.__HB=hm;}
+/* contact shadows under every person, carried with them; skin() hides old children, so they are re-shown each frame */
+const CSH=[];
+{const ct=tex(128,128,(c,W,H)=>{const g=c.createRadialGradient(W/2,H/2,2,W/2,H/2,W/2);g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(.55,'rgba(0,0,0,.3)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);});
+ const cm=new T.MeshBasicMaterial({map:ct,transparent:true,depthWrite:false,opacity:.55,polygonOffset:true,polygonOffsetFactor:-2}),cg=new T.PlaneGeometry(.9,.9);cg.rotateX(-Math.PI/2);
+ const add=p=>{const m=new T.Mesh(cg,cm);m.position.y=.018;m.renderOrder=1;p.g.add(m);CSH.push(m);};npcs.forEach(n=>add(n.p));add(me);}
+/* camera finish in Realism mode: vignette, moving grain, gentle contrast */
+const _rzBuild2=rzBuild;rzBuild=function(){_rzBuild2();
+  const cf=new T.ShaderPass({uniforms:{tDiffuse:{value:null},time:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'uniform sampler2D tDiffuse;uniform float time;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+time*43.7)*43758.5453);}void main(){vec3 c=texture2D(tDiffuse,vUv).rgb;c=mix(c,c*c*(3.-2.*c),.18);float v=smoothstep(.95,.35,length(vUv-.5));c*=mix(.78,1.,v);c+=(h(vUv*vec2(1600.,900.))-.5)*.028;gl_FragColor=vec4(c,1.);}'});
+  RZ.c.addPass(cf);RZ.cf=cf;};
+const _liveTick4=liveTick;liveTick=function(){_liveTick4();if(RZ.cf)RZ.cf.uniforms.time.value=(performance.now()/1000)%100;for(const m of CSH)m.visible=true;};
+
+/* ---------- v12 brands and story films: real logos from each brand's website, four 60 s story films ---------- */
+/* brand colours sampled from each logo file (Unite-Group approximate); NRPG has no logo file online, so its tile is a wordmark */
+const BRANDS=[['carsi.png','CARSI','#043784'],['disaster-recovery.png','Disaster Recovery','#F66E2A'],[null,'NRPG','#059669'],['synthex.png','Synthex','#2BB4BE'],['unite-group-mark.png','Unite-Group','#F0A040']];
+function logoImg(n,cb){const i=new Image();i.onload=()=>cb(i);i.src='logos/'+n;}
+function drawLogo(c,img,x,y,w,h){const r=Math.min(w/img.width,h/img.height),dw=img.width*r,dh=img.height*r;c.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);}
+/* foyer brand strip on the front of the info desk: one white tile per brand, brand colour under each */
+{const t=tex(2048,300,(c,W,H)=>{c.fillStyle='#0F1626';c.fillRect(0,0,W,H);});const c=t._x,tw=318,g=16,n=BRANDS.length,x0=(2048-n*tw-(n-1)*g)/2;
+ BRANDS.forEach(([f,name,col],i)=>{const x=x0+i*(tw+g);c.fillStyle='#FFFFFF';c.fillRect(x,24,tw,236);c.fillStyle=col;c.fillRect(x,248,tw,12);
+   if(!f){c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.font=F(900,118);c.fillText('NRPG',x+tw/2,138);c.textAlign='left';c.textBaseline='alphabetic';t.needsUpdate=true;return;}
+   logoImg(f,img=>{if(f==='unite-group-mark.png'){drawLogo(c,img,x+12,60,96,160);c.fillStyle='#0F1626';c.textBaseline='middle';fitText(c,'Unite-Group',42,800,tw-128,F);c.fillText('Unite-Group',x+114,140);c.textBaseline='alphabetic';}
+     else drawLogo(c,img,x+18,40,tw-36,196);t.needsUpdate=true;});});
+ c.fillStyle='#8B97A0';c.textAlign='center';c.font=FB(600,20);c.fillText('THE BRANDS BEHIND CLEANEXPO247',1024,292);c.textAlign='left';
+ plane(6,6*300/2048,0,.58,3.63,0,t,.95);}
+/* CCW logo board in the Live Demo Area; CARSI logo board at the theatre door */
+function logoBoard(f,w,x,y,z,ry,bg){logoImg(f,img=>{const H=Math.round(1024*img.height/img.width)+80,t=tex(1024,H,(c,W,H2)=>{c.fillStyle=bg;c.fillRect(0,0,W,H2);drawLogo(c,img,40,40,W-80,H2-80);});
+  plane(w,w*H/1024,x,y,z,ry,t,.95);});}
+logoBoard('ccw.png',3,18.6,4.35,-91.7,0,'#FFFFFF');
+logoBoard('carsi.png',2.4,-3.82,2.2,-56.2,Math.PI/2,'#FFFFFF');
+/* CARSI screens show the real CARSI logo on their poster before a course intro loads */
+const CARSI_SCR=SCR.filter(s=>s.list.every(e=>CARSI.includes(e)));
+logoImg('carsi.png',img=>CARSI_SCR.forEach(s=>{{const c=s.post._x,W=c.canvas.width,H=c.canvas.height;
+  c.fillStyle='#FFFFFF';c.fillRect(0,12,W,H*.5);drawLogo(c,img,W*.12,H*.08,W*.76,H*.4);s.post.needsUpdate=true;}}));
+/* story films: CleanExpo247 story, AI-generated footage, disclosed on every caption */
+const STORY=[['story-open-247','Open when you are · the story behind CleanExpo247','Story film · AI-generated footage (Higgsfield) · illustration'],
+  ['story-see-it-work','See it work · real equipment, real suppliers','Story film · AI-generated footage (Higgsfield) · illustration'],
+  ['story-learn','Learn as you walk · training inside the hall','Story film · AI-generated footage (Higgsfield) · illustration'],
+  ['story-built-by-trade','Built by the trade · one network, one hall','Story film · AI-generated footage (Higgsfield) · illustration']];
+const _drawCap2=drawCap;drawCap=function(s){const e=s.list[s.i];if(!e[2])return _drawCap2(s);const c=s.cap._x,W=1024,H=110;c.textAlign='left';c.fillStyle='#0F1626';c.fillRect(0,0,W,H);c.fillStyle='#F2B33D';c.fillRect(0,0,12,H);c.textBaseline='middle';
+  c.fillStyle='#EEF2F0';fitText(c,'NOW SHOWING · '+e[1].toUpperCase(),38,800,W-60,F);c.fillText('NOW SHOWING · '+e[1].toUpperCase(),30,38);c.fillStyle='#F2B33D';c.font=FB(500,26);c.fillText(e[2],30,82);c.textBaseline='alphabetic';s.cap.needsUpdate=true;};
+function storyScreen(w,h,x,y,z,ry,list,zones){const s=roomScreen(w,h,x,y,z,ry,list,zones),c=s.post._x,W=c.canvas.width,H=c.canvas.height;
+  c.fillStyle='#0F1626';c.fillRect(0,0,W,H);c.fillStyle='#F2B33D';c.fillRect(0,0,W,12);c.fillStyle='#EEF2F0';c.textAlign='center';c.font=F(900,96);c.fillText('CLEANEXPO247',W/2,H*.45);
+  c.fillStyle='#F2B33D';c.font=F(600,40);c.fillText('STORY FILM LOADS HERE',W/2,H*.6);c.textAlign='left';s.post.needsUpdate=true;return s;}
+{const s=storyScreen(5,2.81,-14,4.1,1.2,0,[STORY[0],STORY[1],STORY[2],STORY[3]],['foyer','plaza']);box(5.2,3.0,.08,-14,4.1,1.15,mDark,{solid:false});
+ [-2.3,2.3].forEach(dx=>{const cb=new T.Mesh(new T.CylinderGeometry(.01,.01,3,4),mSteel);cb.position.set(-14+dx,7,1.2);S.add(cb);});}
+storyScreen(4,2.25,18.6,2.4,-91.7,0,[STORY[1]],['demo']);
+storyScreen(2.6,1.46,7.5,1.95,-75.8,0,[STORY[2]],['meet1']);
+storyScreen(2.6,1.46,7.5,1.95,-83.8,0,[STORY[3]],['meet2']);
+storyScreen(4.2,2.36,-4.25,2.05,-79,-Math.PI/2,[STORY[3]],['party']);
+/* breakout rooms play the learning film after their CARSI course intros */
+SCR.forEach(s=>{if(s.zones.includes('break1')||s.zones.includes('break2'))s.list=s.list.concat([STORY[2]]);});
+
+/* ---------- v13 Level 2: mezzanine over the wing rooms (x -4..15, z -92..-40) with coffee bar, lunch area and Live Demo Stage 2.
+   Stairs climb from the Live Demo Area along the north wall (x 28.6 -> 17.2). Level 2 has its own collision list (SOL2). ---------- */
+const Y2=4.4,mGlass=M(0xbfe3ee,{transparent:true,opacity:.28,roughness:.1,metalness:.1});
+function s2(x0,x1,z0,z1){SOL2.push({x0,x1,z0,z1});}
+function box2(w,h,d,x,y,z,mat,solid=true){const m=box(w,h,d,x,Y2+y,z,mat,{solid:false});if(solid)s2(x-w/2,x+w/2,z-d/2,z+d/2);return m;}
+function int2(x,z,r,label,act){const o=addInt(x,z,r,label,act);o.lv=1;return o;}
+function npc2(kind,x,z,area,yaw){const n=npc(kind,x,z,area,yaw);n.p.g.position.y=Y2;n.lv=1;return n;}
+function floor2(x0,x1,z0,z1,c,r=.9){const m=rug(x0,x1,z0,z1,c,r);m.position.y=Y2+.012;return m;}
+/* slab, floor finish and underside */
+{const slab=box(19.3,.25,51.7,5.5,Y2-.125,-66,M(0x59616b),{solid:false});occluders.push(slab);
+ floor2(-4,15,-92,-40,0xcfd2d4,.55);floor2(-4,15,-56,-40,0x7a5a3c,.75);floor2(-4,15,-74,-56,0x9aa3ab,.6);floor2(-4,15,-92,-74,0x22314d,.9);
+ box(2.2,.25,2.45,16.1,Y2-.125,-41.375,M(0x59616b),{solid:false});}
+/* walls and rails of level 2 */
+s2(-4.2,30.2,-40.15,-39.85);s2(-4.2,15.2,-92.15,-91.85);s2(29.85,30.15,-43,-40);
+[[-4,-92,-40],[15,-92,-42.6]].forEach(([x,z0,z1])=>{const L=z1-z0,zc=(z0+z1)/2;box2(.06,1.05,L,x,.525,zc,mGlass,false);box2(.08,.08,L,x,1.08,zc,mSteel,false);s2(x-.15,x+.15,z0,z1);});
+/* stairs: 16 steps, rail on the open side */
+for(let i=0;i<16;i++){const h=Y2*(i+1)/16;box(.7125,h,2.45,28.6-(i+.5)*.7125,h/2,-41.375,M(i%2?0x6b737c:0x737b84),{solid:false});}
+{const a=Math.atan(Y2/11.4),L=11.4/Math.cos(a);const g=new T.Mesh(new T.BoxGeometry(L,1,.04),mGlass),r=new T.Mesh(new T.BoxGeometry(L,.07,.07),mSteel);
+ [[g,.5],[r,1.05]].forEach(([m,dy])=>{m.rotation.z=-a;m.position.set(22.9,Y2/2+dy,-42.7);S.add(m);});}
+solids.push({x0:15,x1:28.6,z0:-42.9,z1:-42.6});s2(15,28.6,-42.9,-42.6);
+sign('STAIRS TO LEVEL 2','COFFEE BAR · LUNCH AREA · LIVE DEMO STAGE 2',4.4,.95,29.8,2.6,-43.6,-Math.PI/2,'#059669');
+sign('LEVEL 2','COFFEE · LUNCH · LIVE DEMOS · STAIRS IN THE LIVE DEMO AREA',3.4,.62,-2,3.4,-40.6,0,'#059669');
+sign('LEVEL 2','COFFEE BAR · LUNCH AREA · LIVE DEMO STAGE 2',6,1.1,5.5,Y2+3.95,-40.2,Math.PI,'#2A3D5F');
+[[5,7.2,-48],[5,7.2,-65],[5,7.2,-84]].forEach(([x,y,z])=>{const l=new T.PointLight(0xfff1dc,.35,20,2);l.position.set(x,y,z);S.add(l);});
+
+/* Coffee bar (z -56..-40) */
+box2(7,1.05,.9,5.5,.525,-45,mTimber);box2(7.04,.06,.94,5.5,1.08,-45,mDark,false);
+box2(7,.95,.6,5.5,.475,-40.8,mDark);box2(1.1,.55,.5,4,1.22,-40.8,mSteel,false);box2(1.1,.55,.5,7,1.22,-40.8,mSteel,false);
+panel(['COFFEE BAR','Espresso · flat white · chai','Tea and cold drinks','Order at the counter'],3.2,1.8,5.5,Y2+2.3,-40.3,Math.PI,'#7a5a3c');
+npc2('rep',4.6,-43.9,null,Math.PI).presenter=true;npc2('rep',6.6,-43.9,null,Math.PI).presenter=true;
+int2(5.5,-46.4,2,'Order a coffee',()=>card('Coffee Bar','Level 2 · concept','Barista coffee, tea and cold drinks for visitors. Take it to a café table or the lunch area.'));
+[[-1.5,-49],[2.5,-51.5],[8.5,-51.5],[12.5,-49]].forEach(([x,z],i)=>{const t=new T.Mesh(new T.CylinderGeometry(.55,.55,.05,24),mWhite);t.position.set(x,Y2+.74,z);t.castShadow=true;S.add(t);
+  box2(.08,.72,.08,x,.36,z,mSteel,false);s2(x-.5,x+.5,z-.5,z+.5);
+  [[.95,0,-Math.PI/2],[-.95,0,Math.PI/2]].forEach(([dx,dz,ry],k)=>{WPROPS.push(['chair',.85,x+dx,z+dz,ry,{solid:false,y:Y2}]);
+    if((i+k)%2){const n=npc2('visitor',x+dx,z+dz,null,ry);n.p.sit=true;n.seat=true;n.p.drink=true;}});});
+AREAS.l2c=[-2.5,13.5,-54.5,-47];for(let i=0;i<4;i++)npc2('visitor',-2+rnd()*15,-54+rnd()*6,'l2c',rnd()*6);
+
+/* Lunch area (z -74..-56) */
+sign('LUNCH AREA','TABLES FOR 48 · LUNCH AND MEETINGS',3.2,.66,-3.8,Y2+1.6,-58,Math.PI/2,'#3F5C7A');box2(.1,1.3,.1,-3.8,.65,-58,mSteel,false);
+box2(1,.95,10,13.6,.475,-65,mWhite);box2(1.04,.06,10.04,13.6,.98,-65,mSteel,false);
+panel(['TODAY','Hot buffet · salads · sandwiches','Vegetarian option','Water and juice'],3,1.6,14.9,Y2+2.2,-65,-Math.PI/2,'#3F5C7A');
+npc2('rep',14.4,-62,null,-Math.PI/2).presenter=true;
+int2(12.2,-65,2.2,'See today’s lunch',()=>card('Lunch Area','Level 2 · concept','Tables seat 48, so exhibitors can meet buyers over lunch. Menu and hours are set when the hall opens.'));
+[-60,-65,-70].forEach((z,r)=>[[-1.5],[5.5]].forEach(([x],c)=>{box2(5,.06,1.1,x,.75,z,mTimber,false);box2(4.6,.72,.7,x,.36,z,mDark,false);s2(x-2.5,x+2.5,z-.55,z+.55);
+  for(let j=0;j<4;j++)[[.95,Math.PI],[-.95,0]].forEach(([dz,ry],k)=>{const cx=x-1.8+j*1.2,cz=z+dz;WPROPS.push(['hallchair',.92,cx,cz,ry,{solid:false,y:Y2}]);
+    if(rnd()<.45){const n=npc2('visitor',cx,cz,null,ry);n.p.sit=true;n.seat=true;}});}));
+
+/* Live Demo Stage 2 (z -92..-74): CCW equipment on stage, story film on the screen */
+box2(12,.4,3.4,5.5,.2,-89.9,mDark);
+storyScreen(4.8,2.7,5.5,Y2+2.35,-91.75,0,[STORY[1]],['l2demo']);
+WPROPS.push(['dehu',1,2,-89.8,.3,{y:Y2+.4}],['mover',.5,3.3,-89,.6,{y:Y2+.4,solid:false}],['scrubber',.85,9,-89.8,-.3,{y:Y2+.4}],['mover',.5,7.8,-89,-.6,{y:Y2+.4,solid:false}]);
+npc2('rep',5.5,-88.8,null,0).presenter=true;
+sign('LIVE DEMO STAGE 2','CARPET CLEANERS WAREHOUSE EQUIPMENT · DEMOS ON THE HALF HOUR',5.6,.95,5.5,Y2+3.9,-91.7,0,'#059669');
+int2(5.5,-85.6,2.4,'Watch the Level 2 demo',()=>card('Live Demo Stage 2','Carpet Cleaners Warehouse equipment','Drying and air scrubbing demos on the half hour. Equipment on this stage comes from the Carpet Cleaners Warehouse catalogue.',true));
+[-84,-82.6,-81.2,-79.8,-78.4].forEach(z=>[0,1.1,2.2,3.3,7.7,8.8,9.9,11].forEach(x=>{const cx=x+.3;WPROPS.push(['hallchair',.92,cx,z,Math.PI,{solid:false,y:Y2}]);
+  if(rnd()<.4){const n=npc2('visitor',cx,z,null,Math.PI);n.p.sit=true;n.seat=true;}}));
+for(const n of npcs)if(n.lv&&n.p.drink&&!n.seat)n.p.drink=false;
+
+/* zones */
+Object.assign(ZN,{l2coffee:['Level 2 · Coffee Bar','Barista coffee · café tables'],l2lunch:['Level 2 · Lunch Area','Tables for 48 · lunch and meetings'],l2demo:['Level 2 · Live Demo Stage','Carpet Cleaners Warehouse equipment demos']});
+const _zoneAt5=zoneAt;zoneAt=function(x,z){if(!P.lv)return _zoneAt5(x,z);if(x>15||z>-56)return'l2coffee';return z>-74?'l2lunch':'l2demo';};
+function lvTick(){if(P.x>15&&P.x<30&&P.z>-42.6&&P.z<-40)P.y=Math.max(0,Math.min(1,(28.6-P.x)/11.4))*Y2;else P.y=P.lv?Y2:0;P.lv=P.y>Y2/2?1:0;}
+
+/* new doors between rooms: signs over each doorway */
+[['AFTER PARTY','THROUGH TO THE PARTY',-9.25,-65.8,0],['CARSI THEATRE','',-9.25,-66.2,Math.PI],
+ ['BREAKOUT 2','',1.7,-53.8,0],['BREAKOUT 1','',1.7,-54.2,Math.PI],
+ ['LIVE DEMO AREA','',14.8,-51.5,-Math.PI/2],['BREAKOUT 1','',15.2,-51.5,Math.PI/2],
+ ['CARSI THEATRE','SIDE DOOR',-10,-39.8,0],['AWARDS GALLERY','',-10,-40.2,Math.PI]].forEach(([a,b,x,z,ry])=>sign(a,b,2.2,.5,x,3.35,z,ry,'#3F5C7A'));
+
+/* live buy links: real product pages on the Carpet Cleaners Warehouse Shopify store (checked 28/09/2026) */
+const CCWP='https://ccwonline.com.au/products/';
+function shopEl(list){const d=el('div',{cls:'shop'},[el('div',{cls:'ex',text:'Buy online at Carpet Cleaners Warehouse'})]);d.style.margin='8px 0';
+  list.forEach(([t,h])=>{if(!/^[a-z0-9-]+$/.test(h))return;const a=el('a',{href:CCWP+h,target:'_blank',rel:'noopener noreferrer',text:t+' ↗'});a.style.cssText='display:block;color:#047857;font-weight:600;margin:3px 0';d.append(a);});return d;}
+const SHOP={'Sapphire Scientific 370EFI Truckmount':[['Sapphire Scientific 370EFI Truckmount package','sapphire-370efi-truckmount-package']],
+ 'VPro Gemini + Razorback TractX':[['VPro Gemini dual wand system','vpro-gemini-dual-wand-commercial-carpet-cleaning-system'],['Razorback TractX 12Gal extractor','razorback-tractx-12gal-500-psi-extractor']],
+ 'Polystar Orbital + Razorback AAM Pro':[['Polystar 15" Orbital Encapsulation Scrubber','cleanstar-ploystar-15inch-orbital-encapsulation-scrubber-floor-polisher'],['Razorback MaxxAir AAM Pro Axial Air Mover','razorback-aam-pro-axial-air-mover']],
+ 'Dri-Eaz Velo low-profile drying':[['Dri-Eaz Velo Low Profile Airmover','dri-eaz-velo-low-profile-air-mover']],
+ 'Live Demo Stage 2':[['Dri-Eaz LGR 7000XLi Dehumidifier','dri-eaz-dehumidifier-lgr-7000xl-230volt'],['XPOWER X-400 Air Mover','xpower-airmover-x400-1-2hp']]};
+const _card5=card;card=function(t,ex,body,lead){_card5(t,ex,body,lead);const L=SHOP[t];if(L)cardEl.insertBefore(shopEl(L),cardEl.children[3]||null);};
+
+/* ---------- loop ---------- */
+const ray=new T.Raycaster();let last=performance.now(),slideT=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(started&&!P.sit){let f=0,st=0;if(keys.has('w')||keys.has('arrowup'))f+=1;if(keys.has('s')||keys.has('arrowdown'))f-=1;if(keys.has('d'))st+=1;if(keys.has('a'))st-=1;
+    if(keys.has('arrowleft'))P.yaw+=dt*2.2;if(keys.has('arrowright'))P.yaw-=dt*2.2;f-=jv.y;st+=jv.x;
+    const l=Math.hypot(f,st);const spd=(keys.has('shift')?6:3.2)*Math.min(1,l);
+    if(l>.1){const fx=Math.sin(P.yaw),fz=Math.cos(P.yaw),rx=-Math.cos(P.yaw),rz=Math.sin(P.yaw);const vx=(fx*f+rx*st)/l,vz=(fz*f+rz*st)/l;P.x+=vx*spd*dt;P.z+=vz*spd*dt;collide(P,.38);
+      const ty=Math.atan2(vx,vz);let d=ty-me.g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));me.g.rotation.y+=d*Math.min(1,dt*12);}
+    P.sp=l>.1?spd:0;}else if(P.sit){if(keys.size){act();keys.clear();}P.sp=0;me.g.rotation.y=P.sit.ry!=null?P.sit.ry:Math.PI/2;}
+  lvTick();me.g.position.x=P.x;me.g.position.z=P.z;me.g.position.y=P.y;animate(me,P.sp,dt);
+  const dd=Math.hypot(P.x,P.z-10);doorOpen+=((dd<6?1:0)-doorOpen)*Math.min(1,dt*4);doorL.position.x=-2-doorOpen*3.8;doorR.position.x=2+doorOpen*3.8;
+  setZone(zoneAt(P.x,P.z));
+  npcs.forEach(n=>{const g=n.p.g;if(n.seat||!n.area){if(n.hold>0){n.hold-=dt;}animate(n.p,0,dt);return;}
+    if(n.hold>0){n.hold-=dt;const d=Math.atan2(P.x-g.position.x,P.z-g.position.z);g.rotation.y=d;animate(n.p,0,dt);return;}
+    if(n.wait>0){n.wait-=dt;animate(n.p,0,dt);return;}
+    const r=AREAS[n.area];if(!n.t)n.t={x:r[0]+rnd()*(r[1]-r[0]),z:r[2]+rnd()*(r[3]-r[2])};
+    const dx=n.t.x-g.position.x,dz=n.t.z-g.position.z,dl=Math.hypot(dx,dz);if(dl<.4){n.t=null;n.wait=2+rnd()*5;animate(n.p,0,dt);return;}
+    const o={x:g.position.x+dx/dl*1.1*dt,z:g.position.z+dz/dl*1.1*dt,lv:n.lv};collide(o,.35);if(Math.hypot(o.x-P.x,o.z-P.z)<.8){animate(n.p,0,dt);return;}
+    const moved=Math.hypot(o.x-g.position.x,o.z-g.position.z);n.stuck=moved<.2*dt?n.stuck+dt:0;if(n.stuck>1.2){n.t=null;n.stuck=0;}
+    g.position.x=o.x;g.position.z=o.z;g.rotation.y=Math.atan2(dx,dz);animate(n.p,1.1,dt);});
+  near=null;if(started&&!P.sit){let best=1e9;inter.forEach(o=>{if((o.lv|0)!==P.lv)return;const d=Math.hypot(o.x-P.x,o.z-P.z);if(d<o.r&&d<best){best=d;near=o;}});
+    npcs.forEach(n=>{if(n.presenter||(n.lv|0)!==P.lv)return;const p=n.p.g.position,d=Math.hypot(p.x-P.x,p.z-P.z);if(d<1.7&&d<best){best=d;near={label:n.kind==='rep'?'Talk to the rep':'Say g’day',act:()=>{n.hold=4;card(n.kind==='rep'?'Booth rep':'Visitor',n.kind==='rep'?'Example rep':'Example member','“'+n.line+'”');}};}});}
+  if(P.sit){hintEl.textContent='E · Stand up';hintEl.hidden=false;}else if(near){hintEl.textContent='E · '+near.label;hintEl.hidden=false;}else hintEl.hidden=true;
+  liveTick();
+  slideT+=dt;if(slideT>6){slideT=0;slide=(slide+1)%SL.length;drawSlide();}
+  const fx=Math.sin(P.yaw),fz=Math.cos(P.yaw);const head=new T.Vector3(P.x,P.y+(P.sit?1.1:1.55),P.z);let dist=P.sit?3:5.2;
+  const dir=new T.Vector3(-fx*Math.cos(P.pitch),Math.sin(P.pitch),-fz*Math.cos(P.pitch)).normalize();ray.set(head,dir);ray.far=dist;const hit=ray.intersectObjects(occluders,false)[0];if(hit)dist=Math.max(.8,hit.distance-.3);
+  cam.position.copy(head).addScaledVector(dir,dist);cam.lookAt(head.x+fx*2,head.y-.1,head.z+fz*2);
+  (RZ.on&&RZ.c?rzRender():R.render(S,cam));drawMap();requestAnimationFrame(frame);}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(stage);size();drawPass();setZone('plaza');
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{requestAnimationFrame(frame);});
+})();
+</script>
+
+</body>
+</html>
