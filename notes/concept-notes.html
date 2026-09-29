@@ -1,0 +1,108 @@
+<!doctype html><meta charset="utf-8"><title>Hall concept notes (internal)</title>
+<section>
+  <h2>The reference, scored</h2>
+  <p class="sub">Nate Herk gave Opus 5.5 one prompt: turn a recorded virtual event into a 3D conference you can walk in. He ran it at six effort levels. These are his numbers, read off his results table at 22:30 in the video.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Effort</th><th>Run time</th><th>API cost</th><th>Tokens</th><th>Checks</th><th>What the frames show</th></tr></thead>
+    <tbody>
+      <tr><td>Low</td><td class="n">16m 43s</td><td class="n">$3.91</td><td class="n">191.3K</td><td class="n">22</td><td>Wrong brand. Glare. Still images posing as video. People vanish. <span class="pill r">reject</span></td></tr>
+      <tr><td>Medium</td><td class="n">1h 13m</td><td class="n">$12.44</td><td class="n">419.2K</td><td class="n">23</td><td>On brand. Real video in rooms. Dark neon void, half-empty seats. <span class="pill a">ok</span></td></tr>
+      <tr><td>High</td><td class="n">1h 7m</td><td class="n">$16.31</td><td class="n">509.3K</td><td class="n">22</td><td>Speaker flags, sliding doors, passport, captions, afterparty. Some glitches. <span class="pill a">strong</span></td></tr>
+      <tr class="win"><td>Extra</td><td class="n">1h 31m</td><td class="n">$25.92</td><td class="n">733.7K</td><td class="n">34</td><td>Daylit lobby, timber walls, sit in any seat, chat to people. His winner. <span class="pill g">winner</span></td></tr>
+      <tr><td>Max</td><td class="n">2h 28m</td><td class="n">$50.38</td><td class="n">1.18M</td><td class="n">51</td><td>Best booths and stage. Bad walk cycle, shadow popping, glitches. <span class="pill r">overpaid</span></td></tr>
+      <tr><td>Ultracode</td><td class="n">1h 35m</td><td class="n">$18.69</td><td class="n">606.2K</td><td class="n">42</td><td>Guided tasks, photo you can save. Empty stage, no chat, stuck walking. <span class="pill a">mixed</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub" style="margin-top:12px">The lesson for our build: the dearest run was not the best. Extra effort gave the best feel at half the cost of Max.</p>
+</section>
+
+<section class="grid2">
+  <div class="keep">
+    <h2>Keep</h2>
+    <ul class="list">
+      <li><span class="code">K1</span><div>Real recorded video in every room<small>It starts when you walk in, as in Ultracode. Seminars and supplier demos play here.</small></div></li>
+      <li><span class="code">K2</span><div>Sit in any seat<small>Extra's best moment. You attend the session instead of watching a picture of one.</small></div></li>
+      <li><span class="code">K3</span><div>Talk to the people<small>Press E and a rep or member answers. Supplier leads start here.</small></div></li>
+      <li><span class="code">K4</span><div>A passport of zones visited<small>From High. It shows exhibitors which halls you walked, so it is booth analytics.</small></div></li>
+      <li><span class="code">K5</span><div>Badge-gated rooms<small>VIP wristbands in the video. For us: member-only lounge, buyer rooms, Standards Chamber.</small></div></li>
+      <li><span class="code">K6</span><div>Live captions on stage<small>High did this. It helps on a noisy job site and for accessibility.</small></div></li>
+      <li><span class="code">K7</span><div>Booths with a rep and a slide wall<small>Max's booths looked the most real. Suppliers pay for this.</small></div></li>
+      <li><span class="code">K8</span><div>Photo wall with a saved picture<small>A social share for every visitor.</small></div></li>
+    </ul>
+  </div>
+  <div class="drop">
+    <h2>Avoid</h2>
+    <ul class="list">
+      <li><span class="code">X1</span><div>People who vanish or jitter<small>Low. Crowds must stay put and move smoothly.</small></div></li>
+      <li><span class="code">X2</span><div>Still images dressed as video<small>Low. If it is not playing, label it as a poster.</small></div></li>
+      <li><span class="code">X3</span><div>Glare and blown-out screens<small>Low and Medium. Screens stay under the room light level.</small></div></li>
+      <li><span class="code">X4</span><div>Neon void and a random city<small>Every run defaulted to a dark tech venue. Our trade works in warehouses and on sites.</small></div></li>
+      <li><span class="code">X5</span><div>Bad walk cycle, popping shadows<small>Max. Walking must feel solid before anything else ships.</small></div></li>
+      <li><span class="code">X6</span><div>Walking through walls, getting stuck<small>Extra and Ultracode. Every wall and booth needs collision.</small></div></li>
+      <li><span class="code">X7</span><div>Maps with no labels<small>Extra and Max. Every zone on the map is named.</small></div></li>
+      <li><span class="code">X8</span><div>Filler props and copy-paste banners<small>Beach balls and identical flags. Every object should earn its place.</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Our style: the depot</h2>
+  <p class="sub">Restoration people work out of depots, on sites and in insurance paperwork. The hall looks like their world, dressed for a show day.</p>
+  <div class="rules">
+    <div class="rule"><span class="code">S1</span><h3>Steel and daylight</h3>Exposed roof trusses, a roof-light strip, polished concrete floor. No neon void.</div>
+    <div class="rule"><span class="code">S2</span><h3>Wayfinding on the floor</h3>Emerald walk-lines, like site safety lines, lead to each zone. Amber marks where to stop.</div>
+    <div class="rule"><span class="code">S3</span><h3>Booths as modular pods</h3>Frame-built pods with a back wall, a counter and a rep. One master booth can appear in every sector hall.</div>
+    <div class="rule"><span class="code">S4</span><h3>Hi-vis people</h3>Visitors wear an emerald vest with an amber stripe. Reps wear navy. You can tell who is who at a glance.</div>
+    <div class="rule"><span class="code">S5</span><h3>Signs you read from 30 m</h3>Condensed, heavy, upper-case zone signs hung from the trusses. The same names appear on the map.</div>
+    <div class="rule"><span class="code">S6</span><h3>Screens stay dim</h3>Screens glow a little, never flare. Text stays readable at walking distance.</div>
+    <div class="rule"><span class="code">S7</span><h3>Nothing fake</h3>Every screen is real video, a labelled poster or real data. No invented crowds cheering.</div>
+    <div class="rule"><span class="code">S8</span><h3>Physics first</h3>Solid collision and a steady camera come before any decoration.</div>
+  </div>
+  <div class="swatches">
+    <div class="sw"><div style="background:#0F1626"></div>Night #0F1626</div>
+    <div class="sw"><div style="background:#2A3D5F"></div>NRPG navy #2A3D5F</div>
+    <div class="sw"><div style="background:#059669"></div>NRPG emerald #059669</div>
+    <div class="sw"><div style="background:#F2B33D"></div>Safety amber #F2B33D</div>
+    <div class="sw"><div style="background:#8E959B"></div>Concrete #8E959B</div>
+    <div class="sw"><div style="background:#EEF2F0"></div>Paper #EEF2F0</div>
+  </div>
+  <p class="sub" style="margin-top:12px">Colours come from the NRPG brand file (<span class="code">Synthex/packages/brand-config/src/brands/nrpg.design.md</span>). Type: Archivo Condensed for signs, IBM Plex Sans for reading.</p>
+</section>
+
+<section>
+  <h2>The seven zones</h2>
+  <p class="sub">The zones follow the June 2026 Trade World plan, trimmed to what one hall needs first. The walk order follows Phill's 2022 CleanExpo247 storyboard: city view, foyer, booths, education.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Zone</th><th>Job</th><th>What it earns</th></tr></thead>
+    <tbody>
+      <tr><td>Arrival Plaza</td><td>City view, hall front, entry doors</td><td>First impression, sponsor flags</td></tr>
+      <tr><td>Foyer</td><td>Info desk, Honour Board (20+ years in the industry), industry calendar</td><td>Member sign-ups, sponsor placement</td></tr>
+      <tr><td>Supplier Boulevard</td><td>Six booth pods with a rep and a slide wall</td><td>Exhibitor subscriptions, lead routing</td></tr>
+      <tr><td>Demo Theatre</td><td>Seated sessions, CARSI lessons, RestoreAssist workflows</td><td>Demo packages, course leads</td></tr>
+      <tr><td>Standards Chamber</td><td>Draft guidance, consultation, version history</td><td>Authority, member retention</td></tr>
+      <tr><td>Awards Gallery</td><td>Nominations, winners, sponsor walls</td><td>Award sponsorship</td></tr>
+      <tr><td>Member Lounge</td><td>Peer talk, replays, templates, members only</td><td>Membership value</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Where this stands</h2>
+  <div class="note">The June 2026 plan set a public beta of this hall for day 90, around 7 September 2026. That date passed with no code built. This page is the first built piece. The booths are examples until a supplier saves their own, and no real supplier is shown yet.</div>
+  <div class="steps" style="margin-top:18px">
+    <div><span class="code">Done</span><span>Booth builder, saved booths, callback requests, visit tracking, exhibitor dashboard, recorded videos in the theatre and CARSI booth, jointed people (v2, 28 Sep 2026).</span></div>
+    <div><span class="code">v6</span><span>Conference wing (28 Sep 2026): CARSI Theatre playing six CARSI course intros, two breakout rooms with speakers at podiums, two meeting rooms, a Live Demo Area with real Carpet Cleaners Warehouse equipment, an after party with bar and DJ, gum trees and utes outside. People now stay on the floor. The CARSI course intros use an AI presenter, and each screen says so.</span></div>
+    <div><span class="code">v7</span><span>Realism (28 Sep 2026): seated people sit upright, room carpets show their colour, the after party is a dark room lit by coloured lights. New Realism button adds soft contact shadows (ambient occlusion); it is off by default because it costs frame rate.</span></div>
+    <div><span class="code">v8</span><span>Presentation (28 Sep 2026): a pull-apart LGR dehumidifier in the Live Demo Area names each part and walks through the drying steps on a loop; a motion screen beside it animates the drying cycle (illustration, not live readings); every booth has a lit floor edge, a lit header trim and a roll-up banner drawn from its own details.</span></div>
+    <div><span class="code">v9</span><span>Rendering (28 Sep 2026): ring headers hang over every booth with its name, three touchscreen directory kiosks mark "you are here", glowing floor rings sit under the lounge tables and the schematic, and Realism mode now adds a glow to lit edges and screens.</span></div>
+    <div><span class="code">v10</span><span>Lighting (28 Sep 2026): every booth wall has three arm spotlights with soft light pools, and the directory kiosks show "you are here" in large type with the other zones in two columns.</span></div>
+    <div><span class="code">v11</span><span>Realism (28 Sep 2026): high-bay lights under the roof trusses, a soft shadow under every person, and a camera finish (vignette and fine grain) in Realism mode.</span></div>
+    <div><span class="code">v12</span><span>Brands and story films (28 Sep 2026): real logos from each brand's website on the info desk, at the Live Demo Area and the CARSI Theatre door. Four 60-second CleanExpo247 story films play in the foyer, Live Demo Area, meeting rooms, breakout rooms and After Party. Film footage is AI-generated (Higgsfield) and each screen says so.</span></div>
+    <div><span class="code">v13</span><span>Level 2 and more doors (28 Sep 2026): stairs from the Live Demo Area climb to a new upper floor with a coffee bar, a lunch area and Live Demo Stage 2. New doors link the Awards Gallery to the CARSI Theatre, the CARSI Theatre to the After Party, Breakout 1 to Breakout 2, and Breakout 1 to the Live Demo Area. All equipment and chemicals come from Carpet Cleaners Warehouse, with live links to buy each product on ccwonline.com.au. Lounge and party seating now faces its tables.</span></div>
+    <div><span class="code">Next 1</span><span>Offer two pilot suppliers a master booth. The pitch page is ready to send.</span></div>
+    <div><span class="code">Next 2</span><span>Add captions to the theatre videos (K6) and sound to the booths.</span></div>
+    <div><span class="code">Next 3</span><span>Show other live visitors and let them chat, once suppliers are paying.</span></div>
+  </div>
+</section>
+
+<footer>Reference: "I Had Opus 5.5 Build me the Same App at Every Effort Level", Nate Herk, YouTube QCkHIyEPIYo. Frames reviewed at 22 timestamps from 2:30 to 25:00.</footer>

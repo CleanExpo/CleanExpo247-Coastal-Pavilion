@@ -26,43 +26,74 @@ html,body{background:var(--night);color:var(--paper)}
 body{font-family:var(--body);font-size:16px;line-height:1.55;padding-inline:16px;padding-block:0 64px}
 .wrap{max-width:1180px;margin:0 auto}
 a{color:var(--emerald-hi)}
-header.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;padding-block:22px 14px;border-bottom:1px solid var(--line)}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
-h1{font-family:var(--display);font-stretch:78%;font-weight:900;font-size:clamp(40px,7vw,84px);line-height:.95;letter-spacing:-.01em;margin:6px 0 0;text-transform:uppercase;text-wrap:balance}
+header.top{display:grid;grid-template-columns:auto minmax(0,52ch);gap:8px 40px;align-items:end;justify-content:space-between;padding-block:20px 16px}
+@media (max-width:860px){header.top{grid-template-columns:1fr}}
+.eyebrow{font-family:var(--display);font-stretch:90%;font-weight:700;font-size:14px;letter-spacing:.02em;color:var(--amber)}
+h1{font-family:var(--display);font-stretch:78%;font-weight:900;font-size:clamp(38px,5.4vw,68px);line-height:.92;letter-spacing:-.01em;margin:4px 0 0;text-transform:uppercase;text-wrap:balance}
 h1 span{color:var(--emerald-hi)}
-.lede{max-width:62ch;color:var(--muted);margin:10px 0 0}
+.lede{max-width:52ch;color:#B7C2CC;margin:0;line-height:1.6;text-wrap:pretty}
 h2{font-family:var(--display);font-stretch:85%;font-weight:800;font-size:clamp(26px,3.4vw,38px);text-transform:uppercase;margin:0 0 6px;text-wrap:balance}
 h3{font-family:var(--display);font-stretch:95%;font-weight:700;font-size:19px;margin:0 0 4px}
 section{padding-block:40px 8px}
 .sub{color:var(--muted);max-width:66ch;margin:0 0 20px}
 
 /* ---- 3D stage ---- */
-.stage{position:relative;margin-top:18px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#101a2a;aspect-ratio:16/9;max-width:100%;min-height:420px}
+.stage{--hud:rgb(15 22 38 / .9);--hudline:rgb(238 242 240 / .16);--out:cubic-bezier(.16,1,.3,1);position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#101a2a;height:clamp(420px,calc(100svh - 176px),860px);max-width:100%}
 .stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
-.hud{position:absolute;pointer-events:none;font-family:var(--mono);font-size:12px}
-.hud.zone{left:12px;top:12px;background:rgba(15,22,38,.82);border-left:3px solid var(--emerald);padding:8px 12px;max-width:60%}
-.hud.zone b{display:block;font-family:var(--display);font-stretch:85%;font-size:20px;letter-spacing:.01em;color:var(--paper);text-transform:uppercase}
-.hud.zone i{font-style:normal;color:var(--muted)}
-.hud.pass{left:12px;bottom:12px;background:rgba(15,22,38,.82);padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 180px)}
-.stamp{border:1px solid var(--line);color:var(--muted);padding:2px 6px;border-radius:3px;white-space:nowrap}
-.stamp.on{border-color:var(--amber);color:var(--night);background:var(--amber)}
-.hud.map{right:12px;top:12px;width:150px;height:150px;background:rgba(15,22,38,.82);border:1px solid var(--line)}
-.hud.map canvas{width:150px;height:150px}
-.hud.hint{left:50%;bottom:62px;transform:translateX(-50%);background:var(--amber);color:var(--night);padding:6px 12px;border-radius:3px;font-weight:500;white-space:nowrap}
-.hud.card{right:12px;bottom:12px;width:min(300px,calc(100% - 24px));background:var(--paper);color:var(--night);padding:14px 16px;border-top:4px solid var(--emerald);font-family:var(--body);font-size:14px;pointer-events:auto}
+.hud{position:absolute;pointer-events:none;font-family:var(--body);font-size:13px}
+kbd{display:inline-grid;place-items:center;min-width:20px;height:21px;padding:0 4px;border:1px solid currentColor;border-bottom-width:2px;border-radius:4px;font:600 12px var(--mono);line-height:1;vertical-align:1px}
+.hud.zone{left:12px;top:12px;background:var(--hud);border:1px solid var(--hudline);border-radius:4px;padding:9px 14px 10px;max-width:60%}
+.hud.zone b{display:flex;align-items:center;gap:9px;font-family:var(--display);font-stretch:82%;font-weight:800;font-size:22px;line-height:1.05;color:var(--paper);text-transform:uppercase;animation:wipe .42s var(--out) both}
+.hud.zone b::before{content:"";flex:none;width:9px;height:9px;background:var(--emerald-hi);border-radius:1px}
+.hud.zone i{display:block;font-style:normal;color:#B7C2CC;margin:2px 0 0 18px;animation:wipe .42s .08s var(--out) both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0);transform:translateX(-6px)}to{clip-path:inset(0 0 0 0);transform:none}}
+.hud.pass{left:12px;right:196px;bottom:12px;background:var(--hud);border:1px solid var(--hudline);border-radius:4px;padding:6px 8px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.hud.pass::-webkit-scrollbar{display:none}
+.stage:not(.live) .hud.pass{visibility:hidden}
+.pcount{flex:none;font:800 15px var(--display);font-stretch:85%;color:var(--amber);padding:0 8px 0 4px;margin-right:2px;border-right:1px solid var(--hudline);white-space:nowrap}
+.stamp{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--hudline);color:#C9D2DA;padding:5px 9px;border-radius:999px;white-space:nowrap;background:transparent;font:500 12.5px var(--body);cursor:pointer;transition:border-color .15s,color .15s}
+.stamp::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;opacity:.7}
+.stamp:hover,.stamp:focus-visible{border-color:var(--emerald-hi);color:var(--paper)}
+.stamp.on{border-color:var(--amber);color:var(--night);background:var(--amber);font-weight:600}
+.stamp.on::before{background:var(--night);border-color:var(--night);opacity:1}
+.stamp.new{animation:stampin .6s var(--out) both}
+@keyframes stampin{0%{transform:scale(1.7) rotate(-9deg);opacity:0}55%{transform:scale(.94) rotate(1deg);opacity:1}100%{transform:none}}
+.links a{color:var(--emerald-hi)}
+.hud.map{right:12px;top:12px;width:168px;height:168px;background:var(--hud);border:1px solid var(--hudline);border-radius:4px;overflow:hidden}
+.hud.map canvas{width:168px;height:168px}
+.hud.hint{left:50%;bottom:74px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--amber);color:var(--night);padding:6px 14px 6px 7px;border-radius:999px;font-weight:600;white-space:nowrap;box-shadow:0 6px 20px rgb(0 0 0 / .35);animation:rise .28s var(--out) both}
+@keyframes rise{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--night);border-radius:4px;padding:8px 14px 8px 8px;font:600 14px var(--body);box-shadow:0 10px 30px rgb(0 0 0 / .4);pointer-events:none;animation:drop .5s var(--out) both}
+.toast b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--amber);font:900 13px var(--display)}
+.toast small{display:block;font:500 12px var(--body);color:#44505c}
+.toast.bye{animation:fade .35s ease-in both}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes fade{to{opacity:0;transform:translate(-50%,-8px)}}
+.hud.card{right:12px;bottom:12px;width:min(320px,calc(100% - 24px));background:var(--paper);color:var(--night);padding:14px 16px;border-top:4px solid var(--emerald);border-radius:4px;box-shadow:0 14px 40px rgb(0 0 0 / .4);font-family:var(--body);font-size:14px;pointer-events:auto;animation:cardin .36s var(--out) both}
+@keyframes cardin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .hud.card h3{color:var(--night)}
-.hud.card .ex{font-family:var(--mono);font-size:11px;color:#5b6773;text-transform:uppercase;letter-spacing:.06em}
+.hud.card .ex{font:600 12px var(--body);color:#047857}
 .hud.card button{margin-top:8px}
-.help{position:absolute;right:12px;bottom:12px;font-family:var(--mono);font-size:11px;color:var(--muted);background:rgba(15,22,38,.82);padding:6px 8px;pointer-events:none}
-.gate{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,rgba(42,61,95,.55),rgba(15,22,38,.92));text-align:center;padding:16px}
-.badge{background:var(--paper);color:var(--night);width:min(300px,86%);border-radius:10px;padding:0 0 16px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden}
+.help{position:absolute;right:12px;bottom:12px;font-family:var(--body);font-size:12px;border-radius:4px;color:var(--muted);background:rgba(15,22,38,.82);padding:6px 8px;pointer-events:none}
+.gate{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,rgba(42,61,95,.55),rgba(15,22,38,.92));text-align:center;padding:16px;transition:opacity .35s ease-in}
+.gate.out{opacity:0;pointer-events:none}
+.gate.out .badge{transform:translateY(24px) scale(.97);transition:transform .35s ease-in}
+.badge{background:var(--paper);color:var(--night);width:min(320px,86%);border-radius:10px;padding:0 0 18px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;transform-origin:50% -40px;animation:swing 1.1s var(--out) both}
+@keyframes swing{0%{transform:translateY(-70px) rotate(-7deg);opacity:0}40%{opacity:1}60%{transform:translateY(4px) rotate(2deg)}100%{transform:none}}
+.badge .how{margin:14px 20px 0;font-size:14px;line-height:1.5;color:#2c3a47;text-wrap:balance}
+.badge .keys{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;margin:12px 16px 0;font-size:13px;color:#44505c}
+.badge .keys span{white-space:nowrap}.badge .keys span+span::before{content:'·';margin-right:8px;color:#9AA8B6}
+.badge #enter{margin-top:16px}
 .badge .lan{height:14px;background:repeating-linear-gradient(90deg,var(--emerald) 0 18px,var(--amber) 18px 26px)}
-.badge .org{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:14px;color:#44505c}
+.badge .org{font:700 13px var(--display);font-stretch:90%;letter-spacing:.02em;margin-top:16px;color:#44505c}
 .badge .nm{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:34px;line-height:1;margin:8px 0 2px;text-transform:uppercase}
-.badge .role{display:inline-block;background:var(--emerald);color:#fff;font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:2px;letter-spacing:.08em}
-button{font:600 14px var(--body);background:var(--amber);color:var(--night);border:0;border-radius:4px;padding:10px 16px;cursor:pointer}
+.badge .role{display:inline-block;background:var(--emerald);color:#fff;font:700 12px var(--display);font-stretch:95%;padding:4px 10px;border-radius:2px;letter-spacing:.06em}
+button{font:600 14px var(--body);background:var(--amber);color:var(--night);border:0;border-radius:4px;padding:10px 16px;cursor:pointer;transition:background-color .15s,transform .15s}
+button:hover:not(:disabled){background:#F7C45F}
+button:active:not(:disabled){transform:translateY(1px)}
 button:focus-visible{outline:2px solid var(--emerald-hi);outline-offset:2px}
 button.ghost{background:transparent;color:var(--paper);border:1px solid var(--line)}
+button.ghost:hover:not(:disabled){background:rgb(238 242 240 / .06);border-color:var(--muted)}
 .joy{position:absolute;left:18px;bottom:64px;width:96px;height:96px;border-radius:50%;border:1px solid rgba(238,242,240,.3);background:rgba(15,22,38,.4);display:none;touch-action:none}
 .joy i{position:absolute;left:34px;top:34px;width:28px;height:28px;border-radius:50%;background:rgba(242,179,61,.85)}
 @media (pointer:coarse){.joy{display:block}.help{display:none}}
@@ -77,7 +108,12 @@ button.ghost{background:transparent;color:var(--paper);border:1px solid var(--li
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
 table{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
-th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+th{font:600 13px var(--body);color:var(--muted)}
+#inside table{min-width:0}
+#inside td:first-child{width:34%}
+.zlink{background:none;color:var(--paper);padding:0;border-radius:0;font:700 16px var(--display);font-stretch:90%;text-align:left;border-bottom:1px solid rgb(52 192 143 / .5)}
+.zlink:hover:not(:disabled){background:none;color:var(--emerald-hi);border-color:var(--emerald-hi)}
+.zlink+.zlink{margin-left:10px}
 td.n{font-family:var(--mono)}
 tr.win td{background:rgba(5,150,105,.12)}
 .pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:2px}
@@ -88,42 +124,42 @@ tr.win td{background:rgba(5,150,105,.12)}
 .swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .sw{width:128px;font-family:var(--mono);font-size:11px;color:var(--muted)}
 .sw div{height:46px;border-radius:3px;border:1px solid var(--line);margin-bottom:4px}
-.note{border-left:3px solid var(--amber);padding:10px 14px;background:var(--steel);max-width:78ch}
+.note{border:1px solid rgb(242 179 61 / .35);border-radius:4px;padding:10px 14px;background:rgb(242 179 61 / .07);max-width:78ch}
 .steps{display:grid;gap:0;border-top:1px solid var(--line)}
 .steps div{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-footer{margin-top:40px;color:var(--muted);font-size:13px;font-family:var(--mono)}
-.hud.rz{right:12px;top:212px;pointer-events:auto;position:absolute;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:3px;background:#0f1626;cursor:pointer}
-.hud.rz .blob1,.hud.rz .blob2{position:absolute;width:70px;height:70px;border-radius:50%;filter:blur(14px);opacity:.75;animation:rzb 6s ease-in-out infinite alternate}
-.hud.rz .blob1{background:#059669;left:-18px;top:-26px}
-.hud.rz .blob2{background:#F2B33D;right:-22px;bottom:-34px;animation-delay:-3s}
-.hud.rz .inner{position:relative;margin:2px;padding:5px 10px;background:rgba(15,22,38,.86);border-radius:2px;font:500 12px var(--mono);color:var(--paper)}
-.hud.rz[aria-pressed=true] .inner{background:rgba(5,150,105,.55)}
-.hud.rz:disabled{opacity:.5;cursor:default}
-@keyframes rzb{to{transform:translate(26px,14px) scale(1.2)}}
-@media (prefers-reduced-motion:reduce){.hud.rz .blob1,.hud.rz .blob2{animation:none}}
-.hud.snd{right:12px;top:172px;pointer-events:auto;font:500 12px var(--mono);background:rgba(15,22,38,.82);color:var(--paper);border:1px solid var(--line);padding:6px 10px;border-radius:3px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.hud.snd,.hud.rz{right:12px;width:168px;pointer-events:auto;display:flex;align-items:center;gap:8px;font:500 13px var(--body);background:var(--hud);color:var(--paper);border:1px solid var(--hudline);padding:7px 10px;border-radius:4px;text-align:left}
+.hud.snd{top:188px}.hud.rz{top:226px}
+.hud.snd::before,.hud.rz::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);transition:background-color .2s,border-color .2s}
+.hud.snd[aria-pressed=true]::before,.hud.rz[aria-pressed=true]::before{background:var(--emerald-hi);border-color:var(--emerald-hi)}
+.hud.snd:hover:not(:disabled),.hud.rz:hover:not(:disabled){background:var(--steel);border-color:var(--muted)}
+.hud.rz:disabled{opacity:.55;cursor:default}
 .hud.card .prods{margin:8px 0 4px;padding-left:18px}.hud.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .hud.card form.lead{display:grid;gap:4px}.hud.card label{font:500 12px var(--mono);color:#44505c;margin-top:4px}
 .hud.card input,.hud.card textarea{font:14px var(--body);padding:7px 8px;border:1px solid #9AA8B6;border-radius:3px;background:#fff;color:#0F1626;width:100%;box-sizing:border-box}
 .hud.card .st{margin:4px 0 0;font-size:13px;color:#0F1626}
 .hud.card{max-height:calc(100% - 24px);overflow:auto}
 .build{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 22px;background:var(--steel);border:1px solid var(--line);padding:20px;border-radius:4px}
-.build label{display:grid;gap:5px;font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.build input,.build select,.build textarea{font:15px var(--body);color:var(--paper);background:var(--night);border:1px solid var(--line);border-radius:3px;padding:9px 10px;text-transform:none;letter-spacing:0;width:100%;box-sizing:border-box}
+.build label{display:grid;gap:6px;font:500 13px var(--body);color:#C9D2DA}
+.build input,.build select,.build textarea{font:15px var(--body);color:var(--paper);background:var(--night);border:1px solid var(--line);border-radius:3px;padding:9px 10px;width:100%;box-sizing:border-box;transition:border-color .15s}
+.build input:hover,.build select:hover,.build textarea:hover{border-color:var(--muted)}
 .build input[type=color]{padding:2px;height:40px}.build .full{grid-column:1/-1}.build .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .build input:focus-visible,.build select:focus-visible,.build textarea:focus-visible{outline:2px solid var(--emerald-hi);outline-offset:1px}
 #b-status{color:var(--amber);font-size:14px;margin:0}.note{color:var(--muted)}.kpi{font-family:var(--display);font-stretch:85%;font-weight:800;font-size:26px;margin:0 0 12px}
 .zchips{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:12px;margin-bottom:8px}#dash h3{margin-top:22px}
 button:disabled{opacity:.55;cursor:not-allowed}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gate.out{opacity:0}}
+@media (max-width:640px){.hud.map{width:124px;height:124px}.hud.map canvas{width:124px;height:124px}.hud.snd,.hud.rz{width:124px;font-size:11.5px;padding:6px 8px;gap:6px;white-space:nowrap}.hud.snd{top:144px}.hud.rz{top:178px}.hud.pass{right:12px;bottom:12px}.hud.zone{max-width:calc(100% - 180px);padding:8px 10px}.hud.zone b{font-size:17px}.hud.zone i{font-size:12px;margin-left:0}.hud.hint{bottom:66px}}
 </style>
 
 <div class="wrap">
 <header class="top">
   <div>
-    <div class="eyebrow">CleanExpo247 · Disaster Recovery hall · Concept v0.1 · 27 Sep 2026</div>
+    <div class="eyebrow">CleanExpo247 · Preview</div>
     <h1>NRPG Trade <span>Hall</span></h1>
-    <p class="lede">A walk-through expo for the restoration trade. It is built like a working depot, not a glass tech venue. Walk it below, then read what we kept and dropped from the reference video.</p>
+  </div>
+  <div>
+    <p class="lede">A walk-through trade expo for Australian restoration professionals. Visit supplier booths, sit in on training sessions, see equipment demonstrated and collect a stamp in every zone. Open 24/7, from any device.</p>
   </div>
 </header>
 
@@ -136,7 +172,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <div class="hud card" id="card" hidden></div>
   <div class="help" id="help">WASD / arrows walk · Shift run · drag to look · E interact</div>
   <button class="hud snd" id="snd" type="button" aria-pressed="false">Room sound: off</button>
-  <button class="hud rz button" id="rz" type="button" aria-pressed="false"><div class="blob1"></div><div class="blob2"></div><div class="inner">Realism: off</div></button>
+  <button class="hud rz" id="rz" type="button" aria-pressed="false"><span class="inner">Realism: off</span></button>
   <div class="joy" id="joy"><i></i></div>
   <div class="gate" id="gate">
     <div class="badge">
@@ -144,15 +180,17 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <div class="org">National Restoration Professionals Group</div>
       <div class="nm">Trade Visitor</div>
       <span class="role">NRPG MEMBER · DAY PASS</span>
-      <p style="margin:12px 16px 12px;font-size:13px;color:#44505c">Seven zones. Collect a stamp in each one.<br>WASD or arrows to walk · drag to look · E to interact</p>
+      <p class="how">Twelve zones. Collect a stamp in each one.</p>
+      <p class="keys"><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> walk</span><span>drag to look</span><span><kbd>E</kbd> talk</span></p>
+      <p class="how" style="margin-top:10px;font-size:13px;color:#44505c">Or click any zone name to jump straight there.</p>
       <button id="enter">Enter the hall</button>
     </div>
   </div>
 </div>
 
 <section id="build">
-  <h2>Build your booth</h2>
-  <p class="sub">Pick a pod, fill in your details and press Preview to walk straight to it. Saving booths opens when the hall launches. Leads from your booth will land on the dashboard below.</p>
+  <h2>Preview your booth</h2>
+  <p class="sub">See how your business would look in the hall. Pick a pod, add your details and press Preview to walk straight to it. Booth bookings open at launch; register your interest with NRPG below.</p>
   <form class="build" id="builder" novalidate>
     <label>Pod<select id="b-slot"></select></label>
     <label>Booth colour<input id="b-col" type="color" value="#2A3D5F"></label>
@@ -171,119 +209,41 @@ button:disabled{opacity:.55;cursor:not-allowed}
   </form>
 </section>
 
-<section id="dashboard">
+<section id="dashboard" hidden>
   <h2>Exhibitor dashboard</h2>
   <p class="sub">Booth visits, visitors and callback requests, live. A visit counts once per visitor per session, when they walk up to the counter.</p>
   <div id="dash"></div>
 </section>
 
-<section>
-  <h2>The reference, scored</h2>
-  <p class="sub">Nate Herk gave Opus 5.5 one prompt: turn a recorded virtual event into a 3D conference you can walk in. He ran it at six effort levels. These are his numbers, read off his results table at 22:30 in the video.</p>
-  <div class="tbl"><table>
-    <thead><tr><th>Effort</th><th>Run time</th><th>API cost</th><th>Tokens</th><th>Checks</th><th>What the frames show</th></tr></thead>
+<section id="inside">
+  <h2>What's in the hall</h2>
+  <p class="sub">Twelve zones on one walk. Click a zone name here or under the hall to jump straight there.</p>
+  <table>
+    <thead><tr><th>Zone</th><th>What you'll find</th></tr></thead>
     <tbody>
-      <tr><td>Low</td><td class="n">16m 43s</td><td class="n">$3.91</td><td class="n">191.3K</td><td class="n">22</td><td>Wrong brand. Glare. Still images posing as video. People vanish. <span class="pill r">reject</span></td></tr>
-      <tr><td>Medium</td><td class="n">1h 13m</td><td class="n">$12.44</td><td class="n">419.2K</td><td class="n">23</td><td>On brand. Real video in rooms. Dark neon void, half-empty seats. <span class="pill a">ok</span></td></tr>
-      <tr><td>High</td><td class="n">1h 7m</td><td class="n">$16.31</td><td class="n">509.3K</td><td class="n">22</td><td>Speaker flags, sliding doors, passport, captions, afterparty. Some glitches. <span class="pill a">strong</span></td></tr>
-      <tr class="win"><td>Extra</td><td class="n">1h 31m</td><td class="n">$25.92</td><td class="n">733.7K</td><td class="n">34</td><td>Daylit lobby, timber walls, sit in any seat, chat to people. His winner. <span class="pill g">winner</span></td></tr>
-      <tr><td>Max</td><td class="n">2h 28m</td><td class="n">$50.38</td><td class="n">1.18M</td><td class="n">51</td><td>Best booths and stage. Bad walk cycle, shadow popping, glitches. <span class="pill r">overpaid</span></td></tr>
-      <tr><td>Ultracode</td><td class="n">1h 35m</td><td class="n">$18.69</td><td class="n">606.2K</td><td class="n">42</td><td>Guided tasks, photo you can save. Empty stage, no chat, stuck walking. <span class="pill a">mixed</span></td></tr>
+      <tr><td><button type="button" class="zlink" data-z="plaza">Arrival Plaza</button></td><td>The hall front and entry doors. Start here.</td></tr>
+      <tr><td><button type="button" class="zlink" data-z="foyer">Foyer</button></td><td>Info desk, the Honour Board and the industry calendar.</td></tr>
+      <tr><td><button type="button" class="zlink" data-z="blvd">Supplier Boulevard</button></td><td>Six booth pods, each with a rep. Walk up and press E.</td></tr>
+      <tr><td><button type="button" class="zlink" data-z="theatre">Demo Theatre</button></td><td>Take a seat and watch a recorded session.</td></tr>
+      <tr><td><button type="button" class="zlink" data-z="standards">Standards Chamber</button></td><td>Draft guidance and industry consultation.</td></tr>
+      <tr><td><button type="button" class="zlink" data-z="awards">Awards Gallery</button></td><td>Nominations and winners.</td></tr>
+      <tr><td><button type="button" class="zlink" data-z="lounge">Member Lounge</button></td><td>A quiet space for NRPG members.</td></tr>
+      <tr><td><button type="button" class="zlink" data-z="carsi">CARSI Theatre</button></td><td>CARSI course introductions on the big screen.</td></tr>
+      <tr><td><button type="button" class="zlink" data-z="break1">Breakout 1</button><button type="button" class="zlink" data-z="break2">Breakout 2</button></td><td>Speakers at podiums for smaller sessions.</td></tr>
+      <tr><td><button type="button" class="zlink" data-z="demo">Live Demo Area</button></td><td>Drying and cleaning equipment, with a pull-apart dehumidifier that names each part.</td></tr>
+      <tr><td><button type="button" class="zlink" data-z="party">After Party</button></td><td>Bar, DJ and dance floor.</td></tr>
     </tbody>
-  </table></div>
-  <p class="sub" style="margin-top:12px">The lesson for our build: the dearest run was not the best. Extra effort gave the best feel at half the cost of Max.</p>
+  </table>
+  <p class="note">Some screens show AI-generated footage or an AI presenter. Each of those screens says so.</p>
 </section>
 
-<section class="grid2">
-  <div class="keep">
-    <h2>Keep</h2>
-    <ul class="list">
-      <li><span class="code">K1</span><div>Real recorded video in every room<small>It starts when you walk in, as in Ultracode. Seminars and supplier demos play here.</small></div></li>
-      <li><span class="code">K2</span><div>Sit in any seat<small>Extra's best moment. You attend the session instead of watching a picture of one.</small></div></li>
-      <li><span class="code">K3</span><div>Talk to the people<small>Press E and a rep or member answers. Supplier leads start here.</small></div></li>
-      <li><span class="code">K4</span><div>A passport of zones visited<small>From High. It shows exhibitors which halls you walked, so it is booth analytics.</small></div></li>
-      <li><span class="code">K5</span><div>Badge-gated rooms<small>VIP wristbands in the video. For us: member-only lounge, buyer rooms, Standards Chamber.</small></div></li>
-      <li><span class="code">K6</span><div>Live captions on stage<small>High did this. It helps on a noisy job site and for accessibility.</small></div></li>
-      <li><span class="code">K7</span><div>Booths with a rep and a slide wall<small>Max's booths looked the most real. Suppliers pay for this.</small></div></li>
-      <li><span class="code">K8</span><div>Photo wall with a saved picture<small>A social share for every visitor.</small></div></li>
-    </ul>
-  </div>
-  <div class="drop">
-    <h2>Avoid</h2>
-    <ul class="list">
-      <li><span class="code">X1</span><div>People who vanish or jitter<small>Low. Crowds must stay put and move smoothly.</small></div></li>
-      <li><span class="code">X2</span><div>Still images dressed as video<small>Low. If it is not playing, label it as a poster.</small></div></li>
-      <li><span class="code">X3</span><div>Glare and blown-out screens<small>Low and Medium. Screens stay under the room light level.</small></div></li>
-      <li><span class="code">X4</span><div>Neon void and a random city<small>Every run defaulted to a dark tech venue. Our trade works in warehouses and on sites.</small></div></li>
-      <li><span class="code">X5</span><div>Bad walk cycle, popping shadows<small>Max. Walking must feel solid before anything else ships.</small></div></li>
-      <li><span class="code">X6</span><div>Walking through walls, getting stuck<small>Extra and Ultracode. Every wall and booth needs collision.</small></div></li>
-      <li><span class="code">X7</span><div>Maps with no labels<small>Extra and Max. Every zone on the map is named.</small></div></li>
-      <li><span class="code">X8</span><div>Filler props and copy-paste banners<small>Beach balls and identical flags. Every object should earn its place.</small></div></li>
-    </ul>
-  </div>
+<section id="join">
+  <h2>Exhibit or visit</h2>
+  <p class="sub">The hall is in preview. Suppliers who want a booth, and members who want to be told when it opens, can reach NRPG through its website.</p>
+  <p class="links"><a href="https://nrpg.business/" rel="noopener">National Restoration Professionals Group</a> · <a href="https://disasterrecovery.com.au/" rel="noopener">Disaster Recovery</a></p>
 </section>
 
-<section>
-  <h2>Our style: the depot</h2>
-  <p class="sub">Restoration people work out of depots, on sites and in insurance paperwork. The hall looks like their world, dressed for a show day.</p>
-  <div class="rules">
-    <div class="rule"><span class="code">S1</span><h3>Steel and daylight</h3>Exposed roof trusses, a roof-light strip, polished concrete floor. No neon void.</div>
-    <div class="rule"><span class="code">S2</span><h3>Wayfinding on the floor</h3>Emerald walk-lines, like site safety lines, lead to each zone. Amber marks where to stop.</div>
-    <div class="rule"><span class="code">S3</span><h3>Booths as modular pods</h3>Frame-built pods with a back wall, a counter and a rep. One master booth can appear in every sector hall.</div>
-    <div class="rule"><span class="code">S4</span><h3>Hi-vis people</h3>Visitors wear an emerald vest with an amber stripe. Reps wear navy. You can tell who is who at a glance.</div>
-    <div class="rule"><span class="code">S5</span><h3>Signs you read from 30 m</h3>Condensed, heavy, upper-case zone signs hung from the trusses. The same names appear on the map.</div>
-    <div class="rule"><span class="code">S6</span><h3>Screens stay dim</h3>Screens glow a little, never flare. Text stays readable at walking distance.</div>
-    <div class="rule"><span class="code">S7</span><h3>Nothing fake</h3>Every screen is real video, a labelled poster or real data. No invented crowds cheering.</div>
-    <div class="rule"><span class="code">S8</span><h3>Physics first</h3>Solid collision and a steady camera come before any decoration.</div>
-  </div>
-  <div class="swatches">
-    <div class="sw"><div style="background:#0F1626"></div>Night #0F1626</div>
-    <div class="sw"><div style="background:#2A3D5F"></div>NRPG navy #2A3D5F</div>
-    <div class="sw"><div style="background:#059669"></div>NRPG emerald #059669</div>
-    <div class="sw"><div style="background:#F2B33D"></div>Safety amber #F2B33D</div>
-    <div class="sw"><div style="background:#8E959B"></div>Concrete #8E959B</div>
-    <div class="sw"><div style="background:#EEF2F0"></div>Paper #EEF2F0</div>
-  </div>
-  <p class="sub" style="margin-top:12px">Colours come from the NRPG brand file (<span class="code">Synthex/packages/brand-config/src/brands/nrpg.design.md</span>). Type: Archivo Condensed for signs, IBM Plex Sans for reading.</p>
-</section>
-
-<section>
-  <h2>The seven zones</h2>
-  <p class="sub">The zones follow the June 2026 Trade World plan, trimmed to what one hall needs first. The walk order follows Phill's 2022 CleanExpo247 storyboard: city view, foyer, booths, education.</p>
-  <div class="tbl"><table>
-    <thead><tr><th>Zone</th><th>Job</th><th>What it earns</th></tr></thead>
-    <tbody>
-      <tr><td>Arrival Plaza</td><td>City view, hall front, entry doors</td><td>First impression, sponsor flags</td></tr>
-      <tr><td>Foyer</td><td>Info desk, Honour Board (20+ years in the industry), industry calendar</td><td>Member sign-ups, sponsor placement</td></tr>
-      <tr><td>Supplier Boulevard</td><td>Six booth pods with a rep and a slide wall</td><td>Exhibitor subscriptions, lead routing</td></tr>
-      <tr><td>Demo Theatre</td><td>Seated sessions, CARSI lessons, RestoreAssist workflows</td><td>Demo packages, course leads</td></tr>
-      <tr><td>Standards Chamber</td><td>Draft guidance, consultation, version history</td><td>Authority, member retention</td></tr>
-      <tr><td>Awards Gallery</td><td>Nominations, winners, sponsor walls</td><td>Award sponsorship</td></tr>
-      <tr><td>Member Lounge</td><td>Peer talk, replays, templates, members only</td><td>Membership value</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<section>
-  <h2>Where this stands</h2>
-  <div class="note">The June 2026 plan set a public beta of this hall for day 90, around 7 September 2026. That date passed with no code built. This page is the first built piece. The booths are examples until a supplier saves their own, and no real supplier is shown yet.</div>
-  <div class="steps" style="margin-top:18px">
-    <div><span class="code">Done</span><span>Booth builder, saved booths, callback requests, visit tracking, exhibitor dashboard, recorded videos in the theatre and CARSI booth, jointed people (v2, 28 Sep 2026).</span></div>
-    <div><span class="code">v6</span><span>Conference wing (28 Sep 2026): CARSI Theatre playing six CARSI course intros, two breakout rooms with speakers at podiums, two meeting rooms, a Live Demo Area with real Carpet Cleaners Warehouse equipment, an after party with bar and DJ, gum trees and utes outside. People now stay on the floor. The CARSI course intros use an AI presenter, and each screen says so.</span></div>
-    <div><span class="code">v7</span><span>Realism (28 Sep 2026): seated people sit upright, room carpets show their colour, the after party is a dark room lit by coloured lights. New Realism button adds soft contact shadows (ambient occlusion); it is off by default because it costs frame rate.</span></div>
-    <div><span class="code">v8</span><span>Presentation (28 Sep 2026): a pull-apart LGR dehumidifier in the Live Demo Area names each part and walks through the drying steps on a loop; a motion screen beside it animates the drying cycle (illustration, not live readings); every booth has a lit floor edge, a lit header trim and a roll-up banner drawn from its own details.</span></div>
-    <div><span class="code">v9</span><span>Rendering (28 Sep 2026): ring headers hang over every booth with its name, three touchscreen directory kiosks mark "you are here", glowing floor rings sit under the lounge tables and the schematic, and Realism mode now adds a glow to lit edges and screens.</span></div>
-    <div><span class="code">v10</span><span>Lighting (28 Sep 2026): every booth wall has three arm spotlights with soft light pools, and the directory kiosks show "you are here" in large type with the other zones in two columns.</span></div>
-    <div><span class="code">v11</span><span>Realism (28 Sep 2026): high-bay lights under the roof trusses, a soft shadow under every person, and a camera finish (vignette and fine grain) in Realism mode.</span></div>
-    <div><span class="code">v12</span><span>Brands and story films (28 Sep 2026): real logos from each brand's website on the info desk, at the Live Demo Area and the CARSI Theatre door. Four 60-second CleanExpo247 story films play in the foyer, Live Demo Area, meeting rooms, breakout rooms and After Party. Film footage is AI-generated (Higgsfield) and each screen says so.</span></div>
-    <div><span class="code">v13</span><span>Level 2 and more doors (28 Sep 2026): stairs from the Live Demo Area climb to a new upper floor with a coffee bar, a lunch area and Live Demo Stage 2. New doors link the Awards Gallery to the CARSI Theatre, the CARSI Theatre to the After Party, Breakout 1 to Breakout 2, and Breakout 1 to the Live Demo Area. All equipment and chemicals come from Carpet Cleaners Warehouse, with live links to buy each product on ccwonline.com.au. Lounge and party seating now faces its tables.</span></div>
-    <div><span class="code">Next 1</span><span>Offer two pilot suppliers a master booth. The pitch page is ready to send.</span></div>
-    <div><span class="code">Next 2</span><span>Add captions to the theatre videos (K6) and sound to the booths.</span></div>
-    <div><span class="code">Next 3</span><span>Show other live visitors and let them chat, once suppliers are paying.</span></div>
-  </div>
-</section>
-
-<footer>Reference: "I Had Opus 5.5 Build me the Same App at Every Effort Level", Nate Herk, YouTube QCkHIyEPIYo. Frames reviewed at 22 timestamps from 2:30 to 25:00.</footer>
+<footer>CleanExpo247 Trade Hall · a National Restoration Professionals Group project.</footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -414,12 +374,12 @@ sign('SUPPLIER BOULEVARD','BOOTHS · DEMOS · SPEC SHEETS',9,2,0,6,-.5,0);
 
 /* ---------- supplier boulevard: 6 data-driven booth pods (S3, K7, A1) ---------- */
 const BOOTHS=[
- {name:'RestoreAssist',tagline:'Job and claim reporting software',blurb:'Moisture maps, photos and scope in one report for the insurer. Book a walkthrough in the Demo Theatre.',colour:'#059669',products:['Moisture mapping','Photo evidence log','Insurer-ready report'],label:'Unite-Group product'},
- {name:'CARSI',tagline:'IICRC CEC accredited provider',blurb:'Courses in water, fire and mould restoration. Ask about the next intake and IICRC exam prep.',colour:'#2A3D5F',products:['Water damage course','Mould remediation course','IICRC exam prep'],label:'Unite-Group product'},
- {name:'CCW Drying Equipment',tagline:'Dehumidifiers and air movers',blurb:'Drying gear from the Carpet Cleaners Warehouse catalogue. Ask a CCW rep for stock, specs and a site trial.',colour:'#007CC3',products:['Dri-Eaz LGR 7000XLi Dehumidifier','XPOWER X-400 Air Mover','Razorback MaxxAir Axial Air Mover'],shop:[['Dri-Eaz LGR 7000XLi Dehumidifier','dri-eaz-dehumidifier-lgr-7000xl-230volt'],['XPOWER X-400 Air Mover','xpower-airmover-x400-1-2hp'],['Razorback MaxxAir AAM Axial Air Mover','razorback-maxxair-aam-axial-air-mover']],label:'Carpet Cleaners Warehouse · ccwonline.com.au'},
- {name:'CCW Moisture Meters',tagline:'Meters and probes',blurb:'Moisture meters from the Carpet Cleaners Warehouse catalogue, with a live reading demo on the counter.',colour:'#007CC3',products:['Delmhorst TotalCheck 3 in 1','Delmhorst TechCheck Plus 2 in 1','Delmhorst 21-E Deep Wall Probe'],shop:[['Delmhorst TotalCheck 3 in 1','delmhorst-totalcheck-with-case-rh-t-sensor-cable'],['Delmhorst TechCheck Plus 2 in 1','delmhorst-techcheck-plus-with-case'],['Delmhorst 21-E Deep Wall Probe','delmhorst-21-e-deep-wall-probe-with-3-25inch-penetration']],label:'Carpet Cleaners Warehouse · ccwonline.com.au'},
- {name:'CCW Chemicals',tagline:'Disinfectants and cleaning chemicals',blurb:'Chemicals from the Carpet Cleaners Warehouse catalogue. Safety data sheets are available from CCW.',colour:'#007CC3',products:['Benefect Decon 30 Disinfectant','Benefect Botanical Disinfectant','Benefect Atomic Fire & Soot Degreaser'],shop:[['Benefect Decon 30 Disinfectant 3.78L','benefect-decon-30-disinfectant-cleaner-gal'],['Benefect Botanical Disinfectant 1 Gal','benefect-original-botanical-disinfectant-gal'],['Benefect Atomic Fire & Soot Degreaser','benefect-atomic-fire-soot-degreaser-gal']],label:'Carpet Cleaners Warehouse · ccwonline.com.au'},
- {name:'Booth Available',tagline:'Master booth · shows in every sector hall',blurb:'One booth appears in the Disaster Recovery, IAQ, Carpet and Facility halls. Leads route to you.',colour:'#F2B33D',products:['Your product','Your service','Your offer'],label:'Exhibitor offer · concept'}];
+ {name:'RestoreAssist',tagline:'Job and claim reporting software',blurb:'Moisture maps, photos and scope in one report for the insurer. Book a walkthrough in the Demo Theatre.',colour:'#059669',products:['Moisture mapping','Photo evidence log','Insurer-ready report'],label:'Unite-Group product',site:['See RestoreAssist','https://restoreassist.app/']},
+ {name:'CARSI',tagline:'IICRC CEC accredited provider',blurb:'Courses in water, fire and mould restoration. Ask about the next intake and IICRC exam prep.',colour:'#2A3D5F',products:['Water damage course','Mould remediation course','IICRC exam prep'],label:'Unite-Group product',site:['View CARSI courses','https://carsi.com.au/courses']},
+ {name:'CCW Drying Equipment',tagline:'Dehumidifiers and air movers',blurb:'Drying gear from the Carpet Cleaners Warehouse catalogue. Ask a CCW rep for stock, specs and a site trial.',colour:'#007CC3',site:['Visit Carpet Cleaners Warehouse','https://ccwonline.com.au/'],products:['Dri-Eaz LGR 7000XLi Dehumidifier','XPOWER X-400 Air Mover','Razorback MaxxAir Axial Air Mover'],shop:[['Dri-Eaz LGR 7000XLi Dehumidifier','dri-eaz-dehumidifier-lgr-7000xl-230volt'],['XPOWER X-400 Air Mover','xpower-airmover-x400-1-2hp'],['Razorback MaxxAir AAM Axial Air Mover','razorback-maxxair-aam-axial-air-mover']],label:'Carpet Cleaners Warehouse · ccwonline.com.au'},
+ {name:'CCW Moisture Meters',tagline:'Meters and probes',blurb:'Moisture meters from the Carpet Cleaners Warehouse catalogue, with a live reading demo on the counter.',colour:'#007CC3',site:['Visit Carpet Cleaners Warehouse','https://ccwonline.com.au/'],products:['Delmhorst TotalCheck 3 in 1','Delmhorst TechCheck Plus 2 in 1','Delmhorst 21-E Deep Wall Probe'],shop:[['Delmhorst TotalCheck 3 in 1','delmhorst-totalcheck-with-case-rh-t-sensor-cable'],['Delmhorst TechCheck Plus 2 in 1','delmhorst-techcheck-plus-with-case'],['Delmhorst 21-E Deep Wall Probe','delmhorst-21-e-deep-wall-probe-with-3-25inch-penetration']],label:'Carpet Cleaners Warehouse · ccwonline.com.au'},
+ {name:'CCW Chemicals',tagline:'Disinfectants and cleaning chemicals',blurb:'Chemicals from the Carpet Cleaners Warehouse catalogue. Safety data sheets are available from CCW.',colour:'#007CC3',site:['Visit Carpet Cleaners Warehouse','https://ccwonline.com.au/'],products:['Benefect Decon 30 Disinfectant','Benefect Botanical Disinfectant','Benefect Atomic Fire & Soot Degreaser'],shop:[['Benefect Decon 30 Disinfectant 3.78L','benefect-decon-30-disinfectant-cleaner-gal'],['Benefect Botanical Disinfectant 1 Gal','benefect-original-botanical-disinfectant-gal'],['Benefect Atomic Fire & Soot Degreaser','benefect-atomic-fire-soot-degreaser-gal']],label:'Carpet Cleaners Warehouse · ccwonline.com.au'},
+ {name:'Booth Available',tagline:'Master booth · shows in every sector hall',blurb:'One booth appears in the Disaster Recovery, IAQ, Carpet and Facility halls. Leads route to you.',colour:'#F2B33D',products:['Your product','Your service','Your offer'],label:'Exhibitor offer · concept',site:['Book this booth with NRPG','https://nrpg.business/']}];
 const B3=[];
 function wrapText(c,txt,x,y,maxW,lh,maxLines){const w=String(txt||'').split(/\s+/);let l='',n=0;for(const word of w){if(c.measureText(l+word).width>maxW&&l){c.fillText(l.trim(),x,y);y+=lh;l='';if(++n>=maxLines)return y;}l+=word+' ';}if(l)c.fillText(l.trim(),x,y);return y+lh;}
 function paintBooth(i){const B=BOOTHS[i],b=B3[i],col=/^#[0-9a-f]{6}$/i.test(B.colour||'')?B.colour:'#2A3D5F',half=!!b.vid;
@@ -503,8 +463,14 @@ const ZN={plaza:['Arrival Plaza','Outside the hall'],foyer:['Foyer','Info desk �
 const ORDER=['plaza','foyer','blvd','theatre','standards','awards','lounge'];const seen=new Set();
 function zoneAt(x,z){if(z>10)return'plaza';if(z>0)return'foyer';if(z>-22)return x<-12?'standards':x>12?'theatre':'blvd';return x<0?'awards':'lounge';}
 const passEl=document.getElementById('pass'),zoneEl=document.getElementById('zone'),hintEl=document.getElementById('hint'),cardEl=document.getElementById('card');
-function drawPass(){passEl.replaceChildren(...ORDER.map(k=>{const s=document.createElement('span');s.className='stamp'+(seen.has(k)?' on':'');s.textContent=ZN[k][0];return s;}));}
-let curZone='';function setZone(z){if(z===curZone)return;curZone=z;zoneEl.replaceChildren();const b=document.createElement('b');b.textContent=ZN[z][0];const i=document.createElement('i');i.textContent=ZN[z][1];zoneEl.append(b,i);if(started&&!seen.has(z)){seen.add(z);drawPass();}}
+const SPAWN={plaza:[0,22,Math.PI],foyer:[0,5,Math.PI],blvd:[0,-6,Math.PI],theatre:[16,-10,Math.PI/2],standards:[-16,-10,-Math.PI/2],awards:[-8,-30,Math.PI],lounge:[8,-30,Math.PI],carsi:[-8,-44,-Math.PI/2],break1:[8,-47,Math.PI],break2:[2,-61,Math.PI/2],demo:[22,-44,Math.PI],party:[-10,-74,Math.PI]};function jumpTo(k){const t=SPAWN[k];if(!t||!started)return;P.sit=null;me.sit=false;P.lv=0;P.y=0;P.x=t[0];P.z=t[1];P.yaw=t[2];me.g.rotation.y=P.yaw;cv.focus({preventScroll:true});}function drawPass(fresh){const n=ORDER.filter(k=>seen.has(k)).length,c=document.createElement('span');c.className='pcount';c.textContent=n+' / '+ORDER.length;let hot=null;
+  passEl.replaceChildren(c,...ORDER.map(k=>{const s=document.createElement('button');s.type='button';s.className='stamp'+(seen.has(k)?' on':'')+(k===fresh?' new':'');s.textContent=ZN[k][0];s.title='Jump to '+ZN[k][0];s.addEventListener('click',()=>jumpTo(k));if(k===fresh)hot=s;return s;}));
+  if(hot){passEl.scrollTo({left:Math.max(0,hot.offsetLeft-passEl.clientWidth/2),behavior:'smooth'});toast(n===ORDER.length?'Passport complete':'Stamp collected: '+ZN[fresh][0],n===ORDER.length?'All twelve zones visited. Thanks for walking the hall.':n+' of '+ORDER.length+' zones',n);}}
+let toastEl=null,toastT=0;function toast(t,sub,n){if(toastEl)toastEl.remove();clearTimeout(toastT);const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');const b=document.createElement('b');b.textContent=n;const w=document.createElement('div');w.textContent=t;const sm=document.createElement('small');sm.textContent=sub;w.append(sm);d.append(b,w);document.getElementById('stage').append(d);toastEl=d;
+  toastT=setTimeout(()=>{d.classList.add('bye');setTimeout(()=>d.remove(),400);},2600);}
+function startHall(){if(started)return;const g=document.getElementById('gate');g.classList.add('out');setTimeout(()=>{g.hidden=true;},360);document.getElementById('help').hidden=true;document.getElementById('stage').classList.add('live');started=true;seen.add('plaza');drawPass();}
+document.querySelectorAll('.zlink').forEach(b=>b.addEventListener('click',()=>{startHall();document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'start'});jumpTo(b.dataset.z);}));
+let curZone='';function setZone(z){if(z===curZone)return;curZone=z;zoneEl.replaceChildren();const b=document.createElement('b');b.textContent=ZN[z][0];const i=document.createElement('i');i.textContent=ZN[z][1];zoneEl.append(b,i);if(started&&!seen.has(z)){seen.add(z);drawPass(z);}}
 function card(title,ex,body,lead){cardEl.replaceChildren();const e=document.createElement('div');e.className='ex';e.textContent=ex;const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.style.margin='4px 0 0';p.textContent=body;cardEl.append(e,h,p);
   const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap';if(lead){const b=document.createElement('button');b.textContent='Request a callback';b.onclick=()=>{b.textContent='Noted in your passport';b.disabled=true;};row.append(b);}
   const x=document.createElement('button');x.className='ghost';x.style.color='#0F1626';x.style.borderColor='#9AA8B6';x.textContent='Close';x.onclick=()=>{cardEl.hidden=true;cv.focus();};row.append(x);cardEl.append(row);cardEl.hidden=false;}
@@ -528,15 +494,15 @@ joy.addEventListener('pointermove',e=>{if(e.pointerId!==jid)return;const r=joy.g
 const jend=()=>{jid=null;jv={x:0,y:0};knob.style.transform='';};joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend);
 hintEl.style.pointerEvents='auto';hintEl.style.cursor='pointer';hintEl.addEventListener('click',()=>act());
 let near=null;function act(){if(P.sit){P.sit=null;me.sit=false;P.x-=1;return;}if(near)near.act();}
-document.getElementById('enter').addEventListener('click',()=>{document.getElementById('gate').hidden=true;document.getElementById('help').hidden=true;started=true;seen.add('plaza');drawPass();cv.focus();});
+document.getElementById('enter').addEventListener('click',()=>{startHall();cv.focus();});
 
 /* ---------- minimap (X7: every zone labelled) ---------- */
 const mc=document.getElementById('map').getContext('2d');const MX=x=>(x+64)/128*300,MZ=z=>(z+94)/128*300;
 const base=document.createElement('canvas');base.width=base.height=300;(function(){const c=base.getContext('2d');c.fillStyle='rgba(15,22,38,.9)';c.fillRect(0,0,300,300);
   const R=[['foyer',-30,30,0,10],['blvd',-12,12,-22,0],['standards',-30,-12,-22,0],['theatre',12,30,-22,0],['awards',-30,0,-40,-22],['lounge',0,30,-40,-22],['carsi',-30,-4,-66,-40],['party',-30,-4,-92,-66],['blvd',-4,0,-92,-40],['break1',0,15,-54,-40],['break2',0,15,-68,-54],['meet1',0,15,-76,-68],['meet2',0,15,-84,-76],['walk',0,15,-92,-84],['demo',15,30,-92,-40]];
   R.forEach(([k,x0,x1,z0,z1])=>{c.fillStyle=k==='blvd'?'rgba(5,150,105,.28)':'rgba(42,61,95,.7)';c.fillRect(MX(x0)+1,MZ(z0)+1,MX(x1)-MX(x0)-2,MZ(z1)-MZ(z0)-2);});
-  c.fillStyle='#EEF2F0';c.font='600 11px "IBM Plex Mono",monospace';c.textAlign='center';
-  [['FOYER',0,5],['BOULEVARD',0,-11],['STANDARDS',-21,-11],['THEATRE',21,-11],['AWARDS',-15,-31],['LOUNGE',15,-31],['PLAZA',0,24],['CARSI',-17,-53],['PARTY',-17,-79],['BRK 1',7.5,-47],['BRK 2',7.5,-61],['MEET',7.5,-76],['DEMO',22.5,-66]].forEach(([t,x,z])=>c.fillText(t,MX(x),MZ(z)+5));
+  c.fillStyle='#EEF2F0';c.font='800 14px Archivo,sans-serif';c.textAlign='center';
+  [['FOYER',0,5],['BLVD',0,-11],['STDS',-21,-11],['THTR',21,-11],['AWARDS',-15,-31],['LOUNGE',15,-31],['PLAZA',0,24],['CARSI',-17,-53],['PARTY',-17,-79],['BRK 1',7.5,-47],['BRK 2',7.5,-61],['MEET',7.5,-76],['DEMO',22.5,-66]].forEach(([t,x,z])=>c.fillText(t,MX(x),MZ(z)+5));
   c.strokeStyle='#9AA8B6';c.lineWidth=2;c.strokeRect(MX(-30),MZ(-92),MX(30)-MX(-30),MZ(10)-MZ(-92));})();
 function drawMap(){mc.drawImage(base,0,0);mc.fillStyle='rgba(238,242,240,.55)';npcs.forEach(n=>{const p=n.p.g.position;mc.fillRect(MX(p.x)-1.5,MZ(p.z)-1.5,3,3);});
   mc.save();mc.translate(MX(P.x),MZ(P.z));mc.rotate(-P.yaw+Math.PI);mc.fillStyle='#F2B33D';mc.beginPath();mc.moveTo(0,-9);mc.lineTo(6,6);mc.lineTo(-6,6);mc.closePath();mc.fill();mc.restore();}
@@ -552,7 +518,7 @@ function scheduleMe(){if(!LIVE.db||!LIVE.uid)return;clearTimeout(LIVE.timer);LIV
 function closeBtn(){const x=el('button',{cls:'ghost',text:'Close'});x.style.color='#0F1626';x.style.borderColor='#9AA8B6';x.onclick=()=>{cardEl.hidden=true;cv.focus();};return x;}
 function boothCard(i){const B=BOOTHS[i];cardEl.replaceChildren(el('div',{cls:'ex',text:B.label||'Exhibitor booth'}),el('h3',{text:B.name}),el('p',{text:[B.tagline,B.blurb].filter(Boolean).join('. ')}),
   el('ul',{cls:'prods'},(B.products||[]).filter(Boolean).map(p=>el('li',{text:p}))),...(Array.isArray(B.shop)?[shopEl(B.shop)]:[]),
-  el('div',{cls:'row'},[Object.assign(el('button',{text:'Request a callback'}),{onclick:()=>leadForm(i)}),closeBtn()]));cardEl.hidden=false;}
+  el('div',{cls:'row'},[LIVE.db?Object.assign(el('button',{text:'Request a callback'}),{onclick:()=>leadForm(i)}):(([t,u])=>Object.assign(el('button',{text:t+' ↗'}),{onclick:()=>window.open(u,'_blank','noopener')}))(B.site||['Ask NRPG about this booth','https://nrpg.business/']),closeBtn()]));cardEl.hidden=false;}
 function leadForm(i){const B=BOOTHS[i];const st=el('p',{cls:'st',role:'status'});
   const f=el('form',{cls:'lead'},[el('div',{cls:'ex',text:'Callback from '+B.name}),
     el('label',{for:'lf-name',text:'Your name'}),el('input',{id:'lf-name',required:'',maxlength:'60',autocomplete:'name'}),
@@ -579,9 +545,13 @@ function applyBooth(i,d){const B=BOOTHS[i],b=B3[i],n=cleanBooth(d);const oldLogo
 
 /* theatre playlist */
 let playlist=[],pIdx=0,tVid=null,tTex=null;
-function setPlaylist(list){playlist=(list||[]).filter(x=>x&&/^[0-9a-f]{32}$/.test(x.id)).slice(0,12);if(!playlist.length){if(tVid)tVid.pause();theatreScreen.material.map=scr;theatreScreen.material.needsUpdate=true;return;}
-  if(!tVid){tVid=makeVideo(playlist[0].id,false);tVid.addEventListener('ended',()=>{pIdx=(pIdx+1)%playlist.length;tVid.src='/_blob/'+playlist[pIdx].id;tVid.play().catch(()=>{});});tTex=new T.VideoTexture(tVid);tTex.encoding=T.sRGBEncoding;}
+const vsrc=x=>x.src||'/_blob/'+x.id;
+/* sample sessions shipped with the hall; they play until the hall owner uploads real recordings */
+const LOCAL_TALKS=[{src:'media/first-60-minutes.mp4',title:'The First 60 Minutes · sample session · may include AI-generated imagery'},{src:'media/fire-smoke.mp4',title:'After the Fire · sample session · may include AI-generated imagery'},{src:'media/mould-threat.mp4',title:'The Hidden Threat: Mould · sample session · may include AI-generated imagery'}];
+function setPlaylist(list){playlist=(list||[]).filter(x=>x&&(/^[0-9a-f]{32}$/.test(x.id)||/^media\/[a-z0-9-]+\.mp4$/.test(x.src))).slice(0,12);if(!playlist.length){if(tVid)tVid.pause();theatreScreen.material.map=scr;theatreScreen.material.needsUpdate=true;return;}
+  if(!tVid){tVid=makeVideo(playlist[0].id,false);tVid.src=vsrc(playlist[0]);tVid.addEventListener('ended',()=>{pIdx=(pIdx+1)%playlist.length;tVid.src=vsrc(playlist[pIdx]);tVid.play().catch(()=>{});});tTex=new T.VideoTexture(tVid);tTex.encoding=T.sRGBEncoding;}
   pIdx=Math.min(pIdx,playlist.length-1);theatreScreen.material.map=tTex;theatreScreen.material.needsUpdate=true;theatreScreen.material.color.setScalar(.95);}
+setPlaylist(LOCAL_TALKS);
 const sndBtn=document.getElementById('snd');sndBtn.addEventListener('click',()=>{soundOn=!soundOn;sndBtn.textContent=soundOn?'Room sound: on':'Room sound: off';sndBtn.setAttribute('aria-pressed',soundOn);if(tVid&&curZone==='theatre'){tVid.muted=!soundOn;tVid.play().catch(()=>{});}cv.focus();});
 
 function liveTick(){
@@ -611,12 +581,12 @@ function fillBuilder(){const B=BOOTHS[+bSlot.value];FV('b-name').value=B.name||'
   [0,1,2].forEach(k=>FV('b-p'+(k+1)).value=(B.products||[])[k]||'');FV('b-logo').value='';FV('b-video').value='';builderDirty=false;}
 function formBooth(){return{name:FV('b-name').value.trim(),tagline:FV('b-tag').value.trim(),blurb:FV('b-blurb').value.trim(),colour:FV('b-col').value,products:[1,2,3].map(k=>FV('b-p'+k).value.trim())};}
 bSlot.addEventListener('change',fillBuilder);bForm.addEventListener('input',()=>builderDirty=true);fillBuilder();
-FV('b-preview').addEventListener('click',()=>{const i=+bSlot.value;const keep={logo:BOOTHS[i].logo,video:BOOTHS[i].video,label:BOOTHS[i].label,owner:BOOTHS[i].owner};applyBooth(i,Object.assign({},keep,formBooth()));walkTo(i);bStatus.textContent='Preview only. Save to keep it.';});
-function walkTo(i){const b=B3[i];if(!started){document.getElementById('gate').hidden=true;document.getElementById('help').hidden=true;started=true;seen.add('plaza');drawPass();}
-  P.sit=null;me.sit=false;P.x=b.s*4.3;P.z=b.zc;P.yaw=b.s>0?Math.PI/2:-Math.PI/2;me.g.rotation.y=P.yaw;stage.scrollIntoView({behavior:'smooth',block:'center'});cv.focus({preventScroll:true});}
-function builderState(){const off=!LIVE.db,ro=LIVE.db&&LIVE.canWrite===false;FV('b-save').disabled=!!(off||ro);
-  FV('b-files').hidden=!LIVE.assets;FV('b-files-note').hidden=!!LIVE.assets;
-  bStatus.textContent=off?'Saving booths opens when the hall launches. Preview works now.':ro?'Your access is view-only. Ask the hall owner for Contributor access to save a booth.':'';}
+FV('b-preview').addEventListener('click',()=>{const i=+bSlot.value;const keep={logo:BOOTHS[i].logo,video:BOOTHS[i].video,label:LIVE.db?BOOTHS[i].label:'Your booth · preview',site:LIVE.db?BOOTHS[i].site:null,owner:BOOTHS[i].owner};applyBooth(i,Object.assign({},keep,formBooth()));walkTo(i);boothCard(i);bStatus.textContent=LIVE.db?'Preview only. Save to keep it.':'This is a preview. It resets when you reload.';});
+function walkTo(i){const b=B3[i];startHall();
+  P.sit=null;me.sit=false;P.x=b.s*5;P.z=b.zc;P.yaw=b.s>0?Math.PI/2:-Math.PI/2;me.g.rotation.y=P.yaw;stage.scrollIntoView({behavior:'smooth',block:'center'});cv.focus({preventScroll:true});}
+function builderState(){const off=!LIVE.db,ro=LIVE.db&&LIVE.canWrite===false;FV('b-save').disabled=!!(off||ro);FV('b-save').hidden=off;
+  FV('b-files').hidden=!LIVE.assets;FV('b-files-note').hidden=!!LIVE.assets||off;
+  bStatus.textContent=off?'':ro?'Your access is view-only. Ask the hall owner for Contributor access to save a booth.':'';}
 bForm.addEventListener('submit',async e=>{e.preventDefault();const i=+bSlot.value,B=BOOTHS[i],f=formBooth();
   if(!f.name){bStatus.textContent='Add a business name first.';return;}
   if(B.owner&&LIVE.uid&&B.owner!==LIVE.uid&&!LIVE.canEdit){bStatus.textContent='This pod belongs to another exhibitor. Pick a free pod.';return;}
@@ -774,10 +744,12 @@ animate=function(p,sp,dt){const k=p.sk;if(!k)return _animate(p,sp,dt);
   if(k.sit)k.sit.setEffectiveWeight(0);
   k.w+=((sp>.1?1:0)-k.w)*Math.min(1,dt*6);k.walk.setEffectiveWeight(k.w);k.idle.setEffectiveWeight(1-k.w);
   k.walk.timeScale=sp>.1?Math.min(2.4,Math.max(.7,sp/1.25)):1;k.mx.update(dt);ground(k,dt);};
+/* the hall chair model is built facing a quarter-turn away from the people, so it gets turned back */
+const YAW_FIX={hallchair:-Math.PI/2};
 function place(n,h,x,z,ry,o={}){const src=MOD[n];if(!src)return null;const m=src.scene.clone();
   m.traverse(c=>{if(c.isMesh){c.castShadow=true;c.receiveShadow=true;}});
   let b=new T.Box3().setFromObject(m);const sz=b.getSize(new T.Vector3());m.scale.setScalar(o.w?o.w/Math.max(sz.x,sz.z):h/sz.y);
-  m.rotation.y=ry||0;m.position.set(x,0,z);S.add(m);m.updateMatrixWorld(true);b=new T.Box3().setFromObject(m);m.position.y-=b.min.y;if(o.y)m.position.y+=o.y;
+  m.rotation.y=(ry||0)+(YAW_FIX[n]||0);m.position.set(x,0,z);S.add(m);m.updateMatrixWorld(true);b=new T.Box3().setFromObject(m);m.position.y-=b.min.y;if(o.y)m.position.y+=o.y;
   if(o.solid!==false)(o.y?SOL2:solids).push({x0:b.min.x,x1:b.max.x,z0:b.min.z,z1:b.max.z,m});return m;}
 (async()=>{try{
   const N=['tech','pm','rep','idle_m','idle_f','sit_m','dehu','mover','scrubber','counter','chair','plant','talk','dance','drink','tm','vpro','polystar','aam','velo','tractx','podium','bar','dj','mtable','hallchair','tree','ute','lamp','speaker','stool'],G=await Promise.all(N.map(glb));
@@ -1149,8 +1121,8 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
     const moved=Math.hypot(o.x-g.position.x,o.z-g.position.z);n.stuck=moved<.2*dt?n.stuck+dt:0;if(n.stuck>1.2){n.t=null;n.stuck=0;}
     g.position.x=o.x;g.position.z=o.z;g.rotation.y=Math.atan2(dx,dz);animate(n.p,1.1,dt);});
   near=null;if(started&&!P.sit){let best=1e9;inter.forEach(o=>{if((o.lv|0)!==P.lv)return;const d=Math.hypot(o.x-P.x,o.z-P.z);if(d<o.r&&d<best){best=d;near=o;}});
-    npcs.forEach(n=>{if(n.presenter||(n.lv|0)!==P.lv)return;const p=n.p.g.position,d=Math.hypot(p.x-P.x,p.z-P.z);if(d<1.7&&d<best){best=d;near={label:n.kind==='rep'?'Talk to the rep':'Say g’day',act:()=>{n.hold=4;card(n.kind==='rep'?'Booth rep':'Visitor',n.kind==='rep'?'Example rep':'Example member','“'+n.line+'”');}};}});}
-  if(P.sit){hintEl.textContent='E · Stand up';hintEl.hidden=false;}else if(near){hintEl.textContent='E · '+near.label;hintEl.hidden=false;}else hintEl.hidden=true;
+    npcs.forEach(n=>{if(n.presenter||(n.lv|0)!==P.lv||(near&&n.kind!=='rep'))return;const p=n.p.g.position,d=Math.hypot(p.x-P.x,p.z-P.z);if(d<1.7&&d<best){best=d;near={label:n.kind==='rep'?'Talk to the rep':'Say g’day',act:()=>{n.hold=4;card(n.kind==='rep'?'Booth rep':'Visitor',n.kind==='rep'?'Example rep':'Example member','“'+n.line+'”');}};}});}
+  const ht=P.sit?'Stand up':near?near.label:'';if(ht){if(hintEl.dataset.t!==ht){hintEl.dataset.t=ht;const k=document.createElement('kbd');k.textContent='E';hintEl.replaceChildren(k,ht);}hintEl.hidden=false;}else hintEl.hidden=true;
   liveTick();
   slideT+=dt;if(slideT>6){slideT=0;slide=(slide+1)%SL.length;drawSlide();}
   const fx=Math.sin(P.yaw),fz=Math.cos(P.yaw);const head=new T.Vector3(P.x,P.y+(P.sit?1.1:1.55),P.z);let dist=P.sit?3:5.2;
