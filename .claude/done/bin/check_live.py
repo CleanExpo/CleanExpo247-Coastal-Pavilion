@@ -24,6 +24,17 @@ def main(c):
     elif c == "C4":  # preview is hidden from search and has no claude.ai-only wording
         s, t, b = get("/")
         ok = s == 200 and b'name="robots" content="noindex' in b and b"Open the hall from its claude.ai link" not in b
+    elif c == "C5":  # the booth offer is honest: price shown, online booking "coming soon", no dead-end hand-off to NRPG
+        s, t, b = get("/trade-hall")
+        h = b.decode("utf-8", "replace")
+        i = h.find("{name:'Booth Available'")
+        rec = h[i:h.find("\n", i)] if i >= 0 else ""
+        j = h.find("<h2>Exhibit or visit</h2>")
+        sec = h[j:h.find("</section>", j)] if j >= 0 else ""
+        ok = (s == 200 and bool(rec) and bool(sec)
+              and "A$490" in rec and "coming soon" in rec.lower() and "nrpg.business" not in rec
+              and "A$490" in sec and "coming soon" in sec.lower()
+              and "A$1,500" in h and "COMING SOON" in h and "SPONSOR SLOT AVAILABLE" not in h)
     else:
         print("unknown check", c); return 1
     print(("PASS:" if ok else "FAIL:") + c, s, t)

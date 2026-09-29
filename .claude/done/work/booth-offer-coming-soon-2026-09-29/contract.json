@@ -1,0 +1,20 @@
+{
+ "schema": "done/1",
+ "work_id": "booth-offer-coming-soon-2026-09-29",
+ "goal": "Founder 29/09: 'Coming soon is ok for any STRIPE required pathways'. The empty master booth and the Exhibit section stop sending suppliers to nrpg.business (whose homepage has 0 mentions of booth/exhibit/expo/CleanExpo, checked 29/09) and instead show the approved offer: Founding Exhibitor A$490/month + GST, online booking coming soon. The sponsor wall shows A$1,500/month, coming soon. Out of scope: Stripe links (TODO 01), contact details (none in the repo).",
+ "artifact": "https://cleanexpo247-hall.vercel.app/trade-hall",
+ "criteria": [
+  {"id": "O1", "required": true, "statement": "Live hall: the Booth Available record shows A$490 and 'coming soon' and has no nrpg.business link; the Exhibit or visit section shows A$490 and 'coming soon'; the page shows A$1,500 and COMING SOON and no 'SPONSOR SLOT AVAILABLE'. Baseline 29/09 live: FAIL:C5 rc=1 (watched).",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C5", "expect_exit": 0, "expect_stdout_contains": "PASS:C5", "timeout_s": 120}},
+  {"id": "O2", "required": true, "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C1", "expect_exit": 0, "expect_stdout_contains": "PASS:C1", "timeout_s": 120}},
+  {"id": "O3", "required": true, "statement": "Nothing broke: hall hooks, Realism, Level 2, theatre sound, 0 page errors",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SMOKE", "expect_exit": 0, "expect_stdout_contains": "PASS:SMOKE", "timeout_s": 300}},
+  {"id": "O4", "required": true, "statement": "The 6 booths still meet concept 1 (D1)",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py BOOTHS", "expect_exit": 0, "expect_stdout_contains": "PASS:BOOTHS", "timeout_s": 240}},
+  {"id": "O5", "required": true, "statement": "Booth shops still pass (contract booth-shops-2026-09-29 S1/S2)",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SHOP", "expect_exit": 0, "expect_stdout_contains": "PASS:SHOP", "timeout_s": 300}},
+  {"id": "O6", "required": true, "statement": "impeccable's detector still finds 0 issues in the deployed page",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DETECT", "expect_exit": 0, "expect_stdout_contains": "PASS:DETECT", "timeout_s": 180}}
+ ]
+}

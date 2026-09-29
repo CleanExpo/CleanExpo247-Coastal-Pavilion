@@ -1,6 +1,6 @@
 """Live checks for the 29/09 realism and UI pass. Usage: python check_hall.py SEATS|SURFACES|SMOKE|BOOTHS|OUTFITS|FPS|ENGINE|LOOK|SPEED|DESIGN|DETECT
 Each check runs a measuring script against the LIVE hall and passes only on that script's own PASS line and exit 0."""
-import os, subprocess, sys
+import json, os, subprocess, sys
 
 URL = "https://cleanexpo247-hall.vercel.app/trade-hall"
 JEV = "C:/Users/Disaster Recovery 4/Documents/CleanExpo247/jev"
@@ -25,7 +25,10 @@ def main(c):
     if c == "DETECT":  # impeccable's anti-pattern detector over the deployed page source: 0 findings
         subprocess.run(["curl", "-sf", "-o", os.path.join(JEV, "live_index.html"), URL], check=True)
         p = subprocess.run(["node", DETECT, "--json", os.path.join(JEV, "live_index.html")], capture_output=True, text=True)
-        print(p.stdout[-1500:]); print("PASS:DETECT" if p.returncode == 0 else "FAIL:DETECT"); return p.returncode
+        # detect.mjs exits 0 even when it reports findings (seen 29/09 on a planted bad page), so the verdict is the empty list, not the exit code
+        try: clean = p.returncode == 0 and json.loads(p.stdout) == []
+        except ValueError: clean = False
+        print(p.stdout[-1500:]); print("PASS:DETECT" if clean else "FAIL:DETECT"); return 0 if clean else 1
     out = ""
     for cmd in STEPS[c]:
         p = subprocess.run(cmd, cwd=JEV, capture_output=True, text=True, encoding="utf-8", errors="replace")

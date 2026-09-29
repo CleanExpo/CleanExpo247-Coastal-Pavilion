@@ -250,7 +250,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 <section id="join">
   <h2>Exhibit or visit</h2>
-  <p class="sub">The hall is in preview. Suppliers who want a booth, and members who want to be told when it opens, can reach NRPG through its website.</p>
+  <p class="sub">The hall is in preview. Founding booths for suppliers are A$490 a month + GST, with online booking coming soon. Members who want to be told when the hall opens can reach NRPG through its website.</p>
   <p class="links"><a href="https://nrpg.business/" rel="noopener">National Restoration Professionals Group</a> · <a href="https://disasterrecovery.com.au/" rel="noopener">Disaster Recovery</a></p>
 </section>
 
@@ -397,7 +397,7 @@ const BOOTHS=[
  {name:'CCW Drying Equipment',tagline:'Dehumidifiers and air movers',blurb:'Drying gear from the Carpet Cleaners Warehouse catalogue. Ask a CCW rep for stock, specs and a site trial.',colour:'#007CC3',site:['Visit Carpet Cleaners Warehouse','https://ccwonline.com.au/'],products:['Dri-Eaz LGR 7000XLi Dehumidifier','XPOWER X-400 Air Mover','Razorback MaxxAir Axial Air Mover'],shop:[['Dri-Eaz LGR 7000XLi Dehumidifier','dri-eaz-dehumidifier-lgr-7000xl-230volt'],['XPOWER X-400 Air Mover','xpower-airmover-x400-1-2hp'],['Razorback MaxxAir AAM Axial Air Mover','razorback-maxxair-aam-axial-air-mover']],label:'Carpet Cleaners Warehouse · ccwonline.com.au'},
  {name:'CCW Moisture Meters',tagline:'Meters and probes',blurb:'Moisture meters from the Carpet Cleaners Warehouse catalogue, with a live reading demo on the counter.',colour:'#007CC3',site:['Visit Carpet Cleaners Warehouse','https://ccwonline.com.au/'],products:['Delmhorst TotalCheck 3 in 1','Delmhorst TechCheck Plus 2 in 1','Delmhorst 21-E Deep Wall Probe'],shop:[['Delmhorst TotalCheck 3 in 1','delmhorst-totalcheck-with-case-rh-t-sensor-cable'],['Delmhorst TechCheck Plus 2 in 1','delmhorst-techcheck-plus-with-case'],['Delmhorst 21-E Deep Wall Probe','delmhorst-21-e-deep-wall-probe-with-3-25inch-penetration']],label:'Carpet Cleaners Warehouse · ccwonline.com.au'},
  {name:'CCW Chemicals',tagline:'Disinfectants and cleaning chemicals',blurb:'Chemicals from the Carpet Cleaners Warehouse catalogue. Safety data sheets are available from CCW.',colour:'#007CC3',site:['Visit Carpet Cleaners Warehouse','https://ccwonline.com.au/'],products:['Benefect Decon 30 Disinfectant','Benefect Botanical Disinfectant','Benefect Atomic Fire & Soot Degreaser'],shop:[['Benefect Decon 30 Disinfectant 3.78L','benefect-decon-30-disinfectant-cleaner-gal'],['Benefect Botanical Disinfectant 1 Gal','benefect-original-botanical-disinfectant-gal'],['Benefect Atomic Fire & Soot Degreaser','benefect-atomic-fire-soot-degreaser-gal']],label:'Carpet Cleaners Warehouse · ccwonline.com.au'},
- {name:'Booth Available',tagline:'Master booth · shows in every sector hall',blurb:'One booth appears in the Disaster Recovery, IAQ, Carpet and Facility halls. Leads route to you.',colour:'#F2B33D',products:['Your product','Your service','Your offer'],label:'Exhibitor offer · concept',site:['Book this booth with NRPG','https://nrpg.business/']}];
+ {name:'Booth Available',tagline:'Master booth · shows in every sector hall',blurb:'One booth appears in the Disaster Recovery, IAQ, Carpet and Facility halls. Leads route to you.',colour:'#F2B33D',products:['Your product','Your service','Your offer'],label:'Founding exhibitor offer',soon:'Founding booth · A$490 a month + GST · online booking coming soon'}];
 const B3=[];
 function wrapText(c,txt,x,y,maxW,lh,maxLines){const w=String(txt||'').split(/\s+/);let l='',n=0;for(const word of w){if(c.measureText(l+word).width>maxW&&l){c.fillText(l.trim(),x,y);y+=lh;l='';if(++n>=maxLines)return y;}l+=word+' ';}if(l)c.fillText(l.trim(),x,y);return y+lh;}
 function paintBooth(i){const B=BOOTHS[i],b=B3[i],col=/^#[0-9a-f]{6}$/i.test(B.colour||'')?B.colour:'#2A3D5F',half=!!b.vid;
@@ -554,7 +554,7 @@ function scheduleMe(){if(!LIVE.db||!LIVE.uid)return;clearTimeout(LIVE.timer);LIV
 function closeBtn(){const x=el('button',{cls:'ghost',text:'Close'});x.style.color='#0F1626';x.style.borderColor='#9AA8B6';x.onclick=()=>{cardEl.hidden=true;cv.focus();};return x;}
 function boothCard(i){const B=BOOTHS[i];cardEl.replaceChildren(el('div',{cls:'ex',text:B.label||'Exhibitor booth'}),el('h3',{text:B.name}),el('p',{text:[B.tagline,B.blurb].filter(Boolean).join('. ')}),
   el('ul',{cls:'prods'},(B.products||[]).filter(Boolean).map(p=>el('li',{text:p}))),...(Array.isArray(B.shop)?[shopEl(B.shop)]:[]),...(B.store&&Array.isArray(B.store.items)?[storeList(B.store)]:[]),
-  el('div',{cls:'row'},[LIVE.db?Object.assign(el('button',{text:'Request a callback'}),{onclick:()=>leadForm(i)}):(([t,u])=>Object.assign(el('button',{text:t+' ↗'}),{onclick:()=>window.open(u,'_blank','noopener')}))(B.site||['Ask NRPG about this booth','https://nrpg.business/']),closeBtn()]));cardEl.hidden=false;}
+  el('div',{cls:'row'},[LIVE.db?Object.assign(el('button',{text:'Request a callback'}),{onclick:()=>leadForm(i)}):B.soon?el('p',{cls:'st',text:B.soon}):(([t,u])=>Object.assign(el('button',{text:t+' ↗'}),{onclick:()=>window.open(u,'_blank','noopener')}))(B.site||['Ask NRPG about this booth','https://nrpg.business/']),closeBtn()]));cardEl.hidden=false;}
 function leadForm(i){const B=BOOTHS[i];const st=el('p',{cls:'st',role:'status'});
   const f=el('form',{cls:'lead'},[el('div',{cls:'ex',text:'Callback from '+B.name}),
     el('label',{for:'lf-name',text:'Your name'}),el('input',{id:'lf-name',required:'',maxlength:'60',autocomplete:'name'}),
@@ -726,7 +726,7 @@ for(let i=0;i<6;i++)npc('visitor',17+rnd()*11,-82+rnd()*38,'demo',rnd()*6);for(l
 /* After Party (x -30..-4, z -92..-66): dance floor, DJ, bar, drinks. The sponsor slot is sellable. */
 const tiles=[];for(let i=0;i<6;i++)for(let j=0;j<6;j++){const m=new T.Mesh(new T.PlaneGeometry(1.36,1.36),new T.MeshBasicMaterial({color:0x222222}));m.rotation.x=-Math.PI/2;m.position.set(-20.5+i*1.4,.03,-84.5+j*1.4);S.add(m);tiles.push(m);}
 const pl=[0xff3ea5,0x2ec5ff].map((c,i)=>{const l=new T.PointLight(c,1.4*CU,14,2);l.position.set(-20+i*6,3.2,-80);S.add(l);return l;});
-sign('AFTER PARTY','SPONSOR SLOT AVAILABLE · ASK AT THE INFO DESK',5,1.08,-17,2.95,-91.7,0,'#3B1F5C');
+sign('AFTER PARTY','SPONSOR THIS HALL · A$1,500 A MONTH · COMING SOON',5,1.08,-17,2.95,-91.7,0,'#3B1F5C');
 WPROPS.push(['dj',0,-17,-89.6,0,{w:2}],['speaker',1.9,-21.2,-90.2,.35],['speaker',1.9,-12.8,-90.2,-.35],['bar',0,-28.4,-76,Math.PI/2,{w:3.4}]);
 [-77.5,-76.5,-75.5,-74.5].forEach(z=>WPROPS.push(['stool',.78,-27,z,0]));
 [[-7,-70,-2.4],[-7,-73.5,-.53],[-9.5,-71.8,1.6]].forEach(([x,z,r])=>WPROPS.push(['chair',.85,x,z,r]));
