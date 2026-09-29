@@ -15,4 +15,4 @@ Target list (founder to fill: restoration equipment, chemical, IAQ and insurance
 | 1 | | | | |
 
 Until the payment links exist, invoice a signed supplier from Unite-Group Nexus Pty Ltd.
-Offer-sheet terms not yet founder-confirmed: "cancel with 30 days notice", "live within 48 hours".
+Offer-sheet terms founder-confirmed 29/09/2026 ("terms good"): "cancel with 30 days notice", "live within 48 hours".

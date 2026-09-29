@@ -7,6 +7,8 @@ Founder decisions already made (29/09/2026):
 - D1 Prices approved ("Go Prices"): Founding Exhibitor A$490/month + GST (first 10, locked 12 months);
   Hall Sponsor A$1,500/month + GST (1 slot).
 - D2 Payee is the Unite-Group Stripe account ("Connect to Unite-Group is perfect").
+- D4 Offer terms approved ("terms good"): no lock-in after 12 months, cancel with 30 days notice;
+  booth live within 48 hours of logo and video arriving. Prices re-confirmed ("Yes, prices are good").
 - D3 Settings-repo sync (fleet B1) stays frozen until revenue passes break-even.
 
 Do in this order:
