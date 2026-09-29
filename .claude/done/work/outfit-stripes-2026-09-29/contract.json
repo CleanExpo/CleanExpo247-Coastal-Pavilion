@@ -1,0 +1,74 @@
+{
+ "schema": "done/1",
+ "work_id": "outfit-stripes-2026-09-29",
+ "goal": "Handoff item D3 (founder GO 29/09/2026): visitors in plain outfits (navy, charcoal, light blue, maroon, grey) show no leftover amber vest stripes, near or far. Nothing that works now may break, including the D1 booths. Out of scope: fps (D2), three.js upgrade (D5).",
+ "artifact": "https://cleanexpo247-hall.vercel.app/trade-hall",
+ "criteria": [
+  {
+   "id": "O1",
+   "required": true,
+   "statement": "On the live hall, every plain-outfit visitor rendered close, near and far has at most 0.5% amber body pixels. Baseline 29/09 06:00Z: 1.6% to 9.2%.",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py OUTFITS",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:OUTFITS",
+    "timeout_s": 300
+   }
+  },
+  {
+   "id": "O2",
+   "required": true,
+   "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C1",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:C1",
+    "timeout_s": 120
+   }
+  },
+  {
+   "id": "O3",
+   "required": true,
+   "statement": "Nothing broke: hall hooks, Realism, Level 2, theatre sound, 0 page errors",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SMOKE",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:SMOKE",
+    "timeout_s": 300
+   }
+  },
+  {
+   "id": "O4",
+   "required": true,
+   "statement": "Seated people still sit on their chairs",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SEATS",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:SEATS",
+    "timeout_s": 240
+   }
+  },
+  {
+   "id": "O5",
+   "required": true,
+   "statement": "The 6 booths still meet concept 1 (D1)",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py BOOTHS",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:BOOTHS",
+    "timeout_s": 240
+   }
+  },
+  {
+   "id": "O6",
+   "required": true,
+   "statement": "impeccable's detector still finds 0 issues in the deployed page",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DETECT",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:DETECT",
+    "timeout_s": 180
+   }
+  }
+ ]
+}
