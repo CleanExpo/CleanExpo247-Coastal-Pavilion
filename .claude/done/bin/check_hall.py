@@ -1,4 +1,4 @@
-"""Live checks for the 29/09 realism and UI pass. Usage: python check_hall.py SEATS|SURFACES|SMOKE|DESIGN|DETECT
+"""Live checks for the 29/09 realism and UI pass. Usage: python check_hall.py SEATS|SURFACES|SMOKE|BOOTHS|DESIGN|DETECT
 Each check runs a measuring script against the LIVE hall and passes only on that script's own PASS line and exit 0."""
 import os, subprocess, sys
 
@@ -10,6 +10,7 @@ STEPS = {
     "SEATS": [["node", "probe_seats.cjs", URL, "seats.live.json"]],
     "SURFACES": [["node", "probe_surfaces.cjs", URL]],
     "SMOKE": [["node", "smoke_hall.cjs", URL]],
+    "BOOTHS": [["node", "probe_booths.cjs", URL]],
     "DESIGN": [["node", "collect_design.cjs", URL, "design_facts.live.json"], [sys.executable, "jev_design.py", "design_facts.live.json"]],
 }
 

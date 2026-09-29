@@ -1,0 +1,74 @@
+{
+ "schema": "done/1",
+ "work_id": "booth-detail-2026-09-29",
+ "goal": "Handoff item D1 (founder GO 29/09/2026): bring the 6 Supplier Boulevard booths toward concept image 1 (concepts/1-aisle.png): timber posts and beams, a lit header strip, green and amber stripe bands on navy side walls, stocked timber shelves. Nothing that works now may break. Out of scope: fps work (D2), outfit stripes (D3), three.js upgrade (D5).",
+ "artifact": "https://cleanexpo247-hall.vercel.app/trade-hall",
+ "criteria": [
+  {
+   "id": "B1",
+   "required": true,
+   "statement": "All 6 booths on the live hall have: 2+ timber posts with a wood texture and 4+ timber parts, 1+ lit header strip, green and amber stripe bands, 4+ shelves each holding 3+ items, 24+ items. Baseline 29/09 05:20Z: 0 of 6.",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py BOOTHS",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:BOOTHS",
+    "timeout_s": 240
+   }
+  },
+  {
+   "id": "B2",
+   "required": true,
+   "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C1",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:C1",
+    "timeout_s": 120
+   }
+  },
+  {
+   "id": "B3",
+   "required": true,
+   "statement": "Nothing broke: hall hooks, Realism, Level 2, theatre sound, 0 page errors",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SMOKE",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:SMOKE",
+    "timeout_s": 300
+   }
+  },
+  {
+   "id": "B4",
+   "required": true,
+   "statement": "Seated people still sit on their chairs",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SEATS",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:SEATS",
+    "timeout_s": 240
+   }
+  },
+  {
+   "id": "B5",
+   "required": true,
+   "statement": "Big surfaces still at least 80% textured",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SURFACES",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:SURFACES",
+    "timeout_s": 240
+   }
+  },
+  {
+   "id": "B6",
+   "required": true,
+   "statement": "impeccable's detector still finds 0 issues in the deployed page",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DETECT",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:DETECT",
+    "timeout_s": 180
+   }
+  }
+ ]
+}
