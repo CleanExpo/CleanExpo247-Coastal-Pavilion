@@ -1,0 +1,13 @@
+Tue, Sep 29, 2026 11:02:55 AM
+== deploy.sh --check
+1 inline script(s) found
+page script parses
+rc=0
+== live cmp
+live-matches
+== page changed since verify 7914dc1?
+(empty = unchanged)
+== git
+1
+0
+20380cc booth-shops-2026-09-29 verified 6/6 PROVEN on live at 7914dc1; TODO updated
