@@ -1,0 +1,23 @@
+Tue, Sep 29, 2026 12:10:11 PM
+== git
+master
+2bc3e0a Live verified after founder deploy dpl_BbpT5FRGXH7Hia9wVqwbvpPgNyeo: booth-offer-coming-soon O1-O6 PROVEN, factory-drying-calculator K1-K4 PROVEN
+== status (empty = clean)
+?? .handoff-logs/handoff-20260929T1215Z.log
+== stash (empty = none)
+== deploy.sh --check
+1 inline script(s) found
+page script parses
+rc=0
+== live cmp
+hall live-matches
+calc live-matches
+PASS:C5 200 text/html; charset=utf-8
+C5 rc=0
+PASS:C1 200 text/html; charset=utf-8
+C1 rc=0
+
+CALC rc=0
+== jev
+1a2ef83 Ignore srv.log (local test server output)
+== end
