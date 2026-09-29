@@ -1,0 +1,53 @@
+{
+  "verification_status": "PASS",
+  "criterion_evidence": "PROVEN",
+  "verified_at_utc": "2026-09-28T04:28:37Z",
+  "verified_at_head": "40202f91d57809b70406c58079e69191bf0338fe",
+  "verified_by": "donectl verify",
+  "criteria": [
+    {
+      "id": "C1",
+      "required": true,
+      "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C1",
+        "exit_code": 0,
+        "output_tail": "PASS:C1 200 text/html; charset=utf-8\n"
+      }
+    },
+    {
+      "id": "C2",
+      "required": true,
+      "statement": "A story film is served as real video/mp4",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C2",
+        "exit_code": 0,
+        "output_tail": "PASS:C2 200 video/mp4\n"
+      }
+    },
+    {
+      "id": "C3",
+      "required": true,
+      "statement": "The 3D model files are served",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C3",
+        "exit_code": 0,
+        "output_tail": "PASS:C3 200 application/json; charset=utf-8\n"
+      }
+    },
+    {
+      "id": "C4",
+      "required": true,
+      "statement": "The preview is hidden from search engines and shows no claude.ai-only wording",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C4",
+        "exit_code": 0,
+        "output_tail": "PASS:C4 200 text/html; charset=utf-8\n"
+      }
+    }
+  ]
+}

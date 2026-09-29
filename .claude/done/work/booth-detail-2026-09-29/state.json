@@ -1,0 +1,75 @@
+{
+  "verification_status": "PASS",
+  "criterion_evidence": "PROVEN",
+  "verified_at_utc": "2026-09-29T05:26:30Z",
+  "verified_at_head": "5f100bd1f2e4723e93c9e802f227412eb009d37c",
+  "verified_by": "donectl verify",
+  "criteria": [
+    {
+      "id": "B1",
+      "required": true,
+      "statement": "All 6 booths on the live hall have: 2+ timber posts with a wood texture and 4+ timber parts, 1+ lit header strip, green and amber stripe bands, 4+ shelves each holding 3+ items, 24+ items. Baseline 29/09 05:20Z: 0 of 6.",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py BOOTHS",
+        "exit_code": 0,
+        "output_tail": "booth 0: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 1: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 2: posts 4, timber parts 16, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 3: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 4: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 5: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooths meeting concept 1: 6 of 6; page errors 0\nPASS:BOOTHS\n\n"
+      }
+    },
+    {
+      "id": "B2",
+      "required": true,
+      "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C1",
+        "exit_code": 0,
+        "output_tail": "PASS:C1 200 text/html; charset=utf-8\n"
+      }
+    },
+    {
+      "id": "B3",
+      "required": true,
+      "statement": "Nothing broke: hall hooks, Realism, Level 2, theatre sound, 0 page errors",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SMOKE",
+        "exit_code": 0,
+        "output_tail": "{\n \"hooked\": true,\n \"sound\": {\n  \"label\": \"Room sound: on\",\n  \"pressed\": \"true\",\n  \"playingMedia\": 0\n },\n \"realism\": {\n  \"label\": \"Realism: on\",\n  \"pressed\": \"true\",\n  \"composerLoaded\": true,\n  \"ssao\": true\n },\n \"sound_in_theatre\": [\n  {\n   \"src\": \"first-60-minutes.mp4\",\n   \"muted\": false,\n   \"t\": 3.4,\n   \"hasAudio\": true\n  }\n ],\n \"sound_in_carsi\": [\n  {\n   \"src\": \"wrt.mp4\",\n   \"muted\": false,\n   \"t\": 2.9,\n   \"hasAudio\": true\n  }\n ],\n \"level2\": {\n  \"solids\": 22\n },\n \"errors\": [],\n \"failedRequests\": [\n  \"https://cleanexpo247-hall.vercel.app/trade-hall/media/first-60-minutes.mp4 net::ERR_ABORTED\",\n  \"https://cleanexpo247-hall.vercel.app/trade-hall/media/story-open-247.mp4 net::ERR_ABORTED\"\n ]\n}\nPASS:SMOKE\n\n"
+      }
+    },
+    {
+      "id": "B4",
+      "required": true,
+      "statement": "Seated people still sit on their chairs",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SEATS",
+        "exit_code": 0,
+        "output_tail": "chair meshes 230; seated in view 135; near a chair 103; off-seat 0; median hip-above-seat 0.068 m; page errors 0\nPASS:SEATS\n\n"
+      }
+    },
+    {
+      "id": "B5",
+      "required": true,
+      "statement": "Big surfaces still at least 80% textured",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SURFACES",
+        "exit_code": 0,
+        "output_tail": "big surfaces 106; textured 103; area 28843 m2; textured area 28673 m2 (99.4%); page errors 0\nPASS:SURFACES\n\n"
+      }
+    },
+    {
+      "id": "B6",
+      "required": true,
+      "statement": "impeccable's detector still finds 0 issues in the deployed page",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DETECT",
+        "exit_code": 0,
+        "output_tail": "[]\n\nPASS:DETECT\n"
+      }
+    }
+  ]
+}

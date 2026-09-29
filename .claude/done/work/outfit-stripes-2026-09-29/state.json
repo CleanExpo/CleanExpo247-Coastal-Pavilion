@@ -1,0 +1,75 @@
+{
+  "verification_status": "PASS",
+  "criterion_evidence": "PROVEN",
+  "verified_at_utc": "2026-09-29T06:54:53Z",
+  "verified_at_head": "be992b2d1d97fe430266e6b6de6d1081a4f1014a",
+  "verified_by": "donectl verify",
+  "criteria": [
+    {
+      "id": "O1",
+      "required": true,
+      "statement": "On the live hall, every plain-outfit visitor rendered close, near and far has at most 0.5% amber body pixels. Baseline 29/09 06:00Z: 1.6% to 9.2%.",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py OUTFITS",
+        "exit_code": 0,
+        "output_tail": "rep outfit 6 close: body 28255 px, amber 0 px (0.00%)\nrep outfit 6 near: body 7564 px, amber 37 px (0.49%)\nrep outfit 6 far: body 277 px, amber 0 px (0.00%)\nrep outfit 3 close: body 27027 px, amber 3 px (0.01%)\nrep outfit 3 near: body 6948 px, amber 21 px (0.30%)\nrep outfit 3 far: body 246 px, amber 0 px (0.00%)\nrep outfit 5 close: body 25875 px, amber 3 px (0.01%)\nrep outfit 5 near: body 6759 px, amber 23 px (0.34%)\nrep outfit 5 far: body 255 px, amber 0 px (0.00%)\nrep outfit 2 close: body 28668 px, amber 3 px (0.01%)\nrep outfit 2 near: body 8413 px, amber 37 px (0.44%)\nrep outfit 2 far: body 311 px, amber 0 px (0.00%)\nvisitor outfit 4 close: body 28349 px, amber 0 px (0.00%)\nvisitor outfit 4 near: body 7357 px, amber 0 px (0.00%)\nvisitor outfit 4 far: body 275 px, amber 0 px (0.00%)\nvisitor outfit 6 close: body 24324 px, amber 0 px (0.00%)\nvisitor outfit 6 near: body 6986 px, amber 2 px (0.03%)\nvisitor outfit 6 far: body 230 px, amber 0 px (0.00%)\nvisitor outfit 3 close: body 26678 px, amber 2 px (0.01%)\nvisitor outfit 3 near: body 7489 px, amber 0 px (0.00%)\nvisitor outfit 3 far: body 260 px, amber 0 px (0.00%)\nvisitor outfit 5 close: body 21866 px, amber 13 px (0.06%)\nvisitor outfit 5 near: body 6197 px, amber 5 px (0.08%)\nvisitor outfit 5 far: body 206 px, amber 0 px (0.00%)\nvisitor outfit 2 close: body 19420 px, amber 8 px (0.04%)\nvisitor outfit 2 near: body 5969 px, amber 3 px (0.05%)\nvisitor outfit 2 far: body 202 px, amber 0 px (0.00%)\nrep outfit 4 close: body 28568 px, amber 0 px (0.00%)\nrep outfit 4 near: body 8140 px, amber 4 px (0.05%)\nrep outfit 4 far: body 290 px, amber 0 px (0.00%)\nplain visitor outfits found 5 of 5; page errors 0\nPASS:OUTFITS\n\n"
+      }
+    },
+    {
+      "id": "O2",
+      "required": true,
+      "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C1",
+        "exit_code": 0,
+        "output_tail": "PASS:C1 200 text/html; charset=utf-8\n"
+      }
+    },
+    {
+      "id": "O3",
+      "required": true,
+      "statement": "Nothing broke: hall hooks, Realism, Level 2, theatre sound, 0 page errors",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SMOKE",
+        "exit_code": 0,
+        "output_tail": "{\n \"hooked\": true,\n \"sound\": {\n  \"label\": \"Room sound: on\",\n  \"pressed\": \"true\",\n  \"playingMedia\": 0\n },\n \"realism\": {\n  \"label\": \"Realism: on\",\n  \"pressed\": \"true\",\n  \"composerLoaded\": true,\n  \"ssao\": true\n },\n \"sound_in_theatre\": [\n  {\n   \"src\": \"first-60-minutes.mp4\",\n   \"muted\": false,\n   \"t\": 3.5,\n   \"hasAudio\": true\n  }\n ],\n \"sound_in_carsi\": [\n  {\n   \"src\": \"wrt.mp4\",\n   \"muted\": false,\n   \"t\": 3,\n   \"hasAudio\": true\n  }\n ],\n \"level2\": {\n  \"solids\": 22\n },\n \"errors\": [],\n \"failedRequests\": [\n  \"https://cleanexpo247-hall.vercel.app/trade-hall/media/first-60-minutes.mp4 net::ERR_ABORTED\"\n ]\n}\nPASS:SMOKE\n\n"
+      }
+    },
+    {
+      "id": "O4",
+      "required": true,
+      "statement": "Seated people still sit on their chairs",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SEATS",
+        "exit_code": 0,
+        "output_tail": "chair meshes 230; seated in view 135; near a chair 103; off-seat 0; median hip-above-seat 0.068 m; page errors 0\nPASS:SEATS\n\n"
+      }
+    },
+    {
+      "id": "O5",
+      "required": true,
+      "statement": "The 6 booths still meet concept 1 (D1)",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py BOOTHS",
+        "exit_code": 0,
+        "output_tail": "booth 0: posts 4, timber parts 14, lit strips 1, stripes green 3 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 1: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 2: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 3: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 4: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 5: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 3, shelves 6 (stocked 6), items 96 -> ok\nbooths meeting concept 1: 6 of 6; page errors 0\nPASS:BOOTHS\n\n"
+      }
+    },
+    {
+      "id": "O6",
+      "required": true,
+      "statement": "impeccable's detector still finds 0 issues in the deployed page",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DETECT",
+        "exit_code": 0,
+        "output_tail": "[]\n\nPASS:DETECT\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "verification_status": "FAIL",
+  "criterion_evidence": "FAILED",
+  "verified_at_utc": "2026-09-28T03:55:24Z",
+  "verified_at_head": "83dcd0dcf5437ef7f39841a501ba6252e41faec0",
+  "verified_by": "donectl verify",
+  "criteria": [
+    {
+      "id": "C1",
+      "required": true,
+      "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+      "verdict": "FAILED",
+      "detail": {
+        "command": "\"C:\\Program Files\\Python311\\python.exe\" .claude\\done\bin\\check_live.py C1",
+        "exit_code": 2,
+        "output_tail": "C:\\Program Files\\Python311\\python.exe: can't open file 'C:\\\\Users\\\\Disaster Recovery 4\\\\CleanExpo247-site\\\\.claude\\\\done\\x08in\\\\check_live.py': [Errno 22] Invalid argument\n",
+        "reason": "exit 2, expected 0"
+      }
+    },
+    {
+      "id": "C2",
+      "required": true,
+      "statement": "A story film is served as real video/mp4",
+      "verdict": "FAILED",
+      "detail": {
+        "command": "\"C:\\Program Files\\Python311\\python.exe\" .claude\\done\bin\\check_live.py C2",
+        "exit_code": 2,
+        "output_tail": "C:\\Program Files\\Python311\\python.exe: can't open file 'C:\\\\Users\\\\Disaster Recovery 4\\\\CleanExpo247-site\\\\.claude\\\\done\\x08in\\\\check_live.py': [Errno 22] Invalid argument\n",
+        "reason": "exit 2, expected 0"
+      }
+    },
+    {
+      "id": "C3",
+      "required": true,
+      "statement": "The 3D model files are served",
+      "verdict": "FAILED",
+      "detail": {
+        "command": "\"C:\\Program Files\\Python311\\python.exe\" .claude\\done\bin\\check_live.py C3",
+        "exit_code": 2,
+        "output_tail": "C:\\Program Files\\Python311\\python.exe: can't open file 'C:\\\\Users\\\\Disaster Recovery 4\\\\CleanExpo247-site\\\\.claude\\\\done\\x08in\\\\check_live.py': [Errno 22] Invalid argument\n",
+        "reason": "exit 2, expected 0"
+      }
+    },
+    {
+      "id": "C4",
+      "required": true,
+      "statement": "The preview is hidden from search engines and shows no claude.ai-only wording",
+      "verdict": "FAILED",
+      "detail": {
+        "command": "\"C:\\Program Files\\Python311\\python.exe\" .claude\\done\bin\\check_live.py C4",
+        "exit_code": 2,
+        "output_tail": "C:\\Program Files\\Python311\\python.exe: can't open file 'C:\\\\Users\\\\Disaster Recovery 4\\\\CleanExpo247-site\\\\.claude\\\\done\\x08in\\\\check_live.py': [Errno 22] Invalid argument\n",
+        "reason": "exit 2, expected 0"
+      }
+    }
+  ]
+}

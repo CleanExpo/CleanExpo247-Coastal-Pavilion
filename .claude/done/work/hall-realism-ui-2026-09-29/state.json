@@ -1,0 +1,75 @@
+{
+  "verification_status": "PASS",
+  "criterion_evidence": "PROVEN",
+  "verified_at_utc": "2026-09-29T04:13:46Z",
+  "verified_at_head": "61d044d3127c26b627214cb1e6cd044727a9746b",
+  "verified_by": "donectl verify",
+  "criteria": [
+    {
+      "id": "C1",
+      "required": true,
+      "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C1",
+        "exit_code": 0,
+        "output_tail": "PASS:C1 200 text/html; charset=utf-8\n"
+      }
+    },
+    {
+      "id": "C2",
+      "required": true,
+      "statement": "Every seated person near a chair has hips within 0.15 m (horizontal) and 0.25 m (vertical) of the seat. Baseline 29/09 03:00Z: 107 of 107 off the seat, median 0.48 m too high",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SEATS",
+        "exit_code": 0,
+        "output_tail": "chair meshes 230; seated in view 135; near a chair 105; off-seat 0; median hip-above-seat 0.068 m; page errors 0\nPASS:SEATS\n\n"
+      }
+    },
+    {
+      "id": "C3",
+      "required": true,
+      "statement": "At least 80% of the area of big surfaces (over 20 m2) has a colour map plus a normal/roughness/bump map. Baseline: 3.6%",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SURFACES",
+        "exit_code": 0,
+        "output_tail": "big surfaces 106; textured 103; area 28956 m2; textured area 28786 m2 (99.4%); page errors 0\nPASS:SURFACES\n\n"
+      }
+    },
+    {
+      "id": "C4",
+      "required": true,
+      "statement": "Nothing broke: hall hooks, Realism turns on, Level 2 present, sound plays unmuted in Demo Theatre and CARSI Theatre, 0 page errors. Baseline: PASS",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SMOKE",
+        "exit_code": 0,
+        "output_tail": "{\n \"hooked\": true,\n \"sound\": {\n  \"label\": \"Room sound: on\",\n  \"pressed\": \"true\",\n  \"playingMedia\": 0\n },\n \"realism\": {\n  \"label\": \"Realism: on\",\n  \"pressed\": \"true\",\n  \"composerLoaded\": true,\n  \"ssao\": true\n },\n \"sound_in_theatre\": [\n  {\n   \"src\": \"first-60-minutes.mp4\",\n   \"muted\": false,\n   \"t\": 3.8,\n   \"hasAudio\": true\n  }\n ],\n \"sound_in_carsi\": [\n  {\n   \"src\": \"wrt.mp4\",\n   \"muted\": false,\n   \"t\": 3.7,\n   \"hasAudio\": true\n  }\n ],\n \"level2\": {\n  \"solids\": 22\n },\n \"errors\": [],\n \"failedRequests\": [\n  \"https://cleanexpo247-hall.vercel.app/trade-hall/media/first-60-minutes.mp4 net::ERR_ABORTED\",\n  \"https://cleanexpo247-hall.vercel.app/trade-hall/media/story-open-247.mp4 net::ERR_ABORTED\"\n ]\n}\nPASS:SMOKE\n\n"
+      }
+    },
+    {
+      "id": "C5",
+      "required": true,
+      "statement": "JEV design test: 1,000+ requests, 0 failed, every live HUD element answered and 0 flagged as AI-template look",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DESIGN",
+        "exit_code": 0,
+        "output_tail": "{\"facts\":16,\"out\":\"design_facts.live.json\"}\n\nanswer key: 1110 cases\n  ai_slop @ 0.5: 900 labelled cases; accuracy 89.0%; catches 100.0% of real problems (450/450); false alarms 22.0% (99/450); balanced 89.0%\n  ai_slop: cut-off tuned on 450 cases = 0.81; checked on the other 450:\n  ai_slop @ 0.81: 450 labelled cases; accuracy 96.7%; catches 94.5% of real problems (223/236); false alarms 0.9% (2/214); balanced 96.8%\n  motion: 210 labelled cases; level right (rounded score = true level) 100.0%; true 0: mean 0.16; true 1: mean 1.00; true 2: mean 1.98\nlive: 16 measured elements from design_facts.live.json\n  ok   ai_slop 0.40  craft 0.74 (info)  header kicker line\n  ok   ai_slop 0.23  craft 1.11 (info)  page title\n  ok   ai_slop 0.52  craft 0.71 (info)  3D hall frame\n  ok   ai_slop 0.40  craft 0.88 (info)  current-zone panel\n  ok   ai_slop 0.15  craft 0.90 (info)  zone passport bar\n  ok   ai_slop 0.16  craft 0.43 (info)  one zone stamp\n  ok   ai_slop 0.08  craft 1.13 (info)  interaction prompt\n  ok   ai_slop 0.04  craft 0.74 (info)  booth info card\n  ok   ai_slop 0.07  craft 0.88 (info)  sound toggle\n  ok   ai_slop 0.15  craft 0.93 (info)  realism toggle\n  ok   ai_slop 0.05  craft 0.66 (info)  entry pass badge\n  ok   ai_slop 0.03  craft 1.12 (info)  enter button\n  ok   ai_slop 0.36  craft 0.37 (info)  booth form label\n  ok   ai_slop 0.06  craft 1.01 (info)  note box\n  ok   ai_slop 0.04  craft 0.90 (info)  zone table header\n  ok   ai_slop 0.28  craft 1.21 (info)  motion 1.90/2  page layout and motion\nPASS:DESIGN\n[design] model jev-1.13.0; 1,126 requests; 0 failed; 611,766 input tokens; $0.0257 USD; log design-20260929T041228Z.jsonl\n\n"
+      }
+    },
+    {
+      "id": "C6",
+      "required": true,
+      "statement": "impeccable's anti-pattern detector finds 0 issues in the deployed page. Baseline: 1 (border-accent-on-rounded, line 72)",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DETECT",
+        "exit_code": 0,
+        "output_tail": "[]\n\nPASS:DETECT\n"
+      }
+    }
+  ]
+}
