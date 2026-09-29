@@ -11,6 +11,17 @@ Founder decisions already made (29/09/2026):
   booth live within 48 hours of logo and video arriving. Prices re-confirmed ("Yes, prices are good").
 - D3 Settings-repo sync (fleet B1) stays frozen until revenue passes break-even.
 
+Update 29/09 (session 1e6e06fc):
+- Founder: "Coming soon is ok for any STRIPE required pathways". Commit 706f433 replaces the NRPG hand-off
+  (nrpg.business homepage has 0 mentions of booth/exhibit/expo) with "Founding booth · A$490 a month + GST ·
+  online booking coming soon"; sponsor wall "A$1,500 A MONTH · COMING SOON". Local SMOKE/BOOTHS/SHOP pass.
+  NOT LIVE YET: auto-mode classifier denied `./deploy.sh`. Founder runs `./deploy.sh`, then
+  `python .claude/done/bin/check_live.py C5` must print PASS:C5 (it printed FAIL:C5 on live before the fix).
+- Founder: CARSI and RestoreAssist Stripe accounts are set up, so their booth shops (which link to
+  carsi.com.au and restoreassist.app) take payment today.
+- Founder: CCW's new CRM/ERP lives in the Unite-Group repos; the hall should connect to it (leads + orders
+  tagged source=cleanexpo247). Being mapped.
+
 Do in this order:
 1. [ ] `01-stripe-payment-links.md` — founder makes 2 payment links in the Unite-Group Stripe dashboard.
 2. [ ] `02-hall-wiring.md` — agent connects the links to the hall, deploys, checks live.
