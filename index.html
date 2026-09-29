@@ -733,8 +733,31 @@ function retarget(clip,A,B){const c=clip.clone(),x=new T.Quaternion();c.tracks=c
   if(pr==='quaternion'){const k=b.q.clone().multiply(a.q.clone().invert());for(let j=0;j<v.length;j+=4){x.fromArray(v,j);x.premultiply(k);x.toArray(v,j);}}
   else if(pr==='position'){for(let j=0;j<v.length;j+=3){v[j]+=b.p.x-a.p.x;v[j+1]+=b.p.y-a.p.y;v[j+2]+=b.p.z-a.p.z;}}
   const n=t.clone();n.values=v;return n;});return c;}
+/* outfits: every visitor model shares one baked texture (green vest, amber stripes, navy trousers, white shirt).
+   A colour key on the GPU swaps those colours per outfit, keeping the texture's shading; skin and hair are untouched.
+   Colours are linear. The texture atlas is split into many small islands, so mipmaps blend neighbours: the keys are deliberately wide.
+   Each entry: vest, stripes, trousers, shirt, or null to keep. */
+const OUTFITS=[null,
+ [[0.813,0.133,0.006],[0.579,0.612,0.646],null,null] /* orange hi-vis, silver stripes */,
+ [[0.009,0.023,0.066],[0.009,0.023,0.066],null,null] /* navy polo */,
+ [[0.039,0.047,0.056],[0.039,0.047,0.056],null,[0.442,0.471,0.500]] /* charcoal jacket, grey shirt */,
+ [[0.279,0.456,0.699],[0.279,0.456,0.699],null,[0.279,0.456,0.699]] /* light blue shirt */,
+ [[0.148,0.018,0.023],[0.148,0.018,0.023],null,null] /* maroon polo */,
+ [[0.199,0.218,0.237],[0.199,0.218,0.237],[0.362,0.258,0.112],null] /* grey polo, khaki trousers */,
+ [[0.793,0.646,0.009],[0.579,0.612,0.646],null,null] /* yellow hi-vis, silver stripes */];
+const outfitMats=new Map(),v3=a=>a?`vec3(${a.join(',')})`:'';
+function outfitMat(src,i){const key=src.uuid+':'+i;let m=outfitMats.get(key);if(m)return m;m=src.clone();const [ve,st,tr,sh]=OUTFITS[i];
+ m.onBeforeCompile=sh0=>{sh0.fragmentShader=sh0.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+  {vec3 c=diffuseColor.rgb;float l=dot(c,vec3(.2126,.7152,.0722));
+   ${ve?`diffuseColor.rgb=mix(diffuseColor.rgb,${v3(ve)}*clamp(l/.1,.35,1.5),smoothstep(.0,.015,c.g-max(c.r,c.b)));`:''}
+   ${st?`diffuseColor.rgb=mix(diffuseColor.rgb,${v3(st)}*clamp(l/.4,.5,1.3),smoothstep(.1,.3,c.r)*step(c.g,c.r)*(1.-smoothstep(.25,.45,c.b/max(c.g,.01))));`:''}
+   ${tr?`diffuseColor.rgb=mix(diffuseColor.rgb,${v3(tr)}*clamp(l/.02,.4,1.6),smoothstep(.015,.04,c.b-max(c.r,c.g)));`:''}
+   ${sh?`diffuseColor.rgb=mix(diffuseColor.rgb,${v3(sh)}*clamp(l/.7,.5,1.1),smoothstep(.5,.7,min(c.r,min(c.g,c.b))));`:''}}`);};
+ m.customProgramCacheKey=()=>'outfit'+i;outfitMats.set(key,m);return m;}
+let dressN=0;function dress(o,p,kind){if(kind==='me')return;const i=(dressN++*5+1)%OUTFITS.length;if(!OUTFITS[i])return;
+ o.traverse(m=>{if(m.isMesh&&m.material&&m.material.map)m.material=outfitMat(m.material,i);});}
 function skin(p,kind){if(p.sk)return;const key=kind==='rep'?'rep':kind==='me'?'tech':(p.fem?'pm':'tech'),src=MOD[key],cs=CL[key];if(!src||!cs||(p.sit&&!cs.sit))return;
-  const o=T.SkeletonUtils.clone(src.scene);o.traverse(m=>{if(m.isMesh){m.castShadow=true;}});
+  const o=T.SkeletonUtils.clone(src.scene);o.traverse(m=>{if(m.isMesh){m.castShadow=true;}});dress(o,p,kind);
   p.g.children.forEach(c=>c.visible=false);p.g.add(o);
   const mx=new T.AnimationMixer(o),walk=mx.clipAction(cs.walk),idle=mx.clipAction(p.talk&&cs.talk||p.dance&&cs.dance||p.drink&&cs.drink||cs.idle);
   walk.play();idle.play();walk.time=rnd()*walk.getClip().duration;idle.time=rnd()*idle.getClip().duration;walk.setEffectiveWeight(0);
@@ -748,7 +771,7 @@ const _gv=new T.Vector3();
 function ground(k,dt){k.o.position.y=0;k.o.updateMatrixWorld(true);let lo=1e9;k.ft.forEach(b=>{b.getWorldPosition(_gv);lo=Math.min(lo,/Toe/.test(b.name)?_gv.y:_gv.y-.08);});
   if(lo>1e8)return;const want=(k.o.parent?k.o.parent.position.y:0)+.04-lo;k.gy=k.g0?want:k.gy+(want-k.gy)*Math.min(1,dt*12);k.g0=false;k.o.position.y=k.gy;}
 /* seat lock: the sit clip has no hip drop and swings the hips ~0.4 m off the body's spot, so put the hips on the chair centre, just above the seat */
-const SEAT_HIP=.56;function seatLock(k){k.o.position.set(0,0,0);if(!k.hip||!k.o.parent)return;k.o.updateMatrixWorld(true);k.hip.getWorldPosition(_gv);const wy=_gv.y;k.o.parent.worldToLocal(_gv);k.o.position.set(-_gv.x,k.o.parent.position.y+SEAT_HIP-wy,-_gv.z);}
+const SEAT_HIP=.56;function seatLock(k){if(k.seatOff){k.o.position.copy(k.seatOff);return;}k.o.position.set(0,0,0);if(!k.hip||!k.o.parent)return;k.o.updateMatrixWorld(true);k.hip.getWorldPosition(_gv);const wy=_gv.y;k.o.parent.worldToLocal(_gv);k.o.position.set(-_gv.x,k.o.parent.position.y+SEAT_HIP-wy,-_gv.z);k.seatOff=k.o.position.clone();}
 const _animate=animate;
 const _cv=new T.Vector3();
 animate=function(p,sp,dt){const k=p.sk;if(!k)return _animate(p,sp,dt);
