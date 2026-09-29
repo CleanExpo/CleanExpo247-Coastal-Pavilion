@@ -15,8 +15,10 @@ Update 29/09 (session 1e6e06fc):
 - Founder: "Coming soon is ok for any STRIPE required pathways". Commit 706f433 replaces the NRPG hand-off
   (nrpg.business homepage has 0 mentions of booth/exhibit/expo) with "Founding booth · A$490 a month + GST ·
   online booking coming soon"; sponsor wall "A$1,500 A MONTH · COMING SOON". Local SMOKE/BOOTHS/SHOP pass.
-  NOT LIVE YET: auto-mode classifier denied `./deploy.sh`. Founder runs `./deploy.sh`, then
-  `python .claude/done/bin/check_live.py C5` must print PASS:C5 (it printed FAIL:C5 on live before the fix).
+  LIVE 29/09 (founder deploy dpl_BbpT5FRGXH7Hia9wVqwbvpPgNyeo): PASS:C5 on live; donectl verify
+  booth-offer-coming-soon-2026-09-29 = PASS, O1-O6 PROVEN.
+- Factory Line 2 piece 1, free drying calculator `tools/drying.html`: LIVE 29/09, PASS:CALC 7/7 on live;
+  donectl verify factory-drying-calculator-2026-09-29 = PASS, K1-K4 PROVEN. Plan: docs/factory/intent.md.
 - Founder: CARSI and RestoreAssist Stripe accounts are set up, so their booth shops (which link to
   carsi.com.au and restoreassist.app) take payment today.
 - Founder: CCW's new CRM/ERP lives in the Unite-Group repos; the hall should connect to it (leads + orders

@@ -1,0 +1,75 @@
+{
+  "verification_status": "PASS",
+  "criterion_evidence": "PROVEN",
+  "verified_at_utc": "2026-09-29T12:06:00Z",
+  "verified_at_head": "e610a64f0e367adcc5abb288fb3d563bb0b1541e",
+  "verified_by": "donectl verify",
+  "criteria": [
+    {
+      "id": "O1",
+      "required": true,
+      "statement": "Live hall: the Booth Available record shows A$490 and 'coming soon' and has no nrpg.business link; the Exhibit or visit section shows A$490 and 'coming soon'; the page shows A$1,500 and COMING SOON and no 'SPONSOR SLOT AVAILABLE'. Baseline 29/09 live: FAIL:C5 rc=1 (watched).",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C5",
+        "exit_code": 0,
+        "output_tail": "PASS:C5 200 text/html; charset=utf-8\n"
+      }
+    },
+    {
+      "id": "O2",
+      "required": true,
+      "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C1",
+        "exit_code": 0,
+        "output_tail": "PASS:C1 200 text/html; charset=utf-8\n"
+      }
+    },
+    {
+      "id": "O3",
+      "required": true,
+      "statement": "Nothing broke: hall hooks, Realism, Level 2, theatre sound, 0 page errors",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SMOKE",
+        "exit_code": 0,
+        "output_tail": "{\n \"hooked\": true,\n \"sound\": {\n  \"label\": \"Room sound: on\",\n  \"pressed\": \"true\",\n  \"playingMedia\": 0\n },\n \"realism\": {\n  \"label\": \"Realism: on\",\n  \"pressed\": \"true\",\n  \"composerLoaded\": true,\n  \"ssao\": false\n },\n \"sound_in_theatre\": [\n  {\n   \"src\": \"first-60-minutes.mp4\",\n   \"muted\": false,\n   \"t\": 3.6,\n   \"hasAudio\": true\n  }\n ],\n \"sound_in_carsi\": [\n  {\n   \"src\": \"wrt.mp4\",\n   \"muted\": false,\n   \"t\": 2.9,\n   \"hasAudio\": true\n  }\n ],\n \"level2\": {\n  \"solids\": 22\n },\n \"errors\": [],\n \"failedRequests\": [\n  \"https://cleanexpo247-hall.vercel.app/trade-hall/media/first-60-minutes.mp4 net::ERR_ABORTED\"\n ]\n}\nPASS:SMOKE\n\n"
+      }
+    },
+    {
+      "id": "O4",
+      "required": true,
+      "statement": "The 6 booths still meet concept 1 (D1)",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py BOOTHS",
+        "exit_code": 0,
+        "output_tail": "booth 0: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 1: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 2: posts 4, timber parts 16, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 3: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 4: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooth 5: posts 4, timber parts 14, lit strips 1, stripes green 2 amber 2, shelves 6 (stocked 6), items 96 -> ok\nbooths meeting concept 1: 6 of 6; page errors 0\nPASS:BOOTHS\n\n"
+      }
+    },
+    {
+      "id": "O5",
+      "required": true,
+      "statement": "Booth shops still pass (contract booth-shops-2026-09-29 S1/S2)",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SHOP",
+        "exit_code": 0,
+        "output_tail": "{\"CCW Drying Equipment\":{\"store\":true,\"items\":3},\"checkout\":{\"host\":\"ccwonline.com.au\",\"target\":\"_blank\",\"landed\":\"https://ccwonline.com.au/checkouts/cn/hWNHOHeSoduCoEeA9nvNK2\"},\"CCW Moisture Meters\":{\"store\":true,\"items\":3},\"CCW Chemicals\":{\"store\":true,\"items\":3},\"big\":{\"price\":58058.88,\"add\":false,\"quote\":true,\"text\":\"Sapphire Scientific 370EFI Truckmount package \u2197 A$58,058.88 \u00b7 In stock About A$372 a week over 36 months, or A$223 a week over 60 months, before interest and fees. Ask CCW for finance terms. Ask CCW for a quote \u2197\"},\"CARSI\":{\"store\":true,\"items\":12},\"RestoreAssist\":{\"store\":true,\"items\":5}}\nPASS:SHOP\n\n"
+      }
+    },
+    {
+      "id": "O6",
+      "required": true,
+      "statement": "impeccable's detector still finds 0 issues in the deployed page",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DETECT",
+        "exit_code": 0,
+        "output_tail": "[]\n\nPASS:DETECT\n"
+      }
+    }
+  ]
+}

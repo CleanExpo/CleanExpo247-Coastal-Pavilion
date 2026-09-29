@@ -1,0 +1,53 @@
+{
+  "verification_status": "PASS",
+  "criterion_evidence": "PROVEN",
+  "verified_at_utc": "2026-09-29T12:04:25Z",
+  "verified_at_head": "e610a64f0e367adcc5abb288fb3d563bb0b1541e",
+  "verified_by": "donectl verify",
+  "criteria": [
+    {
+      "id": "K1",
+      "required": true,
+      "statement": "Live: the calculator matches 7 CoolProp 6.6.0 reference cases (jev/psychro_reference.json) within g/kg 0.15, grains per pound 1, dew point 0.3 C; the hall links to it; no requests to other sites; 0 page errors. Baseline 29/09 live: FAIL:CALC rc=1 (HTTP 404, no link), watched.",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py CALC",
+        "exit_code": 0,
+        "output_tail": "20C 50% -> g/kg 7.262 gpp 50.832 dew 9.272 ok\n25C 60% -> g/kg 11.895 gpp 83.265 dew 16.701 ok\n30C 80% -> g/kg 21.573 gpp 151.013 dew 26.169 ok\n35C 40% -> g/kg 14.132 gpp 98.922 dew 19.385 ok\n15C 90% -> g/kg 9.566 gpp 66.964 dew 13.374 ok\n22C 45% -> g/kg 7.392 gpp 51.744 dew 9.534 ok\n28C 70% -> g/kg 16.687 gpp 116.809 dew 22.017 ok\nPASS:CALC\n\n"
+      }
+    },
+    {
+      "id": "K2",
+      "required": true,
+      "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C1",
+        "exit_code": 0,
+        "output_tail": "PASS:C1 200 text/html; charset=utf-8\n"
+      }
+    },
+    {
+      "id": "K3",
+      "required": true,
+      "statement": "Nothing broke: hall hooks, Realism, Level 2, theatre sound, 0 page errors",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SMOKE",
+        "exit_code": 0,
+        "output_tail": "{\n \"hooked\": true,\n \"sound\": {\n  \"label\": \"Room sound: on\",\n  \"pressed\": \"true\",\n  \"playingMedia\": 0\n },\n \"realism\": {\n  \"label\": \"Realism: on\",\n  \"pressed\": \"true\",\n  \"composerLoaded\": true,\n  \"ssao\": false\n },\n \"sound_in_theatre\": [\n  {\n   \"src\": \"first-60-minutes.mp4\",\n   \"muted\": false,\n   \"t\": 3.6,\n   \"hasAudio\": true\n  }\n ],\n \"sound_in_carsi\": [\n  {\n   \"src\": \"wrt.mp4\",\n   \"muted\": false,\n   \"t\": 3.1,\n   \"hasAudio\": true\n  }\n ],\n \"level2\": {\n  \"solids\": 22\n },\n \"errors\": [],\n \"failedRequests\": [\n  \"https://cleanexpo247-hall.vercel.app/trade-hall/media/first-60-minutes.mp4 net::ERR_ABORTED\"\n ]\n}\nPASS:SMOKE\n\n"
+      }
+    },
+    {
+      "id": "K4",
+      "required": true,
+      "statement": "impeccable's detector finds 0 issues in the deployed hall page",
+      "verdict": "PROVEN",
+      "detail": {
+        "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DETECT",
+        "exit_code": 0,
+        "output_tail": "[]\n\nPASS:DETECT\n"
+      }
+    }
+  ]
+}
