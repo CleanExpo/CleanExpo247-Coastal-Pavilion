@@ -38,19 +38,28 @@ section{padding-block:40px 8px}
 .sub{color:var(--muted);max-width:66ch;margin:0 0 20px}
 
 /* ---- 3D stage ---- */
-.stage{--hud:rgb(15 22 38 / .9);--hudline:rgb(238 242 240 / .16);--out:cubic-bezier(.16,1,.3,1);position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#101a2a;height:clamp(420px,calc(100svh - 176px),860px);max-width:100%}
+html{overflow-x:clip}
+.stage{--hud:rgb(15 22 38 / .94);--hudline:rgb(238 242 240 / .14);--shade:0 8px 24px rgb(0 0 0 / .3);--out:cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;background:#101a2a;width:100vw;margin-left:calc(50% - 50vw);height:max(480px,100svh)}
 .stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
 .hud{position:absolute;pointer-events:none;font-family:var(--body);font-size:13px}
 kbd{display:inline-grid;place-items:center;min-width:20px;height:21px;padding:0 4px;border:1px solid currentColor;border-bottom-width:2px;border-radius:4px;font:600 12px var(--mono);line-height:1;vertical-align:1px}
-.hud.zone{left:12px;top:12px;background:var(--hud);border:1px solid var(--hudline);border-radius:4px;padding:9px 14px 10px;max-width:60%}
+.hud.zone{left:16px;top:16px;background:var(--hud);border:1px solid var(--hudline);border-radius:4px;padding:10px 16px 11px;max-width:60%;box-shadow:var(--shade)}
 .hud.zone b{display:flex;align-items:center;gap:9px;font-family:var(--display);font-stretch:82%;font-weight:800;font-size:22px;line-height:1.05;color:var(--paper);text-transform:uppercase;animation:wipe .42s var(--out) both}
 .hud.zone b::before{content:"";flex:none;width:9px;height:9px;background:var(--emerald-hi);border-radius:1px}
 .hud.zone i{display:block;font-style:normal;color:#B7C2CC;margin:2px 0 0 18px;animation:wipe .42s .08s var(--out) both}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0);transform:translateX(-6px)}to{clip-path:inset(0 0 0 0);transform:none}}
-.hud.pass{left:12px;right:196px;bottom:12px;background:var(--hud);border:1px solid var(--hudline);border-radius:4px;padding:6px 8px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.hud.pass{left:50%;bottom:16px;transform:translateX(-50%);width:min(1080px,calc(100% - 32px));background:var(--hud);border:1px solid var(--hudline);border-radius:4px;padding:8px 10px 6px;display:flex;align-items:stretch;gap:4px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;box-shadow:var(--shade)}
+.hud.pass .stamp{flex:1 0 76px;min-width:0;display:block;white-space:nowrap;border:0;border-radius:0;background:none;padding:0 2px 2px;color:var(--muted);font:500 12px var(--body);text-align:left;overflow:hidden;text-overflow:ellipsis}
+.hud.pass .stamp::before{display:block;margin-bottom:6px;width:auto;height:4px;border:0;border-radius:2px;background:rgb(238 242 240 / .16);opacity:1;transform-origin:0 50%;transition:background-color .2s}
+.hud.pass .stamp:hover,.hud.pass .stamp:focus-visible{color:var(--paper)}
+.hud.pass .stamp:hover::before,.hud.pass .stamp:focus-visible::before{background:var(--emerald-hi)}
+.hud.pass .stamp.on{background:none;color:var(--paper);font-weight:600}
+.hud.pass .stamp.on::before{background:var(--amber)}
+.hud.pass .stamp.new{animation:none}.hud.pass .stamp.new::before{animation:fill .7s var(--out) both}
+@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
 .hud.pass::-webkit-scrollbar{display:none}
 .stage:not(.live) .hud.pass{visibility:hidden}
-.pcount{flex:none;font:800 15px var(--display);font-stretch:85%;color:var(--amber);padding:0 8px 0 4px;margin-right:2px;border-right:1px solid var(--hudline);white-space:nowrap}
+.pcount{flex:none;align-self:center;font:800 17px var(--display);font-stretch:85%;color:var(--amber);padding:0 12px 2px 4px;margin-right:4px;border-right:1px solid var(--hudline);white-space:nowrap}
 .stamp{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--hudline);color:#C9D2DA;padding:5px 9px;border-radius:999px;white-space:nowrap;background:transparent;font:500 12.5px var(--body);cursor:pointer;transition:border-color .15s,color .15s}
 .stamp::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;opacity:.7}
 .stamp:hover,.stamp:focus-visible{border-color:var(--emerald-hi);color:var(--paper)}
@@ -59,9 +68,9 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:21px;padding:0 
 .stamp.new{animation:stampin .6s var(--out) both}
 @keyframes stampin{0%{transform:scale(1.7) rotate(-9deg);opacity:0}55%{transform:scale(.94) rotate(1deg);opacity:1}100%{transform:none}}
 .links a{color:var(--emerald-hi)}
-.hud.map{right:12px;top:12px;width:168px;height:168px;background:var(--hud);border:1px solid var(--hudline);border-radius:4px;overflow:hidden}
+.hud.map{right:16px;top:16px;width:168px;height:168px;background:var(--hud);border:1px solid var(--hudline);border-radius:4px;overflow:hidden;box-shadow:var(--shade)}
 .hud.map canvas{width:168px;height:168px}
-.hud.hint{left:50%;bottom:74px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--amber);color:var(--night);padding:6px 14px 6px 7px;border-radius:999px;font-weight:600;white-space:nowrap;box-shadow:0 6px 20px rgb(0 0 0 / .35);animation:rise .28s var(--out) both}
+.hud.hint{left:50%;bottom:86px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--amber);color:var(--night);padding:6px 14px 6px 7px;border-radius:999px;font-weight:600;white-space:nowrap;box-shadow:0 6px 20px rgb(0 0 0 / .35);animation:rise .28s var(--out) both}
 @keyframes rise{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 .toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--night);border-radius:4px;padding:8px 14px 8px 8px;font:600 14px var(--body);box-shadow:0 10px 30px rgb(0 0 0 / .4);pointer-events:none;animation:drop .5s var(--out) both}
 .toast b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--amber);font:900 13px var(--display)}
@@ -69,12 +78,12 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:21px;padding:0 
 .toast.bye{animation:fade .35s ease-in both}
 @keyframes drop{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes fade{to{opacity:0;transform:translate(-50%,-8px)}}
-.hud.card{right:12px;bottom:12px;width:min(320px,calc(100% - 24px));background:var(--paper);color:var(--night);padding:14px 16px;border-top:4px solid var(--emerald);border-radius:4px;box-shadow:0 14px 40px rgb(0 0 0 / .4);font-family:var(--body);font-size:14px;pointer-events:auto;animation:cardin .36s var(--out) both}
+.hud.card{right:16px;bottom:88px;width:min(320px,calc(100% - 24px));background:var(--paper);color:var(--night);padding:16px 18px;border-radius:4px;box-shadow:0 14px 40px rgb(0 0 0 / .4);font-family:var(--body);font-size:14px;pointer-events:auto;animation:cardin .36s var(--out) both}
 @keyframes cardin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.hud.card h3{color:var(--night)}
+.hud.card h3{color:var(--night);display:flex;align-items:center;gap:9px}.hud.card h3::before{content:"";flex:none;width:9px;height:9px;background:var(--emerald);border-radius:1px}
 .hud.card .ex{font:600 12px var(--body);color:#047857}
 .hud.card button{margin-top:8px}
-.help{position:absolute;right:12px;bottom:12px;font-family:var(--body);font-size:12px;border-radius:4px;color:var(--muted);background:rgba(15,22,38,.82);padding:6px 8px;pointer-events:none}
+.help{position:absolute;right:16px;bottom:88px;font-family:var(--body);font-size:12px;border-radius:4px;color:var(--muted);background:rgba(15,22,38,.82);padding:6px 8px;pointer-events:none}
 .gate{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,rgba(42,61,95,.55),rgba(15,22,38,.92));text-align:center;padding:16px;transition:opacity .35s ease-in}
 .gate.out{opacity:0;pointer-events:none}
 .gate.out .badge{transform:translateY(24px) scale(.97);transition:transform .35s ease-in}
@@ -94,7 +103,7 @@ button:active:not(:disabled){transform:translateY(1px)}
 button:focus-visible{outline:2px solid var(--emerald-hi);outline-offset:2px}
 button.ghost{background:transparent;color:var(--paper);border:1px solid var(--line)}
 button.ghost:hover:not(:disabled){background:rgb(238 242 240 / .06);border-color:var(--muted)}
-.joy{position:absolute;left:18px;bottom:64px;width:96px;height:96px;border-radius:50%;border:1px solid rgba(238,242,240,.3);background:rgba(15,22,38,.4);display:none;touch-action:none}
+.joy{position:absolute;left:18px;bottom:96px;width:96px;height:96px;border-radius:50%;border:1px solid rgba(238,242,240,.3);background:rgba(15,22,38,.4);display:none;touch-action:none}
 .joy i{position:absolute;left:34px;top:34px;width:28px;height:28px;border-radius:50%;background:rgba(242,179,61,.85)}
 @media (pointer:coarse){.joy{display:block}.help{display:none}}
 
@@ -128,8 +137,8 @@ tr.win td{background:rgba(5,150,105,.12)}
 .steps{display:grid;gap:0;border-top:1px solid var(--line)}
 .steps div{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-.hud.snd,.hud.rz{right:12px;width:168px;pointer-events:auto;display:flex;align-items:center;gap:8px;font:500 13px var(--body);background:var(--hud);color:var(--paper);border:1px solid var(--hudline);padding:7px 10px;border-radius:4px;text-align:left}
-.hud.snd{top:188px}.hud.rz{top:226px}
+.hud.snd,.hud.rz{right:16px;width:168px;box-shadow:var(--shade);pointer-events:auto;display:flex;align-items:center;gap:8px;font:500 13px var(--body);background:var(--hud);color:var(--paper);border:1px solid var(--hudline);padding:7px 10px;border-radius:4px;text-align:left}
+.hud.snd{top:194px}.hud.rz{top:232px}
 .hud.snd::before,.hud.rz::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);transition:background-color .2s,border-color .2s}
 .hud.snd[aria-pressed=true]::before,.hud.rz[aria-pressed=true]::before{background:var(--emerald-hi);border-color:var(--emerald-hi)}
 .hud.snd:hover:not(:disabled),.hud.rz:hover:not(:disabled){background:var(--steel);border-color:var(--muted)}
@@ -149,19 +158,10 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 .zchips{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:12px;margin-bottom:8px}#dash h3{margin-top:22px}
 button:disabled{opacity:.55;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gate.out{opacity:0}}
-@media (max-width:640px){.hud.map{width:124px;height:124px}.hud.map canvas{width:124px;height:124px}.hud.snd,.hud.rz{width:124px;font-size:11.5px;padding:6px 8px;gap:6px;white-space:nowrap}.hud.snd{top:144px}.hud.rz{top:178px}.hud.pass{right:12px;bottom:12px}.hud.zone{max-width:calc(100% - 180px);padding:8px 10px}.hud.zone b{font-size:17px}.hud.zone i{font-size:12px;margin-left:0}.hud.hint{bottom:66px}}
+@media (max-width:640px){.hud.map{width:124px;height:124px}.hud.map canvas{width:124px;height:124px}.hud.snd,.hud.rz{width:124px;font-size:11.5px;padding:6px 8px;gap:6px;white-space:nowrap}.hud.snd{top:144px}.hud.rz{top:178px}.hud.pass{bottom:12px;width:calc(100% - 24px)}.hud.zone{max-width:calc(100% - 180px);padding:8px 10px}.hud.zone b{font-size:17px}.hud.zone i{font-size:12px;margin-left:0}.hud.hint{bottom:66px}}
 </style>
 
 <div class="wrap">
-<header class="top">
-  <div>
-    <div class="eyebrow">CleanExpo247 · Preview</div>
-    <h1>NRPG Trade <span>Hall</span></h1>
-  </div>
-  <div>
-    <p class="lede">A walk-through trade expo for Australian restoration professionals. Visit supplier booths, sit in on training sessions, see equipment demonstrated and collect a stamp in every zone. Open 24/7, from any device.</p>
-  </div>
-</header>
 
 <div class="stage" id="stage">
   <canvas id="c" tabindex="0" aria-label="3D trade hall. Use W A S D or arrow keys to walk, drag to look, E to interact."></canvas>
@@ -187,6 +187,16 @@ button:disabled{opacity:.55;cursor:not-allowed}
     </div>
   </div>
 </div>
+
+<header class="top">
+  <div>
+    <div class="eyebrow">CleanExpo247 · Preview</div>
+    <h1>NRPG Trade <span>Hall</span></h1>
+  </div>
+  <div>
+    <p class="lede">A walk-through trade expo for Australian restoration professionals. Visit supplier booths, sit in on training sessions, see equipment demonstrated and collect a stamp in every zone. Open 24/7, from any device.</p>
+  </div>
+</header>
 
 <section id="build">
   <h2>Preview your booth</h2>
@@ -1161,7 +1171,7 @@ new ResizeObserver(size).observe(stage);size();drawPass();setZone('plaza');
   if(m.map&&m.map!==concrete){if(m.bumpMap)return;let nm=cache.get(m.uuid+'self');if(!nm){nm=m.clone();nm.bumpMap=m.map;nm.bumpScale=.01;cache.set(m.uuid+'self',nm);}o.material=nm;return;}
   const k=m.map===concrete?'concrete':kindOf(o,sz),t=TX[k];if(!reUV(o,t.tile))return;const key=m.uuid+k;let nm=cache.get(key);
   if(!nm){nm=m.clone();nm.map=t.map;nm.bumpMap=t.bump;nm.bumpScale=t.bs;
-   if(k==='concrete'){nm.roughnessMap=t.rough;nm.roughness=Math.min(m.roughness,.7);nm.envMapIntensity=Math.max(m.envMapIntensity,.4);if(m.map===concrete)nm.color.set(0x7d8388);}
+   if(k==='concrete'){nm.roughnessMap=t.rough;nm.roughness=Math.min(m.roughness,.7);nm.envMapIntensity=Math.max(m.envMapIntensity,.4);if(m.map===concrete)nm.color.set(0x6a7075);}
    if(k==='carpet'){nm.roughness=1;nm.envMapIntensity=Math.min(m.envMapIntensity,.15);}
    if(k==='wall'){nm.roughness=Math.max(m.roughness,.9);}
    cache.set(key,nm);}
