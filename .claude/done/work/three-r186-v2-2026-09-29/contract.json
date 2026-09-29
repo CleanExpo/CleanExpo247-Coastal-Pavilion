@@ -1,0 +1,118 @@
+{
+ "schema": "done/1",
+ "work_id": "three-r186-v2-2026-09-29",
+ "goal": "Handoff item D5, founder GO 29/09 for scope \"renderer and lighting only\": the hall moves from three.js r128 to r186 and uses its renderer and lighting (Khronos Neutral tone mapping, physical light units, OutputPass in Realism). Model, booth, outfit and layout code stay as they are; material colours keep their tuned values. Nothing that works now may break. Out of scope: rewriting scene code to r186 idioms, new lighting design, WebGPU. Supersedes three-r186-2026-09-29 before any deploy: AgX was built and measured, looked greyer and flatter (chair shadows faded), and a blind judge (OpenRouter stealth/space-bunny-alpha, cost 0) ranked r186+Neutral best and AgX worst at both aisle and CARSI.",
+ "artifact": "https://cleanexpo247-hall.vercel.app/trade-hall",
+ "criteria": [
+  {
+   "id": "F1",
+   "required": true,
+   "statement": "The live hall runs three.js r186 with Khronos Neutral tone mapping; Realism turns on and ends in r186 OutputPass; 0 page errors. Baseline 29/09 on live: r128, ACES, hand-written tone-map pass (observed FAIL:ENGINE).",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py ENGINE",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:ENGINE",
+    "timeout_s": 300
+   }
+  },
+  {
+   "id": "F2",
+   "required": true,
+   "statement": "Brightness does not drift: at aisle, CARSI Theatre and Level 2 lunch (Realism off) the median brightness of the live hall is within 12% of the pinned r128 page (commit 221b2d8) in the same run.",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py LOOK",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:LOOK",
+    "timeout_s": 600
+   }
+  },
+  {
+   "id": "F3",
+   "required": true,
+   "statement": "Speed does not drop: at the same 3 spots (Realism off) the live hall median fps is at least 90% of the pinned r128 page in the same run.",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SPEED",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:SPEED",
+    "timeout_s": 600
+   }
+  },
+  {
+   "id": "F4",
+   "required": true,
+   "statement": "Realism still keeps at least 85% of the Realism-off fps at the 3 spots (D2).",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py FPS",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:FPS",
+    "timeout_s": 420
+   }
+  },
+  {
+   "id": "F5",
+   "required": true,
+   "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C1",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:C1",
+    "timeout_s": 120
+   }
+  },
+  {
+   "id": "F6",
+   "required": true,
+   "statement": "Nothing broke: hall hooks, Realism turns on with its effect chain loaded, Level 2, theatre sound, 0 page errors",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SMOKE",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:SMOKE",
+    "timeout_s": 300
+   }
+  },
+  {
+   "id": "F7",
+   "required": true,
+   "statement": "Seated people still sit on their chairs",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SEATS",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:SEATS",
+    "timeout_s": 240
+   }
+  },
+  {
+   "id": "F8",
+   "required": true,
+   "statement": "The 6 booths still meet concept 1 (D1)",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py BOOTHS",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:BOOTHS",
+    "timeout_s": 240
+   }
+  },
+  {
+   "id": "F9",
+   "required": true,
+   "statement": "Plain-outfit visitors still show at most 0.5% amber (D3), measured on display colour in both versions",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py OUTFITS",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:OUTFITS",
+    "timeout_s": 300
+   }
+  },
+  {
+   "id": "F10",
+   "required": true,
+   "statement": "impeccable detector still finds 0 issues in the deployed page",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DETECT",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:DETECT",
+    "timeout_s": 180
+   }
+  }
+ ]
+}
