@@ -402,10 +402,27 @@ function paintBooth(i){const B=BOOTHS[i],b=B3[i],col=/^#[0-9a-f]{6}$/i.test(B.co
   c.fillStyle='#EEF2F0';c.font=FB(600,half?18:22);(B.products||[]).filter(Boolean).slice(0,3).forEach(p=>{c.fillStyle=col;c.fillRect(40,y-14,10,10);c.fillStyle='#EEF2F0';c.fillText(p,60,y);y+=half?26:30;});
   c.fillStyle='#6F7B82';c.font=FB(500,18);c.fillText((B.label||'').toUpperCase(),40,H-26);b.wall.needsUpdate=true;
   const cc=new T.Color(col);b.top.material.color.copy(cc);b.carpet.material.color.copy(cc).multiplyScalar(.55);}
+/* booth fit-out toward concept 1 (D1): timber frame, lit header strip, striped navy side walls, stocked shelves.
+   Bottles and caps are two instanced meshes for all 6 booths, so the stock costs 2 draw calls. */
+const woodT=tex(256,256,(c,W,H)=>{c.fillStyle='#B07A45';c.fillRect(0,0,W,H);for(let y=0;y<H;y+=2){const d=rnd()<.5;c.fillStyle=`rgba(${d?90:215},${d?55:155},${d?25:95},${.08+rnd()*.12})`;c.fillRect(0,y,W,1+(rnd()*2|0));}
+  for(let k=0;k<6;k++){c.strokeStyle='rgba(80,48,20,.35)';c.lineWidth=1+rnd()*2;c.beginPath();const y0=rnd()*H;c.moveTo(0,y0);for(let x=0;x<=W;x+=16)c.lineTo(x,y0+Math.sin(x*.03+k)*6);c.stroke();}});
+woodT.wrapS=woodT.wrapT=T.RepeatWrapping;const woodV=woodT.clone();woodV.center.set(.5,.5);woodV.rotation=Math.PI/2;woodV.needsUpdate=true;
+const mWood=M(0xffffff,{map:woodT,bumpMap:woodT,bumpScale:.015,roughness:.65}),mWoodV=M(0xffffff,{map:woodV,bumpMap:woodV,bumpScale:.015,roughness:.65}),
+  mStrip=M(0xFFF4DC,{emissive:0xFFE2B0,emissiveIntensity:1.2});
+const SHELF_Y=[.5,.95,1.75],PER=8,bottles=new T.InstancedMesh(new T.CylinderGeometry(.045,.045,.2,8),M(0xEEF2F0,{roughness:.35}),6*2*3*PER),
+  caps=new T.InstancedMesh(new T.CylinderGeometry(.022,.022,.04,6),M(0x059669),6*2*3*PER);
+bottles.frustumCulled=caps.frustumCulled=false;S.add(bottles,caps);let nBottle=0;const _m4=new T.Matrix4();
 BOOTHS.forEach((B,i)=>{const s=i%2?1:-1,zc=[-4,-9.5,-15][Math.floor(i/2)],xo=s*10.5;
   box(.2,3,4.6,xo,1.5,zc,mDark);
-  [-2.25,2.25].forEach(d=>box(.12,3.3,.12,s*6.6,1.65,zc+d,mSteel,{solid:false}));
-  box(4,.12,.12,s*8.6,3.25,zc-2.25,mSteel,{solid:false});box(4,.12,.12,s*8.6,3.25,zc+2.25,mSteel,{solid:false});
+  [-2.25,2.25].forEach(d=>{box(.16,3.3,.16,s*6.6,1.65,zc+d,mWoodV,{solid:false});box(.16,3.3,.16,s*10.3,1.65,zc+d,mWoodV,{solid:false});});
+  box(4,.14,.14,s*8.6,3.25,zc-2.25,mWood,{solid:false});box(4,.14,.14,s*8.6,3.25,zc+2.25,mWood,{solid:false});
+  box(.14,.1,4.7,s*6.62,3.5,zc,mWood,{solid:false,cast:false});box(.14,.08,4.7,s*6.62,2.56,zc,mWood,{solid:false,cast:false});
+  box(.08,.05,4.3,s*6.56,2.62,zc,mStrip,{solid:false,cast:false});
+  [-1,1].forEach(d=>{const wz=zc+d*2.28,iz=zc+d*2.23;
+    box(2,2.6,.08,s*9.4,1.3,wz,mDark);
+    box(2,.12,.02,s*9.4,1.35,iz+d*-.01,mEm,{solid:false,cast:false});box(2,.06,.02,s*9.4,1.25,iz+d*-.01,mAmber,{solid:false,cast:false});
+    SHELF_Y.forEach(y=>{const sz=zc+d*2.08;box(1.4,.04,.3,s*9.55,y,sz,mWood,{solid:false,cast:false});
+      for(let k=0;k<PER;k++){const bx=s*(8.97+k*.165);_m4.makeTranslation(bx,y+.12,sz);bottles.setMatrixAt(nBottle,_m4);_m4.makeTranslation(bx,y+.24,sz);caps.setMatrixAt(nBottle++,_m4);}});});
   const head=tex(2048,372,()=>{}),wall=tex(1536,1024,()=>{});
   const hm=plane(4.4,.8,s*6.62,3.05,zc,-s*Math.PI/2,head,.95);const hb=hm.clone();hb.rotation.y=-s*Math.PI/2+Math.PI;hb.position.x+=s*.02;S.add(hb);
   plane(4.3,2.8,xo-s*.11,1.7,zc,-s*Math.PI/2,wall,.88);
