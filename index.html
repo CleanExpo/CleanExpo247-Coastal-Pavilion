@@ -256,18 +256,25 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <footer>CleanExpo247 Trade Hall · a National Restoration Professionals Group project.</footer>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
+<script type="module">
+/* three.js r186 ships as modules only. Build the one THREE object the hall code uses, then start the hall.
+   Colour management off: the hall's colours were tuned as raw values under r128, so they keep that meaning. */
+Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/utils/SkeletonUtils.js')])
+ .then(([T,G,SU])=>{T.ColorManagement.enabled=false;window.THREE=Object.assign({},T,{GLTFLoader:G.GLTFLoader,SkeletonUtils:SU});})
+ .catch(e=>console.warn('[three] load failed',e)).finally(()=>window.startHall());
+</script>
 <script>
-(async function(){
+window.startHall=async function(){
 const stage=document.getElementById('stage'), cv=document.getElementById('c');
 if(!window.THREE){stage.querySelector('.gate p').textContent='The 3D engine did not load. Check your connection and reload.';return;}
 const T=THREE;
 try{await Promise.race([Promise.all([document.fonts.load('900 40px "Archivo"'),document.fonts.load('500 20px "IBM Plex Sans"')]),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
 const R=new T.WebGLRenderer({canvas:cv,antialias:true});
 R.setPixelRatio(Math.min(devicePixelRatio||1,2));
-R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;R.physicallyCorrectLights=false; R.shadowMap.enabled=true; R.shadowMap.type=T.PCFSoftShadowMap;
+R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=.95; R.shadowMap.enabled=true; R.shadowMap.type=T.PCFShadowMap;
+/* r186 lights use physical units: r128 values times π; point lights also times d²(1-d/range)², the old falloff matched at a typical distance d (8 m ceiling lights, 4 m club lights) */
+const LU=Math.PI,PU=Math.PI*30,CU=Math.PI*10;
 const S=new T.Scene(); S.background=new T.Color(0xbfcbd6); S.fog=new T.Fog(0xbfcbd6,70,190);
 {const pm=new T.PMREMGenerator(R),es=new T.Scene();es.add(new T.Mesh(new T.BoxGeometry(24,10,24),new T.MeshBasicMaterial({color:0x262b31,side:T.BackSide})));[[0,4.9,0,14,.1,4,1.6],[-11.9,3.5,0,.1,2.5,16,.5],[11.9,3.5,0,.1,2.5,16,.5],[0,3.5,-11.9,16,2.5,.1,.4]].forEach(([x,y,z,w,h,d,k])=>{const p=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(k,k*.97,k*.92)}));p.position.set(x,y,z);es.add(p);});S.environment=pm.fromScene(es,.04).texture;pm.dispose();}
 const cam=new T.PerspectiveCamera(58,16/9,0.05,400);
@@ -275,7 +282,7 @@ const cam=new T.PerspectiveCamera(58,16/9,0.05,400);
 /* ---------- helpers ---------- */
 let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const solids=[], occluders=[], inter=[], SOL2=[];
-function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');try{x.fontStretch='condensed'}catch(e){}fn(x,w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();t._c=c;t._x=x;return t;}
+function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');try{x.fontStretch='condensed'}catch(e){}fn(x,w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();t._c=c;t._x=x;return t;}
 const F=(wt,px)=>`${wt} ${px}px "Archivo", Impact, "Arial Narrow", sans-serif`;
 const FB=(wt,px)=>`${wt} ${px}px "IBM Plex Sans", system-ui, sans-serif`;
 const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.8,metalness:.05},o));
@@ -477,11 +484,11 @@ const AREAS={plaza:[-13,13,13,31],foyer:[-26,26,1,8.5],blvd:[-3,3,-20,-1],awards
 [['plaza',5],['foyer',4],['blvd',5],['awards',3],['lounge',4],['standards',3]].forEach(([a,n])=>{for(let i=0;i<n;i++){const r=AREAS[a];npc('visitor',r[0]+rnd()*(r[1]-r[0]),r[2]+rnd()*(r[3]-r[2]),a,rnd()*6);}});
 
 /* ---------- lights (fixed shadow box: no popping, X5) ---------- */
-S.add(new T.HemisphereLight(0xe6eef5,0x5d646b,.45));
-const sun=new T.DirectionalLight(0xfff3e0,.95);sun.position.set(-30,60,40);sun.target.position.set(0,0,-40);S.add(sun.target);
+S.add(new T.HemisphereLight(0xe6eef5,0x5d646b,.45*LU));
+const sun=new T.DirectionalLight(0xfff3e0,.95*LU);sun.position.set(-30,60,40);sun.target.position.set(0,0,-40);S.add(sun.target);
 sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.normalBias=.02;Object.assign(sun.shadow.camera,{left:-72,right:72,top:72,bottom:-72,near:10,far:200});sun.shadow.bias=-.0006;S.add(sun);
 roof.castShadow=false;sky.castShadow=false;
-[[0,-5],[0,-15],[20,-10],[-20,-10],[15,-31],[-15,-31],[0,5]].forEach(([x,z])=>{const l=new T.PointLight(0xfff1dc,.35,26,2);l.position.set(x,7,z);S.add(l);});
+[[0,-5],[0,-15],[20,-10],[-20,-10],[15,-31],[-15,-31],[0,5]].forEach(([x,z])=>{const l=new T.PointLight(0xfff1dc,.35*PU,26,2);l.position.set(x,7,z);S.add(l);});
 
 /* ---------- player ---------- */
 const me=person('me');const P={x:0,y:0,lv:0,z:27,yaw:Math.PI,pitch:.32,sit:null,sp:0};me.g.position.set(P.x,0,P.z);me.g.rotation.y=Math.PI;
@@ -568,7 +575,7 @@ function makeVideo(id,loop){const v=document.createElement('video');v.muted=true
 function applyBooth(i,d){const B=BOOTHS[i],b=B3[i],n=cleanBooth(d);const oldLogo=B.logo,oldVid=B.video;Object.assign(B,n);
   if(n.logo!==oldLogo){b.logoImg=null;if(n.logo){const img=new Image();img.onload=()=>{b.logoImg=img;paintBooth(i);};img.src='/_blob/'+n.logo;}}
   if(n.video!==oldVid){if(b.vid){b.vid.pause();b.vid.removeAttribute('src');b.vid.load();}b.vid=null;b.vp.visible=false;
-    if(n.video){const v=makeVideo(n.video,true);const t=new T.VideoTexture(v);t.encoding=T.sRGBEncoding;b.vp.material.map=t;b.vp.material.needsUpdate=true;b.vp.visible=true;b.vid=v;}}
+    if(n.video){const v=makeVideo(n.video,true);const t=new T.VideoTexture(v);t.colorSpace=T.SRGBColorSpace;b.vp.material.map=t;b.vp.material.needsUpdate=true;b.vp.visible=true;b.vid=v;}}
   paintBooth(i);boothLabel(i);if(typeof fillBuilder==='function'&&+bSlot.value===i&&!builderDirty)fillBuilder();}
 
 /* theatre playlist */
@@ -577,7 +584,7 @@ const vsrc=x=>x.src||'/_blob/'+x.id;
 /* sample sessions shipped with the hall; they play until the hall owner uploads real recordings */
 const LOCAL_TALKS=[{src:'media/first-60-minutes.mp4',title:'The First 60 Minutes · sample session · may include AI-generated imagery'},{src:'media/fire-smoke.mp4',title:'After the Fire · sample session · may include AI-generated imagery'},{src:'media/mould-threat.mp4',title:'The Hidden Threat: Mould · sample session · may include AI-generated imagery'}];
 function setPlaylist(list){playlist=(list||[]).filter(x=>x&&(/^[0-9a-f]{32}$/.test(x.id)||/^media\/[a-z0-9-]+\.mp4$/.test(x.src))).slice(0,12);if(!playlist.length){if(tVid)tVid.pause();theatreScreen.material.map=scr;theatreScreen.material.needsUpdate=true;return;}
-  if(!tVid){tVid=makeVideo(playlist[0].id,false);tVid.src=vsrc(playlist[0]);tVid.addEventListener('ended',()=>{pIdx=(pIdx+1)%playlist.length;tVid.src=vsrc(playlist[pIdx]);tVid.play().catch(()=>{});});tTex=new T.VideoTexture(tVid);tTex.encoding=T.sRGBEncoding;}
+  if(!tVid){tVid=makeVideo(playlist[0].id,false);tVid.src=vsrc(playlist[0]);tVid.addEventListener('ended',()=>{pIdx=(pIdx+1)%playlist.length;tVid.src=vsrc(playlist[pIdx]);tVid.play().catch(()=>{});});tTex=new T.VideoTexture(tVid);tTex.colorSpace=T.SRGBColorSpace;}
   pIdx=Math.min(pIdx,playlist.length-1);theatreScreen.material.map=tTex;theatreScreen.material.needsUpdate=true;theatreScreen.material.color.setScalar(.95);}
 setPlaylist(LOCAL_TALKS);
 const sndBtn=document.getElementById('snd');sndBtn.addEventListener('click',()=>{soundOn=!soundOn;sndBtn.textContent=soundOn?'Room sound: on':'Room sound: off';sndBtn.setAttribute('aria-pressed',soundOn);if(tVid&&curZone==='theatre'){tVid.muted=!soundOn;tVid.play().catch(()=>{});}cv.focus();});
@@ -645,7 +652,7 @@ const wfl=new T.Mesh(new T.PlaneGeometry(60,52),M(0xffffff,{map:concrete,roughne
 wallX(-30,-92,-40,9,mWall);wallX(30,-92,-40,9,mWall);wallZ(-92,-30,30,9,mWall);
 const wroof=new T.Mesh(new T.BoxGeometry(60.6,.3,52.6),M(0x4a525b));wroof.position.set(0,9.15,-66);S.add(wroof);
 for(let z=-44;z>=-90;z-=6){box(60,.22,.22,0,8.6,z,mSteel,{solid:false,cast:false});box(60,.14,.14,0,7.7,z,mSteel,{solid:false,cast:false});}
-[[-17,-53],[-17,-79],[7.5,-60],[22.5,-52],[22.5,-76]].forEach(([x,z])=>{const l=new T.PointLight(0xfff1dc,.3,22,2);l.position.set(x,6.5,z);S.add(l);});
+[[-17,-53],[-17,-79],[7.5,-60],[22.5,-52],[22.5,-76]].forEach(([x,z])=>{const l=new T.PointLight(0xfff1dc,.3*PU,22,2);l.position.set(x,6.5,z);S.add(l);});
 /* room walls */
 wallX(-4,-92,-40,3.6,mPart,[[-62,-58],[-71,-67]]);
 wallX(0,-92,-40,3.6,mPart,[[-49,-46],[-63,-60],[-73.5,-71],[-81.5,-79],[-91.7,-86]]);
@@ -669,7 +676,7 @@ function drawCap(s){const c=s.cap._x,W=1024,H=110,t=s.list[s.i][1];c.textAlign='
 function screenTick(s){const on=started&&s.zones.includes(curZone);
   if(on&&!s.v){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.crossOrigin='anonymous';v.src='media/'+s.list[0][0]+'.mp4';
     v.addEventListener('ended',()=>{s.i=(s.i+1)%s.list.length;v.src='media/'+s.list[s.i][0]+'.mp4';v.play().catch(()=>{});drawCap(s);});
-    v.addEventListener('playing',()=>{if(!s.vt){s.vt=new T.VideoTexture(v);s.vt.encoding=T.sRGBEncoding;}s.m.material.map=s.vt;s.m.material.needsUpdate=true;});s.v=v;}
+    v.addEventListener('playing',()=>{if(!s.vt){s.vt=new T.VideoTexture(v);s.vt.colorSpace=T.SRGBColorSpace;}s.m.material.map=s.vt;s.m.material.needsUpdate=true;});s.v=v;}
   if(!s.v)return;if(on&&s.v.paused)s.v.play().catch(()=>{});else if(!on&&!s.v.paused)s.v.pause();s.v.muted=!(soundOn&&on);
   if(on){const i=zoneEl.querySelector('i'),t='Now showing: '+s.list[s.i][1];if(i&&i.textContent!==t)i.textContent=t;}}
 
@@ -717,7 +724,7 @@ for(let i=0;i<6;i++)npc('visitor',17+rnd()*11,-82+rnd()*38,'demo',rnd()*6);for(l
 
 /* After Party (x -30..-4, z -92..-66): dance floor, DJ, bar, drinks. The sponsor slot is sellable. */
 const tiles=[];for(let i=0;i<6;i++)for(let j=0;j<6;j++){const m=new T.Mesh(new T.PlaneGeometry(1.36,1.36),new T.MeshBasicMaterial({color:0x222222}));m.rotation.x=-Math.PI/2;m.position.set(-20.5+i*1.4,.03,-84.5+j*1.4);S.add(m);tiles.push(m);}
-const pl=[0xff3ea5,0x2ec5ff].map((c,i)=>{const l=new T.PointLight(c,1.4,14,2);l.position.set(-20+i*6,3.2,-80);S.add(l);return l;});
+const pl=[0xff3ea5,0x2ec5ff].map((c,i)=>{const l=new T.PointLight(c,1.4*CU,14,2);l.position.set(-20+i*6,3.2,-80);S.add(l);return l;});
 sign('AFTER PARTY','SPONSOR SLOT AVAILABLE · ASK AT THE INFO DESK',5,1.08,-17,2.95,-91.7,0,'#3B1F5C');
 WPROPS.push(['dj',0,-17,-89.6,0,{w:2}],['speaker',1.9,-21.2,-90.2,.35],['speaker',1.9,-12.8,-90.2,-.35],['bar',0,-28.4,-76,Math.PI/2,{w:3.4}]);
 [-77.5,-76.5,-75.5,-74.5].forEach(z=>WPROPS.push(['stool',.78,-27,z,0]));
@@ -841,21 +848,16 @@ function place(n,h,x,z,ry,o={}){const src=MOD[n];if(!src)return null;const m=src
  [[.02,3.5,26,-29.83,1.76,-79,Math.PI/2],[.02,3.5,26,-4.17,1.76,-79,-Math.PI/2]].forEach(([_,h,w,x,y,z,ry])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),mNight);m.position.set(x,y,z);m.rotation.y=ry;m.receiveShadow=true;S.add(m);});
  [[-91.83,0],[-66.17,Math.PI]].forEach(([z,ry])=>{const m=new T.Mesh(new T.PlaneGeometry(26,3.5),mNight);m.position.set(-17,1.76,z);m.rotation.y=ry;S.add(m);});
  const c=new T.Mesh(new T.PlaneGeometry(26,26),M(0x07060b,{roughness:1,envMapIntensity:0}));c.rotation.x=Math.PI/2;c.position.set(-17,3.62,-79);S.add(c);
- pl.forEach(l=>{l.intensity=3.4;l.distance=20;});}
+ pl.forEach(l=>{l.intensity=3.4*CU;l.distance=20;});}
 /* Realism toggle: loads the post-processing scripts on first use; off by default.
    No ambient occlusion: SSAO drew the scene twice and cost 30-45% of the frame rate for a barely visible change (29/09 measurement). */
 const RZ={on:false,c:null,busy:false},rzBtn=document.getElementById('rz'),rzLbl=rzBtn&&rzBtn.querySelector('.inner');
 function rzSet(t,on){if(rzLbl)rzLbl.textContent=t;if(rzBtn)rzBtn.setAttribute('aria-pressed',on);}
-function rzLoad(){const base='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/';
-  return ['shaders/CopyShader.js','postprocessing/EffectComposer.js','postprocessing/RenderPass.js','postprocessing/ShaderPass.js']
-   .reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=base+f;s.onload=ok;s.onerror=()=>no(f);document.head.appendChild(s);})),Promise.resolve());}
+function rzLoad(){return Promise.all(['EffectComposer','RenderPass','ShaderPass','OutputPass'].map(n=>import('three/addons/postprocessing/'+n+'.js').then(m=>{T[n]=m[n];})));}
 function rzBuild(){const w=cv.clientWidth,h=cv.clientHeight,rt=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType});
   const c=new T.EffectComposer(R,rt);c.setPixelRatio(R.getPixelRatio());c.setSize(w,h);
   c.addPass(new T.RenderPass(S,cam));
-  /* tone map + sRGB at the end, because the renderer only does this when drawing straight to the screen */
-  const fin=new T.ShaderPass({uniforms:{tDiffuse:{value:null},ex:{value:R.toneMappingExposure}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:'uniform sampler2D tDiffuse;uniform float ex;varying vec2 vUv;vec3 aces(vec3 c){c*=ex/.6;mat3 a=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777);mat3 b=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);c=a*c;vec3 x=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.4329510)+.238081);return clamp(b*x,0.,1.);}vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}void main(){vec4 t=texture2D(tDiffuse,vUv);gl_FragColor=vec4(srgb(aces(t.rgb)),1.);}'});
-  c.addPass(fin);RZ.c=c;RZ.w=w;RZ.h=h;}
+  c.addPass(new T.OutputPass());RZ.c=c;RZ.w=w;RZ.h=h;} /* tone map (Khronos Neutral) + sRGB once at the end: the renderer only does this when drawing straight to the screen */
 function rzRender(){const w=cv.clientWidth,h=cv.clientHeight;if(w!==RZ.w||h!==RZ.h){RZ.c.setSize(w,h);RZ.w=w;RZ.h=h;}RZ.c.render();}
 if(rzBtn)rzBtn.addEventListener('click',()=>{if(RZ.busy)return;
   if(RZ.c){RZ.on=!RZ.on;rzSet(RZ.on?'Realism: on':'Realism: off',RZ.on);return;}
@@ -953,8 +955,9 @@ function mgDraw(now){const c=MG.t._x,W=1024,H=576,t=now/1000;c.fillStyle='#0B122
 const _liveTick2=liveTick;liveTick=function(){_liveTick2();const near=Math.hypot(P.x-22.5,P.z+80.8)<25;if(!near)return;xTick();const now=performance.now();if(now-MG.last>33){MG.last=now;mgDraw(now);}};
 xTick();mgDraw(performance.now());
 
-/* ---------- v9 rendering: hanging ring headers, kiosks, floor halos, bloom in Realism ---------- */
-const GLOWS=[];function glowR(c){const m=new T.MeshBasicMaterial({color:c,toneMapped:false});m._base=m.color.clone();GLOWS.push(m);return m;}
+/* ---------- v9 rendering: hanging ring headers, kiosks, floor halos ---------- */
+/* no bloom (founder 29/09: the white glow was everywhere) */
+function glowR(c){return new T.MeshBasicMaterial({color:c,toneMapped:false});}
 /* ring headers over each booth, painted from the booth's data */
 const RINGS=[];
 function paintRing(i){const r=RINGS[i];if(!r)return;const B=BOOTHS[i],col=/^#[0-9a-f]{6}$/i.test(B.colour||'')?B.colour:'#2A3D5F',c=r.t._x,W=2048,H=256;
@@ -988,11 +991,6 @@ function kiosk(x,z,ry,here){box(.42,1.0,.32,x,.5,z,mDark,{cast:true});
   kioskPaint(t,here);
   addInt(x+Math.sin(ry)*.8,z+Math.cos(ry)*.8,1.3,'Use the hall directory',()=>card('Hall directory','You are here: '+ZN[here][0],ORDER.filter(k=>ZN[k]).map(k=>ZN[k][0]+' · '+ZN[k][1]).join(' ; '),true));}
 kiosk(-6,6.2,0,'foyer');kiosk(-6.4,-37.6,0,'awards');kiosk(17.2,-88.6,Math.PI/2,'demo');
-/* bloom in Realism mode only: loads two more scripts, lit parts get brighter while it is on */
-const _rzLoad=rzLoad;rzLoad=()=>_rzLoad().then(()=>['shaders/LuminosityHighPassShader.js','postprocessing/UnrealBloomPass.js'].reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/'+f;s.onload=ok;s.onerror=()=>no(f);document.head.appendChild(s);})),Promise.resolve()));
-const _rzBuild=rzBuild;rzBuild=function(){_rzBuild();const b=new T.UnrealBloomPass(new T.Vector2(cv.clientWidth,cv.clientHeight),.55,.35,.82);RZ.c.insertPass(b,1);RZ.bloom=b;};
-S.traverse(o=>{const m=o.material;if(o.isMesh&&m&&m.isMeshBasicMaterial&&m.toneMapped===false&&!m.map&&!GLOWS.includes(m)){m._base=m.color.clone();GLOWS.push(m);}});
-let glowOn=false;const _liveTick3=liveTick;liveTick=function(){_liveTick3();const want=!!(RZ.on&&RZ.c);if(want!==glowOn){glowOn=want;GLOWS.forEach(m=>m.color.copy(m._base).multiplyScalar(want?1.6:1));}};
 
 /* ---------- v10 rendering: booth arm spotlights with faked light pools, readable kiosks ---------- */
 /* light pool texture: soft radial falloff, drawn once and shared */
@@ -1101,7 +1099,7 @@ solids.push({x0:15,x1:28.6,z0:-42.9,z1:-42.6});s2(15,28.6,-42.9,-42.6);
 sign('STAIRS TO LEVEL 2','COFFEE BAR · LUNCH AREA · LIVE DEMO STAGE 2',4.4,.95,29.8,2.6,-43.6,-Math.PI/2,'#059669');
 sign('LEVEL 2','COFFEE · LUNCH · LIVE DEMOS · STAIRS IN THE LIVE DEMO AREA',3.4,.62,-2,3.4,-40.6,0,'#059669');
 sign('LEVEL 2','COFFEE BAR · LUNCH AREA · LIVE DEMO STAGE 2',6,1.1,5.5,Y2+3.95,-40.2,Math.PI,'#2A3D5F');
-[[5,7.2,-48],[5,7.2,-65],[5,7.2,-84]].forEach(([x,y,z])=>{const l=new T.PointLight(0xfff1dc,.35,20,2);l.position.set(x,y,z);S.add(l);});
+[[5,7.2,-48],[5,7.2,-65],[5,7.2,-84]].forEach(([x,y,z])=>{const l=new T.PointLight(0xfff1dc,.35*PU,20,2);l.position.set(x,y,z);S.add(l);});
 
 /* Coffee bar (z -56..-40) */
 box2(7,1.05,.9,5.5,.525,-45,mTimber);box2(7.04,.06,.94,5.5,1.08,-45,mDark,false);
@@ -1199,7 +1197,7 @@ new ResizeObserver(size).observe(stage);size();drawPass();setZone('plaza');
    o[y*TS+x]=a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy-.5;}return o;};
  const tex=(f,srgb)=>{const c=document.createElement('canvas');c.width=c.height=TS;const x=c.getContext('2d'),im=x.createImageData(TS,TS);
   for(let i=0;i<TS*TS;i++){const v=Math.max(0,Math.min(255,f(i)*255));im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255;}
-  x.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());if(srgb)t.encoding=T.sRGBEncoding;return t;};
+  x.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());if(srgb)t.colorSpace=T.SRGBColorSpace;return t;};
  const n4=noise(4),n16=noise(16),n64=noise(64),n8=noise(8),n32=noise(32),fine=new Float32Array(TS*TS).map(()=>rng()-.5);
  const TX={
   concrete:{map:tex(i=>{const x=i%TS,y=i/TS|0,cut=x<2||y<2?.16:0;return .86+.18*n4[i]+.11*n16[i]+.06*n64[i]+.04*fine[i]-(fine[i]>.49?.18:0)-cut;},1),rough:tex(i=>.5+.35*n8[i]+.1*n64[i]),bump:tex(i=>.5+.5*n64[i]+.2*fine[i]),tile:4,bs:.004},
@@ -1222,7 +1220,7 @@ new ResizeObserver(size).observe(stage);size();drawPass();setZone('plaza');
    cache.set(key,nm);}
   o.material=nm;});}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{requestAnimationFrame(frame);});
-})();
+};
 </script>
 
 </body>
