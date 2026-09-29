@@ -14,7 +14,7 @@ def get(path, limit=None):
 def main(c):
     if c == "C1":  # the hall page is public: HTTP 200 with no login, and it is the hall
         s, t, b = get("/")
-        ok = s == 200 and b"NRPG TRADE HALL" in b and b"three.min.js" in b
+        ok = s == 200 and b"NRPG TRADE HALL" in b and b"cdn.jsdelivr.net/npm/three@" in b  # the 3D engine is loaded (was three.min.js under r128)
     elif c == "C2":  # a story film is served as real video
         s, t, b = get("/media/story-open-247.mp4", 2_000_000)
         ok = s == 200 and t.startswith("video/mp4") and len(b) == 2_000_000
