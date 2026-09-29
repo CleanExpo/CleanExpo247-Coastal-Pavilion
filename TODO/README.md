@@ -20,7 +20,7 @@ Update 29/09 (session 1e6e06fc):
 - Founder: CARSI and RestoreAssist Stripe accounts are set up, so their booth shops (which link to
   carsi.com.au and restoreassist.app) take payment today.
 - Founder: CCW's new CRM/ERP lives in the Unite-Group repos; the hall should connect to it (leads + orders
-  tagged source=cleanexpo247). Being mapped.
+  tagged source=cleanexpo247). Mapped in 06-ccw-erp-connection.md: no live ERP to connect to yet.
 
 Do in this order:
 1. [ ] `01-stripe-payment-links.md` — founder makes 2 payment links in the Unite-Group Stripe dashboard.
