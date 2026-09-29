@@ -27,6 +27,34 @@ Build one in-hall shop panel on the tokenless Storefront API. No API keys, no ap
 Hall security policy change needed in `vercel.json`: `connect-src` today is `'self' data: blob:`. Add each exhibitor store domain
 (for example `https://ccwonline.myshopify.com`) or `https://*.myshopify.com`. Mirror it in `jev/srv.mjs` tests (it reads vercel.json).
 
+## JEV ranking of booth enhancements (29/09/2026)
+
+Test: `jev/jev_booth_enhancements.py` (jev commit dbc139e). 24 items x 5 visitor types x 10 repeats = 1,200 requests,
+0 failed, US$0.0324, model jev-1.13.0. Answer key: 6 known-bad controls vs 6 plainly safe features, separated 100%
+(600/600; 300/300 on the held-out half). Scores: visitor value 0-3, exhibitor value 0-2, harmful probability.
+
+| Rank | Enhancement | Visitor | Exhibitor | Harmful | Build decision |
+|---|---|---|---|---|---|
+| 1 | Equipment finance calculator | 1.82 | 1.52 | 0.12 | Build, with the shop |
+| 2 | Product comparison | 2.04 | 1.33 | 0.12 | Build second |
+| 3 | Quote request for items over A$5,000 | 1.71 | 1.50 | 0.12 | Build, with the shop |
+| 4 | Stock and delivery time | 1.87 | 1.29 | 0.11 | Stock comes free from the Storefront API |
+| 5 | Expo-only discount code | 1.41 | 1.53 | 0.12 | Build, with the shop |
+| 6 | In-booth shop (cart) | 1.44 | 1.50 | 0.27 | Build, small items only |
+| 7 | Talk to a rep | 1.84 | 1.23 | 0.13 | Later |
+| 16 | Booth analytics for the exhibitor | 0.52 | 1.47 | 0.08 | Sales feature: supplier's marketing manager scored it 2.0 |
+| 18 | Passport stamps shared with supplier | 0.28 | 0.82 | 0.54 FLAG | Do not share visitors' hall paths with suppliers |
+
+What changed the plan:
+- The cart alone scores low with the business owner buying a A$58,000 truckmount (visitor 1.0). So the shop ships as
+  one bundle: cart for small items, "Request a quote" plus finance calculator for items over A$5,000, and a show code.
+- Passport stamps were flagged as harmful (0.54) when described as telling suppliers which halls a visitor walked.
+  The hall already has a passport; keep it for visitors, give suppliers totals only. The totals-only wording was not tested.
+- Top scores sit close together (0.61 to 0.68 combined); treat ranks 1-7 as one "worth building" group, not a strict order.
+
+Full table: `jev/booth_enhancements.md`. Per-visitor breakdown was read from the run log `runs/booth_enhancements-20260929T103251Z.jsonl`
+(ignored by git, local only).
+
 ## Exhibitors not on Shopify
 
 - CARSI and RestoreAssist are not Shopify (Stripe/Next.js sites) and also refuse framing.
