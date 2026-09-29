@@ -1,0 +1,85 @@
+{
+ "schema": "done/1",
+ "work_id": "realism-fps-2026-09-29",
+ "goal": "Handoff item D2: Realism mode stops halving the frame rate. Realism keeps glow, colour finish and camera finish. Nothing that works now may break (booths D1, outfits D3, seats). Out of scope: three.js upgrade (D5), absolute fps on slower machines.",
+ "artifact": "https://cleanexpo247-hall.vercel.app/trade-hall",
+ "criteria": [
+  {
+   "id": "F1",
+   "required": true,
+   "statement": "On the live hall, at aisle, CARSI Theatre and Level 2 lunch, the Realism median fps is at least 85% of the Realism-off median in the same run. Baseline 29/09 07:20Z: 0.55 / 0.69 / 0.66 (FAIL). Cause isolated 29/09: the SSAO pass; replacing it with a plain draw raised CARSI from ~21 to ~31 fps.",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py FPS",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:FPS",
+    "timeout_s": 420
+   }
+  },
+  {
+   "id": "F2",
+   "required": true,
+   "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C1",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:C1",
+    "timeout_s": 120
+   }
+  },
+  {
+   "id": "F3",
+   "required": true,
+   "statement": "Nothing broke: hall hooks, Realism turns on with its effect chain loaded, Level 2, theatre sound, 0 page errors",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SMOKE",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:SMOKE",
+    "timeout_s": 300
+   }
+  },
+  {
+   "id": "F4",
+   "required": true,
+   "statement": "Seated people still sit on their chairs",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SEATS",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:SEATS",
+    "timeout_s": 240
+   }
+  },
+  {
+   "id": "F5",
+   "required": true,
+   "statement": "The 6 booths still meet concept 1 (D1)",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py BOOTHS",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:BOOTHS",
+    "timeout_s": 240
+   }
+  },
+  {
+   "id": "F6",
+   "required": true,
+   "statement": "Plain-outfit visitors still show at most 0.5% amber (D3)",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py OUTFITS",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:OUTFITS",
+    "timeout_s": 300
+   }
+  },
+  {
+   "id": "F7",
+   "required": true,
+   "statement": "impeccable's detector still finds 0 issues in the deployed page",
+   "recipe": {
+    "run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DETECT",
+    "expect_exit": 0,
+    "expect_stdout_contains": "PASS:DETECT",
+    "timeout_s": 180
+   }
+  }
+ ]
+}
