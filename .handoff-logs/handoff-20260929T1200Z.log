@@ -1,0 +1,70 @@
+== deploy.sh --check
+1 inline script(s) found
+page script parses
+rc=0
+== probe_calc local
+20C 50% -> g/kg 7.262 gpp 50.832 dew 9.272 ok
+25C 60% -> g/kg 11.895 gpp 83.265 dew 16.701 ok
+30C 80% -> g/kg 21.573 gpp 151.013 dew 26.169 ok
+35C 40% -> g/kg 14.132 gpp 98.922 dew 19.385 ok
+15C 90% -> g/kg 9.566 gpp 66.964 dew 13.374 ok
+22C 45% -> g/kg 7.392 gpp 51.744 dew 9.534 ok
+28C 70% -> g/kg 16.687 gpp 116.809 dew 22.017 ok
+PASS:CALC
+rc=0
+== smoke_hall local
+{
+ "hooked": true,
+ "sound": {
+  "label": "Room sound: on",
+  "pressed": "true",
+  "playingMedia": 0
+ },
+ "realism": {
+  "label": "Realism: on",
+  "pressed": "true",
+  "composerLoaded": true,
+  "ssao": false
+ },
+ "sound_in_theatre": [
+  {
+   "src": "first-60-minutes.mp4",
+   "muted": false,
+   "t": 3.6,
+   "hasAudio": true
+  }
+ ],
+ "sound_in_carsi": [
+  {
+   "src": "wrt.mp4",
+   "muted": false,
+   "t": 1.8,
+   "hasAudio": true
+  }
+ ],
+ "level2": {
+  "solids": 22
+ },
+ "errors": [],
+ "failedRequests": [
+  "http://localhost:8766/trade-hall/media/first-60-minutes.mp4 net::ERR_ABORTED"
+ ]
+}
+PASS:SMOKE
+rc=0
+== detect tools/drying.html
+[
+  {
+    "antipattern": "flat-type-hierarchy",
+    "name": "Flat type hierarchy",
+    "description": "Font sizes are too close together — no clear visual hierarchy. Use fewer sizes with more contrast (aim for at least a 1.25 ratio between steps).",
+    "severity": "warning",
+    "file": "C:\\Users\\Disaster Recovery 4\\CleanExpo247-site\\tools\\drying.html",
+    "line": 17,
+    "snippet": "Sizes: 13px, 14px, 22px (ratio 1.7:1)"
+  }
+]
+rc=2
+== detect index.html
+[]
+rc=0

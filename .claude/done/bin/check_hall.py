@@ -12,6 +12,7 @@ STEPS = {
     "SMOKE": [["node", "smoke_hall.cjs", URL]],
     "BOOTHS": [["node", "probe_booths.cjs", URL]],
     "SHOP": [["node", "probe_shop.cjs", URL]],
+    "CALC": [["node", "probe_calc.cjs", URL]],
     "OUTFITS": [["node", "probe_outfits.cjs", URL]],
     "FPS": [["node", "perf_realism_cost.cjs", URL]],
     "ENGINE": [["node", "probe_engine.cjs", URL, "ENGINE"]],

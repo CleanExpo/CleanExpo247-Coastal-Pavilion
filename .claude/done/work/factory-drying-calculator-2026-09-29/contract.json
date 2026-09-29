@@ -1,0 +1,16 @@
+{
+ "schema": "done/1",
+ "work_id": "factory-drying-calculator-2026-09-29",
+ "goal": "Factory Line 2 piece 1 (plan ok-i-have-more-delightful-coral, JEV factory gifts rank 1, jev 421bc1c): a free drying calculator page at /trade-hall/tools/drying.html, linked from the hall. Temperature and relative humidity in, moisture content in g/kg and grains per pound, dew point and vapour pressure out, plus an optional second reading for the difference (for example dehumidifier in and out). Runs in the browser; nothing is sent anywhere; no sign-in. Out of scope: dehumidifier sizing (needs a licence-safe source), pressure other than sea level.",
+ "artifact": "https://cleanexpo247-hall.vercel.app/trade-hall/tools/drying.html",
+ "criteria": [
+  {"id": "K1", "required": true, "statement": "Live: the calculator matches 7 CoolProp 6.6.0 reference cases (jev/psychro_reference.json) within g/kg 0.15, grains per pound 1, dew point 0.3 C; the hall links to it; no requests to other sites; 0 page errors. Baseline 29/09 live: FAIL:CALC rc=1 (HTTP 404, no link), watched.",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py CALC", "expect_exit": 0, "expect_stdout_contains": "PASS:CALC", "timeout_s": 180}},
+  {"id": "K2", "required": true, "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C1", "expect_exit": 0, "expect_stdout_contains": "PASS:C1", "timeout_s": 120}},
+  {"id": "K3", "required": true, "statement": "Nothing broke: hall hooks, Realism, Level 2, theatre sound, 0 page errors",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SMOKE", "expect_exit": 0, "expect_stdout_contains": "PASS:SMOKE", "timeout_s": 300}},
+  {"id": "K4", "required": true, "statement": "impeccable's detector finds 0 issues in the deployed hall page",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DETECT", "expect_exit": 0, "expect_stdout_contains": "PASS:DETECT", "timeout_s": 180}}
+ ]
+}
