@@ -1,0 +1,20 @@
+{
+  "schema": "done/1",
+  "work_id": "hall-realism-ui-2026-09-29",
+  "goal": "Founder ask 29/09/2026: use the latest Claude design skills from GitHub to regenerate the hall UI, modernise it and make it more realistic. Scope of this item: seated people sit on their chairs, big floor/wall surfaces get real (procedural) PBR textures, the HUD passes impeccable's detector and the JEV design test, and nothing that worked before breaks. Upgrading three.js r128 to r186 is OUT of scope (separate item).",
+  "artifact": "https://cleanexpo247-hall.vercel.app/trade-hall",
+  "criteria": [
+    {"id": "C1", "required": true, "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+     "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C1", "expect_exit": 0, "expect_stdout_contains": "PASS:C1", "timeout_s": 120}},
+    {"id": "C2", "required": true, "statement": "Every seated person near a chair has hips within 0.15 m (horizontal) and 0.25 m (vertical) of the seat. Baseline 29/09 03:00Z: 107 of 107 off the seat, median 0.48 m too high",
+     "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SEATS", "expect_exit": 0, "expect_stdout_contains": "PASS:SEATS", "timeout_s": 240}},
+    {"id": "C3", "required": true, "statement": "At least 80% of the area of big surfaces (over 20 m2) has a colour map plus a normal/roughness/bump map. Baseline: 3.6%",
+     "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SURFACES", "expect_exit": 0, "expect_stdout_contains": "PASS:SURFACES", "timeout_s": 240}},
+    {"id": "C4", "required": true, "statement": "Nothing broke: hall hooks, Realism turns on, Level 2 present, sound plays unmuted in Demo Theatre and CARSI Theatre, 0 page errors. Baseline: PASS",
+     "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SMOKE", "expect_exit": 0, "expect_stdout_contains": "PASS:SMOKE", "timeout_s": 300}},
+    {"id": "C5", "required": true, "statement": "JEV design test: 1,000+ requests, 0 failed, every live HUD element answered and 0 flagged as AI-template look",
+     "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DESIGN", "expect_exit": 0, "expect_stdout_contains": "PASS:DESIGN", "timeout_s": 900}},
+    {"id": "C6", "required": true, "statement": "impeccable's anti-pattern detector finds 0 issues in the deployed page. Baseline: 1 (border-accent-on-rounded, line 72)",
+     "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DETECT", "expect_exit": 0, "expect_stdout_contains": "PASS:DETECT", "timeout_s": 180}}
+  ]
+}
