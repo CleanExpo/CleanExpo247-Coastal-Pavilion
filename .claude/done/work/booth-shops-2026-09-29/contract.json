@@ -1,0 +1,28 @@
+{
+ "schema": "done/1",
+ "work_id": "booth-shops-2026-09-29",
+ "goal": "Founder 29/09: visitors buy from inside the booths, CCW, CARSI and RestoreAssist first. Bundle ranked by JEV (jev commit dbc139e): CCW live Shopify products with stock, cart for items up to A$5,000 paying on CCW's own checkout, quote request plus a before-interest weekly cost for items over A$5,000; CARSI courses and CARSI Pro; RestoreAssist free trial, plan and report packs. Out of scope: Stripe booth payment links (TODO 01), expo discount code (no code exists yet), rep chat.",
+ "artifact": "https://cleanexpo247-hall.vercel.app/trade-hall",
+ "criteria": [
+  {
+   "id": "S1",
+   "required": true,
+   "statement": "On the live hall: the CCW Drying Equipment booth shop shows at least 2 products whose price equals the price CCW's Storefront API returns in the same run; each shows In stock or Out of stock; adding an item under A$5,000 and pressing Checkout yields a checkout address on ccwonline.com.au; the 3 CCW booths each show a shop. Baseline 29/09 live: no shop panel exists (probe must FAIL there first).",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SHOP", "expect_exit": 0, "expect_stdout_contains": "PASS:SHOP", "timeout_s": 300}
+  },
+  {
+   "id": "S2",
+   "required": true,
+   "statement": "Same probe run: a CCW item over A$5,000 (the A$58,000 truckmount) offers a quote request and a weekly cost labelled before interest, and offers no Add to cart; the CARSI booth lists the 11 carsi.com.au courses as Free plus CARSI Pro at A$795 a year linking to carsi.com.au; the RestoreAssist booth lists the 15-day free trial, the A$99 a month plan and 3 report packs linking to restoreassist.app; every shop link opens on its owner's domain in a new tab; 0 page errors.",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SHOP", "expect_exit": 0, "expect_stdout_contains": "PASS:SHOP", "timeout_s": 300}
+  },
+  {"id": "S3", "required": true, "statement": "The hall page loads publicly with HTTP 200 and is the hall",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_live.py C1", "expect_exit": 0, "expect_stdout_contains": "PASS:C1", "timeout_s": 120}},
+  {"id": "S4", "required": true, "statement": "Nothing broke: hall hooks, Realism, Level 2, theatre sound, 0 page errors",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SMOKE", "expect_exit": 0, "expect_stdout_contains": "PASS:SMOKE", "timeout_s": 300}},
+  {"id": "S5", "required": true, "statement": "The 6 booths still meet concept 1 (D1)",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py BOOTHS", "expect_exit": 0, "expect_stdout_contains": "PASS:BOOTHS", "timeout_s": 240}},
+  {"id": "S6", "required": true, "statement": "impeccable's detector still finds 0 issues in the deployed page",
+   "recipe": {"run": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py DETECT", "expect_exit": 0, "expect_stdout_contains": "PASS:DETECT", "timeout_s": 180}}
+ ]
+}
