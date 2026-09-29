@@ -1,8 +1,8 @@
 {
   "verification_status": "PASS",
   "criterion_evidence": "PROVEN",
-  "verified_at_utc": "2026-09-29T13:25:51Z",
-  "verified_at_head": "c6871239a8c2c3a3b632105f27432f7f9784c783",
+  "verified_at_utc": "2026-09-29T13:57:13Z",
+  "verified_at_head": "b82c1cbea2c1d97ff3c58916b0955c00be7b36ee",
   "verified_by": "donectl verify",
   "criteria": [
     {
@@ -35,7 +35,7 @@
       "detail": {
         "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SMOKE",
         "exit_code": 0,
-        "output_tail": "{\n \"hooked\": true,\n \"sound\": {\n  \"label\": \"Room sound: on\",\n  \"pressed\": \"true\",\n  \"playingMedia\": 0\n },\n \"realism\": {\n  \"label\": \"Realism: on\",\n  \"pressed\": \"true\",\n  \"composerLoaded\": true,\n  \"ssao\": false\n },\n \"sound_in_theatre\": [\n  {\n   \"src\": \"first-60-minutes.mp4\",\n   \"muted\": false,\n   \"t\": 3.7,\n   \"hasAudio\": true\n  }\n ],\n \"sound_in_carsi\": [\n  {\n   \"src\": \"wrt.mp4\",\n   \"muted\": false,\n   \"t\": 2.4,\n   \"hasAudio\": true\n  }\n ],\n \"level2\": {\n  \"solids\": 22\n },\n \"errors\": [],\n \"failedRequests\": [\n  \"https://cleanexpo247-hall.vercel.app/trade-hall/media/first-60-minutes.mp4 net::ERR_ABORTED\"\n ]\n}\nPASS:SMOKE\n\n"
+        "output_tail": "{\n \"hooked\": true,\n \"sound\": {\n  \"label\": \"Room sound: on\",\n  \"pressed\": \"true\",\n  \"playingMedia\": 0\n },\n \"realism\": {\n  \"label\": \"Realism: on\",\n  \"pressed\": \"true\",\n  \"composerLoaded\": true,\n  \"ssao\": false\n },\n \"sound_in_theatre\": [\n  {\n   \"src\": \"first-60-minutes.mp4\",\n   \"muted\": false,\n   \"t\": 2.5,\n   \"hasAudio\": true\n  }\n ],\n \"sound_in_carsi\": [\n  {\n   \"src\": \"wrt.mp4\",\n   \"muted\": false,\n   \"t\": 0.9,\n   \"hasAudio\": true\n  }\n ],\n \"level2\": {\n  \"solids\": 22\n },\n \"errors\": [],\n \"failedRequests\": [\n  \"https://cleanexpo247-hall.vercel.app/trade-hall/media/first-60-minutes.mp4 net::ERR_ABORTED\"\n ]\n}\nPASS:SMOKE\n\n"
       }
     },
     {
@@ -57,7 +57,7 @@
       "detail": {
         "command": "\"C:/Program Files/Python311/python.exe\" .claude/done/bin/check_hall.py SHOP",
         "exit_code": 0,
-        "output_tail": "{\"CCW Drying Equipment\":{\"store\":true,\"items\":3},\"checkout\":{\"host\":\"ccwonline.com.au\",\"target\":\"_blank\",\"landed\":\"https://ccwonline.com.au/checkouts/cn/hWNHOPk6sLfrm8JwkRgOzG\"},\"CCW Moisture Meters\":{\"store\":true,\"items\":3},\"CCW Chemicals\":{\"store\":true,\"items\":3},\"big\":{\"price\":58058.88,\"add\":false,\"quote\":true,\"text\":\"Sapphire Scientific 370EFI Truckmount package \u2197 A$58,058.88 \u00b7 In stock About A$372 a week over 36 months, or A$223 a week over 60 months, before interest and fees. Ask CCW for finance terms. Ask CCW for a quote \u2197\"},\"CARSI\":{\"store\":true,\"items\":12},\"RestoreAssist\":{\"store\":true,\"items\":5}}\nPASS:SHOP\n\n"
+        "output_tail": "{\"CCW Drying Equipment\":{\"store\":true,\"items\":3},\"checkout\":{\"host\":\"ccwonline.com.au\",\"target\":\"_blank\",\"landed\":\"https://ccwonline.com.au/checkouts/cn/hWNHOStZ7QClMb8oK8Hi0O\"},\"CCW Moisture Meters\":{\"store\":true,\"items\":3},\"CCW Chemicals\":{\"store\":true,\"items\":3},\"big\":{\"price\":58058.88,\"add\":false,\"quote\":true,\"text\":\"Sapphire Scientific 370EFI Truckmount package \u2197 A$58,058.88 \u00b7 In stock About A$372 a week over 36 months, or A$223 a week over 60 months, before interest and fees. Ask CCW for finance terms. Ask CCW for a quote \u2197\"},\"CARSI\":{\"store\":true,\"items\":12},\"RestoreAssist\":{\"store\":true,\"items\":5}}\nPASS:SHOP\n\n"
       }
     },
     {
