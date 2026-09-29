@@ -835,22 +835,23 @@ function place(n,h,x,z,ry,o={}){const src=MOD[n];if(!src)return null;const m=src
   console.log('[models] loaded',Object.keys(MOD).filter(k=>MOD[k]).length);}catch(e){console.error('[models]',e&&e.stack||e);}
 })();
 
-/* ---------- v7 realism: dark after party, Realism toggle (ambient occlusion) ---------- */
+/* ---------- v7 realism: dark after party, Realism toggle ---------- */
 /* After Party: dark liners on the inner walls and a low dark ceiling, so the coloured lights carry the room */
 {const mNight=M(0x0d0b14,{roughness:.9,envMapIntensity:.05});
  [[.02,3.5,26,-29.83,1.76,-79,Math.PI/2],[.02,3.5,26,-4.17,1.76,-79,-Math.PI/2]].forEach(([_,h,w,x,y,z,ry])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),mNight);m.position.set(x,y,z);m.rotation.y=ry;m.receiveShadow=true;S.add(m);});
  [[-91.83,0],[-66.17,Math.PI]].forEach(([z,ry])=>{const m=new T.Mesh(new T.PlaneGeometry(26,3.5),mNight);m.position.set(-17,1.76,z);m.rotation.y=ry;S.add(m);});
  const c=new T.Mesh(new T.PlaneGeometry(26,26),M(0x07060b,{roughness:1,envMapIntensity:0}));c.rotation.x=Math.PI/2;c.position.set(-17,3.62,-79);S.add(c);
  pl.forEach(l=>{l.intensity=3.4;l.distance=20;});}
-/* Realism toggle: loads the ambient occlusion scripts on first use; off by default */
+/* Realism toggle: loads the post-processing scripts on first use; off by default.
+   No ambient occlusion: SSAO drew the scene twice and cost 30-45% of the frame rate for a barely visible change (29/09 measurement). */
 const RZ={on:false,c:null,busy:false},rzBtn=document.getElementById('rz'),rzLbl=rzBtn&&rzBtn.querySelector('.inner');
 function rzSet(t,on){if(rzLbl)rzLbl.textContent=t;if(rzBtn)rzBtn.setAttribute('aria-pressed',on);}
 function rzLoad(){const base='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/';
-  return ['shaders/CopyShader.js','math/SimplexNoise.js','shaders/SSAOShader.js','postprocessing/EffectComposer.js','postprocessing/ShaderPass.js','postprocessing/SSAOPass.js']
+  return ['shaders/CopyShader.js','postprocessing/EffectComposer.js','postprocessing/RenderPass.js','postprocessing/ShaderPass.js']
    .reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=base+f;s.onload=ok;s.onerror=()=>no(f);document.head.appendChild(s);})),Promise.resolve());}
 function rzBuild(){const w=cv.clientWidth,h=cv.clientHeight,rt=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType});
   const c=new T.EffectComposer(R,rt);c.setPixelRatio(R.getPixelRatio());c.setSize(w,h);
-  const ao=new T.SSAOPass(S,cam,w,h);ao.beautyRenderTarget.texture.type=T.HalfFloatType;ao.kernelRadius=1.2;ao.minDistance=.00005;ao.maxDistance=.006;c.addPass(ao);
+  c.addPass(new T.RenderPass(S,cam));
   /* tone map + sRGB at the end, because the renderer only does this when drawing straight to the screen */
   const fin=new T.ShaderPass({uniforms:{tDiffuse:{value:null},ex:{value:R.toneMappingExposure}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:'uniform sampler2D tDiffuse;uniform float ex;varying vec2 vUv;vec3 aces(vec3 c){c*=ex/.6;mat3 a=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777);mat3 b=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);c=a*c;vec3 x=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.4329510)+.238081);return clamp(b*x,0.,1.);}vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}void main(){vec4 t=texture2D(tDiffuse,vUv);gl_FragColor=vec4(srgb(aces(t.rgb)),1.);}'});
