@@ -29,7 +29,7 @@ def main(c):
         h = b.decode("utf-8", "replace")
         i = h.find("{name:'Booth Available'")
         rec = h[i:h.find("\n", i)] if i >= 0 else ""
-        j = h.find("<h2>Exhibit or visit</h2>")
+        j = h.find('<section id="join">')  # the exhibit/visit section, found by id so a heading wording change cannot hide it
         sec = h[j:h.find("</section>", j)] if j >= 0 else ""
         ok = (s == 200 and bool(rec) and bool(sec)
               and "A$490" in rec and "coming soon" in rec.lower() and "nrpg.business" not in rec
