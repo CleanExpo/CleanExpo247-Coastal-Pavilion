@@ -1134,6 +1134,38 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   (RZ.on&&RZ.c?rzRender():R.render(S,cam));drawMap();requestAnimationFrame(frame);}
 function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
 new ResizeObserver(size).observe(stage);size();drawPass();setZone('plaza');
+/* surface pass: big floors, walls and ceilings get tiling textures made here in code (no downloads).
+   Concrete for pale floors, carpet for dark coloured floors, painted plasterboard for walls. UVs are rewritten
+   from each surface's real size so a tile is always the same size in metres. */
+{const TS=512,rng=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(90210);
+ const noise=cells=>{const g=new Float32Array(cells*cells).map(rng),o=new Float32Array(TS*TS),k=cells/TS;
+  for(let y=0;y<TS;y++)for(let x=0;x<TS;x++){const fx=x*k,fy=y*k,x0=fx|0,y0=fy|0,tx=fx-x0,ty=fy-y0,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),
+   a=g[y0%cells*cells+x0%cells],b=g[y0%cells*cells+(x0+1)%cells],c=g[(y0+1)%cells*cells+x0%cells],d=g[(y0+1)%cells*cells+(x0+1)%cells];
+   o[y*TS+x]=a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy-.5;}return o;};
+ const tex=(f,srgb)=>{const c=document.createElement('canvas');c.width=c.height=TS;const x=c.getContext('2d'),im=x.createImageData(TS,TS);
+  for(let i=0;i<TS*TS;i++){const v=Math.max(0,Math.min(255,f(i)*255));im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255;}
+  x.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());if(srgb)t.encoding=T.sRGBEncoding;return t;};
+ const n4=noise(4),n16=noise(16),n64=noise(64),n8=noise(8),n32=noise(32),fine=new Float32Array(TS*TS).map(()=>rng()-.5);
+ const TX={
+  concrete:{map:tex(i=>{const x=i%TS,y=i/TS|0,cut=x<2||y<2?.16:0;return .86+.18*n4[i]+.11*n16[i]+.06*n64[i]+.04*fine[i]-(fine[i]>.49?.18:0)-cut;},1),rough:tex(i=>.5+.35*n8[i]+.1*n64[i]),bump:tex(i=>.5+.5*n64[i]+.2*fine[i]),tile:4,bs:.004},
+  carpet:{map:tex(i=>.92+.1*fine[i]+.06*n32[i]+.04*n4[i],1),bump:tex(i=>.5+.9*fine[i]),tile:1.5,bs:.012},
+  wall:{map:tex(i=>.96+.035*n8[i]+.02*n64[i]+.012*fine[i],1),bump:tex(i=>.5+.35*n64[i]+.15*fine[i]),tile:3,bs:.003}};
+ const cache=new Map(),box=new T.Box3(),sz=new T.Vector3(),ws=new T.Vector3(),hsl={};
+ const kindOf=(o,d)=>{if(d.y>Math.min(d.x,d.z)*.05&&d.y>.3)return'wall';o.material.color.getHSL(hsl);return hsl.s>.2&&hsl.l<.4?'carpet':'concrete';};
+ const reUV=(o,tile)=>{const g=o.geometry.clone(),p=g.attributes.position,n=g.attributes.normal;if(!p||!n)return false;o.getWorldScale(ws);
+  const uv=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){const ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i)),
+   x=p.getX(i)*ws.x,y=p.getY(i)*ws.y,z=p.getZ(i)*ws.z;const [u,v]=ay>=ax&&ay>=az?[x,z]:ax>=az?[z,y]:[x,y];uv[i*2]=u/tile;uv[i*2+1]=v/tile;}
+  g.setAttribute('uv',new T.BufferAttribute(uv,2));o.geometry=g;return true;};
+ S.traverse(o=>{const m=o.material;if(!o.isMesh||o.isSkinnedMesh||!m||Array.isArray(m)||!m.isMeshStandardMaterial||m.transparent)return;
+  box.setFromObject(o);box.getSize(sz);const d=[sz.x,sz.y,sz.z].sort((a,b)=>b-a);if(d[0]*d[1]<20||d[0]>150)return;
+  if(m.map&&m.map!==concrete){if(m.bumpMap)return;let nm=cache.get(m.uuid+'self');if(!nm){nm=m.clone();nm.bumpMap=m.map;nm.bumpScale=.01;cache.set(m.uuid+'self',nm);}o.material=nm;return;}
+  const k=m.map===concrete?'concrete':kindOf(o,sz),t=TX[k];if(!reUV(o,t.tile))return;const key=m.uuid+k;let nm=cache.get(key);
+  if(!nm){nm=m.clone();nm.map=t.map;nm.bumpMap=t.bump;nm.bumpScale=t.bs;
+   if(k==='concrete'){nm.roughnessMap=t.rough;nm.roughness=Math.min(m.roughness,.7);nm.envMapIntensity=Math.max(m.envMapIntensity,.4);if(m.map===concrete)nm.color.set(0x7d8388);}
+   if(k==='carpet'){nm.roughness=1;nm.envMapIntensity=Math.min(m.envMapIntensity,.15);}
+   if(k==='wall'){nm.roughness=Math.max(m.roughness,.9);}
+   cache.set(key,nm);}
+  o.material=nm;});}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{requestAnimationFrame(frame);});
 })();
 </script>
