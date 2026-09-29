@@ -272,7 +272,7 @@ const T=THREE;
 try{await Promise.race([Promise.all([document.fonts.load('900 40px "Archivo"'),document.fonts.load('500 20px "IBM Plex Sans"')]),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
 const R=new T.WebGLRenderer({canvas:cv,antialias:true});
 R.setPixelRatio(Math.min(devicePixelRatio||1,2));
-R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=.95; R.shadowMap.enabled=true; R.shadowMap.type=T.PCFShadowMap;
+R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1; R.shadowMap.enabled=true; R.shadowMap.type=T.PCFShadowMap;
 /* r186 lights use physical units: r128 values times π; point lights also times d²(1-d/range)², the old falloff matched at a typical distance d (8 m ceiling lights, 4 m club lights) */
 const LU=Math.PI,PU=Math.PI*30,CU=Math.PI*10;
 const S=new T.Scene(); S.background=new T.Color(0xbfcbd6); S.fog=new T.Fog(0xbfcbd6,70,190);
