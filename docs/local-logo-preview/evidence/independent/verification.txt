@@ -1,0 +1,17 @@
+Independent local-logo verification
+Process PID25112 completed exit0, runtime83.85s.
+Actual target http://127.0.0.1:8882/trade-hall/.
+Directly fetched served source SHA256 equals candidate index hash.
+Index before/after SHA256 AAFB3C9273D65B5B1FD4A753E5D871B8BB9649C90310C8C97D4CA6CAB867547C.
+Dedicated test before/after SHA256 F54B7BC1BA96B203B637E7B6B27B191E86A4F05189171F8C2313AE9DD3CEDBF6.
+Unchanged startup test before/after SHA256 6525A27B7E9B4279EE9407AF26674AB9D4BD4FDCCAFD402241BAF908AC216CC5.
+Dedicated test inner exit0 PASS:LOCAL_LOGO. Startup test inner exit0 PASS:STARTUP.
+Real PNG,baseline JPEG,progressive JPEG,VP8/VP8L/extended WebP decoded; selected wall attached canvas/version/GPU and full-scene actual-camera header sentinel checks passed.
+Screenshot local-logo-booth.png independently inspected: magenta logo visibly present in existing selected booth header beside RestoreAssist name.
+Validation,predecode limits,native decoder queue counts,per-slot/latest-selection races,remove/held-decode cleanup,storage/request privacy,viewer transition and public/editor contracts passed.
+Actual BFCache pageshow.persisted=true,resource cleanup and fresh JPEG selection after return passed.
+No uncaught errors/unhandled rejections observed by tested assertions. Existing normal font,module/media and bounded read-only catalogue requests allowed; not a zero-network-request claim.
+Existing regression runner independently inspected: local8882 target for C1/C5/CALC/SMOKE/BOOTHS/startup and syntax check; no production fallback.
+Worker reports preserved-base same-test exit1 and refresh-mutant exit1; independent replay did not rerun those negative controls.
+Only isolated verification logs/screenshots/report written by verifier. No product/source/test edits,paid provider calls,deployments,harness changes or authoritative checkout writes.
+No remaining test-lane blocker found for bounded local slice. Production delivery and product-wide completion are not established by these local results.

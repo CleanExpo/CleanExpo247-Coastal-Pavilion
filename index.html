@@ -217,6 +217,14 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <label>Product 1<input id="b-p1" maxlength="40"></label>
     <label>Product 2<input id="b-p2" maxlength="40"></label>
     <label>Product 3<input id="b-p3" maxlength="40"></label>
+    <div id="b-local-controls" class="full">
+      <label for="b-local-logo">Local logo preview</label>
+      <input id="b-local-logo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="b-local-help b-local-status" disabled>
+      <p id="b-local-help" class="note">Static PNG, JPEG or WebP · up to 2 MB, 4096 pixels per side and 8 million pixels. Nothing is uploaded or saved. Reload resets this preview.</p>
+      <div id="b-local-thumb"></div>
+      <button id="b-local-remove" type="button" disabled>Remove local logo</button>
+      <p id="b-local-status" class="note" role="status" aria-live="polite" data-state="idle" data-selection="0">Logo preview is available when the 3D hall is ready.</p>
+    </div>
     <div id="b-files" class="full" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 22px" hidden>
       <label>Logo (PNG, JPG or WebP, up to 2 MB)<input id="b-logo" type="file" accept="image/png,image/jpeg,image/webp"></label>
       <label>Booth video (MP4, up to 20 MB)<input id="b-video" type="file" accept="video/mp4,video/webm"></label>
@@ -439,9 +447,9 @@ const B3=[];
 function wrapText(c,txt,x,y,maxW,lh,maxLines){const w=String(txt||'').split(/\s+/);let l='',n=0;for(const word of w){if(c.measureText(l+word).width>maxW&&l){c.fillText(l.trim(),x,y);y+=lh;l='';if(++n>=maxLines)return y;}l+=word+' ';}if(l)c.fillText(l.trim(),x,y);return y+lh;}
 function paintBooth(i){const B=BOOTHS[i],b=B3[i],col=/^#[0-9a-f]{6}$/i.test(B.colour||'')?B.colour:'#2A3D5F',half=!!b.vid;
   let c=b.head._x,W=1024,H=186;c.setTransform(2,0,0,2,0,0);c.fillStyle=col==='#F2B33D'?'#2A3D5F':col;c.fillRect(0,0,W,H);c.fillStyle='#F2B33D';c.fillRect(0,H-12,W,12);c.fillStyle='#EEF2F0';c.textAlign='center';c.textBaseline='middle';
-  let px=110;c.font=F(900,px);const nm=(B.name||'').toUpperCase();while(c.measureText(nm).width>W*.9&&px>30){px-=4;c.font=F(900,px);}c.fillText(nm,W/2,H*.48);c.textAlign='left';c.textBaseline='alphabetic';b.head.needsUpdate=true;
+  const local=b.localLogoImg;if(local){const r=Math.min(160/local.width,100/local.height);c.fillStyle='#EEF2F0';c.fillRect(22,17,local.width*r+16,local.height*r+16);c.drawImage(local,30,25,local.width*r,local.height*r);c.fillStyle='#EEF2F0';}let px=110;c.font=F(900,px);const nm=(B.name||'').toUpperCase();while(c.measureText(nm).width>W*(local?.65:.9)&&px>30){px-=4;c.font=F(900,px);}c.fillText(nm,W*(local?.64:.5),H*.48);c.textAlign='left';c.textBaseline='alphabetic';b.head.needsUpdate=true;
   c=b.wall._x;W=768;H=512;c.setTransform(2,0,0,2,0,0);const tw=half?W*.5:W;c.fillStyle='#0F1626';c.fillRect(0,0,W,H);c.fillStyle=col;c.fillRect(0,0,14,H);
-  let y=100;if(b.logoImg){const r=Math.min(260/b.logoImg.width,90/b.logoImg.height);c.fillStyle='#EEF2F0';c.fillRect(34,24,b.logoImg.width*r+16,b.logoImg.height*r+16);c.drawImage(b.logoImg,42,32,b.logoImg.width*r,b.logoImg.height*r);y=160;}
+  const logo=b.localLogoImg||b.logoImg;let y=100;if(logo){const r=Math.min(260/logo.width,90/logo.height);c.fillStyle='#EEF2F0';c.fillRect(34,24,logo.width*r+16,logo.height*r+16);c.drawImage(logo,42,32,logo.width*r,logo.height*r);y=160;}
   c.fillStyle='#EEF2F0';c.font=F(900,half?44:62);y=wrapText(c,B.name,40,y,tw-60,56,2);c.fillStyle='#F2B33D';c.font=F(600,half?22:28);y=wrapText(c,(B.tagline||'').toUpperCase(),40,y+2,tw-60,30,2);
   c.fillStyle='#C9D2DA';c.font=FB(400,half?19:24);y=wrapText(c,B.blurb,40,y+10,tw-60,half?26:32,half?5:4);
   c.fillStyle='#EEF2F0';c.font=FB(600,half?18:22);(B.products||[]).filter(Boolean).slice(0,3).forEach(p=>{c.fillStyle=col;c.fillRect(40,y-14,10,10);c.fillStyle='#EEF2F0';c.fillText(p,60,y);y+=half?26:30;});
@@ -650,14 +658,94 @@ function renderDash(){const box=document.getElementById('dash');if(!box)return;
 const bForm=document.getElementById('builder'),bSlot=document.getElementById('b-slot'),bStatus=document.getElementById('b-status');let builderDirty=false;
 BOOTHS.forEach((B,i)=>bSlot.append(el('option',{value:String(i),text:'Pod '+(i+1)+' · '+(i%2?'right':'left')+' side'})));
 const FV=id=>document.getElementById(id);
+/* Public logos stay in this document; stored asset IDs and editor uploads are separate. */
+const localLogo=(()=>{
+  const box=FV('b-local-controls'),input=FV('b-local-logo'),remove=FV('b-local-remove'),thumb=FV('b-local-thumb'),status=FV('b-local-status');
+  const entries=Array(BOOTHS.length).fill(null),versions=Array(BOOTHS.length).fill(0),urls=new Set();
+  let active=null,pending=null,selected=+bSlot.value,closed=false;
+  const isPublic=()=>!closed&&!LIVE.db&&!LIVE.assets;
+  const ready=()=>isPublic()&&stage.dataset.startup==='ready';
+  const revoke=url=>{if(url&&urls.delete(url))URL.revokeObjectURL(url);};
+  const dispose=entry=>{if(entry){revoke(entry.url);entry.img.removeAttribute('src');entry.img.remove();}};
+  const tell=(state,text)=>{status.dataset.state=state;status.dataset.selection=String(versions[selected]);status.textContent=text;};
+  function refresh(){const handoff=!isPublic()&&box.contains(document.activeElement),removed=document.activeElement===remove;box.hidden=!isPublic();input.disabled=!ready();remove.disabled=!ready()||!(entries[selected]||active?.slot===selected||pending?.slot===selected);thumb.replaceChildren();if(entries[selected])thumb.append(entries[selected].img);if(handoff)bSlot.focus({preventScroll:true});else if(removed&&remove.disabled&&!input.disabled)input.focus({preventScroll:true});}
+  const dimensions=(w,h)=>{if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>4096||h>4096||w*h>8000000)throw new Error('Use an image up to 4096 pixels per side and 8 million pixels total.');return[w,h];};
+  function metadata(bytes,type){
+    const a=new Uint8Array(bytes),d=new DataView(bytes),n=a.length,ascii=(p,k)=>String.fromCharCode(...a.subarray(p,p+k));
+    const fail=()=>{throw new Error('Use a valid static PNG, JPEG or WebP image.');};
+    const has=(p,k)=>p>=0&&p+k<=n;
+    if(type==='image/png'){
+      if(n<33||!a.subarray(0,8).every((v,i)=>v===[137,80,78,71,13,10,26,10][i]))fail();
+      let p=8,size=null,idat=false,end=false,palette=false,colourType=null;
+      while(p<n){if(!has(p,12))fail();const len=d.getUint32(p),name=ascii(p+4,4);if(!has(p,len+12))fail();
+        if(p===8&&name!=='IHDR')fail();
+        if(name==='IHDR'){if(size||p!==8||len!==13)fail();size=dimensions(d.getUint32(p+8),d.getUint32(p+12));const depth=a[p+16],colour=a[p+17],depths={0:[1,2,4,8,16],2:[8,16],3:[1,2,4,8],4:[8,16],6:[8,16]};if(!depths[colour]?.includes(depth)||a[p+18]||a[p+19]||a[p+20]>1)fail();}
+        if(name==='PLTE'){if(palette||idat||len<3||len>768||len%3||[0,4].includes(a[25]))fail();palette=true;}if(['acTL','fcTL','fdAT'].includes(name))fail();if(name==='IDAT')idat=true;
+        if(name==='IEND'){if(len||p+12!==n)fail();end=true;}p+=len+12;
+      }
+      if(!size||!idat||!end||a[25]===3&&!palette)fail();return size;
+    }
+    if(type==='image/jpeg'){
+      if(n<4||a[0]!==255||a[1]!==216)fail();let p=2,size=null,entropy=false,end=false;
+      while(p<n){if(entropy){while(p<n&&a[p]!==255)p++;}if(p>=n||a[p++]!==255)fail();while(p<n&&a[p]===255)p++;if(p>=n)fail();const marker=a[p++];
+        if(entropy&&(marker===0||(marker>=208&&marker<=215)))continue;
+        if(marker===217){end=true;break;}if(marker===216||marker===220||marker===0)fail();
+        if(!has(p,2))fail();const len=d.getUint16(p);if(len<2||!has(p,len))fail();
+        if(marker>=192&&marker<=207&&![196,200,204].includes(marker)){if(![192,194].includes(marker)||size||len<11||a[p+2]!==8||len!==8+3*a[p+7])fail();size=dimensions(d.getUint16(p+5),d.getUint16(p+3));}
+        if(marker===226&&ascii(p+2,4)==='MPF\0')fail();if(marker===218){if(!size)fail();entropy=true;}p+=len;
+      }
+      if(!size||!end)fail();return size;
+    }
+    if(type==='image/webp'){
+      if(n<20||ascii(0,4)!=='RIFF'||ascii(8,4)!=='WEBP'||d.getUint32(4,true)+8!==n)fail();let p=12,canvas=null,frame=null;
+      const u24=p=>a[p]|a[p+1]<<8|a[p+2]<<16;
+      while(p<n){if(!has(p,8))fail();const name=ascii(p,4),len=d.getUint32(p+4,true),q=p+8;if(!has(q,len+(len%2)))fail();
+        if(name==='VP8X'){if(p!==12||canvas||len!==10||(a[q]&0xc3)||a[q+1]||a[q+2]||a[q+3])fail();canvas=dimensions(u24(q+4)+1,u24(q+7)+1);}
+        if(name==='ANIM'||name==='ANMF')fail();
+        if(name==='VP8 '){if(frame||len<10||(a[q]&1)||a[q+3]!==157||a[q+4]!==1||a[q+5]!==42)fail();frame=dimensions(d.getUint16(q+6,true)&16383,d.getUint16(q+8,true)&16383);}
+        if(name==='VP8L'){if(frame||len<5||a[q]!==47||(a[q+4]&224))fail();frame=dimensions(1+a[q+1]+((a[q+2]&63)<<8),1+(a[q+2]>>6)+(a[q+3]<<2)+((a[q+4]&15)<<10));}
+        p=q+len+(len%2);
+      }
+      if(!frame||canvas&&(canvas[0]!==frame[0]||canvas[1]!==frame[1]))fail();return frame;
+    }
+    fail();
+  }
+  const current=job=>ready()&&job.slot===selected&&job.version===versions[job.slot];
+  async function drain(){
+    if(active||!pending)return;const job=pending;pending=null;active=job;let result=null;
+    try{
+      if(!current(job))return;if(job.file.size>2*1024*1024||!job.file.size)throw new Error('Choose a logo no larger than 2 MB.');
+      const size=metadata(await job.file.arrayBuffer(),job.file.type);if(!current(job))return;
+      const img=new Image();job.img=img;job.url=URL.createObjectURL(job.file);urls.add(job.url);img.src=job.url;await img.decode();
+      dimensions(img.naturalWidth,img.naturalHeight);if(!((img.naturalWidth===size[0]&&img.naturalHeight===size[1])||(job.file.type==='image/jpeg'&&img.naturalWidth===size[1]&&img.naturalHeight===size[0])))throw new Error('The decoded image dimensions do not match its file metadata.');
+      if(!current(job))return;img.alt='Local logo preview';img.style.maxWidth='180px';img.style.maxHeight='90px';
+      result={img,url:job.url};const previous=entries[job.slot];entries[job.slot]=result;
+      if(B3[job.slot].localLogoImg){B3[job.slot].localLogoImg=img;paintBooth(job.slot);}dispose(previous);
+      tell('ready','Logo ready. Choose Preview in hall to see it on this pod. Nothing is uploaded or saved.');
+    }catch(error){if(current(job))tell('error',error.message||'This image could not be decoded. Try another static PNG, JPEG or WebP.');}
+    finally{revoke(job.url);if(!result&&job.img)dispose(job);active=null;refresh();if(pending)drain();}
+  }
+  function invalidateAll(){pending=null;versions.forEach((v,i)=>versions[i]++);entries.forEach((entry,i)=>{B3[i].localLogoImg=null;dispose(entry);entries[i]=null;paintBooth(i);});revoke(active?.url);thumb.replaceChildren();input.value='';tell('idle','Local preview cleared.');}
+  input.addEventListener('change',()=>{if(!ready())return;const file=input.files[0];if(!file)return;const slot=selected;versions[slot]++;pending={slot,file,version:versions[slot]};tell('processing','Checking this logo locally…');refresh();drain();});
+  remove.addEventListener('click',()=>{if(!ready())return;versions[selected]++;if(pending?.slot===selected)pending=null;B3[selected].localLogoImg=null;dispose(entries[selected]);entries[selected]=null;paintBooth(selected);input.value='';tell('idle','Local logo removed. The normal booth logo is restored.');refresh();});
+  addEventListener('pagehide',()=>{closed=true;invalidateAll();if(active?.img)dispose(active);});
+  addEventListener('pageshow',event=>{if(event.persisted){closed=false;refresh();}});
+  return{
+    refresh(){if(!isPublic()&&(entries.some(Boolean)||pending||active)){invalidateAll();}refresh();},
+    slotChanged(){if(selected!==+bSlot.value){versions[selected]++;pending=null;selected=+bSlot.value;input.value='';tell(entries[selected]?'ready':'idle',entries[selected]?'Local logo retained for this pod. Nothing is saved.':'Choose a local logo for this pod. Nothing is uploaded or saved.');}refresh();},
+    preview(i){if(!ready())return;B3[i].localLogoImg=entries[i]?.img||null;paintBooth(i);}
+  };
+})();
+
+
 function fillBuilder(){const B=BOOTHS[+bSlot.value];FV('b-name').value=B.name||'';FV('b-tag').value=B.tagline||'';FV('b-blurb').value=B.blurb||'';FV('b-col').value=/^#[0-9a-f]{6}$/i.test(B.colour||'')?B.colour:'#2A3D5F';
-  [0,1,2].forEach(k=>FV('b-p'+(k+1)).value=(B.products||[])[k]||'');FV('b-logo').value='';FV('b-video').value='';builderDirty=false;}
+  [0,1,2].forEach(k=>FV('b-p'+(k+1)).value=(B.products||[])[k]||'');FV('b-logo').value='';FV('b-video').value='';builderDirty=false;localLogo.slotChanged();}
 function formBooth(){return{name:FV('b-name').value.trim(),tagline:FV('b-tag').value.trim(),blurb:FV('b-blurb').value.trim(),colour:FV('b-col').value,products:[1,2,3].map(k=>FV('b-p'+k).value.trim())};}
 bSlot.addEventListener('change',fillBuilder);bForm.addEventListener('input',()=>builderDirty=true);fillBuilder();
-FV('b-preview').addEventListener('click',()=>{const i=+bSlot.value;const keep={logo:BOOTHS[i].logo,video:BOOTHS[i].video,label:LIVE.db?BOOTHS[i].label:'Your booth · preview',site:LIVE.db?BOOTHS[i].site:null,owner:BOOTHS[i].owner};applyBooth(i,Object.assign({},keep,formBooth()));walkTo(i);boothCard(i);bStatus.textContent=LIVE.db?'Preview only. Save to keep it.':'This is a preview. It resets when you reload.';});
+FV('b-preview').addEventListener('click',()=>{const i=+bSlot.value;const keep={logo:BOOTHS[i].logo,video:BOOTHS[i].video,label:LIVE.db?BOOTHS[i].label:'Your booth · preview',site:LIVE.db?BOOTHS[i].site:null,owner:BOOTHS[i].owner};applyBooth(i,Object.assign({},keep,formBooth()));localLogo.preview(i);walkTo(i);boothCard(i);bStatus.textContent=LIVE.db?'Preview only. Save to keep it.':'This is a preview. It resets when you reload.';});
 function walkTo(i){const b=B3[i];startHall();
   P.sit=null;me.sit=false;P.x=b.s*5;P.z=b.zc;P.yaw=b.s>0?Math.PI/2:-Math.PI/2;me.g.rotation.y=P.yaw;stage.scrollIntoView({behavior:'smooth',block:'center'});cv.focus({preventScroll:true});}
-function builderState(){const off=!LIVE.db,ro=LIVE.db&&LIVE.canWrite===false;FV('b-save').disabled=!!(off||ro);FV('b-save').hidden=off;
+function builderState(){localLogo.refresh();const off=!LIVE.db,ro=LIVE.db&&LIVE.canWrite===false;FV('b-save').disabled=!!(off||ro);FV('b-save').hidden=off;
   FV('b-files').hidden=!LIVE.assets;FV('b-files-note').hidden=!!LIVE.assets||off;
   bStatus.textContent=off?'':ro?'Your access is view-only. Ask the hall owner for Contributor access to save a booth.':'';}
 bForm.addEventListener('submit',async e=>{e.preventDefault();const i=+bSlot.value,B=BOOTHS[i],f=formBooth();
@@ -675,7 +763,7 @@ bForm.addEventListener('submit',async e=>{e.preventDefault();const i=+bSlot.valu
 
 /* connect to the live store when the viewer provides one */
 (async()=>{builderState();renderDash();const C=window.claude;if(!C||!C.use)return;
-  const [db,user]=await Promise.all([C.use('db'),C.use('user')]);LIVE.db=db;LIVE.user=user;
+  const [db,user]=await Promise.all([C.use('db'),C.use('user')]);LIVE.db=db;LIVE.user=user;localLogo.refresh();
   if(user){try{LIVE.uid=await user.id();LIVE.canEdit=await user.canEdit();LIVE.canWrite=await user.can('data.write');}catch(e){}}
   if(LIVE.canEdit){try{LIVE.assets=await C.use('assets');}catch(e){}}
   builderState();renderDash();if(!db)return;
@@ -1281,7 +1369,7 @@ new ResizeObserver(size).observe(stage);size();drawPass();setZone('plaza');
    if(k==='wall'){nm.roughness=Math.max(m.roughness,.9);}
    cache.set(key,nm);}
   o.material=nm;});}
-hallStartup.ready();
+hallStartup.ready();localLogo.refresh();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{requestAnimationFrame(frame);});
 };
 </script>
