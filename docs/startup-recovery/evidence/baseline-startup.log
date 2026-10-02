@@ -1,0 +1,12 @@
+Command: node tools/test_startup.cjs http://127.0.0.1:8871/trade-hall/
+Original source SHA256: 7BE9AD9804A844C75D08EA85F62337F89A37AEE5A28836CB6E04AEEAA288C41B
+Test SHA256: 6525A27B7E9B4279EE9407AF26674AB9D4BD4FDCCAFD402241BAF908AC216CC5
+Remote process PID43268. Output:
+FAIL:STARTUP locator.waitFor: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('#hall-unavailable') to be visible
+    at failing (tools/test_startup.cjs:17:42)
+    at async tools/test_startup.cjs:36:2
+FINAL_BASELINE_STARTUP_EXIT=1
+Runtime: 9.88s.
+Constructor invocation wait and importedRenderer assertion precede failing fallback wait in unchanged test; failure was not import/network/runner failure.
