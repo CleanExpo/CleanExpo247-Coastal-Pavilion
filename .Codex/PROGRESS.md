@@ -11,6 +11,6 @@ Candidate full PASS inner0 PID36772 runtime54.69s; actual BFCache persisted=true
 Same final test baseline inner1 after real renderer ready/noerrors and missing feature; refresh mutant inner1. Final batchPID37000 runtime105.83s.
 C1/C5/CALC/SMOKE/BOOTHS/unchanged STARTUP/SYNTAX all inner0 on8882; one media net::ERR_ABORTED disclosed. No typecheck command exists.
 Independent replayPASS PID25112 runtime83.85s logo/startup inner0; exact served hash and before/after source/test matched. Owned task listeners8881/8882 closed; only worker transient patch files/cache removed.
-Next safe action: founder/project release review after named-owned local checkpoint. No production release authorised.
+Named implementation/rollback local commit7f1948305dafa1c8d6e38227cd7b6db7ac5c8d41 created exit0, 27 explicit owned paths. Next safe action: founder/project release review. No production release authorised.
 No backend, persistence, NFT, redesign, paid APIs, deployment or harness infrastructure change. Strict Unlazy receipt unavailable; partial safe serial experiment only.
 User direction Coastal Pavilion/global regional halls/shared booths/NFT visitor passports remains future intent. Older badges-only intent predates newer NFT conversation; A$0 cap unchanged. Public HTTP identity still original7BE9...41B, no local repairs deployed.
