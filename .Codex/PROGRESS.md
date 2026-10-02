@@ -1,6 +1,6 @@
 # Approved-brand content final checkpoint
 
-Verified local delivery in C:\Users\Disaster Recovery 4\CleanExpo247-owned-brands-20261002, branch fix/trade-hall-owned-brands-20261002, from preserved HEAD192b42642b7c35221d2de94fd39f2268a08ad04a. Selective implementation commit is recorded in docs/owned-brands/handoff.md.
+Verified local delivery in C:\Users\Disaster Recovery 4\CleanExpo247-owned-brands-20261002, branch fix/trade-hall-owned-brands-20261002, from preserved HEAD192b42642b7c35221d2de94fd39f2268a08ad04a. Selective implementation/rollback commit: 6fba0200e2d9b537ff43cb8e34b9adc9cc7a26a6; full handoff: docs/owned-brands/handoff.md.
 Index SHA6167210E5C73381088437F9932CE007ED5BA8C55CA1009724D4273D7DA1E3E0E; temporary content oracle EA390421427F8A5457704A894D9B07192453AE3A41F0387E929FB554D9C981F3. Startup6525...CC5 and local-logoF54B...DBF6 tests unchanged.
 Saved all three founder resources/four exact links; full Carpet Cleaners Warehouse names on three existing pods and visible copy. Six pods, factual product labels, Shopify journeys and permissions preserved. No new runtime/payment fields.
 Independent six-seat engineering gate PASS PID55832, exact specE8A644...03AF9. Fresh startup admission and worker/verifier subscription route classification passed; no provider dispatch or key use. Strict Unlazy terminal unavailable: safe serial local partial progress, no promotion/100 score.

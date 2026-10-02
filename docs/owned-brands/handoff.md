@@ -5,7 +5,7 @@ Current local delivery is verified on the frozen isolated candidate, with indepe
 Worktree: C:\Users\Disaster Recovery 4\CleanExpo247-owned-brands-20261002
 Branch: fix/trade-hall-owned-brands-20261002
 Preserved base: 192b42642b7c35221d2de94fd39f2268a08ad04a
-Owned implementation/rollback commit: Add approved Trade Hall resources and full Carpet Cleaners Warehouse names (local selective implementation commit; SHA recorded after commit)
+Owned implementation/rollback commit: 6fba0200e2d9b537ff43cb8e34b9adc9cc7a26a6 (local selective implementation commit)
 
 The native Industry resources section adds IAQ Magazine, BRII - Building Restoration Inspection Institute and The Science of Property Restoration Podcast with all four supplied exact links. All three existing Carpet Cleaners Warehouse pods now use the full name; category taglines and factual product/manufacturer labels, Shopify handles/domains and all six physical pods remain intact. Expanded visible copy stays inside measured canvas widths. No JavaScript behaviour, storage/schema, upload permission or payment fields changed.
 
