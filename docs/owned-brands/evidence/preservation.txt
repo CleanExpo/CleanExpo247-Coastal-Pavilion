@@ -1,0 +1,25 @@
+﻿ORIGINAL
+eb12bb17a1280fae44985e8d68974d471dc283e8
+ M .claude/done/work/booth-offer-coming-soon-2026-09-29/state.json
+?? .handoff-logs/handoff-20260929T1302Z.log
+?? .handoff-logs/handoff-20260929T1322Z.log
+?? .handoff-logs/handoff-20260929T1343Z.log
+?? .handoff-logs/handoff-20260929T2021Z.log
+?? docs/session-handoffs/handoff-20260929T1302Z.md
+?? docs/session-handoffs/handoff-20260929T1322Z.md
+?? docs/session-handoffs/handoff-20260929T1343Z.md
+?? docs/session-handoffs/handoff-20260929T2021Z.md
+
+Algorithm       Hash                                                                   Path                            
+---------       ----                                                                   ----                            
+SHA256          7BE9AD9804A844C75D08EA85F62337F89A37AEE5A28836CB6E04AEEAA288C41B       C:\Users\Disaster Recovery 4\...
+PRESERVED_LOGO_BASE
+192b42642b7c35221d2de94fd39f2268a08ad04a
+SHA256          AAFB3C9273D65B5B1FD4A753E5D871B8BB9649C90310C8C97D4CA6CAB867547C       C:\Users\Disaster Recovery 4\...
+CANDIDATE
+SHA256          6167210E5C73381088437F9932CE007ED5BA8C55CA1009724D4273D7DA1E3E0E       C:\Users\Disaster Recovery 4\...
+SHA256          6525A27B7E9B4279EE9407AF26674AB9D4BD4FDCCAFD402241BAF908AC216CC5       C:\Users\Disaster Recovery 4\...
+SHA256          F54B7BC1BA96B203B637E7B6B27B191E86A4F05189171F8C2313AE9DD3CEDBF6       C:\Users\Disaster Recovery 4\...
+SHA256          EA390421427F8A5457704A894D9B07192453AE3A41F0387E929FB554D9C981F3       C:\Users\Disaster Recovery 4\...
+
+

@@ -76,3 +76,13 @@ What this changes:
 
 See `landscape.md`. Of 10 virtual-expo platforms checked, none was found making content for its exhibitors and
 visitors. Points, leaderboards, certificates and AI recommendations already exist elsewhere.
+
+## Founder naming and exhibitor fees direction (current conversation, 03/10/2026 Brisbane)
+
+Current founder instruction: “Only use real Names that I own”, and “CCW = Carpet Cleaners Warehouse”. Add all three enumerated resources: IAQ Magazine; BRII - Building Restoration Inspection Institute; The Science of Property Restoration Podcast. Exact links/request are preserved in ../owned-brands/intake.md and source-labelled identities in ../owned-brands/names-manifest.md.
+
+Latest fees direction: unpaid exhibitor identities use clearly labelled generic/original preview names, without imitation logos/trade dress or false affiliation. Use real founder-approved names; do not display other public exhibitor trademark/company identities before the fee requirement is satisfied through trusted evidence. Keep factual manufacturer/model product labels when legitimately listed on the vendor website or Shopify catalogue, per the founder’s clarification. Founder approval, catalogue listing, ownership and payment evidence are separate: a supplied URL, owner/editor permission or catalogue listing does not establish a paid exhibitor.
+
+Current static public exhibitor identities are founder-approved. Booth Available is functional availability copy, not an invented business. Private ephemeral local booth Preview is not a published listing. Future public viewer-store admission/payment gating is unsupported and release-blocked until a trusted evidence contract exists; this content slice adds no paid flag, payment schema/backend or automatic fee-verification claim.
+
+Preserve the six existing pods and their catalogue/revenue journeys. Use the full Carpet Cleaners Warehouse name on all three existing pods while retaining their category taglines. Preserve Synthex spelling because current source and synthex.png agree. The A$0 paid generation/provider cap and founder release authority remain unchanged; no deployment is authorised by this content work.

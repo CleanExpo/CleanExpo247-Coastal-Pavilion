@@ -1,0 +1,15 @@
+Independent owned-brands browser verification
+Actual target http://127.0.0.1:8892/trade-hall/; Chrome1280/390 ready and actual constructor-unavailable pages.
+PID53912 completed exit0 runtime27.94s; PASS:OWNED_BRANDS innerexit0.
+Index and fetched server bytes before/after SHA2566167210E5C73381088437F9932CE007ED5BA8C55CA1009724D4273D7DA1E3E0E.
+Bounded oracle before/after SHA256EA390421427F8A5457704A894D9B07192453AE3A41F0387E929FB554D9C981F3.
+Startup unchanged before/after SHA2566525A27B7E9B4279EE9407AF26674AB9D4BD4FDCCAFD402241BAF908AC216CC5.
+Local-logo unchanged before/after SHA256F54B7BC1BA96B203B637E7B6B27B191E86A4F05189171F8C2313AE9DD3CEDBF6.
+Exact three titles/four hrefs,actual Tab/ShiftTab anchor navigation,long-title readable size/width,no horizontal resource overflow,and no standalone CCW in DOM/cards passed.
+All three Carpet Cleaners Warehouse pod names verified after Preview; six existing pod options preserved.
+Fallback imported Three successfully and attempted the actual proxied renderer once; all resource links remained keyboard usable; pageerrors empty in all four cases.
+Screenshots resources-ready-1280.png/resources-ready-390.png/resources-fallback-1280.png/resources-fallback-390.png retained beside owned-brands.log.
+Only isolated verification evidence written; no source/spec/test/harness mutation,paid calls or deployment.
+Broad required regressions not duplicated; worker batchPID45660 completed separately with recorded innerexit0 and actualBFCachetrue.
+Local exact-link verification does not establish external ownership,payment status or remote fragment destination meaning.
+No remaining bounded test-lane blocker; no production or product-wide completion claim.

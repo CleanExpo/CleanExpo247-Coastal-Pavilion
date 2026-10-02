@@ -1,0 +1,45 @@
+﻿{
+    "schema_version":  "1.0",
+    "harness":  "codex",
+    "signals":  {
+                    "determinism":  "high",
+                    "ambiguity":  "medium",
+                    "scope":  "bounded",
+                    "dependency_count":  1,
+                    "reasoning_depth":  "deep",
+                    "stakes":  [
+                                   "customer"
+                               ],
+                    "volume":  1,
+                    "expected_minutes":  30,
+                    "context_tokens_estimate":  12000,
+                    "modalities":  [
+                                       "text",
+                                       "code"
+                                   ],
+                    "required_tools":  [
+                                           "read",
+                                           "edit",
+                                           "test"
+                                       ],
+                    "sensitivity":  "internal",
+                    "prior_failures":  0,
+                    "ownership_disjoint":  true
+                },
+    "limits":  {
+                   "max_cost_usd":  null,
+                   "max_quota_units":  null,
+                   "deadline_seconds":  3600,
+                   "max_parallel_workers":  1
+               },
+    "capabilities":  {
+                         "local_quality_floors":  [
+
+                                                  ],
+                         "supports_cancellation":  false,
+                         "supports_model_override":  false,
+                         "supports_parallel":  false
+                     },
+    "request_id":  "owned-brands-worker-subscription",
+    "task":  "Only use real Names that I own, and Also CCW = Carpet Cleaners Warehouse Add these 2 aswell\n1. IAQ Magazine https://www.iaqmagazine.com.au/\n2. BRII - Building Restoration Inspection Institute https://masterinspector.org.au/training-and-resources#f59662a6-7bcb-4dca-afb1-745176e04919 https://brii.au\n3. The Science of Property Restoration Podcast https://open.spotify.com/show/2PtpuuiYKKlKa7fWI0IvaV?si=itR1spYOR6K62AYJuMpRYQ\nExecution node: worker. Bounded authorised owned-brand text/native links only; existing hosted subscription worker and independent verifier. No metered API/provider dispatch, credentials/key use, generation, storage, new pods or deployment."
+}

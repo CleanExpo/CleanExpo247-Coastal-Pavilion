@@ -1,0 +1,168 @@
+﻿{
+  "admission": {
+    "business_authority": false,
+    "dispatch_authority": "nonmutating-only",
+    "irreversible_authority": false,
+    "mutation_authority": false,
+    "objective_lock_on_mediated_tools": true,
+    "startup_only": true
+  },
+  "driver_digest": "sha256:0bb2ee642910ea0222e91210c78ced4fdb83f6f58e064f95c981afea4c7815ab",
+  "receipt_integrity_digest": "sha256:ced9ed3a01fd054d60003240f6d41c889971074359fafe5dc2a445e2cf071104",
+  "receipt_seal": "hmac-sha256:395823252f0a16afdd6845dee32f83f9e76419dcf993c1db4d6d4f56326313a3",
+  "schema_version": "1.0",
+  "setup_contract": {
+    "authority": {
+      "business_authority": false,
+      "irreversible_authority": false,
+      "mutation_authority": false,
+      "startup_admission": "pending"
+    },
+    "delivery_controller": {
+      "dispatch_after": "valid-delivery-contract-and-guard-dispatch",
+      "owns": [
+        "decomposition",
+        "leaf-gates",
+        "integration-gates",
+        "exact-candidate-receipts"
+      ],
+      "required": true,
+      "skill_id": "unlazy"
+    },
+    "host_capabilities": {
+      "evidence": "not-probed",
+      "lifecycle_hooks": "unknown",
+      "pre_tool_use": "unknown",
+      "specialized_tool_interception": "unknown"
+    },
+    "interaction": "delivery",
+    "literal_objective": "Only use real Names that I own, and Also CCW = Carpet Cleaners Warehouse Add these 2 aswell\n1. IAQ Magazine https://www.iaqmagazine.com.au/\n2. BRII - Building Restoration Inspection Institute https://masterinspector.org.au/training-and-resources#f59662a6-7bcb-4dca-afb1-745176e04919 https://brii.au\n3. The Science of Property Restoration Podcast https://open.spotify.com/show/2PtpuuiYKKlKa7fWI0IvaV?si=itR1spYOR6K62AYJuMpRYQ",
+    "objective_digest": "sha256:839d6fc75110854117b0fd8eceeadb01034803d8b85ae69016986acd30801b8f",
+    "orchestration_policy": {
+      "max_parallel_workers": 4,
+      "parallel_required": false,
+      "requires_disjoint_ownership_proof": true,
+      "root_mutation_authority": false
+    },
+    "repository": {
+      "dirty": true,
+      "head_sha": "192b42642b7c35221d2de94fd39f2268a08ad04a",
+      "worktree": "C:\\Users\\Disaster Recovery 4\\CleanExpo247-owned-brands-20261002",
+      "worktree_state_digest": "sha256:bfb4fd968fab26a5ce0870950242275c6f4df44b7cc6c8d089482657ac38ac23"
+    },
+    "required_skills": {
+      "model-router": {
+        "folder_digest": "sha256:e0635f0c3f618842eccd1bb92a7ee81d1b982e9c330363513cda1e9938f85dcf",
+        "name": "model-router",
+        "path": "C:\\Users\\Disaster Recovery 4\\.claude\\skills\\model-router"
+      },
+      "senior-harness-control": {
+        "folder_digest": "sha256:bbfe1633af66644353dab41286f631b8d0de902c0dddd665b76925a06790d9b8",
+        "name": "senior-harness-control",
+        "path": "C:\\Users\\Disaster Recovery 4\\.claude\\skills\\senior-harness-control"
+      },
+      "unlazy": {
+        "folder_digest": "sha256:6d3fb64a504071b43238482e6a8a7c7b69d8f7a8bf2662c9773fe8605885c376",
+        "name": "unlazy",
+        "path": "C:\\Users\\Disaster Recovery 4\\.claude\\skills\\unlazy"
+      }
+    },
+    "route_decision": {
+      "action": "delegate",
+      "budget": {
+        "max_cost_usd": null,
+        "max_quota_units": null,
+        "reservation_required": true
+      },
+      "confidence": 0.9,
+      "escalation_on": [
+        "two-failed-attempts",
+        "low-confidence",
+        "contract-drift",
+        "security-signal"
+      ],
+      "execution": {
+        "max_attempts": 2,
+        "max_parallel_workers": 1,
+        "needs": [],
+        "owns": [],
+        "timeout_seconds": 1800
+      },
+      "execution_location": "remote_allowed",
+      "fallback": [
+        "top",
+        "bailout"
+      ],
+      "policy_version": "sha256:3ede383f66c8f6d2f7b92c85bebdaa6204c685a48cdc38c06c722583371875f1",
+      "privacy": {
+        "data_class": "internal",
+        "provider_constraints": []
+      },
+      "quality_floor": "top",
+      "reasoning_effort": "high",
+      "reasons": [
+        "deep-reasoning",
+        "harness-parallelism-unavailable"
+      ],
+      "route_id": "86b33599-848e-553c-baef-1509aafae752",
+      "schema_version": "1.0",
+      "task_class": "deep",
+      "verifier": {
+        "independent": true,
+        "quality_floor": "top",
+        "reasoning_effort": "xhigh"
+      },
+      "worker_role": "senior"
+    },
+    "routing_request": {
+      "capabilities": {
+        "local_quality_floors": [],
+        "supports_cancellation": false,
+        "supports_model_override": false,
+        "supports_parallel": false
+      },
+      "harness": "codex",
+      "limits": {
+        "deadline_seconds": 1800,
+        "max_cost_usd": null,
+        "max_parallel_workers": 4,
+        "max_quota_units": null
+      },
+      "request_id": "9f7c5b5fda9f5411f439b1d5e320969e",
+      "schema_version": "1.0",
+      "signals": {
+        "ambiguity": "high",
+        "context_tokens_estimate": 12000,
+        "dependency_count": 2,
+        "determinism": "medium",
+        "expected_minutes": 180,
+        "modalities": [
+          "text",
+          "code"
+        ],
+        "ownership_disjoint": false,
+        "prior_failures": 0,
+        "reasoning_depth": "deep",
+        "required_tools": [
+          "read",
+          "edit",
+          "test"
+        ],
+        "scope": "project",
+        "sensitivity": "internal",
+        "stakes": [
+          "none"
+        ],
+        "volume": 3
+      },
+      "task": "Only use real Names that I own, and Also CCW = Carpet Cleaners Warehouse Add these 2 aswell\n1. IAQ Magazine https://www.iaqmagazine.com.au/\n2. BRII - Building Restoration Inspection Institute https://masterinspector.org.au/training-and-resources#f59662a6-7bcb-4dca-afb1-745176e04919 https://brii.au\n3. The Science of Property Restoration Podcast https://open.spotify.com/show/2PtpuuiYKKlKa7fWI0IvaV?si=itR1spYOR6K62AYJuMpRYQ"
+    },
+    "schema_version": "1.0",
+    "secondary_objectives": [],
+    "setup_contract_digest": "sha256:9624b8a4d7d1a924eca955dcf356cfde971f26fdef27dd75741173de9f1c517c",
+    "stage": "setup-contract",
+    "surface": "codex",
+    "task_id": "839d6fc751108541"
+  },
+  "stage": "startup-admitted"
+}

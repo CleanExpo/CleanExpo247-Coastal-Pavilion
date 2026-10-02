@@ -1,0 +1,27 @@
+{
+  "literal_objective_ref": "startup-admission.json",
+  "scope_ref": "spec.md",
+  "authority": "New literal user request; earlier build authority retained only for preserving tested work",
+  "integration_owner": "repair_preparation",
+  "coordinator": "root",
+  "independent_verifier": "root-appointed bench_test",
+  "owned_paths": [
+    "index.html",
+    "docs/factory/intent.md",
+    "docs/owned-brands/",
+    "tools/check_owned_brands.cjs",
+    ".Codex/PROGRESS.md"
+  ],
+  "exact_model_speed": "Requested GPT-6.1 Sol Standard; active inherited runtime/model/speed controls unknown",
+  "execution": "existing hosted ChatGPT/Codex subscription workers only",
+  "metered_provider_dispatch": false,
+  "credentials_or_key_use": false,
+  "paid_generation": false,
+  "deployment": false,
+  "storage": false,
+  "nft": false,
+  "new_physical_pods": false,
+  "harness_changes": false,
+  "strict_unlazy_runtime": "existing installed plan/receipt checker absent; safe serial depth1 partial local route only",
+  "promotion_claim": false
+}
