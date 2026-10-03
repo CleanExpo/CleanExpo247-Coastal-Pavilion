@@ -1,0 +1,66 @@
+{
+  "version": "coastal-purchase-preview-1",
+  "reviewedAt": "2026-10-03",
+  "products": [
+    {
+      "id": "ccw-lgr-7000xli",
+      "name": "Dri-Eaz LGR 7000XLi Dehumidifier 230V",
+      "vendor": "Carpet Cleaners Warehouse",
+      "category": "Dehumidifier",
+      "tags": [
+        "restoration",
+        "drying",
+        "water removal"
+      ],
+      "source": {
+        "url": "https://ccwonline.com.au/products/dri-eaz-dehumidifier-lgr-7000xl-230volt",
+        "status": "official-page-retrieved",
+        "retrievedAt": "2026-10-03",
+        "freshness": "Web retrieval; not a live commerce feed."
+      },
+      "price": null,
+      "availability": null,
+      "suitability": "Requires job-specific assessment; no capacity sizing is implemented."
+    },
+    {
+      "id": "ccw-xpower-x400",
+      "name": "XPOWER Air Mover X400 0.46hp",
+      "vendor": "Carpet Cleaners Warehouse",
+      "category": "Air mover",
+      "tags": [
+        "restoration",
+        "drying",
+        "air movement"
+      ],
+      "source": {
+        "url": "https://ccwonline.com.au/products/xpower-airmover-x400-1-2hp",
+        "status": "cached-official-page",
+        "retrievedAt": "2026-10-03",
+        "freshness": "Retrieved page reports an older crawl; revalidate title and variant before purchase."
+      },
+      "price": null,
+      "availability": null,
+      "suitability": "Requires job-specific assessment; no interchangeability claim."
+    },
+    {
+      "id": "ccw-razorback-maxxair",
+      "name": "Razorback MaxxAir AAM Axial Air Mover",
+      "vendor": "Carpet Cleaners Warehouse",
+      "category": "Air mover",
+      "tags": [
+        "restoration",
+        "drying",
+        "air movement"
+      ],
+      "source": {
+        "url": "https://ccwonline.com.au/products/razorback-maxxair-aam-axial-air-mover",
+        "status": "retrieval-unavailable",
+        "retrievedAt": "2026-10-03",
+        "freshness": "Existing Expo catalogue reference only; current listing unverified."
+      },
+      "price": null,
+      "availability": null,
+      "suitability": "Product listing and suitability require verification."
+    }
+  ]
+}

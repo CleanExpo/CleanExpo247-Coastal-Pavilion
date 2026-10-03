@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NRPG Coastal Pavilion | Authored architecture review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eae8df;font:15px system-ui;color:#153d30}header{height:72px;display:flex;align-items:center;gap:22px;padding:0 28px;background:#faf9f4}header b{font-size:28px}header span{letter-spacing:.17em}header small{margin-left:auto;color:#57645b}main{position:relative;height:calc(100dvh - 154px);min-height:360px}canvas{width:100%;height:100%;display:block;outline:0}canvas:focus-visible{outline:3px solid #b17730;outline-offset:-3px}
+#status{position:absolute;top:16px;left:50%;transform:translateX(-50%);padding:10px 20px;background:#faf9f4ed;border-radius:30px;text-align:center;pointer-events:none}#tip{position:absolute;left:20px;bottom:18px;background:#153d30df;color:white;border-radius:18px;padding:10px 18px;pointer-events:none}footer{height:82px;padding:14px 24px;display:flex;gap:12px;background:#faf9f4}button,a.action{font:inherit;border:0;border-radius:22px;background:#e6e8e4;color:#153d30;padding:12px 24px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button:first-child{background:#153d30;color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #b17730;outline-offset:3px}button:disabled{opacity:.5;cursor:wait}
+#catalogue{position:absolute;right:18px;top:70px;max-width:390px;max-height:calc(100% - 95px);overflow:auto;padding:24px;background:#faf9f4f5;border-radius:22px;box-shadow:0 16px 60px #00000029}#catalogue h2{margin:4px 0 12px}#catalogue a{display:block;color:#006448;margin:16px 0;line-height:1.5}#catalogue small{color:#536359}#catalogue button{background:#153d30;color:#fff}
+@media(max-width:650px){header{padding:0 16px;gap:10px;height:64px}header b{font-size:22px}header span{font-size:14px}header small{display:none}main{height:calc(100dvh - 174px)}footer{height:110px;padding:10px;flex-wrap:wrap;gap:7px}button,a.action{padding:10px 13px;font-size:14px}#status{width:85%;font-size:14px}#tip{font-size:14px;left:10px;bottom:10px}#catalogue{right:10px;left:10px;max-width:none;top:65px}}
+</style>
+<header><b>NRPG</b><span>TRADE HALL</span><small>Coastal architecture review  |  local development</small></header>
+<main><canvas id="scene" tabindex="0" aria-label="Coastal pavilion. Drag to look. Arrow keys or WASD to walk."></canvas><div id="status" role="status">Loading authored Coastal Pavilion | </div><div id="tip">Drag to look  |  WASD / arrows to walk  |  choose a view below</div>
+<aside id="catalogue" hidden><small>OWNED EXHIBITOR  |  CATALOGUE LINKS</small><h2>Carpet Cleaners Warehouse</h2><p>Explore the genuine catalogue. These links open the CCW website.</p>
+<a href="https://ccwonline.com.au/products/dri-eaz-dehumidifier-lgr-7000xl-230volt" target="_blank" rel="noopener">Dri-Eaz LGR 7000XLi Dehumidifier</a>
+<a href="https://ccwonline.com.au/products/xpower-airmover-x400-1-2hp" target="_blank" rel="noopener">XPOWER X-400 Air Mover</a>
+<a href="https://ccwonline.com.au/products/razorback-maxxair-aam-axial-air-mover" target="_blank" rel="noopener">Razorback MaxxAir AAM Axial Air Mover</a>
+<button id="close">Close catalogue</button></aside></main>
+<footer><button data-view="arrival" disabled>Enter pavilion</button><button data-view="ccw" disabled>Carpet Cleaners Warehouse</button><button data-view="coast" disabled>Coastal lounge</button><a class="action" href="http://127.0.0.1:8893/trade-hall/">Existing Expo</a></footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const cv=document.querySelector('canvas'),status=document.querySelector('#status'),panel=document.querySelector('#catalogue');
+let renderer;try{renderer=new T.WebGLRenderer({canvas:cv,antialias:true});}catch(e){status.textContent='3D unavailable. The existing Expo link remains available.';throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene();scene.background=new T.Color('#dbeaf0');scene.fog=new T.Fog('#dbeaf0',90,230);
+const camera=new T.PerspectiveCamera(65,1,.08,300);camera.rotation.order='YXZ';
+scene.add(new T.HemisphereLight(0xd8eeff,0xc6ae83,2));
+const sun=new T.DirectionalLight(0xffe0ae,3.1);sun.position.set(22,24,10);sun.target.position.set(0,0,-2);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-22,right:22,top:27,bottom:-27,near:1,far:100});sun.shadow.bias=-.0002;sun.shadow.normalBias=.025;scene.add(sun,sun.target);
+const views={arrival:{p:[1,1.7,17],yaw:0,pitch:-.09},ccw:{p:[-2.7,1.7,11],yaw:Math.PI/2,pitch:-.06},coast:{p:[3,1.7,-1],yaw:-Math.PI/2,pitch:-.02}};
+let yaw=0,pitch=0,model=null,ready=false;
+function view(k){const v=views[k];camera.position.fromArray(v.p);yaw=v.yaw;pitch=v.pitch;camera.rotation.set(pitch,yaw,0);panel.hidden=k!=='ccw';status.textContent=k==='ccw'?'Carpet Cleaners Warehouse':k==='coast'?'Australian Coastal Lounge':'Australian Coastal Pavilion  |  architecture module';cv.focus({preventScroll:true})}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
+document.querySelector('#close').onclick=()=>{panel.hidden=true;cv.focus()};
+function resize(){const r=cv.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(cv);resize();
+new GLTFLoader().load('models/coastal/coastal-pavilion.glb',g=>{
+model=g.scene;model.name='authored-coastal-pavilion';model.traverse(o=>{if(o.isMesh){o.castShadow=!o.material.transparent;o.receiveShadow=true;if(o.material.name==='Eucalyptus leaves'){o.material.side=T.DoubleSide;}if(o.material.name==='Coastal glazing'){o.castShadow=false;o.material.depthWrite=false;}}});scene.add(model);
+ready=true;document.querySelectorAll('[data-view]').forEach(b=>b.disabled=false);view('arrival');
+window.coastalReview={scene,renderer,camera,model,views,ready:true};window.dispatchEvent(new Event('coastal-ready'));
+},undefined,e=>{status.textContent='Coastal model could not load. Open the existing Expo to continue.';console.error(e)});
+const keys=new Set();cv.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){e.preventDefault();keys.add(k)}});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));cv.addEventListener('blur',()=>keys.clear());
+let drag=false,lastX=0,lastY=0;cv.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;cv.setPointerCapture(e.pointerId);cv.focus()});cv.addEventListener('pointerup',()=>drag=false);cv.addEventListener('pointercancel',()=>drag=false);cv.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-lastX)*.003;pitch-=(e.clientY-lastY)*.003;pitch=Math.max(-.8,Math.min(.65,pitch));lastX=e.clientX;lastY=e.clientY});cv.style.touchAction='none';
+function blocked(x,z){if(x < -12.5||x >12.5||z< -18.4||z>18.4)return true;for(const y of [-11,-2,7])if(x<-5.0&&x>-12.2&&Math.abs(z+y)<3.5)return true;for(const y of [-9,1,11]){if(x>8&&x<11.5&&Math.abs(z+y)<2.5)return true;if(x>5.25&&x<7.7&&Math.abs(z+y)<2.05)return true;}return false}
+let last=performance.now(),frameIntervals=[];const step=new T.Vector3(),dir=new T.Vector3(),right=new T.Vector3();
+renderer.setAnimationLoop(now=>{const dt=Math.min((now-last)/1000,.05);if(ready&&document.hasFocus()){const f=(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0),s=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);dir.set(-Math.sin(yaw),0,-Math.cos(yaw));right.set(Math.cos(yaw),0,-Math.sin(yaw));step.copy(dir).multiplyScalar(f).addScaledVector(right,s);if(step.lengthSq()>0){step.normalize().multiplyScalar(dt*2.6);const x=camera.position.x+step.x,z=camera.position.z+step.z;if(!blocked(x,camera.position.z))camera.position.x=x;if(!blocked(camera.position.x,z))camera.position.z=z;}}
+camera.rotation.set(pitch,yaw,0);renderer.render(scene,camera);if(ready){frameIntervals.push(now-last);if(frameIntervals.length>600)frameIntervals.shift();window.coastalReview.frameIntervals=frameIntervals}last=now;});
+</script></html>

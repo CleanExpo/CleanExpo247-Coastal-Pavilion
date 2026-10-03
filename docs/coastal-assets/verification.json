@@ -1,0 +1,14 @@
+{
+  "status": "module mechanics passed; visual acceptance pending",
+  "stats": {
+    "calls": 27,
+    "triangles": 233586,
+    "median": 16.699999999999818,
+    "p95": 33.59999999999991,
+    "textures": 7,
+    "renderer": "WebKit WebGL"
+  },
+  "glbBytes": 10579976,
+  "glbTriangles": 117738,
+  "errors": []
+}

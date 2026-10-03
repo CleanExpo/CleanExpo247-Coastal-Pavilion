@@ -1,0 +1,38 @@
+{
+  "status": "authored architecture module; visual acceptance and full Expo integration pending",
+  "author": "Original project geometry authored for Phill McGurk / NRPG TradeHall",
+  "generator": "Blender 4.5.9",
+  "units": "metres",
+  "triangles": 117738,
+  "mesh_groups": 14,
+  "textures": [
+    "cc0/oak_veneer_01_diffuse.jpg",
+    "cc0/oak_veneer_01_rough.jpg",
+    "cc0/oak_veneer_01_nor_gl.jpg",
+    "limestone.png"
+  ],
+  "reference": "NRPG Australian Coastal Trade Pavilion.png",
+  "excluded": [
+    "payments",
+    "unpaid real vendor identities",
+    "third party art assets"
+  ],
+  "anchors": {
+    "arrival": [
+      1,
+      1.7,
+      17
+    ],
+    "ccw": [
+      -3.6,
+      1.7,
+      11
+    ],
+    "promenade": [
+      0,
+      1.7,
+      0
+    ]
+  },
+  "lighting": "Physical master daylight; web lighting not yet baked"
+}

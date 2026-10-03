@@ -1,1 +1,4 @@
 .vercel
+
+.coastal-model-cache/
+models/coastal/*.blend1

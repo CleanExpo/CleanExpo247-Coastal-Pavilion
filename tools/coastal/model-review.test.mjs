@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';import {assertFree,payload,ROLES}from'./model-review.mjs';
+const base={id:ROLES.visual,pricing:{prompt:'0',completion:'0'},architecture:{input_modalities:['text','image']}};
+assert.doesNotThrow(()=>assertFree(base,true));
+assert.throws(()=>assertFree({...base,id:'minimax/minimax-m3'}));
+for(const price of ['0.00001','NaN','',null])assert.throws(()=>assertFree({...base,pricing:{prompt:price,completion:'0'}}));
+assert.throws(()=>assertFree({...base,pricing:{prompt:'0'}}));
+assert.throws(()=>assertFree({...base,pricing:{prompt:'0',completion:'0',request:'0.01'}}));
+assert.throws(()=>assertFree({...base,architecture:{input_modalities:['text']}},true));
+assert.throws(()=>payload(base.id,'x'.repeat(12001)));
+assert.throws(()=>payload(base.id,'review',['a','b','c']));
+const p=payload(base.id,'Review the CCW entrance.');
+assert.equal(p.provider.allow_fallbacks,false);assert.deepEqual(p.provider.max_price,{prompt:0,completion:0,request:0,image:0});assert.equal(p.max_tokens,2048);assert.equal(p.tools,undefined);assert.equal(p.plugins,undefined);assert.equal(p.models,undefined);
+console.log('Free-route cost, modality and bounded-request guards PASS');
