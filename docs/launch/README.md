@@ -27,7 +27,7 @@ Launch Australia and New Zealand first: free visitors/walking, instant paid boot
 | [open-edits/assessment.md](open-edits/assessment.md) | Pinned video source/transcript assessment and local editing fit. |
 | [../coastal-assets/local-edit-pilot-20261004/README.md](../coastal-assets/local-edit-pilot-20261004/README.md) | Actual 12-second silent credited still-preview and editable sidecars. |
 | [vip/proposal.md](vip/proposal.md) | Researched VIP Toolkit benefits, delivery/costs and separate awards/prizes/collectible programmes. |
-| [linear-publication.json](linear-publication.json) | Latest actual mirror-authentication failure and preserved local import. |
+| [linear-publication.json](linear-publication.json) | Verified project, 81 real task IDs, six documents, dependency bindings and preserved authentication-failure history. |
 
 ## Implemented setup versus unfinished systems
 

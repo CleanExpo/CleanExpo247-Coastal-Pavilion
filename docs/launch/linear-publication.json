@@ -1,16 +1,2752 @@
 {
-  "schemaVersion": 1,
-  "checkedAt": "2026-10-04T12:10:20Z",
-  "status": "blocked-authentication",
-  "operations": [
-    "linear_get_workspace"
-  ],
-  "errorCode": "UNAUTHORIZED",
-  "reason": "This app connection requires reauthentication. Reconnect the app and try again.",
-  "remoteWritesPerformed": false,
+  "schemaVersion": 2,
+  "status": "published-verified",
+  "verifiedAt": "2026-10-04T13:40:10.680Z",
+  "recordedAt": "2026-10-04T13:41:07.405403+00:00",
+  "workspace": {
+    "id": "df3602cf-8d6a-41de-90ab-5d95d696c752",
+    "name": "Unite-Group",
+    "url": "https://linear.app/unite-group"
+  },
+  "project": {
+    "id": "fcf35825-4bcc-4346-bc7d-f9048f5e74d7",
+    "identifier": "P-UNI-47",
+    "name": "Coastal Expo and Owned Products Launch",
+    "url": "https://linear.app/unite-group/project/coastal-expo-and-owned-products-launch-1a4aa7b597d5",
+    "remoteState": "In Progress",
+    "readBackVerified": true,
+    "remoteResourceCount": 9,
+    "updatedAt": "2026-10-04T13:35:31.193Z",
+    "receiptLinkVerified": true
+  },
+  "team": {
+    "id": "ab9c7810-4dd6-4ce2-8e8f-e1fc94c6b88b",
+    "name": "Unite-Group"
+  },
+  "initialPublishedSourceRevision": "b16aa6c2ffdf8d0024da711713f4b4d44da154a3",
+  "remoteWritesPerformed": true,
   "localExecutionSource": "launch-tasks.json",
-  "preparedImport": "linear-import.json",
-  "requiredAction": "Connector read access must work before idempotent discovery/upsert; do not ask the owner to redefine project or billing setup.",
-  "previousCheckedAt": "2026-10-04T10:38:12.893813+00:00",
-  "ownerReconnected": true
+  "generatedExport": "linear-import.json",
+  "issues": [
+    {
+      "stableTaskId": "L001",
+      "remoteId": "8fcb3f80-e3c0-46ae-bf75-d2c38176a5ca",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2834/l001-reconcile-current-source-and-launch-contract",
+      "remoteIdentifier": "UNI-2834",
+      "sourceState": "completed",
+      "remoteState": "Done",
+      "sourceTaskSha256": "21676ead934b1fd47e8578cd67c2fb618134f7a3a98fa41f70670b017f90aa1e",
+      "dependsOnStableIds": [],
+      "blockedByRemoteIds": [],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.824Z"
+    },
+    {
+      "stableTaskId": "L002",
+      "remoteId": "7969f34b-4a29-420d-b78a-03999c1f61f5",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2835/l002-recover-complete-mini-scenesource-bundle",
+      "remoteIdentifier": "UNI-2835",
+      "sourceState": "completed",
+      "remoteState": "Done",
+      "sourceTaskSha256": "5b1b84d522f674cc77f30f1838beccb348ce853a7b0606187c46a1c8b7b4902e",
+      "dependsOnStableIds": [
+        "L001"
+      ],
+      "blockedByRemoteIds": [
+        "8fcb3f80-e3c0-46ae-bf75-d2c38176a5ca"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.824Z"
+    },
+    {
+      "stableTaskId": "L003",
+      "remoteId": "24a2f538-c60f-4d5b-9769-a0100ceabedd",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2836/l003-complete-first-section-reference-led-art",
+      "remoteIdentifier": "UNI-2836",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "871363fbf483158229f832b0eba64c71e432babae06a8e370002f8da25803454",
+      "dependsOnStableIds": [
+        "L002",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "7969f34b-4a29-420d-b78a-03999c1f61f5",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.824Z"
+    },
+    {
+      "stableTaskId": "L004",
+      "remoteId": "25e423fc-a56f-427f-9603-9bc504d91b92",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2837/l004-bake-coherent-scene-lighting",
+      "remoteIdentifier": "UNI-2837",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "5e212aa6ac35dd638e2416c7379ad25beb8d540466d0b4eeba0952b939d12cf4",
+      "dependsOnStableIds": [
+        "L003",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "24a2f538-c60f-4d5b-9769-a0100ceabedd"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.825Z"
+    },
+    {
+      "stableTaskId": "L005",
+      "remoteId": "592b6caf-554f-41fb-96c4-a9451e516de4",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2838/l005-verify-reference-views-and-continuous-walking",
+      "remoteIdentifier": "UNI-2838",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "712c98067efb65e7f382d375ab9bf08bbbaea6bdd4e9dbbe17443f59bbf1ba7c",
+      "dependsOnStableIds": [
+        "L004",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "25e423fc-a56f-427f-9603-9bc504d91b92"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.825Z"
+    },
+    {
+      "stableTaskId": "L006",
+      "remoteId": "4c646576-e3e0-45d0-89b1-813f4ce1fbe5",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2839/l006-record-owner-first-section-visual-decision",
+      "remoteIdentifier": "UNI-2839",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "8fa2cab4584f93306dbc166adaa4583f927d311d94b9a3e993d29d430e528ced",
+      "dependsOnStableIds": [
+        "L005"
+      ],
+      "blockedByRemoteIds": [
+        "592b6caf-554f-41fb-96c4-a9451e516de4"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.825Z"
+    },
+    {
+      "stableTaskId": "L007",
+      "remoteId": "d35a5b98-d564-4786-94d2-4b920e1a8ab6",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2840/l007-promote-complete-accepted-sourceruntime-coherently",
+      "remoteIdentifier": "UNI-2840",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "4ee078154eaacc16b6f84dbc3f4681eb0c5f197050a01a8080ebc30a9290e7df",
+      "dependsOnStableIds": [
+        "L006",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "4c646576-e3e0-45d0-89b1-813f4ce1fbe5"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.825Z"
+    },
+    {
+      "stableTaskId": "L008",
+      "remoteId": "f8e55058-2e0b-467f-b3ac-48445e7162cd",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2841/l008-define-all-twelve-zone-programmes-and-gamespodcast-routes",
+      "remoteIdentifier": "UNI-2841",
+      "sourceState": "completed",
+      "remoteState": "Done",
+      "sourceTaskSha256": "f02ca999a37c12809e3f07e8c1fca63a58a2b8c97663260823df10724c3a9541",
+      "dependsOnStableIds": [
+        "L001"
+      ],
+      "blockedByRemoteIds": [
+        "8fcb3f80-e3c0-46ae-bf75-d2c38176a5ca"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.825Z"
+    },
+    {
+      "stableTaskId": "L009",
+      "remoteId": "19b41177-6842-4668-b766-5178ccc5e811",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2842/l009-construct-and-integrate-the-twelve-zone-hall",
+      "remoteIdentifier": "UNI-2842",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "2127f9c94e78f78fd34d9f9ec269123a8c1d2b142f7113e1a6e426bd845df4e3",
+      "dependsOnStableIds": [
+        "L007",
+        "L008",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "d35a5b98-d564-4786-94d2-4b920e1a8ab6",
+        "f8e55058-2e0b-467f-b3ac-48445e7162cd",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.825Z"
+    },
+    {
+      "stableTaskId": "L010",
+      "remoteId": "64197862-9c75-4122-b0fb-a0f8fe62a878",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2843/l010-measure-full-hall-real-device-usabilityperformance",
+      "remoteIdentifier": "UNI-2843",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "3fc36e0d50461f44477a2b75ac614ef7ac6a7bcfc5d94e89a8289db2886a1118",
+      "dependsOnStableIds": [
+        "L009",
+        "L016",
+        "L024",
+        "L032",
+        "L041",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "b4c35804-c5ce-41b7-a3ed-e17de19a3b29",
+        "227849ce-c803-43ff-a5bf-e1015ae47e31",
+        "49d6a61c-991d-45a9-9a07-7531bc319169",
+        "19b41177-6842-4668-b766-5178ccc5e811",
+        "0e25f393-e777-437d-ac32-34529a0fca4e",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.825Z"
+    },
+    {
+      "stableTaskId": "L011",
+      "remoteId": "7d914c89-05de-466c-9829-251f24504ee7",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2844/l011-register-complete-source-licences-and-asset-provenance",
+      "remoteIdentifier": "UNI-2844",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "e4ca5a150eb91512c866b9ac9874073dfb782c6715fcd46f4ba0666520bb29e9",
+      "dependsOnStableIds": [
+        "L002",
+        "L007",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "7969f34b-4a29-420d-b78a-03999c1f61f5",
+        "d35a5b98-d564-4786-94d2-4b920e1a8ab6"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.825Z"
+    },
+    {
+      "stableTaskId": "L012",
+      "remoteId": "ac7adc23-fe47-45fd-a03b-7b1fdc16c41b",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2845/l012-integrate-professionally-reviewed-games-and-practice-room",
+      "remoteIdentifier": "UNI-2845",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "68149e0d9671a859ed0b8a38bb34d26b85c5eff0f24d6fe8e98bed493e5f1dd2",
+      "dependsOnStableIds": [
+        "L009",
+        "L016",
+        "L039",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "0e25f393-e777-437d-ac32-34529a0fca4e",
+        "7de0d9ea-a81c-44fe-944c-dc8fe05ee302",
+        "19b41177-6842-4668-b766-5178ccc5e811"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.825Z"
+    },
+    {
+      "stableTaskId": "L013",
+      "remoteId": "1e05823f-981f-45da-bf3d-a943fbec2c38",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2846/l013-select-and-verify-production-backendaccount-boundary",
+      "remoteIdentifier": "UNI-2846",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "1862feb38f23207fbc47a661cae6e07497a3e4e0b23b19f5c67bdde15c15eda9",
+      "dependsOnStableIds": [
+        "L001",
+        "L058",
+        "L059",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "66b8d73c-692d-4942-a430-3a03e52856ad",
+        "8fcb3f80-e3c0-46ae-bf75-d2c38176a5ca",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "88abd4e7-66b6-4d84-aca5-5fa1c71214c0"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.825Z"
+    },
+    {
+      "stableTaskId": "L014",
+      "remoteId": "2f532a0d-6d33-434f-af8f-b0890ff27bd9",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2847/l014-build-durable-receiving-and-idempotent-receipts",
+      "remoteIdentifier": "UNI-2847",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "ee12d29f2f8b4d8b848f2f4f8e46a3079897ecfde4ee049bf965de4d752c3e39",
+      "dependsOnStableIds": [
+        "L013",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "1e05823f-981f-45da-bf3d-a943fbec2c38"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.826Z"
+    },
+    {
+      "stableTaskId": "L015",
+      "remoteId": "09c9bdb0-ea0f-4df3-98be-5967861808b3",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2848/l015-implement-visitor-identity-roles-and-operator-access",
+      "remoteIdentifier": "UNI-2848",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "1125f1abb49d50f995c9d7c3136a6323034f90c9a247835d43491e07954437ab",
+      "dependsOnStableIds": [
+        "L014",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "2f532a0d-6d33-434f-af8f-b0890ff27bd9"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:48.826Z"
+    },
+    {
+      "stableTaskId": "L016",
+      "remoteId": "0e25f393-e777-437d-ac32-34529a0fca4e",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2849/l016-persist-passport-saved-kits-and-member-state",
+      "remoteIdentifier": "UNI-2849",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "2176a7b73dd685b23c576f7e07d6643458a85b781e753ecd72e64705421714b4",
+      "dependsOnStableIds": [
+        "L015",
+        "L009",
+        "L020",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "19b41177-6842-4668-b766-5178ccc5e811",
+        "04ac5bed-a918-443a-8838-a14e075f9a2c",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "09c9bdb0-ea0f-4df3-98be-5967861808b3"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.788Z"
+    },
+    {
+      "stableTaskId": "L017",
+      "remoteId": "8b54a23d-1a76-40d3-b031-259ccb22cba3",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2850/l017-build-operator-processingsupport-console",
+      "remoteIdentifier": "UNI-2850",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "db0463fcf980aeecf1eef76afcb032ccbfb0b69d0a1ece16eab18a69c58b5d9b",
+      "dependsOnStableIds": [
+        "L014",
+        "L015",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "2f532a0d-6d33-434f-af8f-b0890ff27bd9",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "09c9bdb0-ea0f-4df3-98be-5967861808b3"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.788Z"
+    },
+    {
+      "stableTaskId": "L018",
+      "remoteId": "7ba2c901-2554-4ef8-ac59-56ee3206eaaf",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2851/l018-implement-deduplicated-notifications-and-replies",
+      "remoteIdentifier": "UNI-2851",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "9a8dc7b47a6d8976343fc314ca249dca9def8c4da8e76c86afe69f24433dd7db",
+      "dependsOnStableIds": [
+        "L014",
+        "L015",
+        "L017",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "2f532a0d-6d33-434f-af8f-b0890ff27bd9",
+        "09c9bdb0-ea0f-4df3-98be-5967861808b3",
+        "8b54a23d-1a76-40d3-b031-259ccb22cba3",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.789Z"
+    },
+    {
+      "stableTaskId": "L019",
+      "remoteId": "696e169d-3bdd-46d0-8956-c2363f5d94b2",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2852/l019-approve-privacy-consent-and-public-terms",
+      "remoteIdentifier": "UNI-2852",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "2da7c9ab275a28873ebb9fb24daae5e7d72fdeb6d09b042547baeae07bf2668f",
+      "dependsOnStableIds": [
+        "L001"
+      ],
+      "blockedByRemoteIds": [
+        "8fcb3f80-e3c0-46ae-bf75-d2c38176a5ca"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.789Z"
+    },
+    {
+      "stableTaskId": "L020",
+      "remoteId": "04ac5bed-a918-443a-8838-a14e075f9a2c",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2853/l020-harden-current-read-only-catalogue-and-freshness",
+      "remoteIdentifier": "UNI-2853",
+      "sourceState": "completed",
+      "remoteState": "Done",
+      "sourceTaskSha256": "cbe3f8a291e168340bbc29c04db6182f412994387097d6b48acc298b5baf39fe",
+      "dependsOnStableIds": [
+        "L001"
+      ],
+      "blockedByRemoteIds": [
+        "8fcb3f80-e3c0-46ae-bf75-d2c38176a5ca"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.789Z"
+    },
+    {
+      "stableTaskId": "L021",
+      "remoteId": "0c62b8bb-c1e5-4e7c-b443-96e078d85cd4",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2854/l021-finalise-boothpodcaster-package-terms-and-anz-tax",
+      "remoteIdentifier": "UNI-2854",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "77b61c46c4e54313439b15da8926f55b3207bb22c8973e2e37f2ce7bee1c62c7",
+      "dependsOnStableIds": [
+        "L001"
+      ],
+      "blockedByRemoteIds": [
+        "8fcb3f80-e3c0-46ae-bf75-d2c38176a5ca"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.789Z"
+    },
+    {
+      "stableTaskId": "L022",
+      "remoteId": "deed0ec0-01db-4401-b0c9-7a55b5bfd9d7",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2855/l022-register-booth-and-sponsorship-inventory",
+      "remoteIdentifier": "UNI-2855",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "fd44b84191ca84865362149f86a35141f51012e57393643e40a251a816def539",
+      "dependsOnStableIds": [
+        "L008",
+        "L021",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "f8e55058-2e0b-467f-b3ac-48445e7162cd",
+        "0c62b8bb-c1e5-4e7c-b443-96e078d85cd4"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.789Z"
+    },
+    {
+      "stableTaskId": "L023",
+      "remoteId": "2940fa01-21b7-4213-b46b-9d6cb991ff77",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2856/l023-build-transactional-checkout-holds-and-instant-allocation",
+      "remoteIdentifier": "UNI-2856",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "f3d23488a372724ee45ad4b888c5dcedef59edd1c2aff59d78bebeaeaa811eaa",
+      "dependsOnStableIds": [
+        "L014",
+        "L015",
+        "L022",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "09c9bdb0-ea0f-4df3-98be-5967861808b3",
+        "deed0ec0-01db-4401-b0c9-7a55b5bfd9d7",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "2f532a0d-6d33-434f-af8f-b0890ff27bd9"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.789Z"
+    },
+    {
+      "stableTaskId": "L024",
+      "remoteId": "b4c35804-c5ce-41b7-a3ed-e17de19a3b29",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2857/l024-verify-aud-merchantpayee-and-implement-recurring-anz-checkout",
+      "remoteIdentifier": "UNI-2857",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "1e7ebc40faef96289db7fc02062ef23c5ecfa2d14a2295d9bf952d576bde24c8",
+      "dependsOnStableIds": [
+        "L021",
+        "L023",
+        "L072",
+        "L073",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "0c62b8bb-c1e5-4e7c-b443-96e078d85cd4",
+        "f217780e-30b1-41ff-a63c-24645d981400",
+        "52691489-e6d4-431f-b287-9a5fb983388a",
+        "2940fa01-21b7-4213-b46b-9d6cb991ff77"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.789Z"
+    },
+    {
+      "stableTaskId": "L025",
+      "remoteId": "e117f0f0-11cf-4a19-85d3-20c172c6c17c",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2858/l025-confirm-paid-bookings-from-trusted-events",
+      "remoteIdentifier": "UNI-2858",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "b14d67844568112e810e8c6bf891605dc2658ded8bd089e8f0e618faea236ebe",
+      "dependsOnStableIds": [
+        "L024",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "b4c35804-c5ce-41b7-a3ed-e17de19a3b29",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.790Z"
+    },
+    {
+      "stableTaskId": "L026",
+      "remoteId": "8aec4050-0cd7-4fdf-b340-63e61c705eaf",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2859/l026-handle-renewals-dunning-cancellation-refund-and-disputes",
+      "remoteIdentifier": "UNI-2859",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "e5aedd5c7411fdb212619c1cd0ea5774e45052540b3bfa708bfe8702f87cb7df",
+      "dependsOnStableIds": [
+        "L025",
+        "L041",
+        "L034",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "227849ce-c803-43ff-a5bf-e1015ae47e31",
+        "ced74cf2-85e9-4a62-bef6-0bcd5911e785",
+        "e117f0f0-11cf-4a19-85d3-20c172c6c17c"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.790Z"
+    },
+    {
+      "stableTaskId": "L027",
+      "remoteId": "cc7b4aac-afc0-4e80-90a2-184ff5b6df5b",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2860/l027-build-instant-booth-booking-visitor-journey",
+      "remoteIdentifier": "UNI-2860",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "809df7c27c3811ecdd6936f888bf1c04406eb4274727f892340b497354195725",
+      "dependsOnStableIds": [
+        "L015",
+        "L023",
+        "L025",
+        "L019",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "2940fa01-21b7-4213-b46b-9d6cb991ff77",
+        "e117f0f0-11cf-4a19-85d3-20c172c6c17c",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "696e169d-3bdd-46d0-8956-c2363f5d94b2",
+        "09c9bdb0-ea0f-4df3-98be-5967861808b3"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.790Z"
+    },
+    {
+      "stableTaskId": "L028",
+      "remoteId": "5ca49c59-db45-4c81-98b2-542d901d2a01",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2861/l028-promote-module-library-and-validated-booth-editing",
+      "remoteIdentifier": "UNI-2861",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "5483a0c28f772092f759a574e880aea8f383efebf946df5ced98be9be40a00f6",
+      "dependsOnStableIds": [
+        "L002",
+        "L009",
+        "L022",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "19b41177-6842-4668-b766-5178ccc5e811",
+        "deed0ec0-01db-4401-b0c9-7a55b5bfd9d7",
+        "7969f34b-4a29-420d-b78a-03999c1f61f5",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.790Z"
+    },
+    {
+      "stableTaskId": "L029",
+      "remoteId": "3b44b417-7f22-481b-9d40-cbd6dab1d998",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2862/l029-persist-allocated-owner-layouts-and-approvals",
+      "remoteIdentifier": "UNI-2862",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "08a3d4ca5316ad61ec4802752489c69444f30347bdd526fdf8cd3195d8b29e0d",
+      "dependsOnStableIds": [
+        "L015",
+        "L025",
+        "L028",
+        "L017",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "e117f0f0-11cf-4a19-85d3-20c172c6c17c",
+        "09c9bdb0-ea0f-4df3-98be-5967861808b3",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "5ca49c59-db45-4c81-98b2-542d901d2a01",
+        "8b54a23d-1a76-40d3-b031-259ccb22cba3"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.790Z"
+    },
+    {
+      "stableTaskId": "L030",
+      "remoteId": "b5de4c50-51cb-4565-a854-61871b2f5d53",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2863/l030-deliver-sponsor-inventoryrightsreporting-workflow",
+      "remoteIdentifier": "UNI-2863",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "5f8c7a712b2d469600b4e3c1f9944f74e868c74392a1687fe83f1eafa5dbab57",
+      "dependsOnStableIds": [
+        "L017",
+        "L022",
+        "L029",
+        "L044",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "8b54a23d-1a76-40d3-b031-259ccb22cba3",
+        "3b44b417-7f22-481b-9d40-cbd6dab1d998",
+        "deed0ec0-01db-4401-b0c9-7a55b5bfd9d7",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "f4d5edaf-ce45-42a9-892f-4e49357632ec"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:51.790Z"
+    },
+    {
+      "stableTaskId": "L031",
+      "remoteId": "01db928b-ce14-4ba0-86ea-ec49effa95ed",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2864/l031-build-consented-suppliermember-enquiry-and-reply-loop",
+      "remoteIdentifier": "UNI-2864",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "7dab49fc7b86be1c645da21b80bc9922e972c2f407699d49fbffa01c2b8199c4",
+      "dependsOnStableIds": [
+        "L014",
+        "L015",
+        "L017",
+        "L018",
+        "L020",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "09c9bdb0-ea0f-4df3-98be-5967861808b3",
+        "2f532a0d-6d33-434f-af8f-b0890ff27bd9",
+        "7ba2c901-2554-4ef8-ac59-56ee3206eaaf",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "04ac5bed-a918-443a-8838-a14e075f9a2c",
+        "8b54a23d-1a76-40d3-b031-259ccb22cba3"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.110Z"
+    },
+    {
+      "stableTaskId": "L032",
+      "remoteId": "49d6a61c-991d-45a9-9a07-7531bc319169",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2865/l032-build-podcast-contributor-signup-and-editorial-review",
+      "remoteIdentifier": "UNI-2865",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "73ab8e7522f04203f27d723c5faddff894423e33c904257130b6c0f175deab51",
+      "dependsOnStableIds": [
+        "L014",
+        "L015",
+        "L017",
+        "L019",
+        "L021",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "09c9bdb0-ea0f-4df3-98be-5967861808b3",
+        "0c62b8bb-c1e5-4e7c-b443-96e078d85cd4",
+        "2f532a0d-6d33-434f-af8f-b0890ff27bd9",
+        "8b54a23d-1a76-40d3-b031-259ccb22cba3",
+        "696e169d-3bdd-46d0-8956-c2363f5d94b2"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.110Z"
+    },
+    {
+      "stableTaskId": "L033",
+      "remoteId": "bf4719e9-83ae-4cee-b4b2-a09056d1eb9d",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2866/l033-record-podcastguestmedia-rights",
+      "remoteIdentifier": "UNI-2866",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "6fb47b8da297839fcb212e6feacc348354b12bee11a53e9d96a28959842622b0",
+      "dependsOnStableIds": [
+        "L032"
+      ],
+      "blockedByRemoteIds": [
+        "49d6a61c-991d-45a9-9a07-7531bc319169"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.110Z"
+    },
+    {
+      "stableTaskId": "L034",
+      "remoteId": "ced74cf2-85e9-4a62-bef6-0bcd5911e785",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2867/l034-implement-podcaster-monthly-subscriptionsentitlements",
+      "remoteIdentifier": "UNI-2867",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "395f53ee019574a34bc50a4a52a5cfa7053aad549995ea59966c5fd93bb3f39e",
+      "dependsOnStableIds": [
+        "L024",
+        "L032",
+        "L033",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "b4c35804-c5ce-41b7-a3ed-e17de19a3b29",
+        "49d6a61c-991d-45a9-9a07-7531bc319169",
+        "bf4719e9-83ae-4cee-b4b2-a09056d1eb9d"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.110Z"
+    },
+    {
+      "stableTaskId": "L035",
+      "remoteId": "d1c5de73-7c0a-401c-9420-2dfb7ee54d2c",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2868/l035-build-actual-programme-calendar-and-capacity",
+      "remoteIdentifier": "UNI-2868",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "799d835b0bd343f6e699a7d98d6f12d943f1c83e71dbba890565c80cf563f33a",
+      "dependsOnStableIds": [
+        "L008",
+        "L032",
+        "L033",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "f8e55058-2e0b-467f-b3ac-48445e7162cd",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "bf4719e9-83ae-4cee-b4b2-a09056d1eb9d",
+        "49d6a61c-991d-45a9-9a07-7531bc319169"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.110Z"
+    },
+    {
+      "stableTaskId": "L036",
+      "remoteId": "cc390db2-ec5d-4a71-9a1d-d2473cd9f702",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2869/l036-publish-approved-podcastreplaytranscript-library",
+      "remoteIdentifier": "UNI-2869",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "827b95d7b38bee77b6658abc4454116426fdebbb651b0bacab602ac577a18b14",
+      "dependsOnStableIds": [
+        "L009",
+        "L034",
+        "L035",
+        "L037",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "ced74cf2-85e9-4a62-bef6-0bcd5911e785",
+        "19b41177-6842-4668-b766-5178ccc5e811",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "d1c5de73-7c0a-401c-9420-2dfb7ee54d2c",
+        "ed596de7-0836-4633-9326-e94cff3cde09"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.111Z"
+    },
+    {
+      "stableTaskId": "L037",
+      "remoteId": "ed596de7-0836-4633-9326-e94cff3cde09",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2870/l037-register-approved-local-media-production-and-assets",
+      "remoteIdentifier": "UNI-2870",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "cb99ce947ff4a623c9f5f0a8ac2f83dde5b20cf0b4fe5273f29f20da1cdb72fc",
+      "dependsOnStableIds": [
+        "L007",
+        "L011",
+        "L039",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "7de0d9ea-a81c-44fe-944c-dc8fe05ee302",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "d35a5b98-d564-4786-94d2-4b920e1a8ab6",
+        "7d914c89-05de-466c-9829-251f24504ee7"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.111Z"
+    },
+    {
+      "stableTaskId": "L038",
+      "remoteId": "385351b5-6598-4090-b7c4-4a24f5384e40",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2871/l038-repair-independently-bounded-paid-rendering-before-unattended-use",
+      "remoteIdentifier": "UNI-2871",
+      "sourceState": "blocked",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "859d243479709edd1f04f84a5c80932dc09639542e8bb2b32ba6b822eda572a3",
+      "dependsOnStableIds": [
+        "L002"
+      ],
+      "blockedByRemoteIds": [
+        "7969f34b-4a29-420d-b78a-03999c1f61f5"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.111Z"
+    },
+    {
+      "stableTaskId": "L039",
+      "remoteId": "7de0d9ea-a81c-44fe-944c-dc8fe05ee302",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2872/l039-review-learning-games-and-member-content-claims",
+      "remoteIdentifier": "UNI-2872",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "793d3247247f6593678cf9362d7cc669e9512af6aa1da2b281adde45a1d9e8a0",
+      "dependsOnStableIds": [
+        "L008"
+      ],
+      "blockedByRemoteIds": [
+        "f8e55058-2e0b-467f-b3ac-48445e7162cd"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.111Z"
+    },
+    {
+      "stableTaskId": "L040",
+      "remoteId": "6f7948bf-cc98-40e6-9a1f-e154356552af",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2873/l040-define-and-approve-optional-vip-tier",
+      "remoteIdentifier": "UNI-2873",
+      "sourceState": "in_progress",
+      "remoteState": "In Progress",
+      "sourceTaskSha256": "2b531a0e7ec1a56b504177d8d4899b5b4e5b6603d6ab67a0687b50376a67cc4b",
+      "dependsOnStableIds": [
+        "L001"
+      ],
+      "blockedByRemoteIds": [
+        "8fcb3f80-e3c0-46ae-bf75-d2c38176a5ca"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.111Z"
+    },
+    {
+      "stableTaskId": "L041",
+      "remoteId": "227849ce-c803-43ff-a5bf-e1015ae47e31",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2874/l041-implement-vip-subscription-and-free-access-boundary",
+      "remoteIdentifier": "UNI-2874",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "771294f6aa671b89bc2d82493631d315fad86eab73b90fd9e2af0ebaf9767231",
+      "dependsOnStableIds": [
+        "L015",
+        "L024",
+        "L040",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "b4c35804-c5ce-41b7-a3ed-e17de19a3b29",
+        "6f7948bf-cc98-40e6-9a1f-e154356552af",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "09c9bdb0-ea0f-4df3-98be-5967861808b3"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.111Z"
+    },
+    {
+      "stableTaskId": "L042",
+      "remoteId": "9b2d9c20-1e6d-47d8-9088-7c1f2351e50f",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2875/l042-correct-production-routingbuild-and-api-deployment-parity",
+      "remoteIdentifier": "UNI-2875",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "e56d11fa1a0ef8fc23dd14b5c54e8d58b0267486423ef5ae10391c1d9bef7968",
+      "dependsOnStableIds": [
+        "L013",
+        "L009",
+        "L014",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "2f532a0d-6d33-434f-af8f-b0890ff27bd9",
+        "1e05823f-981f-45da-bf3d-a943fbec2c38",
+        "19b41177-6842-4668-b766-5178ccc5e811"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.111Z"
+    },
+    {
+      "stableTaskId": "L043",
+      "remoteId": "ebf95b3f-3ce0-43a1-9a56-5a0155969c77",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2876/l043-verify-backuprestore-monitoring-and-support-recovery",
+      "remoteIdentifier": "UNI-2876",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "c0bd1fca8b6d99b62dd32f90d1baf9c4a128fb094ac07bb43306fe87a27bae3c",
+      "dependsOnStableIds": [
+        "L017",
+        "L018",
+        "L042",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "8b54a23d-1a76-40d3-b031-259ccb22cba3",
+        "7ba2c901-2554-4ef8-ac59-56ee3206eaaf",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "9b2d9c20-1e6d-47d8-9088-7c1f2351e50f"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.111Z"
+    },
+    {
+      "stableTaskId": "L044",
+      "remoteId": "f4d5edaf-ce45-42a9-892f-4e49357632ec",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2877/l044-implement-consented-useful-action-and-attribution-reporting",
+      "remoteIdentifier": "UNI-2877",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "a4812eb14c6724298abb40efa2020e09d1031bf23a3240b82efcadfd8c4fe491",
+      "dependsOnStableIds": [
+        "L015",
+        "L027",
+        "L031",
+        "L036",
+        "L041",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "cc7b4aac-afc0-4e80-90a2-184ff5b6df5b",
+        "01db928b-ce14-4ba0-86ea-ec49effa95ed",
+        "09c9bdb0-ea0f-4df3-98be-5967861808b3",
+        "cc390db2-ec5d-4a71-9a1d-d2473cd9f702",
+        "227849ce-c803-43ff-a5bf-e1015ae47e31"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.111Z"
+    },
+    {
+      "stableTaskId": "L045",
+      "remoteId": "14ba509c-7fc4-4f82-a62a-51f67d6d34c9",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2878/l045-prepare-verified-reveallandingcampaign-materials",
+      "remoteIdentifier": "UNI-2878",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "975a6229414c740e651ac6541176ce3a131a0e9dc08c4831e1d4fd409b0849b5",
+      "dependsOnStableIds": [
+        "L005",
+        "L019",
+        "L021",
+        "L044",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "696e169d-3bdd-46d0-8956-c2363f5d94b2",
+        "592b6caf-554f-41fb-96c4-a9451e516de4",
+        "0c62b8bb-c1e5-4e7c-b443-96e078d85cd4",
+        "f4d5edaf-ce45-42a9-892f-4e49357632ec",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:55.111Z"
+    },
+    {
+      "stableTaskId": "L046",
+      "remoteId": "d3d7b8c8-7855-462b-a910-ddf4637ae62e",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2879/l046-prove-complete-australianew-zealand-launch-readiness",
+      "remoteIdentifier": "UNI-2879",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "73409d45bf411a058cbae918b78555ccc787191f671786c07346808e4d8379c8",
+      "dependsOnStableIds": [
+        "L010",
+        "L011",
+        "L012",
+        "L019",
+        "L026",
+        "L027",
+        "L029",
+        "L030",
+        "L031",
+        "L036",
+        "L041",
+        "L042",
+        "L043",
+        "L044",
+        "L045",
+        "L065",
+        "L066",
+        "L054",
+        "L055",
+        "L056",
+        "L074",
+        "L068"
+      ],
+      "blockedByRemoteIds": [
+        "f70ab5bd-9816-43de-b0ad-21a9e880d517",
+        "13f82c38-384f-4a47-8f6a-60d89c74105a",
+        "b3fdaa3d-43f3-48ba-9e6d-9847e8977d22",
+        "4600e7e7-60b6-4b97-98a6-f17237adf061",
+        "6f86379e-210f-4251-a315-7df74cc26c23",
+        "5616d0c8-45d0-44ca-94ba-eb76bb6fe9f3",
+        "cc390db2-ec5d-4a71-9a1d-d2473cd9f702",
+        "f5752041-d14a-4516-ab0d-f7ebb6df8b4a",
+        "14ba509c-7fc4-4f82-a62a-51f67d6d34c9",
+        "ebf95b3f-3ce0-43a1-9a56-5a0155969c77",
+        "f4d5edaf-ce45-42a9-892f-4e49357632ec",
+        "9b2d9c20-1e6d-47d8-9088-7c1f2351e50f",
+        "227849ce-c803-43ff-a5bf-e1015ae47e31",
+        "01db928b-ce14-4ba0-86ea-ec49effa95ed",
+        "b5de4c50-51cb-4565-a854-61871b2f5d53",
+        "3b44b417-7f22-481b-9d40-cbd6dab1d998",
+        "696e169d-3bdd-46d0-8956-c2363f5d94b2",
+        "8aec4050-0cd7-4fdf-b340-63e61c705eaf",
+        "cc7b4aac-afc0-4e80-90a2-184ff5b6df5b",
+        "7d914c89-05de-466c-9829-251f24504ee7",
+        "ac7adc23-fe47-45fd-a03b-7b1fdc16c41b",
+        "64197862-9c75-4122-b0fb-a0f8fe62a878"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.937Z"
+    },
+    {
+      "stableTaskId": "L047",
+      "remoteId": "6b8fe753-9d50-400e-a1d6-c7978a10049b",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2880/l047-review-and-authorise-concrete-live-release",
+      "remoteIdentifier": "UNI-2880",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "f48421a39d8168b0e1c32f8b71aa48c775ed6cace046e1b8099649c83c5ac25d",
+      "dependsOnStableIds": [
+        "L046"
+      ],
+      "blockedByRemoteIds": [
+        "d3d7b8c8-7855-462b-a910-ddf4637ae62e"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.937Z"
+    },
+    {
+      "stableTaskId": "L048",
+      "remoteId": "93312ef2-88a5-4a19-b25e-ac43fb14f97f",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2881/l048-rebuild-coherent-buildlaunch-documents-and-legacy-map",
+      "remoteIdentifier": "UNI-2881",
+      "sourceState": "completed",
+      "remoteState": "Done",
+      "sourceTaskSha256": "c14f5cd1b9e693314f15819bd04b57805f07ea62baf78cbf513b5d0492e06677",
+      "dependsOnStableIds": [
+        "L001"
+      ],
+      "blockedByRemoteIds": [
+        "8fcb3f80-e3c0-46ae-bf75-d2c38176a5ca"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.937Z"
+    },
+    {
+      "stableTaskId": "L049",
+      "remoteId": "d25d2eb6-db17-4ed8-9c2a-64624330eccd",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2882/l049-exercise-durable-task-runner-and-independent-checks",
+      "remoteIdentifier": "UNI-2882",
+      "sourceState": "completed",
+      "remoteState": "Done",
+      "sourceTaskSha256": "3f05e3589afc7df8ae9250ec76096a4f6a474f2604cbb3f612e91751517e79d4",
+      "dependsOnStableIds": [
+        "L048"
+      ],
+      "blockedByRemoteIds": [
+        "93312ef2-88a5-4a19-b25e-ac43fb14f97f"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.938Z"
+    },
+    {
+      "stableTaskId": "L050",
+      "remoteId": "62d21994-ee4b-466f-82d3-e1e40882c977",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2883/l050-select-and-supervise-an-always-on-authorised-worker-host",
+      "remoteIdentifier": "UNI-2883",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "a8b61a1c2e4fd408757b2f54ce1453041ed9c048768e2b1f1994517a9e5a305d",
+      "dependsOnStableIds": [
+        "L049"
+      ],
+      "blockedByRemoteIds": [
+        "d25d2eb6-db17-4ed8-9c2a-64624330eccd"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.938Z"
+    },
+    {
+      "stableTaskId": "L051",
+      "remoteId": "b137173b-62f8-4e02-a09a-9ce88f920a45",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2884/l051-verify-real-coding-worker-connection-on-the-selected-host",
+      "remoteIdentifier": "UNI-2884",
+      "sourceState": "completed",
+      "remoteState": "Done",
+      "sourceTaskSha256": "3c4e8bedeed483e2ff95fa94c06a3469889a831e35f172b63e73b5f36eee80f0",
+      "dependsOnStableIds": [
+        "L001"
+      ],
+      "blockedByRemoteIds": [
+        "8fcb3f80-e3c0-46ae-bf75-d2c38176a5ca"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.938Z"
+    },
+    {
+      "stableTaskId": "L052",
+      "remoteId": "2d409a1b-4709-43f8-8666-c959d119ad5a",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2885/l052-restore-external-linear-mirror-with-read-back",
+      "remoteIdentifier": "UNI-2885",
+      "sourceState": "completed",
+      "remoteState": "Done",
+      "sourceTaskSha256": "7d03b9a6e0e83fb450563fc01fe302d246d2216acfc2b91f24aa20ae8f9b4c6d",
+      "dependsOnStableIds": [
+        "L048"
+      ],
+      "blockedByRemoteIds": [
+        "93312ef2-88a5-4a19-b25e-ac43fb14f97f"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.938Z"
+    },
+    {
+      "stableTaskId": "L053",
+      "remoteId": "5b82456d-5956-434f-b4de-25447ea47a9b",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2886/l053-validate-authoritative-task-graph",
+      "remoteIdentifier": "UNI-2886",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "ca47b731b6c47010e650c7fe0ac1039dc487f518274b862a3651a6b82618bdd2",
+      "dependsOnStableIds": [
+        "L048"
+      ],
+      "blockedByRemoteIds": [
+        "93312ef2-88a5-4a19-b25e-ac43fb14f97f"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.938Z"
+    },
+    {
+      "stableTaskId": "L054",
+      "remoteId": "f70ab5bd-9816-43de-b0ad-21a9e880d517",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2887/l054-syntax-check-current-runtime-and-runner",
+      "remoteIdentifier": "UNI-2887",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "447726c30684c947e7839b688c050e57463a6ffeeb401cc8ae93692dd9dce044",
+      "dependsOnStableIds": [
+        "L053"
+      ],
+      "blockedByRemoteIds": [
+        "5b82456d-5956-434f-b4de-25447ea47a9b"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.938Z"
+    },
+    {
+      "stableTaskId": "L055",
+      "remoteId": "6f86379e-210f-4251-a315-7df74cc26c23",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2888/l055-verify-catalogueadvicecommercial-contracts",
+      "remoteIdentifier": "UNI-2888",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "2ac0265e811b2ca2f1e9e9f22a728a94243e345e3654dc51954c5405e63488ba",
+      "dependsOnStableIds": [
+        "L053"
+      ],
+      "blockedByRemoteIds": [
+        "5b82456d-5956-434f-b4de-25447ea47a9b"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.938Z"
+    },
+    {
+      "stableTaskId": "L056",
+      "remoteId": "4600e7e7-60b6-4b97-98a6-f17237adf061",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2889/l056-verify-runner-failurerecovery-contracts",
+      "remoteIdentifier": "UNI-2889",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "717a6fc4ddb0ad4ea9aa2ec960c6d8582cf2497081aa2813577774b65fec5a78",
+      "dependsOnStableIds": [
+        "L053"
+      ],
+      "blockedByRemoteIds": [
+        "5b82456d-5956-434f-b4de-25447ea47a9b"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.938Z"
+    },
+    {
+      "stableTaskId": "L057",
+      "remoteId": "dbddfc1d-eb77-4514-9074-93aadb84af60",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2890/l057-prove-one-bounded-coding-task-with-independent-review",
+      "remoteIdentifier": "UNI-2890",
+      "sourceState": "completed",
+      "remoteState": "Done",
+      "sourceTaskSha256": "8ff94b91a947a26920fd4ac402bdd671b827c8a0871a98853aa15a600cf9d5c8",
+      "dependsOnStableIds": [
+        "L049",
+        "L051"
+      ],
+      "blockedByRemoteIds": [
+        "b137173b-62f8-4e02-a09a-9ce88f920a45",
+        "d25d2eb6-db17-4ed8-9c2a-64624330eccd"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.938Z"
+    },
+    {
+      "stableTaskId": "L058",
+      "remoteId": "66b8d73c-692d-4942-a430-3a03e52856ad",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2891/l058-map-all-owned-product-canonical-repositories-and-gaps",
+      "remoteIdentifier": "UNI-2891",
+      "sourceState": "completed",
+      "remoteState": "Done",
+      "sourceTaskSha256": "f7242e8efc1887d05e86c7e42f752ab4f7b659f68309c04221c92b79460217f2",
+      "dependsOnStableIds": [
+        "L001"
+      ],
+      "blockedByRemoteIds": [
+        "8fcb3f80-e3c0-46ae-bf75-d2c38176a5ca"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.938Z"
+    },
+    {
+      "stableTaskId": "L059",
+      "remoteId": "88abd4e7-66b6-4d84-aca5-5fa1c71214c0",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2892/l059-design-cross-product-identity-data-and-ownership-contracts",
+      "remoteIdentifier": "UNI-2892",
+      "sourceState": "completed",
+      "remoteState": "Done",
+      "sourceTaskSha256": "dbbf8d10dc261bc98baa37984ce3bf55d6d57f9387a2821894670338419d8155",
+      "dependsOnStableIds": [
+        "L058"
+      ],
+      "blockedByRemoteIds": [
+        "66b8d73c-692d-4942-a430-3a03e52856ad"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.939Z"
+    },
+    {
+      "stableTaskId": "L060",
+      "remoteId": "2bdf1977-1703-4c0c-9499-c961de302c63",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2893/l060-complete-nrpg-production-receiving-and-expo-journeys",
+      "remoteIdentifier": "UNI-2893",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "88e592181e2a2cec61bfb2570030cdddf4c306a90fea20d6c8bdad967ed870b7",
+      "dependsOnStableIds": [
+        "L059",
+        "L014",
+        "L019",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "696e169d-3bdd-46d0-8956-c2363f5d94b2",
+        "2f532a0d-6d33-434f-af8f-b0890ff27bd9",
+        "88abd4e7-66b6-4d84-aca5-5fa1c71214c0"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:38:57.939Z"
+    },
+    {
+      "stableTaskId": "L061",
+      "remoteId": "640fbeb5-a94f-49ee-8b3b-fe8645d5d17b",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2894/l061-complete-carsi-learning-contact-and-entitlement-journeys",
+      "remoteIdentifier": "UNI-2894",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "e9087e474e6b8eea031eceecbd1039618f2cc4adc921429b9513de7b3d0cc2f2",
+      "dependsOnStableIds": [
+        "L059",
+        "L019",
+        "L039",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "7de0d9ea-a81c-44fe-944c-dc8fe05ee302",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "696e169d-3bdd-46d0-8956-c2363f5d94b2",
+        "88abd4e7-66b6-4d84-aca5-5fa1c71214c0"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.978Z"
+    },
+    {
+      "stableTaskId": "L062",
+      "remoteId": "da9951e5-ac48-439f-932d-d8934c8b3fcb",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2895/l062-complete-restoreassist-authorised-integrationonboarding",
+      "remoteIdentifier": "UNI-2895",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "cf1e69210e4fa6a1b923bb4f9b4a6788b4d576cfc0dbb0a60e4f406ae6486942",
+      "dependsOnStableIds": [
+        "L059",
+        "L019",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "88abd4e7-66b6-4d84-aca5-5fa1c71214c0",
+        "696e169d-3bdd-46d0-8956-c2363f5d94b2"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.978Z"
+    },
+    {
+      "stableTaskId": "L063",
+      "remoteId": "36fc288e-b384-46eb-a4b2-a91fe8052ee0",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2896/l063-complete-ccw-catalogueerp-enquiry-and-order-attribution",
+      "remoteIdentifier": "UNI-2896",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "2410d2fa1b8d9da67619297caebe3aaeffe071510a0f1710d787eb823a196d38",
+      "dependsOnStableIds": [
+        "L059",
+        "L020",
+        "L031",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "01db928b-ce14-4ba0-86ea-ec49effa95ed",
+        "88abd4e7-66b6-4d84-aca5-5fa1c71214c0",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "04ac5bed-a918-443a-8838-a14e075f9a2c"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.978Z"
+    },
+    {
+      "stableTaskId": "L064",
+      "remoteId": "1568e338-b87b-4648-a61b-5e43ecda9282",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2897/l064-complete-unite-group-and-remaining-confirmed-owned-product-work",
+      "remoteIdentifier": "UNI-2897",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "dbdd3db2a93ea31e7249634b64b7323708908c7314d41ffc3741017c5583850c",
+      "dependsOnStableIds": [
+        "L059",
+        "L013",
+        "L072",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "1e05823f-981f-45da-bf3d-a943fbec2c38",
+        "52691489-e6d4-431f-b287-9a5fb983388a",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "88abd4e7-66b6-4d84-aca5-5fa1c71214c0"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.978Z"
+    },
+    {
+      "stableTaskId": "L065",
+      "remoteId": "f5752041-d14a-4516-ab0d-f7ebb6df8b4a",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2898/l065-verify-cross-product-end-to-end-journeys",
+      "remoteIdentifier": "UNI-2898",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "5b597d773850cf65cc60178488d3f3badce73eb33412cccd842e3ece04a6e065",
+      "dependsOnStableIds": [
+        "L060",
+        "L061",
+        "L062",
+        "L063",
+        "L064",
+        "L027",
+        "L031",
+        "L036",
+        "L041",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "36fc288e-b384-46eb-a4b2-a91fe8052ee0",
+        "227849ce-c803-43ff-a5bf-e1015ae47e31",
+        "cc390db2-ec5d-4a71-9a1d-d2473cd9f702",
+        "01db928b-ce14-4ba0-86ea-ec49effa95ed",
+        "640fbeb5-a94f-49ee-8b3b-fe8645d5d17b",
+        "1568e338-b87b-4648-a61b-5e43ecda9282",
+        "2bdf1977-1703-4c0c-9499-c961de302c63",
+        "da9951e5-ac48-439f-932d-d8934c8b3fcb",
+        "cc7b4aac-afc0-4e80-90a2-184ff5b6df5b"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.979Z"
+    },
+    {
+      "stableTaskId": "L066",
+      "remoteId": "5616d0c8-45d0-44ca-94ba-eb76bb6fe9f3",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2899/l066-prepare-per-product-buildreviewrelease-pipelines",
+      "remoteIdentifier": "UNI-2899",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "27a641dfc6e62d428604212a6218fef8335e1265ed980224cf436fe7b5ef98dd",
+      "dependsOnStableIds": [
+        "L058",
+        "L059"
+      ],
+      "blockedByRemoteIds": [
+        "88abd4e7-66b6-4d84-aca5-5fa1c71214c0",
+        "66b8d73c-692d-4942-a430-3a03e52856ad"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.979Z"
+    },
+    {
+      "stableTaskId": "L067",
+      "remoteId": "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2900/l067-extend-worker-to-verified-multi-repository-feature-builds",
+      "remoteIdentifier": "UNI-2900",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "fe8d8237bdb89a4facb938b98dbfd7bc1acce765da644d706b1513d2a13c479f",
+      "dependsOnStableIds": [
+        "L051",
+        "L057",
+        "L066"
+      ],
+      "blockedByRemoteIds": [
+        "b137173b-62f8-4e02-a09a-9ce88f920a45",
+        "5616d0c8-45d0-44ca-94ba-eb76bb6fe9f3",
+        "dbddfc1d-eb77-4514-9074-93aadb84af60"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.979Z"
+    },
+    {
+      "stableTaskId": "L068",
+      "remoteId": "13f82c38-384f-4a47-8f6a-60d89c74105a",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2901/l068-activate-and-prove-supervised-continuation-service",
+      "remoteIdentifier": "UNI-2901",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "24f2deb82a9435e086f5d2be2aaa05ce5ac584f3ee9317cc493d3b3999183530",
+      "dependsOnStableIds": [
+        "L049",
+        "L050",
+        "L051",
+        "L057",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "62d21994-ee4b-466f-82d3-e1e40882c977",
+        "d25d2eb6-db17-4ed8-9c2a-64624330eccd",
+        "dbddfc1d-eb77-4514-9074-93aadb84af60",
+        "b137173b-62f8-4e02-a09a-9ce88f920a45",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.979Z"
+    },
+    {
+      "stableTaskId": "L069",
+      "remoteId": "cc31e5db-bb57-4b01-b83f-10a0af28bb8f",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2902/l069-release-accepted-products-and-aud-billing-for-aunz",
+      "remoteIdentifier": "UNI-2902",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "31d274eba54940a19185d8c7dcee73c1449a7b6741d968cee49abbdd9ad72b45",
+      "dependsOnStableIds": [
+        "L047",
+        "L072"
+      ],
+      "blockedByRemoteIds": [
+        "6b8fe753-9d50-400e-a1d6-c7978a10049b",
+        "52691489-e6d4-431f-b287-9a5fb983388a"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.979Z"
+    },
+    {
+      "stableTaskId": "L070",
+      "remoteId": "c35a4f61-6890-436c-81df-8af3570b7ec3",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2903/l070-publish-and-distribute-approved-australianew-zealand-campaign",
+      "remoteIdentifier": "UNI-2903",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "439328466576a7ef8e4a483f0817fd5e780f48e49ce0210d51684d1f532bb749",
+      "dependsOnStableIds": [
+        "L069"
+      ],
+      "blockedByRemoteIds": [
+        "cc31e5db-bb57-4b01-b83f-10a0af28bb8f"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.979Z"
+    },
+    {
+      "stableTaskId": "L071",
+      "remoteId": "780c2fd2-f00a-4e33-be54-f285a87ce57b",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2904/l071-measure-useful-return-replies-and-commercial-fulfilment",
+      "remoteIdentifier": "UNI-2904",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "b66aec8718010489f176efeffaced641babf06f8e001446a9e5797f24b3053d8",
+      "dependsOnStableIds": [
+        "L070",
+        "L044",
+        "L043",
+        "L067"
+      ],
+      "blockedByRemoteIds": [
+        "c35a4f61-6890-436c-81df-8af3570b7ec3",
+        "ebf95b3f-3ce0-43a1-9a56-5a0155969c77",
+        "26be1c19-204f-4c5c-a2af-24b8d72c6b75",
+        "f4d5edaf-ce45-42a9-892f-4e49357632ec"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.979Z"
+    },
+    {
+      "stableTaskId": "L072",
+      "remoteId": "52691489-e6d4-431f-b287-9a5fb983388a",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2905/l072-verify-selected-aud-merchantpayee-and-aunz-settlement",
+      "remoteIdentifier": "UNI-2905",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "4f8efd07a99470e40d2f7ceb79982d0261d856a7d9eadf10dd67e0c168d9f5b7",
+      "dependsOnStableIds": [
+        "L001",
+        "L058"
+      ],
+      "blockedByRemoteIds": [
+        "8fcb3f80-e3c0-46ae-bf75-d2c38176a5ca",
+        "66b8d73c-692d-4942-a430-3a03e52856ad"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.979Z"
+    },
+    {
+      "stableTaskId": "L073",
+      "remoteId": "f217780e-30b1-41ff-a63c-24645d981400",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2906/l073-verify-established-aunz-tax-policy-and-current-invoices",
+      "remoteIdentifier": "UNI-2906",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "9ecf7c7803746cbb10e65d96101fe7fcbf58fe5a8d0edc6e2e226b4c89726466",
+      "dependsOnStableIds": [
+        "L001",
+        "L072"
+      ],
+      "blockedByRemoteIds": [
+        "8fcb3f80-e3c0-46ae-bf75-d2c38176a5ca",
+        "52691489-e6d4-431f-b287-9a5fb983388a"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.980Z"
+    },
+    {
+      "stableTaskId": "L074",
+      "remoteId": "b3fdaa3d-43f3-48ba-9e6d-9847e8977d22",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2907/l074-verify-revenue-contracts-and-currencyentitlement-consistency",
+      "remoteIdentifier": "UNI-2907",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "098a380b76795d0c173f067f3cbdadee4408f87abb5e9c806820c5ecd2c0416d",
+      "dependsOnStableIds": [
+        "L053"
+      ],
+      "blockedByRemoteIds": [
+        "5b82456d-5956-434f-b4de-25447ea47a9b"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.980Z"
+    },
+    {
+      "stableTaskId": "L075",
+      "remoteId": "31f7747a-e282-4ad9-a03f-48dc0e8c215d",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2908/l075-prepare-and-verify-global-usd-billing-and-chase-settlement",
+      "remoteIdentifier": "UNI-2908",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "4d9fdcddb613d58fcbb9b6cd28757888f661abc48fb6af874ff2993fc0e8096d",
+      "dependsOnStableIds": [
+        "L024",
+        "L072"
+      ],
+      "blockedByRemoteIds": [
+        "52691489-e6d4-431f-b287-9a5fb983388a",
+        "b4c35804-c5ce-41b7-a3ed-e17de19a3b29"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:00.980Z"
+    },
+    {
+      "stableTaskId": "L076",
+      "remoteId": "f33365dd-bad5-4e94-b1ee-419b0bb6de3c",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2909/l076-prove-international-paid-market-readiness",
+      "remoteIdentifier": "UNI-2909",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "01560950797af34eb914046fe0cc9b4fcebd3c343d4bb06dbafa3920c937b8e9",
+      "dependsOnStableIds": [
+        "L069",
+        "L075",
+        "L026",
+        "L043",
+        "L044",
+        "L065"
+      ],
+      "blockedByRemoteIds": [
+        "cc31e5db-bb57-4b01-b83f-10a0af28bb8f",
+        "f4d5edaf-ce45-42a9-892f-4e49357632ec",
+        "8aec4050-0cd7-4fdf-b340-63e61c705eaf",
+        "f5752041-d14a-4516-ab0d-f7ebb6df8b4a",
+        "31f7747a-e282-4ad9-a03f-48dc0e8c215d",
+        "ebf95b3f-3ce0-43a1-9a56-5a0155969c77"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:04.009Z"
+    },
+    {
+      "stableTaskId": "L077",
+      "remoteId": "ae82cea1-8532-4124-b743-016014bd2466",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2910/l077-review-concrete-international-release",
+      "remoteIdentifier": "UNI-2910",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "159c9d49fb42a715af227ea08041a428c6ad9491db90134f8aea4d818ee49e3d",
+      "dependsOnStableIds": [
+        "L076"
+      ],
+      "blockedByRemoteIds": [
+        "f33365dd-bad5-4e94-b1ee-419b0bb6de3c"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:04.009Z"
+    },
+    {
+      "stableTaskId": "L078",
+      "remoteId": "3a4006b9-9c23-4afe-b811-153d15533f2b",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2911/l078-activate-and-promote-international-usd-markets",
+      "remoteIdentifier": "UNI-2911",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "c657decb7f583d3e77f80da71034f4c4ea935daedad2983045439d9a82664a36",
+      "dependsOnStableIds": [
+        "L077"
+      ],
+      "blockedByRemoteIds": [
+        "ae82cea1-8532-4124-b743-016014bd2466"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:04.009Z"
+    },
+    {
+      "stableTaskId": "L079",
+      "remoteId": "d0fe82be-c144-4ada-b537-87df2b3d9740",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2912/l079-review-open-edits-sourcetranscript-for-expo-production",
+      "remoteIdentifier": "UNI-2912",
+      "sourceState": "completed",
+      "remoteState": "Done",
+      "sourceTaskSha256": "a64a345323e5f31d6365a91a67074142b1586abb29a5f0984bb4df9a877709b0",
+      "dependsOnStableIds": [],
+      "blockedByRemoteIds": [],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:04.010Z"
+    },
+    {
+      "stableTaskId": "L080",
+      "remoteId": "f544cb4f-a819-4eb9-a68d-002cbfe74d85",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2913/l080-integrate-trusted-local-edit-handoff-and-actual-still-preview",
+      "remoteIdentifier": "UNI-2913",
+      "sourceState": "completed",
+      "remoteState": "Done",
+      "sourceTaskSha256": "d75b732e000bd74a7c6f86bdebcaefc5560bb4c9557a5557905f7fbf7ef40b12",
+      "dependsOnStableIds": [
+        "L079",
+        "L002"
+      ],
+      "blockedByRemoteIds": [
+        "7969f34b-4a29-420d-b78a-03999c1f61f5",
+        "d0fe82be-c144-4ada-b537-87df2b3d9740"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:04.010Z"
+    },
+    {
+      "stableTaskId": "L081",
+      "remoteId": "fc513119-80c0-43f7-b5a6-a504fd8a7898",
+      "remoteUrl": "https://linear.app/unite-group/issue/UNI-2914/l081-verify-consenting-podcast-video-and-subtitle-production-profile",
+      "remoteIdentifier": "UNI-2914",
+      "sourceState": "pending",
+      "remoteState": "Backlog",
+      "sourceTaskSha256": "b941ced4df1aa08d5fbfe41d2fc254c99c5b6b31bf184d9459ed6c91b577f80f",
+      "dependsOnStableIds": [
+        "L080",
+        "L033"
+      ],
+      "blockedByRemoteIds": [
+        "bf4719e9-83ae-4cee-b4b2-a09056d1eb9d",
+        "f544cb4f-a819-4eb9-a68d-002cbfe74d85"
+      ],
+      "readBackVerified": true,
+      "readBackChecks": {
+        "id": true,
+        "title": true,
+        "state": true,
+        "team": true,
+        "project": true,
+        "markers": true,
+        "managedDescription": true,
+        "blockers": true,
+        "dependencies": true
+      },
+      "verifiedAt": "2026-10-04T13:39:04.010Z"
+    }
+  ],
+  "documents": [
+    {
+      "sourceFile": "intent.md",
+      "remoteId": "82e2f467-8a93-496f-9240-136339c711a4",
+      "remoteUrl": "https://linear.app/unite-group/document/coastal-expo-launch-intent-a0fc0e4a636f",
+      "sourceSha256": "bae277da7e449583e3b04a489b888df7148a9d1754023d655c918eb02ff0d0f8",
+      "readBackVerified": true,
+      "titleReadBackVerified": true,
+      "parentReadBackVerified": true,
+      "contentReadBackVerified": true,
+      "contentVerification": "semantic-markdown-v1; code fences preserved; metadata title folding, bullets/ordered-lists/table formatting, literal bracket escaping and URL angle brackets normalized",
+      "linkTransform": "relative-links-to-GitHub-branch-v1",
+      "verifiedAt": "2026-10-04T13:38:42.476Z"
+    },
+    {
+      "sourceFile": "build.md",
+      "remoteId": "4e0e5103-00fa-4373-924a-963b12cd7bf1",
+      "remoteUrl": "https://linear.app/unite-group/document/coastal-expo-build-contract-6d7bda32639d",
+      "sourceSha256": "896ad8521d0821b9e6c41baf206ce32333031a6d62bf04555cd1a8bf05dd7180",
+      "readBackVerified": true,
+      "titleReadBackVerified": true,
+      "parentReadBackVerified": true,
+      "contentReadBackVerified": true,
+      "contentVerification": "semantic-markdown-v1; code fences preserved; metadata title folding, bullets/ordered-lists/table formatting, literal bracket escaping and URL angle brackets normalized",
+      "linkTransform": "relative-links-to-GitHub-branch-v1",
+      "verifiedAt": "2026-10-04T13:38:42.477Z"
+    },
+    {
+      "sourceFile": "plan.md",
+      "remoteId": "04f0ba21-6e6d-431e-bda4-a5cdce59b485",
+      "remoteUrl": "https://linear.app/unite-group/document/coastal-expo-execution-plan-d6f8524369ea",
+      "sourceSha256": "03f5b6980994ffac5485a2c1c9193f40117e54e887dc458ace9ca17f5ab957e5",
+      "readBackVerified": true,
+      "titleReadBackVerified": true,
+      "parentReadBackVerified": true,
+      "contentReadBackVerified": true,
+      "contentVerification": "semantic-markdown-v1; code fences preserved; metadata title folding, bullets/ordered-lists/table formatting, literal bracket escaping and URL angle brackets normalized",
+      "linkTransform": "relative-links-to-GitHub-branch-v1",
+      "verifiedAt": "2026-10-04T13:38:42.479Z"
+    },
+    {
+      "sourceFile": "docs/launch/release-gates.md",
+      "remoteId": "4f9dba09-fe3b-4f1e-97d1-608e92a63349",
+      "remoteUrl": "https://linear.app/unite-group/document/coastal-expo-release-gates-ea65be96fe64",
+      "sourceSha256": "687e06a1b9371d2cda7806558458e646047fee42d26e4831cd65c73eeec63cea",
+      "readBackVerified": true,
+      "titleReadBackVerified": true,
+      "parentReadBackVerified": true,
+      "contentReadBackVerified": true,
+      "contentVerification": "semantic-markdown-v1; code fences preserved; metadata title folding, bullets/ordered-lists/table formatting, literal bracket escaping and URL angle brackets normalized",
+      "linkTransform": "relative-links-to-GitHub-branch-v1",
+      "verifiedAt": "2026-10-04T13:38:42.483Z"
+    },
+    {
+      "sourceFile": "docs/launch/promotion.md",
+      "remoteId": "d73ffa7c-daf4-4365-9dc3-09c5146abb27",
+      "remoteUrl": "https://linear.app/unite-group/document/coastal-expo-promotion-and-recruitment-a9a66dd7d2e8",
+      "sourceSha256": "c93217c522360ad034ff13d1876aaae78b72f390d846d56c56493be2830ded30",
+      "readBackVerified": true,
+      "titleReadBackVerified": true,
+      "parentReadBackVerified": true,
+      "contentReadBackVerified": true,
+      "contentVerification": "semantic-markdown-v1; code fences preserved; metadata title folding, bullets/ordered-lists/table formatting, literal bracket escaping and URL angle brackets normalized",
+      "linkTransform": "relative-links-to-GitHub-branch-v1",
+      "verifiedAt": "2026-10-04T13:38:42.484Z"
+    },
+    {
+      "sourceFile": "docs/launch/system-inventory.md",
+      "remoteId": "549b70a7-5d96-485c-9e09-4cfbf3be5af7",
+      "remoteUrl": "https://linear.app/unite-group/document/coastal-expo-owned-product-inventory-bf812b610c36",
+      "sourceSha256": "829c49386163273345ce48a1e4e3dd98b0bd8819985fa317de45050752bf4b9d",
+      "readBackVerified": true,
+      "titleReadBackVerified": true,
+      "parentReadBackVerified": true,
+      "contentReadBackVerified": true,
+      "contentVerification": "semantic-markdown-v1; code fences preserved; metadata title folding, bullets/ordered-lists/table formatting, literal bracket escaping and URL angle brackets normalized",
+      "linkTransform": "relative-links-to-GitHub-branch-v1",
+      "verifiedAt": "2026-10-04T13:38:42.484Z"
+    }
+  ],
+  "sourceFilesSha256": {
+    "launch-tasks.json": "1e0253bd3aabe47b26d557250ea399902132a865892495d50c82edc7939e6e2a",
+    "intent.md": "bae277da7e449583e3b04a489b888df7148a9d1754023d655c918eb02ff0d0f8",
+    "build.md": "896ad8521d0821b9e6c41baf206ce32333031a6d62bf04555cd1a8bf05dd7180",
+    "plan.md": "03f5b6980994ffac5485a2c1c9193f40117e54e887dc458ace9ca17f5ab957e5",
+    "docs/launch/release-gates.md": "687e06a1b9371d2cda7806558458e646047fee42d26e4831cd65c73eeec63cea",
+    "docs/launch/promotion.md": "c93217c522360ad034ff13d1876aaae78b72f390d846d56c56493be2830ded30",
+    "docs/launch/system-inventory.md": "829c49386163273345ce48a1e4e3dd98b0bd8819985fa317de45050752bf4b9d"
+  },
+  "counts": {
+    "tasks": 81,
+    "documents": 6,
+    "requiredDependencyLinks": 243,
+    "sourceStates": {
+      "completed": 13,
+      "pending": 66,
+      "blocked": 1,
+      "in_progress": 1
+    }
+  },
+  "statusMapping": {
+    "completed": "Done",
+    "pending": "Backlog",
+    "blocked": "Backlog with explicit managed blocker",
+    "in_progress": "In Progress"
+  },
+  "previousAuthenticationFailures": [
+    {
+      "schemaVersion": 1,
+      "checkedAt": "2026-10-04T12:10:20Z",
+      "status": "blocked-authentication",
+      "operations": [
+        "linear_get_workspace"
+      ],
+      "errorCode": "UNAUTHORIZED",
+      "reason": "This app connection requires reauthentication. Reconnect the app and try again.",
+      "remoteWritesPerformed": false,
+      "localExecutionSource": "launch-tasks.json",
+      "preparedImport": "linear-import.json",
+      "requiredAction": "Connector read access must work before idempotent discovery/upsert; do not ask the owner to redefine project or billing setup.",
+      "previousCheckedAt": "2026-10-04T10:38:12.893813+00:00",
+      "ownerReconnected": true
+    },
+    {
+      "checkedAt": "2026-10-04T13:00:11.291968+00:00",
+      "status": "blocked-authentication",
+      "errorCode": "UNAUTHORIZED",
+      "remoteWritesPerformed": false
+    }
+  ],
+  "verificationScope": "Verified source-task fingerprints, issue descriptions/states and required relations; six source documents and working repository links. Local execution remains authoritative.",
+  "limits": "Planning and evidence mirroring does not complete customer systems, activate payments or promotion, or establish reboot recovery or full-source feature dispatch."
 }

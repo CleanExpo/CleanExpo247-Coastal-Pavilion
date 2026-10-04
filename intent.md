@@ -54,13 +54,13 @@ Detailed journey contracts live in `docs/launch/journeys.md` and `docs/launch/co
 
 ## Automation and completion
 
-`launch-tasks.json` is the machine-readable execution source. `build.md` describes implementation order and acceptance. `plan.md`, `linear-backlog.csv` and `linear-import.json` are generated views; they must not become separate conflicting queues. Linear is an external mirror once authenticated; local task IDs are not Linear issue IDs.
+`launch-tasks.json` is the machine-readable execution source. `build.md` describes implementation order and acceptance. `plan.md`, `linear-backlog.csv` and `linear-import.json` are generated views; they must not become separate conflicting queues. Linear is the verified external mirror of this queue; actual project, issue and document mappings are recorded in `docs/launch/linear-publication.json`. Local task IDs remain distinct from Linear issue IDs, and local execution continues during mirror outages.
 
 The runner continues independent eligible work when another task is blocked. It persists task attempts, source revisions, status and verification receipts; resumes after an interrupted process; and exposes status, STOP and retry controls. A process supervisor on an always-on host is required for reboot/unattended continuity. An open chat or a background monitor alone is not that service.
 
 Automatic checks may complete only their own check tasks. A coding worker's exit or assertion is not feature acceptance. Feature work needs a verified provider connection, a bounded task contract, isolated changes, independent acceptance evidence and review/promotion. Manual business/content/visual decisions remain explicit tasks. Idle or blocked work is reported as such; it never becomes synthetic progress.
 
-The cloud Codex probe returned HTTP401 despite signed-in status. The exact published Mini runner probe passed and one real bounded artifact passed independent review; see `docs/launch/worker-proof/20261004/`. Its normal-user LaunchAgent is installed; persistent STOP and restart safety passed. Full-source feature execution and actual reboot availability remain separate activation gates. Linear still returns UNAUTHORIZED. Continue verified work without treating one host failure as universal or a passing request as an operating feature service.
+The cloud Codex probe returned HTTP401 despite signed-in status. The exact published Mini runner probe passed and one real bounded artifact passed independent review; see `docs/launch/worker-proof/20261004/`. Its normal-user LaunchAgent is installed; persistent STOP and restart safety passed. Full-source feature execution and actual reboot availability remain separate activation gates. Linear access is restored; all 81 launch tasks, six documents and 243 required dependency links have been published and read back. Continue verified work without treating one host failure as universal or a passing request as an operating feature service.
 
 ## Working authority, budget and release
 

@@ -3,7 +3,7 @@
   "updatedDate": "2026-10-04",
   "timezone": "Australia/Brisbane",
   "purpose": "Complete Coastal Expo and all verified owned products, then launch free visitor entry and instant paid booth bookings with persistent supervised automation.",
-  "sourceRevision": "a5184763494ef40f2a847be167facf8333e26e54",
+  "sourceRevision": "b16aa6c2ffdf8d0024da711713f4b4d44da154a3",
   "scope": {
     "products": "Expo plus changes across all owned products",
     "repositoriesRemainSeparate": true,
@@ -67,8 +67,8 @@
     "stateDirectory": "work/automation",
     "providerStatus": "Cloud request failed HTTP401; exact published Mini runner probe passed 11:31:33 UTC and one real bounded artifact passed independent review. Full-source feature handler remains pending.",
     "workerEnabled": false,
-    "alwaysOnHost": "Mini normal-user LaunchAgent active; exact managed81 graph/67syntax/168tests passed after private-fixture migration. STOP/restart/receipt retention verified. Actual reboot and full-source feature execution remain pending.",
-    "linearStatus": "UNAUTHORIZED; local queue authoritative",
+    "alwaysOnHost": "Mini normal-user LaunchAgent active; the archived checkpoint passed all managed graph, syntax and test checks. Current source receives fresh managed verification on sync. STOP/restart/receipt retention verified; actual reboot and full-source feature execution remain pending.",
+    "linearStatus": "Authenticated: 81 launch tasks, six documents and 243 required dependency links published/read back; local queue remains authoritative.",
     "paidFallback": false,
     "paidUnattendedRendering": "blocked pending independent termination test",
     "workerConfiguration": {
@@ -1870,7 +1870,7 @@
       "dependencies": [
         "L048"
       ],
-      "status": "blocked",
+      "status": "completed",
       "execution": {
         "mode": "manual"
       },
@@ -1882,9 +1882,7 @@
       "evidence": [
         "docs/launch/linear-publication.json"
       ],
-      "blockers": [
-        "Connected Linear list teams/projects currently returns UNAUTHORIZED; reauthentication required."
-      ],
+      "blockers": [],
       "legacyIds": [
         "A01"
       ]

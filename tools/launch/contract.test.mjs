@@ -5,6 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {readPlan} from '../automation/plan.mjs';
+import {linearDocuments,linearSha256,projectLinearMirror} from './linear-mirror.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 test('launch DAG keeps future USD settlement out of the mandatory ANZ release path',()=>{
@@ -49,15 +50,33 @@ test('generated plan/CSV/Linear documents match the execution source',()=>{
  const r=spawnSync(process.execPath,['tools/launch/generate-views.mjs','--check'],{cwd:root,encoding:'utf8'});
  assert.equal(r.status,0,r.stderr||r.stdout);
  const p=JSON.parse(read('launch-tasks.json'));const exportPlan=JSON.parse(read('linear-import.json'));
- assert.equal(exportPlan.publicationStatus,'blocked-authentication');assert.equal(exportPlan.issues.length,p.tasks.length);
- assert(exportPlan.issues.every(i=>i.linearId===null&&i.linearUrl===null));
+ let publication=null;try{publication=JSON.parse(read('docs/launch/linear-publication.json'))}catch{}
+ const documentHashes=Object.fromEntries(linearDocuments.map(document=>[document.sourceFile,linearSha256(read(document.sourceFile))]));
+ const mirror=projectLinearMirror(p,publication,{documentSha256:documentHashes});
+ assert.equal(exportPlan.publicationStatus,mirror.publicationStatus);assert.equal(exportPlan.issues.length,p.tasks.length);
+ assert.equal(exportPlan.project.id,mirror.project?.id??null);assert.deepEqual(exportPlan.team,mirror.team);
+ assert.deepEqual(exportPlan.documents.map(document=>document.sourceFile),linearDocuments.map(document=>document.sourceFile));
+ for(const [index,issue]of exportPlan.issues.entries()){
+  const observed=mirror.issues[index];
+  assert.equal(issue.key,p.tasks[index].id);assert.equal(issue.state,p.tasks[index].status);
+  assert.equal(issue.linearId,observed.remoteId);assert.equal(issue.linearUrl,observed.remoteUrl);
+  assert.equal(issue.linearIdentifier,observed.remoteIdentifier);
+  assert.equal(issue.sourceTaskSha256,observed.sourceTaskSha256);
+  assert.equal(issue.mirrorStatus,observed.synced?'verified-current':'needs-sync');
+ }
+ for(const [index,document]of exportPlan.documents.entries()){
+  assert.equal(document.content,read(document.sourceFile));
+  assert.equal(document.linearId,mirror.documents[index].remoteId);
+  assert.equal(document.linearUrl,mirror.documents[index].remoteUrl);
+  assert.equal(document.sourceSha256,documentHashes[document.sourceFile]);
+ }
 });
 test('launch documents and completed task evidence resolve to real local files',()=>{
  const {plan}=readPlan(root);
  for(const file of ['intent.md','build.md','PRODUCT.md','DESIGN.md','plan.md','docs/launch/journeys.md','docs/launch/commercial-operations.md','docs/launch/decisions.md','docs/launch/release-gates.md','docs/launch/promotion.md','docs/launch/system-inventory.md','docs/launch/product-projects.md','docs/launch/automation.md']){
   assert(fs.existsSync(path.join(root,file)),file);
   for(const m of read(file).matchAll(/\]\(([^)]+)\)/g)){
-   const target=m[1].split('#')[0];if(!target||/^[a-z]+:\/\//i.test(target))continue;
+   const target=m[1].replace(/^<([^>]+)>$/,'$1').split('#')[0];if(!target||/^[a-z]+:\/\//i.test(target))continue;
    assert(fs.existsSync(path.resolve(root,path.dirname(file),target)),`${file} -> ${target}`);
   }
  }
