@@ -32,7 +32,7 @@ async function until(predicate, milliseconds = 5000) {
 function slowPurchaseFixture(t, options = {}) {
   const root = fixture(t, [task('slow', {execution: {mode: 'automatic', handler: 'purchase-tests', maxAttempts: 2, timeoutMs: 10000, ...options}})]);
   fs.mkdirSync(path.join(root, 'tools/purchases'), {recursive: true});
-  fs.writeFileSync(path.join(root, 'tools/purchases/purchase-cli.test.mjs'), "import test from 'node:test'; import fs from 'node:fs'; test('owned slow job', async () => { fs.writeFileSync('work/command-started.json', JSON.stringify({pid:process.pid})); await new Promise(resolve => setTimeout(resolve, 8000)); });\n");
+  fs.writeFileSync(path.join(root, 'tools/purchases/purchase-cli.test.mjs'), "import test from 'node:test'; import fs from 'node:fs'; test('owned slow job', async () => { fs.writeFileSync('work/command-started.json', JSON.stringify({pid:process.pid})); await new Promise(resolve => setTimeout(resolve, 8000)); fs.writeFileSync('work/command-finished.json', '{}'); });\n");
   fs.writeFileSync(path.join(root, 'tools/purchases/host-adapter.test.mjs'), "import test from 'node:test'; test('quick', () => {});\n");
   fs.mkdirSync(path.join(root, 'tools/coastal'), {recursive: true});
   for (const file of ['expo-advice.test.mjs', 'expo-commercial.test.mjs']) fs.writeFileSync(path.join(root, 'tools/coastal', file), "import test from 'node:test'; test('quick coastal', () => {});\n");
@@ -165,9 +165,20 @@ test('fake provider unapproved output fails and cannot overwrite the original', 
   }), /unapproved artifact/);
 });
 test('real worker timeout kills owned commands and creates an interrupted receipt', async t => {
-  const root = slowPurchaseFixture(t, {timeoutMs: 250}), runner = await withRunner(t, root);
-  const started = Date.now(), result = await runner.tick();
-  assert.equal(result.status, 'interrupted'); assert.ok(Date.now() - started < 4000);
+  const root = slowPurchaseFixture(t, {timeoutMs: 1500}), runner = await withRunner(t, root);
+  const result = await runner.tick();
+  // Durable state writes before and after the worker can be slow on APFS.
+  // Verify the timed command's lifecycle, rather than timing those disk writes.
+  assert.equal(result.status, 'interrupted');
+  assert.equal(json(path.join(root, result.receipt)).status, 'interrupted');
+  const marker = path.join(root, 'work/command-started.json');
+  assert(fs.existsSync(marker), 'The owned slow command must actually start');
+  assert.equal(fs.existsSync(path.join(root, 'work/command-finished.json')), false);
+  const pid = json(marker).pid;
+  await until(() => {
+    try { process.kill(pid, 0); return process.platform === 'linux' && /\) Z /.test(fs.readFileSync(`/proc/${pid}/stat`, 'utf8')); }
+    catch { return true; }
+  });
 });
 test('running cancellation stops owned command and produces cancelled receipt', async t => {
   const root = slowPurchaseFixture(t), runner = await withRunner(t, root);
