@@ -153,9 +153,9 @@ def tree(x,y,h,seed):
         end=(x+math.cos(a)*1.4,y+math.sin(a)*1.4,h*.83+rng.random()*.7)
         cylinder('Eucalyptus branch',start,end,.035,bark,6)
         vs=[];fs=[]
-        for k in range(140):
+        for k in range(250):
             cx=end[0]+rng.uniform(-.8,.8);cy=end[1]+rng.uniform(-.8,.8);cz=end[2]+rng.uniform(-.5,.6)
-            az=rng.random()*math.tau;le=rng.uniform(.15,.32);wi=.035
+            az=rng.random()*math.tau;le=rng.uniform(.09,.17);wi=rng.uniform(.025,.045)
             d=Vector((math.cos(az)*le,math.sin(az)*le,-le*.25))
             u=Vector((-math.sin(az)*wi,math.cos(az)*wi,0));c=Vector((cx,cy,cz))
             n=len(vs);vs.extend([tuple(c-d),tuple(c+u),tuple(c+d),tuple(c-u)]);fs.extend([(n,n+1,n+2),(n,n+2,n+3)])

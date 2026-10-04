@@ -1,0 +1,33 @@
+{
+  "sourceMasterSha256": "83f92314ef3cc130902121cac3e4beb3495d540e42dece3e003ad1a1b4496c33",
+  "visitorGlbSha256": "c06bfea853a0f47f073f14d5c235ae164419be98807d3498c16fce4b8954b937",
+  "dimensions": {
+    "width": 32,
+    "length": 90,
+    "blenderMin": [
+      -16,
+      -25
+    ],
+    "blenderMax": [
+      16,
+      65
+    ],
+    "visitorUv": "((x+16)/32,(25-z)/90)"
+  },
+  "receiverHeight": 0.015,
+  "mapResolution": 1024,
+  "samples": 64,
+  "device": "Metal",
+  "files": {
+    "coastal-floor-irradiance.exr": {
+      "sha256": "54885f255a97d350bef76559da1f56adaa6846e5f8f17d7397b27e972243c6ca",
+      "bytes": 12599632
+    },
+    "coastal-floor-contact.png": {
+      "sha256": "3786efdfc81cd3f16c099fe5dcfc0714123c23ea2542ce7c26868222081d1584",
+      "bytes": 971572
+    }
+  },
+  "scope": "Architecture-only world-aligned indirect light and ambient contact; runtime population excluded",
+  "elapsedSeconds": 15.66
+}

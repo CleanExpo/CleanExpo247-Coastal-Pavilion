@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ccw-lgr-7000xli",
+    "name": "Dri-Eaz LGR 7000XLi Dehumidifier 230V",
+    "productUrl": "https://ccwonline.com.au/products/dri-eaz-dehumidifier-lgr-7000xl-230volt",
+    "productEndpoint": "https://ccwonline.com.au/products/dri-eaz-dehumidifier-lgr-7000xl-230volt.js",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2179/6391/files/Dri-Eaz-LGR-7000XLi-Dehumidifier-230V.jpg?v=1780550591&width=1024",
+    "file": "models/coastal/ccw-lgr-7000xli-photo.jpg",
+    "bytes": 83997,
+    "sha256": "0a3cc2cb16f0af3382eb17cd3ea443969c851d882149c193cd03668ce7ac3ea8",
+    "retrievedAt": "2026-10-03T04:49:30.328Z",
+    "use": "Actual official product photograph in approved CCW booth; illustrative 3D equipment is not a SKU replica"
+  },
+  {
+    "id": "ccw-xpower-x400",
+    "name": "XPOWER X-400 Air Mover 1600 CFM",
+    "productUrl": "https://ccwonline.com.au/products/xpower-airmover-x400-1-2hp",
+    "productEndpoint": "https://ccwonline.com.au/products/xpower-airmover-x400-1-2hp.js",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2179/6391/products/XPOWER-Air-Mover-X400-0_46hp.jpg?v=1780550605&width=1024",
+    "file": "models/coastal/ccw-xpower-x400-photo.jpg",
+    "bytes": 126375,
+    "sha256": "88bd0b137381ef02705ee1ca01f45b3b64346912113044d1eca0285f4d6877e7",
+    "retrievedAt": "2026-10-03T04:49:31.175Z",
+    "use": "Actual official product photograph in approved CCW booth; illustrative 3D equipment is not a SKU replica"
+  },
+  {
+    "id": "ccw-razorback-maxxair",
+    "name": "Razorback MaxxAir AAM Axial Air Mover",
+    "productUrl": "https://ccwonline.com.au/products/razorback-maxxair-aam-axial-air-mover",
+    "productEndpoint": "https://ccwonline.com.au/products/razorback-maxxair-aam-axial-air-mover.js",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/2179/6391/files/Gale_Force_1.png?v=1784682792&width=1024",
+    "file": "models/coastal/ccw-razorback-maxxair-photo.png",
+    "bytes": 1365768,
+    "sha256": "1ed7b3774ba2617e266c906b797502adcd382cdb153cabc9aa3a0f87dea91015",
+    "retrievedAt": "2026-10-03T04:49:32.128Z",
+    "use": "Actual official product photograph in approved CCW booth; illustrative 3D equipment is not a SKU replica"
+  }
+]

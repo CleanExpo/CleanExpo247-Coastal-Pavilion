@@ -1,0 +1,11 @@
+{
+  "sourceTriangles": 244536,
+  "addedObjects": 4,
+  "editableMaster": "/Users/phill-mac/Documents/Codex/Coastal-Assistance-20261003/work/coastal-proof-review/depth-pass/coastal-games-candidate.blend",
+  "gpu": [
+    "Apple M4 (GPU - 10 cores)"
+  ],
+  "samples": 64,
+  "renderScope": "Offline actual source study; walking browser remains primary acceptance",
+  "sourceSha256": "ba1413172537af4f3ad01d69c88dac9d72fb7c3cd69aa3500e42339964223d20"
+}

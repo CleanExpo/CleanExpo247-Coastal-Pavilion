@@ -1,0 +1,201 @@
+{
+  "verifiedAt": "2026-10-03T21:01:23.377Z",
+  "artifactHashes": {
+    "models/coastal/coastal-pavilion.glb": "c06bfea853a0f47f073f14d5c235ae164419be98807d3498c16fce4b8954b937",
+    "models/coastal/coastal-pavilion-master.blend": "83f92314ef3cc130902121cac3e4beb3495d540e42dece3e003ad1a1b4496c33",
+    "models/coastal/manifest.json": "537f6e82d4efb38682cc51ba263733300cc840ddacfab4c6bc9a3fce1b0c0af0",
+    "tools/coastal/polish_pavilion.py": "70f4ed6283d70e2a7282f1bdd53ff96d209dac17f46dc77eebc9b2ec998107bf",
+    "tools/coastal/pavilion_layout.py": "416d1e8e57e0c5365ddbe1243ea21e9cb9727f8e59475ea1e58eb701b5f1ed17",
+    "tools/coastal/expo-lighting.mjs": "766940686dfb43411af508e4f89fc2dce3ff780894faf5dae48cde3e0da53348",
+    "tools/coastal/expo.mjs": "1bebdbc4ced4f46972069b44fb35770c49cb190bd1c36ee0c791215227ff7ad8",
+    "tools/coastal/expo-population.mjs": "0f245cafc0e305546d5258a8550b016d172a30bf5c0cb40cf956ef676da682dd",
+    "models/coastal/coastal-daylight.hdr": "206c67e3a1b992282821cf06662bdd69bbb4915c1c4444a66338a40d6a7d4e34",
+    "tools/coastal/build_pavilion.py": "62a8da7685df8e93c6ed539cde309abad1fd4684ed76afb548c2ba1fb7dc05ed",
+    "tools/coastal/complete_pavilion.py": "a05174d39f69b9e3f85a5d3f985c27ddc6bcd4301b25b716a909afe7b3a60f7d",
+    "tools/coastal/expo-server.mjs": "8bb60a352412f591006d3aab2c666efffd312b59b496d8088e2180bca04e6b1e",
+    "models/coastal/ccw-lgr-7000xli-photo.jpg": "0a3cc2cb16f0af3382eb17cd3ea443969c851d882149c193cd03668ce7ac3ea8",
+    "models/coastal/ccw-xpower-x400-photo.jpg": "88bd0b137381ef02705ee1ca01f45b3b64346912113044d1eca0285f4d6877e7",
+    "models/coastal/ccw-razorback-maxxair-photo.png": "1ed7b3774ba2617e266c906b797502adcd382cdb153cabc9aa3a0f87dea91015",
+    "docs/coastal-assets/product-photo-provenance.json": "924688e64e73309857b556d58fbde6326cd5101fc62a384ab7832744ebad51ce",
+    "models/coastal/fern-cc0.glb": "f55f2201825a26711bbded0d7f98657808fd6f9357d34cad5af3fad364cdc5d5",
+    "models/coastal/fern-alpha.png": "ea3c64284c7ebdeedf484d2d816eae92825ec526140c3bb83859ddc7a64001f9",
+    "docs/coastal-assets/fern-provenance.json": "aa013be6498099f38895e215b621b2599d1ebb4acaf0286d8c63142a225d1114",
+    "models/coastal/coastal-stone-diff.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+    "models/coastal/coastal-stone-rough.jpg": "a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5",
+    "models/coastal/coastal-stone-nor-gl.jpg": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+    "docs/coastal-assets/stone-provenance.json": "18cf60e4959a57e2167505b00fb21cab85d2460a16575b48f7275beee7cb96d2",
+    "coastal-expo.html": "fa1ceab105ec1d4567ad22e48fed903f5dd019ebaa1162ae166fe9ad5b0d6040",
+    "tools/coastal/expo-commercial.mjs": "8f88577e56fd77619a42762efcd28999f705220e067baf60ca0a3a7b88f2393f",
+    "tools/coastal/expo-commercial.css": "4d0bf80c89d20b5fadfaf0c7ef40bbf5d7e70f8616654771684a1ab1ebc1194b",
+    "tools/coastal/verify-expo.cjs": "4a0392d2bc8cd2ffed7a2c9517ad0d5c85b12a2b7977a2a7dc79c3be60b211ec",
+    "tools/coastal/expo-advice.mjs": "912a238561dc1b6878128d310a528944a0d112bfa8b9fdd02590c4ba70877778",
+    "tools/coastal/expo-advice.css": "2fa1586c1f652b614710f042d25d9b3f9c7d0294b2dad0d2cf12c6bd664d1f1d",
+    "tools/coastal/floor-bake-status.mjs": "e81d9c7af0c4399af92b14d8c966068ca935de2e27d6149bc1170748d6c87746",
+    "models/coastal/coastal-floor-irradiance.exr": "54885f255a97d350bef76559da1f56adaa6846e5f8f17d7397b27e972243c6ca",
+    "models/coastal/coastal-floor-contact.png": "3786efdfc81cd3f16c099fe5dcfc0714123c23ea2542ce7c26868222081d1584",
+    "models/coastal/floor-bake-provenance.json": "4a09c8d1764d63d27df923a442dc5e7e4bab6c6d15020426165ba451434e7743",
+    "models/coastal/coastal-canopy.glb": "1cff089897aa996186e91c7df264bddc26578023930eeba9d97ebb119d30394c",
+    "models/coastal/coastal-canopy-provenance.json": "4587690bb63843075e87db9999e044db90c1ab80c5e2f84330d7150e86e296de",
+    "models/coastal/coastal-canopy.blend": "a12d2c9dbfa74f7f6e844e446dce5f7ce97f7afd307035d28a6a8f3e0a91b261",
+    "tools/coastal/furnish_pavilion.py": "d77dd3232dc47878f830763146df110c9db69457fd02ed17212ab856deed9dd1",
+    "models/coastal/furniture-placement-proof.json": "5e89d59acd6b375fda5b46c9c75f86b2f26d16a296786c3830b4040b8212aeb0",
+    "models/coastal/coastal-booth-kit.glb": "7bdfe35696e708bd798248f3f613ff73f0b7680c3e9d132e3ed512fbecd8816e",
+    "models/coastal/coastal-booth-kit.blend": "c6d0fac1f4d078d67b5c554ae91705137f57af20120762c112012a1fc533bb77",
+    "models/coastal/coastal-booth-kit-provenance.json": "0c1c0aac9d8e77f87d6732f08a19619f8619df739d353afb62db5ddbc530c54e"
+  },
+  "status": "visitor mechanics passed; photoreal reference parity still under review",
+  "checks": [
+    "Current floor irradiance/contact bake verified against source hashes and visitor mapping",
+    "Original canopy instances and owned display posters loaded in the actual scene",
+    "Seven source-proven furniture pieces loaded as five shared PBR batches with matched collision footprints",
+    "Coastal model and all inherited population assets loaded",
+    "Verified CC0 fern variants, opacity map and photographed stone surfaces loaded",
+    "Walking frame sample includes refreshed reflections, measured separately from stationary zone views",
+    "All twelve navigation destinations and local passport stamps",
+    "Keyboard walking",
+    "Stationary reflections reuse the rendered texture; walking refreshes it",
+    "Fitted chair/table/shelf collisions match visitor geometry and the cleared foreground lane is walkable",
+    "Six supplier interiors entered on foot; context, catalogue, rear/side walls and counter collision",
+    "Curved theatre entered on foot through central aisle; rear wall and enclosure collision",
+    "Human surface materials no longer inherit metallic glTF defaults",
+    "Category comparison uses trusted tool output",
+    "Draft add, quantity validation, removal and unconfirmed total",
+    "Product guide filters catalogue categories/names, compares trusted references and preserves local draft quantities after reload",
+    "Dismissed product guide ignores delayed catalogue response and preserves the current panel",
+    "Paused video load, material replacement and seeking invalidate the reflection cache",
+    "Playing video updates reflected content despite a stationary camera",
+    "Recording plays with disclosure",
+    "Approved owned resources and exact links",
+    "Booth, sponsorship and member drafts validate, review and download without external writes or route sharing",
+    "Original preview booth opens local enquiry and preserves owned identities",
+    "Mobile walking, release and no horizontal overflow",
+    "Mobile product guide controls and reference cards fit the dialog",
+    "Tab-local passport persistence after reload",
+    "Mobile commercial form fits; tab-local draft restores after reload and can be deleted",
+    "Authored architecture geometry budget"
+  ],
+  "metrics": [
+    {
+      "zone": "plaza",
+      "calls": 87,
+      "renderedTriangles": 763458,
+      "medianMs": 16.600000000000364,
+      "p95Ms": 17.100000000000364
+    },
+    {
+      "zone": "foyer",
+      "calls": 81,
+      "renderedTriangles": 733140,
+      "medianMs": 16.600000000002183,
+      "p95Ms": 17.099999999998545
+    },
+    {
+      "zone": "blvd",
+      "calls": 61,
+      "renderedTriangles": 620904,
+      "medianMs": 16.600000000002183,
+      "p95Ms": 17.099999999998545
+    },
+    {
+      "zone": "theatre",
+      "calls": 65,
+      "renderedTriangles": 702770,
+      "medianMs": 16.600000000002183,
+      "p95Ms": 17.099999999998545
+    },
+    {
+      "zone": "standards",
+      "calls": 57,
+      "renderedTriangles": 685538,
+      "medianMs": 16.600000000002183,
+      "p95Ms": 17.099999999998545
+    },
+    {
+      "zone": "awards",
+      "calls": 57,
+      "renderedTriangles": 666470,
+      "medianMs": 16.69999999999709,
+      "p95Ms": 17
+    },
+    {
+      "zone": "lounge",
+      "calls": 67,
+      "renderedTriangles": 702774,
+      "medianMs": 16.600000000002183,
+      "p95Ms": 17.099999999998545
+    },
+    {
+      "zone": "carsi",
+      "calls": 65,
+      "renderedTriangles": 702770,
+      "medianMs": 16.600000000002183,
+      "p95Ms": 17
+    },
+    {
+      "zone": "break1",
+      "calls": 63,
+      "renderedTriangles": 696498,
+      "medianMs": 16.600000000002183,
+      "p95Ms": 17.100000000002183
+    },
+    {
+      "zone": "break2",
+      "calls": 59,
+      "renderedTriangles": 659442,
+      "medianMs": 16.600000000002183,
+      "p95Ms": 17.099999999998545
+    },
+    {
+      "zone": "demo",
+      "calls": 59,
+      "renderedTriangles": 678800,
+      "medianMs": 16.69999999999709,
+      "p95Ms": 17
+    },
+    {
+      "zone": "party",
+      "calls": 59,
+      "renderedTriangles": 659442,
+      "medianMs": 16.60000000000582,
+      "p95Ms": 17.099999999998545
+    }
+  ],
+  "movementMetrics": {
+    "route": "Arrival Plaza toward Foyer",
+    "samples": 91,
+    "maxDrawCalls": 127,
+    "medianMs": 16.69999999999891,
+    "p95Ms": 17.100000000000364,
+    "z": 17.449000000000062,
+    "reflectionFramesRendered": 99
+  },
+  "reflectionProof": {
+    "stationary": {
+      "before": {
+        "hits": 220,
+        "renders": 7
+      },
+      "after": {
+        "hits": 245,
+        "renders": 7
+      }
+    },
+    "walking": {
+      "before": 112,
+      "after": 149
+    },
+    "pausedVideo": {
+      "beforeLoad": 8,
+      "afterLoad": 11,
+      "afterSeek": 13
+    },
+    "video": {
+      "before": 13,
+      "after": 61
+    }
+  },
+  "architectureTriangles": 239702,
+  "glbBytes": 17722684,
+  "errors": [],
+  "failures": []
+}

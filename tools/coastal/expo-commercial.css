@@ -1,0 +1,17 @@
+.commercial{display:grid;gap:1rem;max-width:44rem}
+.commercial article{padding:1rem;border:1px solid #d8dfd8;border-radius:1rem;background:#faf9f4}
+.commercial h3{margin-top:0}
+.commercial form{display:grid;gap:1rem}
+.commercial label{display:grid;gap:.4rem;font-weight:600}
+.commercial input,.commercial textarea{box-sizing:border-box;width:100%;max-width:100%;padding:.8rem;border:1px solid #82978b;border-radius:.5rem;background:#fff;color:#183f32;font:inherit}
+.commercial textarea{resize:vertical;min-height:8rem}
+.commercial small{font-weight:400;font-size:.875rem}
+.commercial button,.commercial a{min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.commercial button{padding:.75rem 1rem;border:1px solid #183f32;border-radius:.6rem;background:#183f32;color:#fff;font:inherit;cursor:pointer}
+.commercial button:focus-visible,.commercial a:focus-visible,.commercial input:focus-visible,.commercial textarea:focus-visible{outline:3px solid #a16b36;outline-offset:3px}
+.commercial input[aria-invalid=true],.commercial textarea[aria-invalid=true]{border:2px solid #8d302a}
+.commercial-notice,.commercial-offer{padding:.9rem;border-left:3px solid #a16b36;background:#f4f1e9;margin:0}
+.commercial dt{font-weight:700;margin-top:.8rem}
+.commercial dd{margin:.25rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.commercial p{line-height:1.55;overflow-wrap:anywhere}
+@media(max-width:520px){.commercial{gap:.8rem}.commercial button{width:100%}.commercial input,.commercial textarea{font-size:16px}}

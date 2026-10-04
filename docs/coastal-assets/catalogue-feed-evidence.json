@@ -1,0 +1,274 @@
+{
+  "version": "coastal-catalogue-2",
+  "reviewedAt": "2026-10-04T00:44:21.131Z",
+  "products": [
+    {
+      "id": "ccw-lgr-7000xli",
+      "name": "Dri-Eaz LGR 7000XLi Dehumidifier 230V",
+      "vendor": "Carpet Cleaners Warehouse",
+      "category": "Dehumidifier",
+      "tags": [
+        "restoration",
+        "drying",
+        "water removal"
+      ],
+      "source": {
+        "url": "https://ccwonline.com.au/products/dri-eaz-dehumidifier-lgr-7000xl-230volt",
+        "status": "official-feed-retrieved",
+        "retrievedAt": "2026-10-04T00:44:20.729Z",
+        "freshness": "Official product feed retrieved now; variant availability may change.",
+        "endpoint": "https://ccwonline.com.au/products/dri-eaz-dehumidifier-lgr-7000xl-230volt.js",
+        "currencyStatus": "Feed has no currency field. Display amounts only on the official product page."
+      },
+      "price": null,
+      "availability": true,
+      "suitability": "Requires job-specific assessment; no capacity sizing is implemented.",
+      "variants": [
+        {
+          "id": "50674037895",
+          "title": "EACH",
+          "priceMinor": 743895,
+          "available": true
+        }
+      ],
+      "currency": null
+    },
+    {
+      "id": "ccw-xpower-x400",
+      "name": "XPOWER X-400 Air Mover 1600 CFM",
+      "vendor": "Carpet Cleaners Warehouse",
+      "category": "Air mover",
+      "tags": [
+        "restoration",
+        "drying",
+        "air movement"
+      ],
+      "source": {
+        "url": "https://ccwonline.com.au/products/xpower-airmover-x400-1-2hp",
+        "status": "official-feed-retrieved",
+        "retrievedAt": "2026-10-04T00:44:20.731Z",
+        "freshness": "Official product feed retrieved now; variant availability may change.",
+        "endpoint": "https://ccwonline.com.au/products/xpower-airmover-x400-1-2hp.js",
+        "currencyStatus": "Feed has no currency field. Display amounts only on the official product page."
+      },
+      "price": null,
+      "availability": true,
+      "suitability": "Requires job-specific assessment; no interchangeability claim.",
+      "variants": [
+        {
+          "id": "50674058887",
+          "title": "EACH",
+          "priceMinor": 42900,
+          "available": true
+        }
+      ],
+      "currency": null
+    },
+    {
+      "id": "ccw-razorback-maxxair",
+      "name": "Razorback MaxxAir AAM Axial Air Mover",
+      "vendor": "Carpet Cleaners Warehouse",
+      "category": "Air mover",
+      "tags": [
+        "restoration",
+        "drying",
+        "air movement"
+      ],
+      "source": {
+        "url": "https://ccwonline.com.au/products/razorback-maxxair-aam-axial-air-mover",
+        "status": "official-feed-retrieved",
+        "retrievedAt": "2026-10-04T00:44:20.733Z",
+        "freshness": "Official product feed retrieved now; variant availability may change.",
+        "endpoint": "https://ccwonline.com.au/products/razorback-maxxair-aam-axial-air-mover.js",
+        "currencyStatus": "Feed has no currency field. Display amounts only on the official product page."
+      },
+      "price": null,
+      "availability": true,
+      "suitability": "Product listing and suitability require verification.",
+      "variants": [
+        {
+          "id": "39562258481305",
+          "title": "EACH",
+          "priceMinor": 62304,
+          "available": true
+        }
+      ],
+      "currency": null
+    },
+    {
+      "id": "ccw-totalcheck",
+      "name": "Delmhorst TotalCheck 3 in 1 Moisture Meter & Thermohygrometer (with Case)",
+      "category": "Moisture meter",
+      "vendor": "Carpet Cleaners Warehouse",
+      "tags": [
+        "moisture meter"
+      ],
+      "source": {
+        "url": "https://ccwonline.com.au/products/delmhorst-totalcheck-with-case-rh-t-sensor-cable",
+        "status": "official-feed-retrieved",
+        "retrievedAt": "2026-10-04T00:44:20.734Z",
+        "freshness": "Official product feed retrieved now; variant availability may change.",
+        "endpoint": "https://ccwonline.com.au/products/delmhorst-totalcheck-with-case-rh-t-sensor-cable.js",
+        "currencyStatus": "Feed has no currency field. Display amounts only on the official product page."
+      },
+      "price": null,
+      "availability": true,
+      "suitability": "Specifications, SDS and job-specific suitability require verification.",
+      "variants": [
+        {
+          "id": "37174210166937",
+          "title": "EACH",
+          "priceMinor": 178428,
+          "available": true
+        }
+      ],
+      "currency": null
+    },
+    {
+      "id": "ccw-techcheck",
+      "name": "Delmhorst TechCheck Plus 2 in 1 Moisture Meter (with Case)",
+      "category": "Moisture meter",
+      "vendor": "Carpet Cleaners Warehouse",
+      "tags": [
+        "moisture meter"
+      ],
+      "source": {
+        "url": "https://ccwonline.com.au/products/delmhorst-techcheck-plus-with-case",
+        "status": "official-feed-retrieved",
+        "retrievedAt": "2026-10-04T00:44:20.735Z",
+        "freshness": "Official product feed retrieved now; variant availability may change.",
+        "endpoint": "https://ccwonline.com.au/products/delmhorst-techcheck-plus-with-case.js",
+        "currencyStatus": "Feed has no currency field. Display amounts only on the official product page."
+      },
+      "price": null,
+      "availability": true,
+      "suitability": "Specifications, SDS and job-specific suitability require verification.",
+      "variants": [
+        {
+          "id": "37174210756761",
+          "title": "EACH",
+          "priceMinor": 109738,
+          "available": true
+        }
+      ],
+      "currency": null
+    },
+    {
+      "id": "ccw-probe",
+      "name": "Delmhorst 21-E Deep Wall Probe with 3.25 Inch Penetration",
+      "category": "Probe",
+      "vendor": "Carpet Cleaners Warehouse",
+      "tags": [
+        "probe"
+      ],
+      "source": {
+        "url": "https://ccwonline.com.au/products/delmhorst-21-e-deep-wall-probe-with-3-25inch-penetration",
+        "status": "official-feed-retrieved",
+        "retrievedAt": "2026-10-04T00:44:20.737Z",
+        "freshness": "Official product feed retrieved now; variant availability may change.",
+        "endpoint": "https://ccwonline.com.au/products/delmhorst-21-e-deep-wall-probe-with-3-25inch-penetration.js",
+        "currencyStatus": "Feed has no currency field. Display amounts only on the official product page."
+      },
+      "price": null,
+      "availability": true,
+      "suitability": "Specifications, SDS and job-specific suitability require verification.",
+      "variants": [
+        {
+          "id": "37175564009625",
+          "title": "EACH",
+          "priceMinor": 18764,
+          "available": true
+        }
+      ],
+      "currency": null
+    },
+    {
+      "id": "ccw-decon30",
+      "name": "Benefect Decon 30 Disinfectant Cleaner 3.78L",
+      "category": "Cleaning chemical",
+      "vendor": "Carpet Cleaners Warehouse",
+      "tags": [
+        "cleaning chemical"
+      ],
+      "source": {
+        "url": "https://ccwonline.com.au/products/benefect-decon-30-disinfectant-cleaner-gal",
+        "status": "official-feed-retrieved",
+        "retrievedAt": "2026-10-04T00:44:20.738Z",
+        "freshness": "Official product feed retrieved now; variant availability may change.",
+        "endpoint": "https://ccwonline.com.au/products/benefect-decon-30-disinfectant-cleaner-gal.js",
+        "currencyStatus": "Feed has no currency field. Display amounts only on the official product page."
+      },
+      "price": null,
+      "availability": true,
+      "suitability": "Specifications, SDS and job-specific suitability require verification.",
+      "variants": [
+        {
+          "id": "36998811353241",
+          "title": "3.8LTR",
+          "priceMinor": 6490,
+          "available": true
+        }
+      ],
+      "currency": null
+    },
+    {
+      "id": "ccw-botanical",
+      "name": "Benefect Original Botanical Disinfectant 1Gal",
+      "category": "Cleaning chemical",
+      "vendor": "Carpet Cleaners Warehouse",
+      "tags": [
+        "cleaning chemical"
+      ],
+      "source": {
+        "url": "https://ccwonline.com.au/products/benefect-original-botanical-disinfectant-gal",
+        "status": "official-feed-retrieved",
+        "retrievedAt": "2026-10-04T00:44:20.739Z",
+        "freshness": "Official product feed retrieved now; variant availability may change.",
+        "endpoint": "https://ccwonline.com.au/products/benefect-original-botanical-disinfectant-gal.js",
+        "currencyStatus": "Feed has no currency field. Display amounts only on the official product page."
+      },
+      "price": null,
+      "availability": true,
+      "suitability": "Specifications, SDS and job-specific suitability require verification.",
+      "variants": [
+        {
+          "id": "36998813122713",
+          "title": "3.8LTR",
+          "priceMinor": 10161,
+          "available": true
+        }
+      ],
+      "currency": null
+    },
+    {
+      "id": "ccw-atomic",
+      "name": "Benefect Atomic Fire & Soot Degreaser 1 Gal",
+      "category": "Cleaning chemical",
+      "vendor": "Carpet Cleaners Warehouse",
+      "tags": [
+        "cleaning chemical"
+      ],
+      "source": {
+        "url": "https://ccwonline.com.au/products/benefect-atomic-fire-soot-degreaser-gal",
+        "status": "official-feed-retrieved",
+        "retrievedAt": "2026-10-04T00:44:20.741Z",
+        "freshness": "Official product feed retrieved now; variant availability may change.",
+        "endpoint": "https://ccwonline.com.au/products/benefect-atomic-fire-soot-degreaser-gal.js",
+        "currencyStatus": "Feed has no currency field. Display amounts only on the official product page."
+      },
+      "price": null,
+      "availability": true,
+      "suitability": "Specifications, SDS and job-specific suitability require verification.",
+      "variants": [
+        {
+          "id": "36998817808537",
+          "title": "3.8LTR",
+          "priceMinor": 7400,
+          "available": true
+        }
+      ],
+      "currency": null
+    }
+  ],
+  "live": true
+}

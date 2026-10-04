@@ -1,0 +1,842 @@
+{
+  "asset": "Original Coastal booth furniture and display kit",
+  "authoring": "Project-specific original geometry authored as Blender Python using official Claude Max isolated draft, lead-reviewed and executed locally in Blender 4.5.9. No third-party model assets, fabricated equipment, text, logos or product claims.",
+  "license": "Original project-authored geometry; no third-party asset license asserted.",
+  "status": "Approved for local integration only; full Expo visual acceptance remains open.",
+  "scope": "Geometry and structural validation; no payment, live catalogue, exhibitor identity, deployment or production approval.",
+  "triangles": 7192,
+  "meshes": 7,
+  "primitives": 15,
+  "materials": 5,
+  "validation": {
+    "passed": true,
+    "reportScope": "Structural validation of generated files only; not visual review, renderer success or browser acceptance.",
+    "binaryFixtures": {
+      "fixtures": [
+        {
+          "fixture": "nonfinite-position.glb",
+          "original": {
+            "failures": [],
+            "triangles": 7
+          },
+          "fixed": {
+            "failures": [
+              "glb.actual-binary-geometry"
+            ],
+            "triangles": 0
+          }
+        },
+        {
+          "fixture": "duplicate-name-budget.glb",
+          "original": {
+            "failures": [],
+            "triangles": 14700
+          },
+          "fixed": {
+            "failures": [
+              "glb.unique-node-names",
+              "glb.triangle-budget"
+            ],
+            "triangles": 16800
+          }
+        }
+      ],
+      "actualGLB": {
+        "failures": [],
+        "triangles": 7192
+      }
+    }
+  },
+  "audit": {
+    "coordinates": "glTF metres: X horizontal, Y up, Z depth; matrices row-major. Full parent hierarchy applied; do not apply Blender Z-up conversion again.",
+    "glbSha256": "7bdfe35696e708bd798248f3f613ff73f0b7680c3e9d132e3ed512fbecd8816e",
+    "nodes": [
+      {
+        "index": 0,
+        "name": "CoastalKit_Counter",
+        "parent": 7,
+        "children": [],
+        "localMatrixRowMajor": [
+          [
+            1,
+            0,
+            0,
+            -1.44674813747406
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0.06607993692159653
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "worldMatrixRowMajor": [
+          [
+            1,
+            0,
+            0,
+            -1.44674813747406
+          ],
+          [
+            0,
+            1,
+            0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            1,
+            0.06607993692159653
+          ],
+          [
+            0,
+            0,
+            0,
+            1.0
+          ]
+        ],
+        "mesh": 0,
+        "localBounds": {
+          "min": [
+            -1.25,
+            0.0,
+            -0.3499999940395355
+          ],
+          "max": [
+            1.25,
+            1.0499999523162842,
+            0.3499999940395355
+          ]
+        },
+        "worldBounds": {
+          "min": [
+            -2.69674813747406,
+            0.0,
+            -0.283920057117939
+          ],
+          "max": [
+            -0.19674813747406006,
+            1.0499999523162842,
+            0.41607993096113205
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "name": "CoastalKit_DisplayRiser",
+        "parent": 7,
+        "children": [],
+        "localMatrixRowMajor": [
+          [
+            1,
+            0,
+            0,
+            -0.7467482089996338
+          ],
+          [
+            0,
+            1,
+            0,
+            1.0499999523162842
+          ],
+          [
+            0,
+            0,
+            1,
+            0.06607993692159653
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "worldMatrixRowMajor": [
+          [
+            1,
+            0,
+            0,
+            -0.7467482089996338
+          ],
+          [
+            0,
+            1,
+            0,
+            1.0499999523162842
+          ],
+          [
+            0,
+            0,
+            1,
+            0.06607993692159653
+          ],
+          [
+            0,
+            0,
+            0,
+            1.0
+          ]
+        ],
+        "mesh": 1,
+        "localBounds": {
+          "min": [
+            -0.23000000417232513,
+            0.0,
+            -0.14000000059604645
+          ],
+          "max": [
+            0.23000000417232513,
+            0.09000000357627869,
+            0.14000000059604645
+          ]
+        },
+        "worldBounds": {
+          "min": [
+            -0.9767482131719589,
+            1.0499999523162842,
+            -0.07392006367444992
+          ],
+          "max": [
+            -0.5167482048273087,
+            1.1399999558925629,
+            0.20607993751764297
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "name": "CoastalKit_DisplayShelf",
+        "parent": 7,
+        "children": [],
+        "localMatrixRowMajor": [
+          [
+            1,
+            0,
+            0,
+            -1.44674813747406
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            -1.3839199542999268
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "worldMatrixRowMajor": [
+          [
+            1,
+            0,
+            0,
+            -1.44674813747406
+          ],
+          [
+            0,
+            1,
+            0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            1,
+            -1.3839199542999268
+          ],
+          [
+            0,
+            0,
+            0,
+            1.0
+          ]
+        ],
+        "mesh": 2,
+        "localBounds": {
+          "min": [
+            -1.2999999523162842,
+            0.0,
+            -0.17500001192092896
+          ],
+          "max": [
+            1.2999999523162842,
+            2.0999999046325684,
+            0.17499999701976776
+          ]
+        },
+        "worldBounds": {
+          "min": [
+            -2.7467480897903442,
+            0.0,
+            -1.5589199662208557
+          ],
+          "max": [
+            -0.14674818515777588,
+            2.0999999046325684,
+            -1.208919957280159
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "name": "CoastalKit_InfoPanel",
+        "parent": 7,
+        "children": [],
+        "localMatrixRowMajor": [
+          [
+            1,
+            0,
+            0,
+            2.203251838684082
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            -1.18392014503479
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "worldMatrixRowMajor": [
+          [
+            1,
+            0,
+            0,
+            2.203251838684082
+          ],
+          [
+            0,
+            1,
+            0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            1,
+            -1.18392014503479
+          ],
+          [
+            0,
+            0,
+            0,
+            1.0
+          ]
+        ],
+        "mesh": 3,
+        "localBounds": {
+          "min": [
+            -0.4449999928474426,
+            0.0,
+            -0.20999999344348907
+          ],
+          "max": [
+            0.4449999928474426,
+            1.7350000143051147,
+            0.20999999344348907
+          ]
+        },
+        "worldBounds": {
+          "min": [
+            1.7582518458366394,
+            0.0,
+            -1.3939201384782791
+          ],
+          "max": [
+            2.6482518315315247,
+            1.7350000143051147,
+            -0.973920151591301
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "name": "CoastalKit_LoungeChair_A",
+        "parent": 7,
+        "children": [],
+        "localMatrixRowMajor": [
+          [
+            0.9659258222600822,
+            0.0,
+            0.25881906676255007,
+            0.8032518029212952
+          ],
+          [
+            0.0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            -0.25881906676255007,
+            0.0,
+            0.9659258222600822,
+            1.1160799264907837
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "worldMatrixRowMajor": [
+          [
+            0.9659258222600822,
+            0.0,
+            0.25881906676255007,
+            0.8032518029212952
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.25881906676255007,
+            0.0,
+            0.9659258222600822,
+            1.1160799264907837
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": 4,
+        "localBounds": {
+          "min": [
+            -0.35999998450279236,
+            0.0,
+            -0.3700000047683716
+          ],
+          "max": [
+            0.35999998450279236,
+            0.8588551878929138,
+            0.3619999885559082
+          ]
+        },
+        "worldBounds": {
+          "min": [
+            0.3749300370533443,
+            0.0,
+            0.6771515406187804
+          ],
+          "max": [
+            1.2325130893789022,
+            0.8588551878929138,
+            1.5369829091486074
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "name": "CoastalKit_LoungeChair_B",
+        "parent": 7,
+        "children": [],
+        "localMatrixRowMajor": [
+          [
+            0.9659258222600822,
+            -0.0,
+            -0.25881906676255007,
+            2.3032517433166504
+          ],
+          [
+            0.0,
+            1,
+            -0.0,
+            0
+          ],
+          [
+            0.25881906676255007,
+            0.0,
+            0.9659258222600822,
+            1.1160799264907837
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "worldMatrixRowMajor": [
+          [
+            0.9659258222600822,
+            0.0,
+            -0.25881906676255007,
+            2.3032517433166504
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.25881906676255007,
+            0.0,
+            0.9659258222600822,
+            1.1160799264907837
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": 5,
+        "localBounds": {
+          "min": [
+            -0.35999998450279236,
+            0.0,
+            -0.3700000047683716
+          ],
+          "max": [
+            0.35999998450279236,
+            0.8588551878929138,
+            0.3619999885559082
+          ]
+        },
+        "worldBounds": {
+          "min": [
+            1.8739904568590433,
+            0.0,
+            0.6771515406187804
+          ],
+          "max": [
+            2.731573509184601,
+            0.8588551878929138,
+            1.5369829091486074
+          ]
+        }
+      },
+      {
+        "index": 6,
+        "name": "CoastalKit_SideTable",
+        "parent": 7,
+        "children": [],
+        "localMatrixRowMajor": [
+          [
+            1,
+            0,
+            0,
+            1.55325186252594
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0.9660799503326416
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "worldMatrixRowMajor": [
+          [
+            1,
+            0,
+            0,
+            1.55325186252594
+          ],
+          [
+            0,
+            1,
+            0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            1,
+            0.9660799503326416
+          ],
+          [
+            0,
+            0,
+            0,
+            1.0
+          ]
+        ],
+        "mesh": 6,
+        "localBounds": {
+          "min": [
+            -0.25,
+            0.0,
+            -0.25
+          ],
+          "max": [
+            0.25,
+            0.5,
+            0.25
+          ]
+        },
+        "worldBounds": {
+          "min": [
+            1.30325186252594,
+            0.0,
+            0.7160799503326416
+          ],
+          "max": [
+            1.80325186252594,
+            0.5,
+            1.2160799503326416
+          ]
+        }
+      },
+      {
+        "index": 7,
+        "name": "CoastalKit_Root",
+        "parent": null,
+        "children": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "localMatrixRowMajor": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "worldMatrixRowMajor": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    ],
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "CoastalKit pale warm timber",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6172065734863281,
+            0.41788506507873535,
+            0.23074005544185638,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.5199999809265137
+        }
+      },
+      {
+        "doubleSided": true,
+        "extensions": {
+          "KHR_materials_clearcoat": {
+            "clearcoatFactor": 0.30000001192092896,
+            "clearcoatRoughnessFactor": 0.07999999821186066
+          }
+        },
+        "name": "CoastalKit cream ceramic glaze",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.8069522380828857,
+            0.7304607629776001,
+            0.577580451965332,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.2800000011920929
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "CoastalKit cream matte fascia",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.7605245113372803,
+            0.6938717365264893,
+            0.5520114302635193,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7200000286102295
+        }
+      },
+      {
+        "doubleSided": true,
+        "extensions": {
+          "KHR_materials_sheen": {
+            "sheenColorFactor": [
+              0.6104955673217773,
+              0.672443151473999,
+              0.5457244515419006
+            ],
+            "sheenRoughnessFactor": 0.5
+          }
+        },
+        "name": "CoastalKit muted sage upholstery",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.28744083642959595,
+            0.35153260827064514,
+            0.2462013214826584,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9200000166893005
+        }
+      },
+      {
+        "doubleSided": true,
+        "extensions": {
+          "KHR_materials_sheen": {
+            "sheenColorFactor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "sheenRoughnessFactor": 0.5
+          }
+        },
+        "name": "CoastalKit deep sage piping",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1384316086769104,
+            0.18116424977779388,
+            0.12213877588510513,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.800000011920929
+        }
+      }
+    ],
+    "extensionsUsed": [
+      "KHR_materials_clearcoat",
+      "KHR_materials_sheen"
+    ],
+    "actualWorldBounds": {
+      "min": [
+        -2.7467480897903442,
+        0.0,
+        -1.5589199662208557
+      ],
+      "max": [
+        2.731573509184601,
+        2.0999999046325684,
+        1.5369829091486074
+      ]
+    },
+    "hierarchyComplete": true
+  },
+  "files": {
+    "coastal-booth-kit.glb": {
+      "bytes": 167204,
+      "sha256": "7bdfe35696e708bd798248f3f613ff73f0b7680c3e9d132e3ed512fbecd8816e"
+    },
+    "coastal-booth-kit.blend": {
+      "bytes": 815693,
+      "sha256": "c6d0fac1f4d078d67b5c554ae91705137f57af20120762c112012a1fc533bb77"
+    },
+    "tools/coastal/create-booth-kit.py": {
+      "bytes": 21413,
+      "sha256": "166217e8e78029380054fc7fe07885736a052309044c6e25929b096d39071800"
+    },
+    "tools/coastal/validate-booth-kit.py": {
+      "bytes": 18763,
+      "sha256": "3a062e8293d970fce5feedaf05da36ab3cf5f3bedf514855f1696fc13c987da2"
+    }
+  },
+  "studyReceipt": {
+    "method": "Lead-reviewed GLB-reimported factor-only Metal studies; no study-only material bump",
+    "scope": "Offline studies, not browser acceptance",
+    "receipt": "Root agent reports three studies completed, exit0, 73.45s"
+  },
+  "generatedAt": "2026-10-03T11:56:15.442486+00:00"
+}

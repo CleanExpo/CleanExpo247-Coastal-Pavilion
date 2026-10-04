@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-AU">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#183f32"><title>NRPG Trade Hall · Coastal Pavilion</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23183f32'/%3E%3Cpath d='M8 24V13Q16 1 24 13V24M16 8V24' fill='none' stroke='%23efe9da' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tools/coastal/expo.css"><link rel="stylesheet" href="tools/coastal/expo-commercial.css"><link rel="stylesheet" href="tools/coastal/expo-advice.css"></head>
+<body>
+<header><a class="brand" href="./" aria-label="NRPG Trade Hall home"><strong>NRPG</strong><span>TRADE HALL</span></a><div class="header-actions"><button id="search" aria-label="Search equipment">⌕</button><button id="basket-open" aria-label="Open draft basket">Basket <span id="basket-count">0</span></button><button id="resources-open" aria-label="Open resources">☰</button></div></header>
+<main><canvas id="scene" tabindex="0" aria-label="Coastal Expo. Drag to look, WASD or arrow keys to walk, E to open the nearby destination."></canvas>
+<div class="location"><span class="leaf">♧</span><span id="location">AUSTRALIAN COASTAL PAVILION</span></div>
+<div id="status" role="status">Loading the Coastal Pavilion…</div>
+<div class="scene-caption"><span>AUSTRALIAN COASTAL PAVILION</span><h1>A place for the trade.</h1><p>Explore equipment. Learn together. Build stronger communities.</p></div>
+<button id="interact" hidden>Open destination</button>
+<div id="walking" aria-label="Touch walking controls"><button data-move="w" aria-label="Walk forward">↑</button><div><button data-move="a" aria-label="Walk left">←</button><button data-move="s" aria-label="Walk backwards">↓</button><button data-move="d" aria-label="Walk right">→</button></div></div>
+<div id="walk-tip">Drag to look · WASD / arrows to walk · E to explore</div>
+</main>
+<nav aria-label="Expo navigation"><button id="explore"><span class="nav-symbol">◇</span>Explore hall <span>›</span></button><button id="suppliers"><span class="nav-symbol">♧</span>Suppliers <span>›</span></button><button id="training"><span class="nav-symbol">▱</span>Training <span>›</span></button><button id="passport"><span class="nav-symbol">▣</span>My passport <span id="stamp-count">0 / 12</span></button></nav>
+<dialog id="panel" aria-labelledby="panel-title"><div class="panel-head"><span id="panel-eyebrow">COASTAL PAVILION</span><button id="panel-close" aria-label="Close panel">×</button></div><h2 id="panel-title"></h2><div id="panel-content"></div></dialog>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
+<script type="module" src="tools/coastal/expo.mjs"></script>
+</body></html>
+

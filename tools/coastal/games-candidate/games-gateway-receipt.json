@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-10-04T05:23:17.407Z",
+  "passed": [
+    "Pavilion ready",
+    "source triangle budget",
+    "3D Games gateway click",
+    "3D station click",
+    "return to Pavilion"
+  ],
+  "point": {
+    "x": 906.5228566644594,
+    "y": 377.2512653958411,
+    "calls": 98,
+    "sourceTriangles": 244062
+  },
+  "errors": []
+}

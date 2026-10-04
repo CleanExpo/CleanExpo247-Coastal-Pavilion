@@ -1,0 +1,25 @@
+{
+  "capturedAt": "2026-10-03T12:48:10.155Z",
+  "scope": "Actual runnable browser views; no generated backgrounds",
+  "captures": [
+    "furnished-arrival.png",
+    "furnished-ccw.png",
+    "furnished-lounge.png",
+    "furnished-theatre.png",
+    "furnished-networking.png",
+    "furnished-chair-pod-close.png",
+    "furnished-mobile-lounge.png"
+  ],
+  "errors": [],
+  "failures": [],
+  "floorBake": {
+    "current": true,
+    "source": "c06bfea853a0f47f073f14d5c235ae164419be98807d3498c16fce4b8954b937",
+    "dimensions": [
+      32,
+      90
+    ],
+    "scope": "Architecture-only world-aligned indirect light and ambient contact; runtime population excluded"
+  },
+  "geometrySha256": "c06bfea853a0f47f073f14d5c235ae164419be98807d3498c16fce4b8954b937"
+}

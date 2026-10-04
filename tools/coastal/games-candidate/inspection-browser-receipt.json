@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-10-04T05:21:29.259Z",
+  "passed": [
+    "room load",
+    "three actual 3D hazard clicks",
+    "duplicate count prevented",
+    "non-hazard observation",
+    "reload persistence",
+    "restart persistence",
+    "mobile width",
+    "accessible alternative completion"
+  ],
+  "metrics": {
+    "drawCalls": 46,
+    "triangles": 50844
+  },
+  "errors": []
+}

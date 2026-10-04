@@ -1,38 +1,126 @@
 {
-  "status": "authored architecture module; visual acceptance and full Expo integration pending",
-  "author": "Original project geometry authored for Phill McGurk / NRPG TradeHall",
+  "status": "extended Coastal Expo; visual reference parity remains under review",
   "generator": "Blender 4.5.9",
-  "units": "metres",
-  "triangles": 117738,
-  "mesh_groups": 14,
-  "textures": [
-    "cc0/oak_veneer_01_diffuse.jpg",
-    "cc0/oak_veneer_01_rough.jpg",
-    "cc0/oak_veneer_01_nor_gl.jpg",
-    "limestone.png"
+  "triangles": 239702,
+  "mesh_groups": 19,
+  "dimensions_metres": [
+    32,
+    90
   ],
-  "reference": "NRPG Australian Coastal Trade Pavilion.png",
-  "excluded": [
-    "payments",
-    "unpaid real vendor identities",
-    "third party art assets"
-  ],
-  "anchors": {
-    "arrival": [
-      1,
-      1.7,
-      17
-    ],
-    "ccw": [
-      -3.6,
-      1.7,
-      11
-    ],
-    "promenade": [
-      0,
-      1.7,
-      0
+  "geometry": "Original project authored",
+  "textureProvenance": "Verified CC0 oak; see cc0 provenance",
+  "payments": false,
+  "architectureTrianglesScope": "Full static main architecture including original fitted furniture",
+  "furniture": {
+    "instances": 7,
+    "sourceBlendSha256": "c6d0fac1f4d078d67b5c554ae91705137f57af20120762c112012a1fc533bb77",
+    "placementProof": "furniture-placement-proof.json",
+    "boundsGLTF": [
+      {
+        "name": "Coastal furnishings foreground chair A",
+        "bounds": {
+          "min": [
+            7.929096698760986,
+            0.0,
+            7.821678161621094
+          ],
+          "max": [
+            8.788928031921387,
+            0.8588551878929138,
+            8.679261207580566
+          ]
+        }
+      },
+      {
+        "name": "Coastal furnishings foreground chair B",
+        "bounds": {
+          "min": [
+            7.929096221923828,
+            0.0,
+            9.320738792419434
+          ],
+          "max": [
+            8.788928031921387,
+            0.8588551878929138,
+            10.178321838378906
+          ]
+        }
+      },
+      {
+        "name": "Coastal furnishings foreground side table",
+        "bounds": {
+          "min": [
+            8.25,
+            0.0,
+            8.75
+          ],
+          "max": [
+            8.75,
+            0.5,
+            9.25
+          ]
+        }
+      },
+      {
+        "name": "Coastal furnishings networking chair A",
+        "bounds": {
+          "min": [
+            9.429096221923828,
+            0.0,
+            -57.178321838378906
+          ],
+          "max": [
+            10.288928031921387,
+            0.8588551878929138,
+            -56.32073974609375
+          ]
+        }
+      },
+      {
+        "name": "Coastal furnishings networking chair B",
+        "bounds": {
+          "min": [
+            9.429096221923828,
+            0.0,
+            -55.67926025390625
+          ],
+          "max": [
+            10.288928031921387,
+            0.8588551878929138,
+            -54.821678161621094
+          ]
+        }
+      },
+      {
+        "name": "Coastal furnishings networking side table",
+        "bounds": {
+          "min": [
+            9.75,
+            0.0,
+            -56.25
+          ],
+          "max": [
+            10.25,
+            0.5,
+            -55.75
+          ]
+        }
+      },
+      {
+        "name": "Coastal furnishings RestoreAssist display shelf",
+        "bounds": {
+          "min": [
+            -12.725000381469727,
+            0.0,
+            -9.40000057220459
+          ],
+          "max": [
+            -12.375,
+            2.0999999046325684,
+            -6.800000190734863
+          ]
+        }
+      }
     ]
-  },
-  "lighting": "Physical master daylight; web lighting not yet baked"
+  }
 }

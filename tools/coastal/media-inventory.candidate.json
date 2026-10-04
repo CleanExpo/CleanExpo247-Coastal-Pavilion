@@ -1,0 +1,202 @@
+{
+  "schema": "coastal-media-inventory-v1",
+  "status": "proposed-not-bookable",
+  "currency": null,
+  "price": null,
+  "placements": [
+    {
+      "id": "booth-wall",
+      "name": "Booth feature poster",
+      "format": "portrait",
+      "size": [
+        1.8,
+        2.7
+      ],
+      "position": [
+        -7.45,
+        1.9,
+        -3.82
+      ],
+      "theme": "nrpg",
+      "kind": "booth",
+      "copy": [
+        "NRPG",
+        "Restoring",
+        "Australian",
+        "communities."
+      ]
+    },
+    {
+      "id": "promenade-01",
+      "name": "Promenade banner 01",
+      "format": "portrait",
+      "size": [
+        2,
+        3
+      ],
+      "position": [
+        -2.7,
+        4.9,
+        1.2
+      ],
+      "theme": "house",
+      "kind": "promenade",
+      "copy": [
+        "COASTAL PAVILION",
+        "Cleaner homes.",
+        "Safer communities.",
+        "Stronger tomorrow."
+      ]
+    },
+    {
+      "id": "promenade-02",
+      "name": "Promenade banner 02",
+      "format": "portrait",
+      "size": [
+        2,
+        3
+      ],
+      "position": [
+        -4.7,
+        4.9,
+        -7
+      ],
+      "theme": "preview",
+      "kind": "promenade",
+      "copy": [
+        "ORIGINAL SPONSOR PREVIEW",
+        "Your story.",
+        "At pavilion",
+        "scale."
+      ]
+    },
+    {
+      "id": "lounge-display",
+      "name": "Coastal lounge display",
+      "format": "portrait",
+      "size": [
+        1.2,
+        1.8
+      ],
+      "position": [
+        7.6,
+        1.65,
+        -3.1
+      ],
+      "theme": "preview",
+      "kind": "lounge",
+      "copy": [
+        "ORIGINAL SPONSOR PREVIEW",
+        "Connect.",
+        "Share.",
+        "Grow."
+      ]
+    },
+    {
+      "id": "learning-display",
+      "name": "Learning portal poster",
+      "format": "portrait",
+      "size": [
+        1.4,
+        2.1
+      ],
+      "position": [
+        3.25,
+        1.75,
+        -12.7
+      ],
+      "theme": "carsi",
+      "kind": "learning",
+      "copy": [
+        "CARSI",
+        "Ideas.",
+        "People.",
+        "Skills."
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "id": "booth-essential",
+      "name": "Booth Essential",
+      "kinds": [
+        "booth"
+      ],
+      "inclusions": [
+        "One booth feature poster",
+        "Business profile destination proposed"
+      ],
+      "termOptions": [
+        30,
+        90
+      ],
+      "approval": "Artwork and booth allocation require approval"
+    },
+    {
+      "id": "pavilion-feature",
+      "name": "Pavilion Feature",
+      "kinds": [
+        "promenade"
+      ],
+      "inclusions": [
+        "One overhead promenade banner",
+        "Campaign destination proposed"
+      ],
+      "termOptions": [
+        30,
+        90
+      ],
+      "approval": "Shared hall placement and campaign require approval"
+    },
+    {
+      "id": "lounge-partner",
+      "name": "Lounge Partner",
+      "kinds": [
+        "lounge"
+      ],
+      "inclusions": [
+        "One lounge display",
+        "Lounge acknowledgement proposed"
+      ],
+      "termOptions": [
+        30,
+        90
+      ],
+      "approval": "Naming rights and category exclusivity are not included"
+    },
+    {
+      "id": "learning-partner",
+      "name": "Learning Partner",
+      "kinds": [
+        "learning"
+      ],
+      "inclusions": [
+        "One learning portal poster",
+        "Optional education content subject to editorial review"
+      ],
+      "termOptions": [
+        30,
+        90
+      ],
+      "approval": "Sponsorship must remain separate from educational claims"
+    }
+  ],
+  "artwork": {
+    "colour": "sRGB",
+    "master": "SVG or high-resolution PNG",
+    "portraitRatio": "2:3",
+    "safeAreaPercent": 8,
+    "runtime": "768px wide previews; production resolution subject to device budget",
+    "rights": "Owned or explicitly licensed artwork only"
+  },
+  "metrics": {
+    "status": "not-collected",
+    "proposed": [
+      "Qualified visible exposure with documented visibility and time thresholds",
+      "Poster detail opens",
+      "Approved destination clicks",
+      "Consented enquiries"
+    ],
+    "note": "No audience, impressions, leads or return on investment guaranteed"
+  }
+}

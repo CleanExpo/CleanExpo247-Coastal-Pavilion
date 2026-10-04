@@ -1,0 +1,193 @@
+{
+  "asset": "Original coastal broadleaf planter tree",
+  "species": "Original illustrative broadleaf form; not a botanically verified species",
+  "generator": "Official Sapling Tree Gen GPL-2.0-or-later; project-authored parameters and resulting geometry",
+  "sourceTool": "https://extensions.blender.org/add-ons/sapling-tree-gen/",
+  "materials": "Original procedural bark and leaf colours; no external mesh/image assets",
+  "scope": "Standalone staged asset, no runtime promotion; Cycles study is not browser proof",
+  "raw": {
+    "woodTriangles": 6928,
+    "leafTriangles": 17256
+  },
+  "triangles": 14300,
+  "woodTriangles": 3500,
+  "leafTriangles": 10800,
+  "retainedLeafCount": 2700,
+  "targetHeightMetres": 4,
+  "parameters": {
+    "seed": 247,
+    "scale": 4.1,
+    "scaleV": 0.15,
+    "levels": 3,
+    "shape": "1",
+    "shapeS": "1",
+    "baseSize": 0.36,
+    "branches": [
+      0,
+      28,
+      8,
+      2
+    ],
+    "length": [
+      1,
+      0.46,
+      0.44,
+      0.22
+    ],
+    "lengthV": [
+      0.05,
+      0.16,
+      0.12,
+      0.1
+    ],
+    "curveRes": [
+      7,
+      4,
+      3,
+      1
+    ],
+    "curve": [
+      12,
+      -28,
+      -15,
+      0
+    ],
+    "curveV": [
+      12,
+      30,
+      35,
+      0
+    ],
+    "downAngle": [
+      0,
+      55,
+      48,
+      25
+    ],
+    "downAngleV": [
+      0,
+      13,
+      15,
+      10
+    ],
+    "rotate": [
+      0,
+      137.5,
+      137.5,
+      137.5
+    ],
+    "rotateV": [
+      10,
+      20,
+      20,
+      0
+    ],
+    "ratio": 0.021,
+    "ratioPower": 1.3,
+    "scale0": 1.05,
+    "scaleV0": 0.05,
+    "taper": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "autoTaper": true,
+    "minRadius": 0.002,
+    "rootFlare": 1.15,
+    "baseSplits": 1,
+    "segSplits": [
+      0,
+      0.06,
+      0,
+      0
+    ],
+    "splitAngle": [
+      22,
+      35,
+      25,
+      0
+    ],
+    "splitAngleV": [
+      5,
+      8,
+      5,
+      0
+    ],
+    "bevel": true,
+    "bevelRes": 0,
+    "resU": 2,
+    "handleType": "0",
+    "showLeaves": true,
+    "leaves": 105,
+    "leafShape": "hex",
+    "leafScale": 0.135,
+    "leafScaleX": 0.32,
+    "leafScaleV": 0.3,
+    "leafScaleT": 0.12,
+    "leafDownAngle": 48,
+    "leafDownAngleV": -18,
+    "leafRotate": 137.5,
+    "leafRotateV": 25,
+    "horzLeaves": false,
+    "bend": 0.35,
+    "leafDist": "6",
+    "useArm": false,
+    "armAnim": false,
+    "leafAnim": false
+  },
+  "blender": "4.5.9 LTS",
+  "metalDevices": [
+    "Apple M4 (GPU - 10 cores)"
+  ],
+  "files": {
+    "models/coastal/coastal-canopy.blend": {
+      "bytes": 1802671,
+      "sha256": "a12d2c9dbfa74f7f6e844e446dce5f7ce97f7afd307035d28a6a8f3e0a91b261"
+    },
+    "models/coastal/coastal-canopy.glb": {
+      "bytes": 1242760,
+      "sha256": "1cff089897aa996186e91c7df264bddc26578023930eeba9d97ebb119d30394c"
+    },
+    "work/canopy-review/coastal-canopy-study.png": {
+      "bytes": 949293,
+      "sha256": "037db91f462083c2468e02cfa89efcaa762fcfd4aef2de397cd44c05b335a6cf"
+    },
+    "work/canopy-review/original-bark.png": {
+      "bytes": 90923,
+      "sha256": "d5ca8ebff3ffc57ab0a6fdd76ce9c11fc46221da29296104b328ae89aecc1dc6"
+    },
+    "tools/coastal/create-canopy.py": {
+      "bytes": 9902,
+      "sha256": "617c18f8d04df923e4500829a3cc579d1a5de16030e4489d30d720404b20fbc2"
+    }
+  },
+  "glTFValidation": {
+    "version": 2,
+    "bytes": 1242760,
+    "sha256": "1cff089897aa996186e91c7df264bddc26578023930eeba9d97ebb119d30394c",
+    "triangles": 14300,
+    "meshCount": 2,
+    "primitiveCount": 2,
+    "embeddedImages": true,
+    "leafVertexColour": true,
+    "dimensionsMetresXYZglTF": [
+      3.4934414625167847,
+      4,
+      3.031537413597107
+    ],
+    "minimum": [
+      -1.918200969696045,
+      0,
+      -1.221750020980835
+    ],
+    "maximum": [
+      1.5752404928207397,
+      4,
+      1.809787392616272
+    ]
+  },
+  "review": "960px Cycles source study visually inspected; candidate for measured browser integration, not completed Expo acceptance",
+  "licensing": "Original project-authored generated geometry and procedural colours/bark; no third-party mesh/photo assets. GPL Sapling software licence is recorded separately from generated output.",
+  "instancingRecommendation": "One InstancedMesh per exported mesh/material (two total), for all repeated trees; preserve per-mesh matrixWorld when assembling instances. Rotations and scale variation may avoid identical silhouettes."
+}

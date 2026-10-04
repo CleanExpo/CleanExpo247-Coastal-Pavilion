@@ -1,0 +1,9 @@
+{
+  "error": "false == true",
+  "checks": [
+    "Coastal model and all inherited population assets loaded",
+    "All twelve navigation destinations and local passport stamps"
+  ],
+  "errors": [],
+  "failures": []
+}

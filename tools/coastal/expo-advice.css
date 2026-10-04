@@ -1,0 +1,17 @@
+.product-advice{display:grid;gap:1rem;max-width:48rem}
+.product-advice form{display:grid;gap:.8rem}
+.product-advice label{display:grid;gap:.4rem;font-weight:600}
+.product-advice input[type=search],.product-advice select{width:100%;box-sizing:border-box;border:1px solid #82978b;border-radius:.5rem;background:#fff;color:#183f32;padding:.8rem;font:inherit}
+.product-advice button{min-height:44px;padding:.75rem 1rem;border:1px solid #183f32;border-radius:.6rem;background:#183f32;color:#fff;font:inherit;cursor:pointer}
+.product-advice button:disabled{opacity:.65;cursor:wait}
+.product-advice button:focus-visible,.product-advice input:focus-visible,.product-advice select:focus-visible,.product-advice a:focus-visible{outline:3px solid #a16b36;outline-offset:3px}
+.advice-notice{padding:.9rem;background:#f4f1e9;border-left:3px solid #a16b36}
+.advice-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.advice-products article{padding:1rem;border:1px solid #d8dfd8;border-radius:.8rem;background:#faf9f4;overflow-wrap:anywhere}
+.advice-products label{display:flex;align-items:center;gap:.5rem;min-height:44px}
+.advice-products input[type=checkbox]{width:22px;height:22px}
+.advice-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.advice-comparison dt{font-weight:700;margin-top:.8rem}
+.advice-comparison dd{margin:.3rem 0;overflow-wrap:anywhere}
+.product-advice p,.product-advice li{line-height:1.55;overflow-wrap:anywhere}
+@media(max-width:520px){.product-advice button{width:100%}.product-advice input,.product-advice select{font-size:16px}.advice-actions{display:grid}}

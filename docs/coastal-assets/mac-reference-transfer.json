@@ -1,0 +1,35 @@
+{
+  "files": {
+    "coastal-pavilion-master.blend": {
+      "bytes": 20511468,
+      "sha256": "49d6d755897f08f2f4ec396b5e9a995e91ea4dc4ccee0a9082b7aadb47c5c984"
+    },
+    "coastal-pavilion.glb": {
+      "bytes": 17460988,
+      "sha256": "6800d3867e10f9b7b6228950a07a34f16491ba107512b0dbfda05d2d15f63bc1"
+    },
+    "manifest.json": {
+      "bytes": 333,
+      "sha256": "55f20b6711a25e0af9ab58822fa06f453cbd6e2d80721c67101ffd2076746770"
+    }
+  },
+  "sourceHashes": {
+    "build_pavilion.py": "62a8da7685df8e93c6ed539cde309abad1fd4684ed76afb548c2ba1fb7dc05ed",
+    "complete_pavilion.py": "2f75e64689fbdae3d15a5a72d6988ff43ace77e7fb7af205ff529db113fb2f36",
+    "polish_pavilion.py": "70f4ed6283d70e2a7282f1bdd53ff96d209dac17f46dc77eebc9b2ec998107bf",
+    "pavilion_layout.py": "416d1e8e57e0c5365ddbe1243ea21e9cb9727f8e59475ea1e58eb701b5f1ed17"
+  },
+  "manifest": {
+    "status": "extended Coastal Expo; visual reference parity remains under review",
+    "generator": "Blender 4.5.9",
+    "triangles": 230750,
+    "mesh_groups": 14,
+    "dimensions_metres": [
+      32,
+      90
+    ],
+    "geometry": "Original project authored",
+    "textureProvenance": "Verified CC0 oak; see cc0 provenance",
+    "payments": false
+  }
+}

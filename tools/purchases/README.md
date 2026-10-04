@@ -2,7 +2,7 @@
 Dependency-free Node.js CLI for the NRPG Coastal Pavilion. Runs locally with no key or paid subscription.
 ## Scope
 Five tools: catalogue_list, catalogue_search, catalogue_get, catalogue_compare and basket_preview.
-The three CCW references are a bounded snapshot, not a full or live catalogue. Source status is returned per product. Prices and inventory are null. Basket totals remain null.
+The shared catalogue-feed.mjs defines nine bounded CCW references. The CLI reads this local snapshot without network calls. The Expo host revalidates only those official product JSON endpoints and supplies its trusted catalogue to createExecutor. All nine returned valid identity and variant data in the latest check. Failures are explicit; feed currency is absent, so displayed prices and basket totals remain null.
 This does not create a remote basket, checkout, reservation, order or payment. It does not size equipment or decide technical suitability.
 ## Run
 From tools/purchases:
@@ -28,4 +28,6 @@ Catalogue data and prices come from trusted host data, never LLM arguments. Unkn
 The CLI performs no network operations, credential reads or persistent basket writes. A host integrating it must handle customer sessions and output as data.
 ## Verification
 Seven tests pass: unpriced basket; rejected fabricated fields and products; quantity/transaction constraints; comparison category semantics; source failures; request bounds; multiline CLI recovery.
-Next integration: a live read-only catalogue adapter, then the Expo visitor interface. Payment remains deferred.
+The local Expo visitor interface now uses the shared executor for list, search, comparison and draft baskets. host-adapter.mjs exports createHostAdapter(catalogue), which maps OpenAI-compatible function tool calls to bounded tool responses; four additional host/feed tests pass. Authenticated hosted-model inference remains untested. Payment remains deferred.
+
+Run the integrated preview from the repository root: node tools/coastal/expo-server.mjs. Open http://127.0.0.1:8896/trade-hall/ on Phill_Desktop. This loopback service performs read-only catalogue checks; it has no order/cart/checkout mutation endpoint.

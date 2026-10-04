@@ -1,0 +1,244 @@
+{
+  "sourceBlendSha256": "c6d0fac1f4d078d67b5c554ae91705137f57af20120762c112012a1fc533bb77",
+  "source": "Original project Coastal furniture kit",
+  "scope": "Two chair/table pods and one RestoreAssist rear shelf; approved identities and counters preserved",
+  "removed": [
+    {
+      "name": "Coastal lounge entry bench",
+      "boundsBlenderXYZ": [
+        [
+          7.199999809265137,
+          -11.25,
+          0.2199999988079071
+        ],
+        [
+          9.800000190734863,
+          -6.75,
+          0.6399999856948853
+        ]
+      ],
+      "triangles": 444
+    },
+    {
+      "name": "Coastal lounge tailored back",
+      "boundsBlenderXYZ": [
+        [
+          9.229999542236328,
+          -11.149999618530273,
+          0.6499999761581421
+        ],
+        [
+          9.630000114440918,
+          -6.849999904632568,
+          1.399999976158142
+        ]
+      ],
+      "triangles": 444
+    },
+    {
+      "name": "Coastal lounge limestone table",
+      "boundsBlenderXYZ": [
+        [
+          5.175000190734863,
+          -9.800000190734863,
+          0.029999999329447746
+        ],
+        [
+          6.425000190734863,
+          -8.199999809265137,
+          0.47999998927116394
+        ]
+      ],
+      "triangles": 444
+    },
+    {
+      "name": "Networking sofa.001",
+      "boundsBlenderXYZ": [
+        [
+          9.25,
+          54.400001525878906,
+          0.25
+        ],
+        [
+          10.75,
+          57.599998474121094,
+          0.6499999761581421
+        ]
+      ],
+      "triangles": 444
+    },
+    {
+      "name": "Networking back.001",
+      "boundsBlenderXYZ": [
+        [
+          10.300000190734863,
+          54.400001525878906,
+          0.6499999761581421
+        ],
+        [
+          10.699999809265137,
+          57.599998474121094,
+          1.350000023841858
+        ]
+      ],
+      "triangles": 444
+    }
+  ],
+  "added": [
+    {
+      "name": "Coastal furnishings foreground chair A",
+      "sourceObject": "CoastalKit_LoungeChair_A",
+      "triangles": 2488,
+      "materials": [
+        "CoastalKit pale warm timber",
+        "CoastalKit muted sage upholstery",
+        "CoastalKit deep sage piping"
+      ],
+      "boundsGLTF": {
+        "min": [
+          7.929096698760986,
+          0.0,
+          7.821678161621094
+        ],
+        "max": [
+          8.788928031921387,
+          0.8588551878929138,
+          8.679261207580566
+        ]
+      }
+    },
+    {
+      "name": "Coastal furnishings foreground chair B",
+      "sourceObject": "CoastalKit_LoungeChair_B",
+      "triangles": 2488,
+      "materials": [
+        "CoastalKit pale warm timber",
+        "CoastalKit muted sage upholstery",
+        "CoastalKit deep sage piping"
+      ],
+      "boundsGLTF": {
+        "min": [
+          7.929096221923828,
+          0.0,
+          9.320738792419434
+        ],
+        "max": [
+          8.788928031921387,
+          0.8588551878929138,
+          10.178321838378906
+        ]
+      }
+    },
+    {
+      "name": "Coastal furnishings foreground side table",
+      "sourceObject": "CoastalKit_SideTable",
+      "triangles": 452,
+      "materials": [
+        "CoastalKit pale warm timber",
+        "CoastalKit cream ceramic glaze"
+      ],
+      "boundsGLTF": {
+        "min": [
+          8.25,
+          0.0,
+          8.75
+        ],
+        "max": [
+          8.75,
+          0.5,
+          9.25
+        ]
+      }
+    },
+    {
+      "name": "Coastal furnishings networking chair A",
+      "sourceObject": "CoastalKit_LoungeChair_A",
+      "triangles": 2488,
+      "materials": [
+        "CoastalKit pale warm timber",
+        "CoastalKit muted sage upholstery",
+        "CoastalKit deep sage piping"
+      ],
+      "boundsGLTF": {
+        "min": [
+          9.429096221923828,
+          0.0,
+          -57.178321838378906
+        ],
+        "max": [
+          10.288928031921387,
+          0.8588551878929138,
+          -56.32073974609375
+        ]
+      }
+    },
+    {
+      "name": "Coastal furnishings networking chair B",
+      "sourceObject": "CoastalKit_LoungeChair_B",
+      "triangles": 2488,
+      "materials": [
+        "CoastalKit pale warm timber",
+        "CoastalKit muted sage upholstery",
+        "CoastalKit deep sage piping"
+      ],
+      "boundsGLTF": {
+        "min": [
+          9.429096221923828,
+          0.0,
+          -55.67926025390625
+        ],
+        "max": [
+          10.288928031921387,
+          0.8588551878929138,
+          -54.821678161621094
+        ]
+      }
+    },
+    {
+      "name": "Coastal furnishings networking side table",
+      "sourceObject": "CoastalKit_SideTable",
+      "triangles": 452,
+      "materials": [
+        "CoastalKit pale warm timber",
+        "CoastalKit cream ceramic glaze"
+      ],
+      "boundsGLTF": {
+        "min": [
+          9.75,
+          0.0,
+          -56.25
+        ],
+        "max": [
+          10.25,
+          0.5,
+          -55.75
+        ]
+      }
+    },
+    {
+      "name": "Coastal furnishings RestoreAssist display shelf",
+      "sourceObject": "CoastalKit_DisplayShelf",
+      "triangles": 316,
+      "materials": [
+        "CoastalKit pale warm timber",
+        "CoastalKit cream matte fascia"
+      ],
+      "boundsGLTF": {
+        "min": [
+          -12.725000381469727,
+          0.0,
+          -9.40000057220459
+        ],
+        "max": [
+          -12.375,
+          2.0999999046325684,
+          -6.800000190734863
+        ]
+      }
+    }
+  ],
+  "removedTriangles": 2220,
+  "addedTriangles": 11172,
+  "architectureTriangles": 239702,
+  "collisionPaddingMetres": 0.25
+}
