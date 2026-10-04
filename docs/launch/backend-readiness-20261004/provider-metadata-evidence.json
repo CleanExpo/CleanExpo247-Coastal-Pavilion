@@ -1,0 +1,158 @@
+{
+  "schema": "expo-backend-merchant-readiness-v1",
+  "observedDate": "2026-10-04",
+  "mode": "read-only",
+  "ownerDecision": {
+    "merchantArrangement": "already established and linked",
+    "gstArrangement": "already established and linked",
+    "trace": "TODO/README.md:9 selects Unite-Group Stripe",
+    "noReplacementOrNewAccount": true
+  },
+  "sourcePins": {
+    "expo": "0c6692f074c07649baed4e8b3abc9f121c97fc6a",
+    "uniteGroup": "8eb9491b826b45fbd311b7fdfc9848ce8bd8c7a3",
+    "carsi": "25b8fc69d77d2f01457dd2d6a288a5b35941b6cb",
+    "restoreAssist": "a8e5c2f7dee85ce034c47f42b96acbf89b18ab49",
+    "drNrpgLocal": "31aee871"
+  },
+  "merchantTrace": {
+    "selectedAccountSourcePrefix": "acct_1SK3Z3",
+    "selectedLabel": "Unite-Group",
+    "source": "TODO/01-stripe-payment-links.md:6; Mini founder connections.md:15",
+    "sourcePrefixIsFullIdentity": false,
+    "distinctSynthexSourcePrefix": "acct_1SzE5K",
+    "carsiDeploymentDocumentAccount": "acct_1T74VNDOMULuvIJb",
+    "taxRegisteredEntity": "UNITE-GROUP NEXUS PTY LTD",
+    "abn": "95691477844",
+    "gstRegisteredFrom": "2025-10-01",
+    "gstProof": "legal-public-probes.json",
+    "existingExpoHistoricalTaxPolicy": "tax-exclusive; automatic tax, required billing address and tax ID collection",
+    "currentPriceTaxBehaviorReadBack": false
+  },
+  "stripeAccess": {
+    "activeStripeMcpAvailable": false,
+    "cloudBindingMetadata": "STRIPE_SECRET_KEY ready",
+    "cloudGetAccount": {
+      "httpStatus": 401,
+      "errorType": "invalid_request_error",
+      "code": "invalid_api_key",
+      "scope": "this cloud runtime binding only; does not negate linked merchant"
+    },
+    "miniNormalCliGetAccount": {
+      "exitCode": 1,
+      "authRequired": true,
+      "rawOutputSuppressed": true
+    },
+    "macBookCliAvailable": false,
+    "pcCliAvailable": false,
+    "privateCredentialFilesRead": false,
+    "accountCountryCurrencyCapabilitiesReadBack": false
+  },
+  "supabase": {
+    "organisation": {
+      "id": "tdmjhpmainyxogistnbe",
+      "name": "Unite-Group",
+      "plan": "pro"
+    },
+    "listProjectsAccessVerified": true,
+    "projects": [
+      {
+        "id": "qwoggbbavikzhypzodcr",
+        "name": "PhillsCRM",
+        "region": "ap-southeast-2"
+      },
+      {
+        "id": "pwwwhoaxxtkmowifpuwf",
+        "name": "NodeJSStarterV1",
+        "region": "ap-southeast-1"
+      },
+      {
+        "id": "zbryrmxmgfmslqzizsto",
+        "name": "PiCEO",
+        "region": "ap-southeast-1"
+      },
+      {
+        "id": "xwqymjisxmtcmaebcehw",
+        "name": "ATO",
+        "region": "ap-southeast-2"
+      },
+      {
+        "id": "lksfwktwtmyznckodsau",
+        "name": "Unite-Group",
+        "region": "ap-southeast-2"
+      },
+      {
+        "id": "yhteftfnoegmdkimzzjd",
+        "name": "Fabel-Prompt-Engineer",
+        "region": "ap-northeast-1"
+      },
+      {
+        "id": "gkffsjvfixvwulmjwtkl",
+        "name": "CruiseTravelDiscount",
+        "region": "ap-southeast-1"
+      },
+      {
+        "id": "udooysjajglluvuxkijp",
+        "name": "restoreassist-prod-2026",
+        "region": "ap-southeast-2"
+      },
+      {
+        "id": "znyjoyjsvjotlzjppzal",
+        "name": "Synthex",
+        "region": "ap-southeast-1"
+      }
+    ],
+    "allProjectMetadataStatus": "ACTIVE_HEALTHY",
+    "expoMappingVerified": false,
+    "noExpoLabelIsNotProofOfAbsence": true,
+    "dbRowsOrTablesRead": false
+  },
+  "railway": {
+    "workspaceId": "7c9d74b2-41f2-409b-bcad-cdd63a9be0d9",
+    "listProjectsAccessVerified": true,
+    "projects": [
+      "synthex-media-worker",
+      "autopilot-runner",
+      "plaud-processor",
+      "Pi-Dev-Ops",
+      "honest-insight"
+    ],
+    "expoMappingVerified": false,
+    "retiredAutopilotMustRemainRetired": true
+  },
+  "vercel": {
+    "teamId": "team_KMZACI5rIltoCRhAtGCXlxUf",
+    "teamSlug": "unite-group",
+    "projectId": "prj_bMiO5XHq9tKoISi7xccyUROa79CY",
+    "projectName": "cleanexpo247-hall",
+    "nodeVersion": "24.x",
+    "framework": null,
+    "domain": "cleanexpo247-hall.vercel.app",
+    "latestObservedProductionDeployment": "dpl_4AaR8aDffmYtQX1o14GBAf2itdF1",
+    "latestObservedState": "READY",
+    "deploymentSourceGitShaReturned": false,
+    "envFieldsReturned": false,
+    "gitLinkFieldsReturned": false,
+    "envNamesQueryResult": "INVALID_ARGUMENT; no decrypted values requested or retrieved",
+    "publicHttpProbe": "expo-production-http-probe.json",
+    "servedTitle": "NRPG Trade Hall",
+    "rebuildBackendVerifiedLive": false
+  },
+  "cloudRuntimeKeyNamesOnly": [
+    "STRIPE_SECRET_KEY",
+    "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY",
+    "STRIPE_PAYMENTS_WEBHOOK_SECRET",
+    "NEXT_PUBLIC_SUPABASE_URL",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+    "STORAGE_TYPE",
+    "STORAGE_BUCKET_NAME"
+  ],
+  "mutations": {
+    "repo": false,
+    "db": false,
+    "payments": false,
+    "infra": false,
+    "credentials": false,
+    "externalMessages": false
+  }
+}

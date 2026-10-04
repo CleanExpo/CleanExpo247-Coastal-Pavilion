@@ -8,7 +8,7 @@ A high-end Australian Coastal Expo for restoration, cleaning and indoor-environm
 
 ## Owner-set market and commercial policy
 
-Launch Australia and New Zealand first. Walking/visitor access is free. Monthly AUD prices: booth A$495, podcaster A$99, optional VIP A$11. Later global monthly prices are US$495/US$99/US$11, with AU/NZ retaining AUD. International registration/checkout remains disabled until the later gate. GST/tax, VIP benefits and subscription terms still need definition. Owner-stated Chase US banking is future settlement preparation, not verified billing capability.
+Launch Australia and New Zealand first. Walking/visitor access is free. Monthly AUD base prices: booth A$495, podcaster A$99, optional VIP A$11. Later global monthly prices are US$495/US$99/US$11, with AU/NZ retaining AUD. International registration/checkout remains disabled until the later gate. Stripe/GST are owner-established and linked; preserve the existing Unite-Group merchant and Expo exclusive-tax policy while verifying current bindings/invoices. VIP research/development covers recurring value, prizes, awards and optional collectibles/NFTs; final deliverable benefits and subscription terms precede sale. Chase US banking is future settlement preparation.
 
 The first launch requires instant eligible paid booth booking; checkout holds, trusted payment confirmation, receipts and capacity conflict prevention are real requirements. Artwork/editorial approval is separate from payment. Podcaster contribution requires reviewed identity/topic/rights and a defined paid participation plan. No unsupported certification, earnings, audience or guaranteed lead promise.
 

@@ -1,0 +1,112 @@
+{
+  "observed": {
+    "observedAt": "2026-10-04T11:39:32.281389+00:00",
+    "operation": "isolated-proof",
+    "exitCode": 0,
+    "task": {
+      "status": "review_required",
+      "attempts": 1,
+      "runId": "L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339",
+      "startedAt": "2026-10-04T11:38:04.412Z",
+      "reason": null,
+      "receipt": "work/automation/receipts/L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339.json",
+      "finishedAt": "2026-10-04T11:39:32.257Z"
+    },
+    "queueHashBefore": "049c7491ade7fc517e68aa1f1c6ded2f40dffb7f41365b3469c3b434a4dfdfe0",
+    "queueHashAfter": "049c7491ade7fc517e68aa1f1c6ded2f40dffb7f41365b3469c3b434a4dfdfe0",
+    "trackedSourceUnchanged": true,
+    "originalOutputStillAbsent": true,
+    "sourceRevision": "0c6692f074c07649baed4e8b3abc9f121c97fc6a"
+  },
+  "receipt": {
+    "schemaVersion": 1,
+    "taskId": "L057-PROOF-20261004",
+    "taskHash": "65c1e83f774473cbe1043f1e536128da9cbc99bec1a8707c3c63a20b6a256ee2",
+    "planHash": "4788f71ff6811feaa63b3da41c7b48a67f0b2fbae7a388ae23b3d968a3f6241a",
+    "planHashAfter": "4788f71ff6811feaa63b3da41c7b48a67f0b2fbae7a388ae23b3d968a3f6241a",
+    "runId": "L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339",
+    "attempt": 1,
+    "handler": "codex-task",
+    "status": "review_required",
+    "result": {
+      "status": "review_required",
+      "result": {
+        "status": "review_required",
+        "manifest": {
+          "schemaVersion": 1,
+          "runId": "L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339",
+          "taskId": "L057-PROOF-20261004",
+          "taskHash": "65c1e83f774473cbe1043f1e536128da9cbc99bec1a8707c3c63a20b6a256ee2",
+          "status": "review_required",
+          "originalHashes": {
+            "docs/launch/worker-proof-20261004.md": null
+          },
+          "artifactHashes": {
+            "docs/launch/worker-proof-20261004.md": "93955597abfa2a88263c542435d1116ed4e40db6ff3af3dd1860a3c8500370c0"
+          },
+          "directory": "work/automation/agents/L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339",
+          "originalTreeUpdated": false
+        }
+      },
+      "finishedAt": "2026-10-04T11:39:32.238Z"
+    },
+    "sourceBefore": {
+      "revision": "0c6692f074c07649baed4e8b3abc9f121c97fc6a",
+      "hashes": {
+        "build.md": "b27067f14543377b2218972e6b8e89861f4a1939f29321af7e2d889da2c643ca",
+        "docs/launch/worker-proof-20261004.md": null,
+        "docs/launch/zone-programme.json": "772b2a2917e117c66e4ed2773d7cd0c5a02a50ebedb5bd1e6d2ae8a5c9a487a7",
+        "intent.md": "b05153d8f5f1ac7e80778139db93c5d8dae6f10c1781ad9649fe7ef26d39aeb1",
+        "tools/automation/engine.mjs": "46ea9aee7640174f313a54a0e17a0e78f488d9444cc1d6c0884cac999870d94b",
+        "tools/automation/handlers.mjs": "8c195e5b5c7b109e1184be0a06fc5fd60afaef60cc03342577d18cd7341e04f7",
+        "tools/automation/host/preflight.mjs": "c654eb15bc84bd63db9f6ed6da446ecf3cdecc1a48f195a1215df7c9c8858406",
+        "tools/automation/host/preflight.test.mjs": "b2956ed6c82f9d45ce0796461ae87df6dd6e4d8178d112de7538a79e4cfd76c0",
+        "tools/automation/job-worker.mjs": "752101017318650d458c635df2111d6d0e6a3d580d729c5db3a4565c61fe559d",
+        "tools/automation/plan.mjs": "6ea563b58ce82eda1b9b6c024a075b503a61f9850f1affb7e6467b4f2029ccac",
+        "tools/automation/runner.mjs": "70fd7de7df26c4cd1fd22964a26902a7f94a95fec2add2c0e874fd8fc1c42ffe",
+        "tools/automation/runner.test.mjs": "215d003c81e55073b833eab96f4309dc00a43d358ca35d80411df122fc77d62e"
+      },
+      "hash": "431ff2f65bf016906dd65ca6a0368d91b247c6131788dfa0df906a5daf10d864",
+      "dependencyHashes": {}
+    },
+    "sourceAfter": {
+      "revision": "0c6692f074c07649baed4e8b3abc9f121c97fc6a",
+      "hashes": {
+        "build.md": "b27067f14543377b2218972e6b8e89861f4a1939f29321af7e2d889da2c643ca",
+        "docs/launch/worker-proof-20261004.md": null,
+        "docs/launch/zone-programme.json": "772b2a2917e117c66e4ed2773d7cd0c5a02a50ebedb5bd1e6d2ae8a5c9a487a7",
+        "intent.md": "b05153d8f5f1ac7e80778139db93c5d8dae6f10c1781ad9649fe7ef26d39aeb1",
+        "tools/automation/engine.mjs": "46ea9aee7640174f313a54a0e17a0e78f488d9444cc1d6c0884cac999870d94b",
+        "tools/automation/handlers.mjs": "8c195e5b5c7b109e1184be0a06fc5fd60afaef60cc03342577d18cd7341e04f7",
+        "tools/automation/host/preflight.mjs": "c654eb15bc84bd63db9f6ed6da446ecf3cdecc1a48f195a1215df7c9c8858406",
+        "tools/automation/host/preflight.test.mjs": "b2956ed6c82f9d45ce0796461ae87df6dd6e4d8178d112de7538a79e4cfd76c0",
+        "tools/automation/job-worker.mjs": "752101017318650d458c635df2111d6d0e6a3d580d729c5db3a4565c61fe559d",
+        "tools/automation/plan.mjs": "6ea563b58ce82eda1b9b6c024a075b503a61f9850f1affb7e6467b4f2029ccac",
+        "tools/automation/runner.mjs": "70fd7de7df26c4cd1fd22964a26902a7f94a95fec2add2c0e874fd8fc1c42ffe",
+        "tools/automation/runner.test.mjs": "215d003c81e55073b833eab96f4309dc00a43d358ca35d80411df122fc77d62e"
+      },
+      "hash": "431ff2f65bf016906dd65ca6a0368d91b247c6131788dfa0df906a5daf10d864",
+      "dependencyHashes": {}
+    },
+    "sourceUnchanged": true,
+    "startedAt": "2026-10-04T11:38:04.412Z",
+    "finishedAt": "2026-10-04T11:39:32.257Z"
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "runId": "L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339",
+    "taskId": "L057-PROOF-20261004",
+    "taskHash": "65c1e83f774473cbe1043f1e536128da9cbc99bec1a8707c3c63a20b6a256ee2",
+    "status": "review_required",
+    "originalHashes": {
+      "docs/launch/worker-proof-20261004.md": null
+    },
+    "artifactHashes": {
+      "docs/launch/worker-proof-20261004.md": "93955597abfa2a88263c542435d1116ed4e40db6ff3af3dd1860a3c8500370c0"
+    },
+    "directory": "work/automation/agents/L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339",
+    "originalTreeUpdated": false
+  },
+  "artifactText": "# Isolated worker artifact proof — 4 October 2026\n\nTask: L057-PROOF-20261004. Status: source-derived readiness record awaiting independent review; no launch-task approval or completion is granted.\n\nSources reviewed: [intent](../../reference-source/intent.md), [build contract](../../reference-source/build.md), and [programme register](../../reference-source/docs/launch/zone-programme.json). This record uses only these supplied snapshots; runtime paths mentioned in them were not inspected.\n\nThis is an isolated artifact proof, not a completed room, production signup, paid checkout, deployed Expo or complete unattended feature pipeline. No runtime/browser validation was performed or is claimed. Existing UI, links, recordings and source custody are source-reported evidence only.\n\n## Owner decisions and release scope\n\nAustralia/New Zealand first in AUD: booth **AUD495/month**, podcaster **AUD99/month**, optional VIP **AUD11/month**, with **free walking** preserved. First public launch requires free visitor entry/signup and instant paid eligible booth bookings together; an application-only release is insufficient. Trusted provider confirmation, real inventory and receipts are required before paid booking status.\n\nGlobal USD prices are prepared as confirmed pricing decisions—booth **USD495/month**, podcaster **USD99/month**, optional VIP **USD11/month**—but remain inactive for international paid entry/booking until the separate global release gate. This does not establish configured or accepted payment products. AU/NZ bill in AUD; other countries bill in USD after that gate. No FX or tax treatment is assumed. GST/tax, payee, capacity/terms, VIP benefits and contributor terms still require resolution; podcast editorial eligibility and subscription acceptance precede sale.\n\nOwner scope includes Expo plus changes across NRPG, CARSI, RestoreAssist, CCW, Unite-Group and other verified owned products, each with separate repository/account boundaries and its own audited release lane. This artifact implements none of those production capabilities.\n\n## Twelve-zone register\n\nNames, accountable roles and contentStatus below reproduce the register verbatim. Each row explicitly reports its accessibleRoute.productionAccepted and room releaseApproval.\n\n| Programme ID | Name | Accountable role | contentStatus | productionAccepted | releaseApproval |\n| --- | --- | --- | --- | --- | --- |\n| plaza | Arrival Plaza | visitor operations | entry UI exists; production signup absent | false | pending content and visual gate |\n| foyer | Foyer | visitor operations | resource links and local preview | false | pending content and visual gate |\n| blvd | Supplier Boulevard | CCW catalogue owner | read-only tools and local drafts | false | pending content and visual gate |\n| theatre | Demo Theatre | learning editorial owner | recorded sample; AI imagery disclosure; no live event | false | pending content and visual gate |\n| standards | Standards Chamber | BRII content reviewer | official links; no accreditation or earned CPD claim | false | pending content and visual gate |\n| awards | Awards Gallery | NRPG editorial owner | no supplied nominees or winners; enquiry only | false | pending content and visual gate |\n| lounge | Member Lounge | community operations | local preview; VIP benefits not defined | false | pending content and visual gate |\n| carsi | CARSI Theatre | CARSI content reviewer | recording includes AI presenter; course links are official | false | pending content and visual gate |\n| break1 | Breakout 1 | CARSI content reviewer | recorded introduction; no certification awarded | false | pending content and visual gate |\n| break2 | Breakout 2 | CARSI content reviewer | recording; Games candidate not integrated | false | pending content and visual gate |\n| demo | Live Demo Area | CCW demonstration owner | AI-generated story illustration is not SKU performance evidence | false | pending content and visual gate |\n| party | After Party | podcast editorial owner | no live after-party or programme schedule established | false | pending content and visual gate |\n\n## Unaccepted routes and outstanding approvals\n\nAll twelve accessible routes remain unaccepted for production. For every row, the register describes the current route as “Explore hall/resources panels; navigation supports keyboard” and the planned route as “Task/content pages in production runtime”. These descriptions are not fresh accessibility evidence. Accessible production task/content pages and meaningful non-3D alternatives still need implementation/acceptance.\n\nAll twelve room release approvals are “pending content and visual gate”. Every namedOwnerStatus is “role assigned; person/acceptance pending operations task”; accountable roles do not establish named-person acceptance. Whole-Hall visual review, professional/content/rights approval and accessible playback remain release requirements; empty rooms and placeholder programmes do not qualify.\n\nGames and podcast-pavilion are subspaces, not additional programme destinations. Games belongs to Breakout 2: the register says “Missing Mini assets; not integrated; no certification/CPD/prizes”. Intent/build report recovered Mini source and complete dependency custody, conflicting with the missing-assets wording. Use intent/build for the updated custody account while preserving the register's contentStatus above: integration, rebake and production acceptance remain incomplete; custody is not room acceptance. The podcast subspace belongs to After Party and remains “Programme/receiving/rights/monthly subscription implementation pending”; schedules, rights, replay and accessible transcripts are not established as delivered.\n\nProduction signup, booking, receiving and podcast workflows remain absent per build. Backend/account selection, persisted access-controlled receiving, subscription/payment acceptance, operator support, deployment parity, actual-device evidence and restore/rollback proof remain open gates. A successful Mini provider request is not a supervised, independently reviewed unattended feature pipeline; runner activation and recovery proof remain separate.\n\n## Artifact verification and boundary\n\nVerification is limited to local static comparison of the twelve table rows against the JSON register, uniqueness/count checks and a before/after SHA-256 inventory of workspace files. Only `docs/launch/worker-proof-20261004.md` is the permitted output. Reference snapshots and original repository outputs remain unchanged. No runtime/browser checks, services, credentials, paid providers, purchases, outreach, deployments, pushes or queue edits are part of this proof.\n\nAssumption: the supplied snapshots define this record's scope; no external state is inferred. Risk: source descriptions and unresolved approvals cannot establish production readiness. Next step: independent review of this artifact, followed by separately authorised implementation and release evidence for the open gates.\n",
+  "artifactSha256": "93955597abfa2a88263c542435d1116ed4e40db6ff3af3dd1860a3c8500370c0"
+}

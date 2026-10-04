@@ -377,3 +377,15 @@ test('evidence-backed source completion clears stale blocker explanations in per
   assert.equal(record.status, 'completed'); assert.equal(record.authority, 'launch-tasks.json');
   assert.equal(record.reason, null); assert.equal(record.blockedOn, undefined);
 });
+
+test('launch media receipts invalidate after fixed adapter, planner or caption-gate tests change', async t => {
+  const root = fixture(t, [task('media', {execution: {mode: 'automatic', handler: 'launch-tests'}})]);
+  fs.mkdirSync(path.join(root, 'tools/coastal'), {recursive: true});
+  const files = ['local-edit.mjs', 'local-edit.test.mjs', 'media-job-plan.mjs', 'media-job-plan.test.mjs'];
+  for (const file of files) fs.writeFileSync(path.join(root, 'tools/coastal', file), '// reviewed source');
+  let calls = 0;
+  const runner = await withRunner(t, root, {runJob: async () => { calls++; return {status: 'passed'}; }});
+  await runner.tick(); await runner.tick(); assert.equal(calls, 1);
+  for (const file of files) { fs.appendFileSync(path.join(root, 'tools/coastal', file), '\n// changed'); await runner.tick(); }
+  assert.equal(calls, 5);
+});

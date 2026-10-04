@@ -1,0 +1,211 @@
+{
+  "schema": "coastal-vip-benefit-catalogue-v1",
+  "preparedDate": "2026-10-04",
+  "status": "research-proposal-not-approved-or-live",
+  "price": {
+    "interval": "month",
+    "amountMinor": 1100,
+    "activePhase": {
+      "countries": [
+        "AU",
+        "NZ"
+      ],
+      "currency": "AUD"
+    },
+    "futurePhase": {
+      "currency": "USD",
+      "amountMinor": 1100,
+      "salesEnabled": false,
+      "amountMeaning": "Prepared base; international tax/terms/settlement checked only at later activation"
+    },
+    "taxTreatment": "exclusive-base-plus-applicable-tax",
+    "amountAuthority": "Owner-approved; no amount or currency reapproval required",
+    "amountMeaning": "Owner-approved tax-exclusive base in minor currency units",
+    "taxPolicySource": "TODO/01-stripe-payment-links.md",
+    "merchantSelection": "Existing Unite-Group Expo merchant; owner confirms arrangement is already linked",
+    "providerReadbackStatus": "Not verified by this research; verify existing live Price/account/tax bindings and AU/NZ invoices before sale",
+    "consumerDisplay": "Show applicable tax-inclusive recurring total with base/tax breakdown before purchase; AU10%-GST illustrative total1210 minor AUD, not a universal AU/NZ tax assumption"
+  },
+  "recommendedPackage": "Expo VIP Toolkit",
+  "coreBenefitIds": [
+    "VIP01",
+    "VIP02",
+    "VIP03"
+  ],
+  "freeBaseline": [
+    "Public walking and direct accessible content",
+    "Public resource links and free source-library material",
+    "Basic verified account, passport, shortlist and enquiry recovery",
+    "User export/deletion and subscription cancellation",
+    "Equal eligibility for public merit awards and free campaigns under their separate rules"
+  ],
+  "benefits": [
+    {
+      "id": "VIP01",
+      "name": "Monthly Practitioner Pack",
+      "phase": 1,
+      "status": "proposed-with-original-draft-sample",
+      "core": true,
+      "entitlement": "vip.practitioner-packs",
+      "delivery": "One reviewed original accessible HTML/PDF/worksheet pack per calendar month plus released archive while active",
+      "activationChecks": [
+        "Two reviewed packs published",
+        "Next two topics/dates and editor/reviewer assigned",
+        "Original/source rights recorded",
+        "Member download and failure/recovery tested"
+      ],
+      "scopeBoundary": "Not CARSI paid-course access, IICRC certification/CEC or individual technical advice",
+      "sources": [
+        "https://carsi.com.au/pricing",
+        "https://ccwonline.com.au/collections/training-marketing"
+      ],
+      "fulfilmentRole": "content editor and relevant reviewer",
+      "cashCost": "Existing tools; marginal storage/transfer measured before sale",
+      "effortAssumption": "2\u20133 hours production plus 1 hour review/month, not a committed free labour supply"
+    },
+    {
+      "id": "VIP02",
+      "name": "Briefcase Plus",
+      "phase": 1,
+      "status": "proposed-new-feature",
+      "core": true,
+      "entitlement": "vip.briefcase-plus",
+      "delivery": "Versioned source snapshots, folders, private notes, reusable question worksheets and user-controlled exports",
+      "proposedLimits": {
+        "folders": 20,
+        "referenceItems": 100,
+        "notesBytes": 10485760
+      },
+      "activationChecks": [
+        "Two-user ownership denial",
+        "Save/export/restore across sessions",
+        "Quota and stale source disclosure",
+        "Expiry pauses premium editing without blocking export/basic free work"
+      ],
+      "scopeBoundary": "No job/claim images or external workspace access; free basic save/recovery/export remains available",
+      "fulfilmentRole": "product/backend lead",
+      "cashCost": "Reuse selected backend; actual storage/transfer cap and headroom required"
+    },
+    {
+      "id": "VIP03",
+      "name": "Monthly topic digest",
+      "phase": 1,
+      "status": "proposed-with-verified-public-source-links",
+      "core": true,
+      "entitlement": "vip.topic-digest",
+      "delivery": "One monthly edition, five dated source links and the original pack; in-account access with optional email",
+      "activationChecks": [
+        "Editorial edition published",
+        "Separate opt-in/unsubscribe",
+        "Outbox retry/deduplication and in-app fallback",
+        "Real event dates/host checked before inclusion"
+      ],
+      "scopeBoundary": "Public linked sources remain free; no invented scheduled clinic or email audience",
+      "sources": [
+        "https://carsi.com.au/calendar",
+        "https://ccwonline.com.au/collections/structural-drying",
+        "https://restoreassist.app/"
+      ],
+      "fulfilmentRole": "editor and operations outbox owner",
+      "effortAssumption": "30 minutes/month using existing pack research"
+    },
+    {
+      "id": "VIP04",
+      "name": "Recognition cabinet and supporter identity",
+      "phase": 1,
+      "status": "policy-prototype-only",
+      "core": false,
+      "entitlement": "vip.recognition-organisation",
+      "delivery": "Premium organisation/export of honest participation records plus clearly labelled paid-supporter display; basic earned recognition is available to free users",
+      "activationChecks": [
+        "Criteria/version/activity evidence recorded",
+        "Opt-in pseudonym display",
+        "Revocation verification",
+        "No paid-status input to merit selection"
+      ],
+      "scopeBoundary": "Paid-supporter badge is not merit, professional qualification, accreditation or financial property",
+      "fulfilmentRole": "community/content operator"
+    },
+    {
+      "id": "VIP05",
+      "name": "Member topic voting and questions",
+      "phase": 1,
+      "status": "conditional-on-moderator-capacity",
+      "core": false,
+      "entitlement": "vip.topic-participation",
+      "delivery": "Editorial topic vote and up to one pack-related question/month for a published aggregate roundup",
+      "activationChecks": [
+        "Named moderator and quota",
+        "Consent/abuse controls",
+        "Existing support triage",
+        "No guaranteed individual technical response"
+      ],
+      "fulfilmentRole": "moderator",
+      "effortAssumption": "Initial triage/roundup target 1 hour/month; measure demand"
+    },
+    {
+      "id": "VIP06",
+      "name": "Verified partner benefits",
+      "phase": 2,
+      "status": "no-partner-inclusions-committed",
+      "core": false,
+      "entitlement": "campaign-specific-only",
+      "delivery": "Only agreed dated benefits with live redemption evidence",
+      "activationChecks": [
+        "Signed inclusion and eligibility",
+        "Provider-authoritative entitlement",
+        "Redeem/revoke/failure tests",
+        "Cost and expiry recorded"
+      ],
+      "scopeBoundary": "No free paid CARSI course, CEC, CCW discount or RestoreAssist credit assumed",
+      "fulfilmentRole": "commercial owner and actual provider"
+    },
+    {
+      "id": "VIP07",
+      "name": "Prizes and funded campaigns",
+      "phase": 2,
+      "status": "disabled-no-prize-pool-or-campaign-approved",
+      "core": false,
+      "entitlement": "separate-free-equal-entry-campaign",
+      "delivery": "Specific funded/compliant campaign, not recurring paid odds",
+      "activationChecks": [
+        "Exact mechanic/promoter/regions approved",
+        "Real prize/retail value and stock committed",
+        "Applicable permits/notifications and NZ structure checked",
+        "Equal free entry and recorded selection",
+        "Winner/alternate/fulfilment and no extra collection cost",
+        "Full campaign budget and operator"
+      ],
+      "scopeBoundary": "No paid entries, extra VIP odds, referral multipliers, spin wheels or online paid instant-win for NZ",
+      "fulfilmentRole": "campaign operator"
+    },
+    {
+      "id": "VIP08",
+      "name": "Optional digital collectible",
+      "phase": 2,
+      "status": "offchain-first-onchain-disabled",
+      "core": false,
+      "entitlement": "opt-in-claim-no-membership-authority",
+      "delivery": "Accessible downloadable licensed art and authoritative offchain record; optional later NFT claim after exact instrument/provider review",
+      "activationChecks": [
+        "Original artwork/use rights",
+        "Specific AU/NZ rights/classification review",
+        "No wallet custody/trading/investment promise",
+        "No immutable PII",
+        "Explicit optional consent",
+        "Provider/chain/cost/recovery and fallback",
+        "No membership/award authority derived from token ownership"
+      ],
+      "scopeBoundary": "No floor price, investment, returns, pooled funds, cash redemption, future utility or accreditation claim",
+      "fulfilmentRole": "product/content owner"
+    }
+  ],
+  "unselectedInputs": [
+    "Approve exact package/benefit version after demonstration",
+    "Named editor/reviewer/moderator with actual capacity and cost",
+    "Recurring terms and current provider read-back of already selected Expo merchant/A$11 exclusive-tax Price, applicable AU/NZ tax and consumer gross totals; no amount or tax-policy reapproval",
+    "Specific partner inclusion or funded prize campaign",
+    "NFT instrument/provider/chain, rights, cost and legal classification if pursued"
+  ],
+  "releaseRule": "VIP sale is disabled until core benefits are actually available, subscription/region/access/cancel/export/support tests pass, exact package/terms are reviewed, and the existing merchant/exclusive-tax A$11 Price binding plus applicable AU/NZ invoice totals are verified. No phase-2 feature is required for free entry or core service delivery."
+}

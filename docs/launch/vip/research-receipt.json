@@ -1,0 +1,84 @@
+{
+  "schema": "coastal-vip-research-receipt-v1",
+  "date": "2026-10-04",
+  "timezone": "Australia/Brisbane",
+  "task": "L040 proposal preparation; not approved membership or live implementation",
+  "skill": "app-69ea4ed2cf7c8191b742ef3622479ddd:Search",
+  "skillSource": "skill://plugin_asdk_app_69ea4ed2cf7c8191b742ef3622479ddd/Search/SKILL.md",
+  "searchQueries": 14,
+  "searchResultSlotsReviewed": 79,
+  "uniqueSearchUrls": 75,
+  "searchWorkstreams": [
+    "Australian prize jurisdictions",
+    "New Zealand prizes and statutory rules",
+    "Consumer subscription duties",
+    "Digital collectibles",
+    "Owned-product resources",
+    "Provider cost"
+  ],
+  "fetchedPrimaryPages": 26,
+  "sourceRegister": "source-register.json",
+  "sourceLimitations": [
+    "Exa extracts published content, not a signed partner agreement or working product entitlement.",
+    "Some pages are character-limited; statutory/source excerpts are not an exhaustive legal review.",
+    "Historical FAQ/permit copies conflict with newer regulator pages in places; the current specific regulator guidance was selected and uncertainties recorded.",
+    "Stripe published pages contain differing domestic-rate/effective-date snippets; selected account pricing still needs verification.",
+    "No sponsor, prize stock/pool, legal campaign approval, NFT provider/contract or committed editorial operator was selected."
+  ],
+  "deliverables": [
+    "proposal.md",
+    "benefit-catalogue.json",
+    "regulatory-evidence.md",
+    "integration-proposal.md",
+    "practitioner-pack-001.md",
+    "vip-policy.mjs",
+    "vip-policy.test.mjs",
+    "phase2-programmes.md",
+    "recognition-preview.svg",
+    "sources.md",
+    "PUBLISH.md",
+    "verify-deliverables.py"
+  ],
+  "validation": {
+    "command": "node --test work/vip-research/vip-policy.test.mjs",
+    "passed": 12,
+    "failed": 0,
+    "scope": "Twelve local synthetic policy tests only; no authentication, reviewer identity, merchant binding, database, real invoices, payments, prizes or onchain operation established",
+    "additionalCommand": "python3 work/vip-research/verify-deliverables.py",
+    "additionalScope": "Curated publication hashes, no raw HTML/captured pages, source URL count and decided price/tax invariants; not live provider or legal approval",
+    "reviewerRegressionChecks": [
+      "Missing both package and subscription versions deny entitlement",
+      "Unique reviewed phase-one benefit IDs include VIP01\u2013VIP03; phase-two/unknown inclusions deny sale and delivery",
+      "Reviewed published pack count is a safe integer at least two, without coercion"
+    ]
+  },
+  "trackedFilesEdited": false,
+  "remoteOutreach": false,
+  "paidProviderCreated": false,
+  "paymentActivated": false,
+  "mintAttempted": false,
+  "deployed": false,
+  "l040StatusChanged": false,
+  "curatedPublicationManifest": "publish-manifest.json",
+  "curatedSources": "sources.md",
+  "commercialDecision": {
+    "monthlyBaseMinor": 1100,
+    "currency": "AUD",
+    "taxBehavior": "exclusive",
+    "activePaidCountries": [
+      "AU",
+      "NZ"
+    ],
+    "policySource": "TODO/01-stripe-payment-links.md",
+    "merchantSelection": "Existing Unite-Group Expo arrangement, owner-confirmed linked",
+    "providerReadbackEstablishedByThisWork": false,
+    "amountOrTaxPolicyReapprovalRequired": false,
+    "illustrationOnly": {
+      "country": "AU",
+      "assumedApplicableTaxPercent": 10,
+      "baseMinor": 1100,
+      "taxMinor": 110,
+      "grossMinor": 1210
+    }
+  }
+}

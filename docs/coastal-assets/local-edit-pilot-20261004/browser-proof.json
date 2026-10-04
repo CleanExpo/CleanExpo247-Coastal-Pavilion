@@ -1,0 +1,1687 @@
+{
+  "schema": "coastal-recovered-browser-proof-v1",
+  "startedAt": "2026-10-04T11:33:23.097Z",
+  "revision": "0c6692f074c07649baed4e8b3abc9f121c97fc6a",
+  "scope": "Private recovered candidate mechanism and layout verification. No owner, reference-realism, physical-device, GPU, public-release or Games rebake acceptance.",
+  "browserTool": "agent-browser 0.38.2 initial verification, existing Playwright over its CDP session for measured interactions",
+  "environment": "Cloud headless Chromium using explicit SwiftShader software WebGL; 390px checks only CSS layout, not physical mobile performance.",
+  "imports": "Original local Three 0.180.0 vendor files served byte-exact; no CDN fulfilment or shader substitution.",
+  "checks": [
+    {
+      "name": "Desktop recovered hall loads original scene",
+      "status": "passed",
+      "detail": {
+        "page": "/depth.html",
+        "ready": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "contextLost": false,
+        "renderInfo": {
+          "frame": 29,
+          "calls": 98,
+          "triangles": 615240,
+          "points": 0,
+          "lines": 0
+        },
+        "memory": {
+          "geometries": 37,
+          "textures": 43
+        },
+        "canvasCSS": {
+          "width": 1218,
+          "height": 574
+        },
+        "canvasBuffer": {
+          "width": 1218,
+          "height": 574
+        },
+        "baked": 14,
+        "exterior": 12,
+        "obstacles": 29,
+        "frameSamples": 4,
+        "loadingVisible": false,
+        "devicePixelRatio": 1,
+        "windowWidth": 1280,
+        "elapsedUntilReadyMs": 25183
+      }
+    },
+    {
+      "name": "Hall step control advances camera by a real bounded movement",
+      "status": "passed",
+      "detail": {
+        "before": [
+          0.3999999999999999,
+          1.6500000000000008,
+          9.2
+        ],
+        "after": [
+          0.36754917963889344,
+          1.6500000000000008,
+          8.801318492706406
+        ],
+        "moved": 0.40000000000000074
+      }
+    },
+    {
+      "name": "Recovered obstacle and outer-boundary guards refuse crossing",
+      "status": "passed",
+      "detail": {
+        "obstacle": "Fitted booth side pier.001",
+        "scriptPositionedAtBoundary": true,
+        "crossingAllowed": false,
+        "boundaryCrossingAllowed": false
+      }
+    },
+    {
+      "name": "Hall keyboard walking responds when UI is not focused",
+      "status": "failed",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(moved>.02)\n",
+      "resolvedBy": "Focused canvas keyboard hold advances hall on software-rendered frames"
+    },
+    {
+      "name": "Media packages make a local unpriced draft without receiving or booking",
+      "status": "passed",
+      "detail": {
+        "placements": 5,
+        "packages": 4,
+        "draft": {
+          "schema": "coastal-media-draft-v1",
+          "status": "local-draft-not-submitted",
+          "packageId": "lounge-partner",
+          "placementId": "lounge-display",
+          "requestedDays": 30,
+          "dimensionsMetres": [
+            1.2,
+            1.8
+          ],
+          "price": null,
+          "currency": null,
+          "availability": "unconfirmed",
+          "scope": "No booking, reservation, sponsor admission, submission or payment."
+        },
+        "status": "Draft downloaded. Nothing has been submitted or reserved."
+      }
+    },
+    {
+      "name": "390px recovered hall layout fits",
+      "status": "passed",
+      "detail": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "horizontalOverflow": false,
+        "canvas": {
+          "width": 356,
+          "height": 437
+        },
+        "outside": []
+      }
+    },
+    {
+      "name": "Games lounge renders original current station modules",
+      "status": "passed",
+      "detail": {
+        "page": "/games.html",
+        "ready": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "contextLost": false,
+        "renderInfo": {
+          "frame": 23,
+          "calls": 70,
+          "triangles": 400704,
+          "points": 0,
+          "lines": 0
+        },
+        "memory": {
+          "geometries": 28,
+          "textures": 30
+        },
+        "canvasCSS": {
+          "width": 1218,
+          "height": 574
+        },
+        "canvasBuffer": {
+          "width": 1218,
+          "height": 574
+        },
+        "baked": 14,
+        "exterior": 12,
+        "obstacles": 32,
+        "frameSamples": 1,
+        "loadingVisible": false,
+        "devicePixelRatio": 1,
+        "windowWidth": 1280,
+        "elapsedUntilReadyMs": 9072
+      }
+    },
+    {
+      "name": "Coordinate-based pointer click opens the Games challenge in the rendered scene",
+      "status": "passed",
+      "detail": {
+        "x": 497.872473797384,
+        "y": 631.1374505100065,
+        "within": true
+      }
+    },
+    {
+      "name": "All three learning quizzes provide feedback and record local completion",
+      "status": "passed",
+      "detail": {
+        "results": [
+          {
+            "score": 2,
+            "total": 3,
+            "completedAt": "2026-10-04T11:35:06.761Z"
+          },
+          {
+            "score": 3,
+            "total": 3,
+            "completedAt": "2026-10-04T11:35:23.866Z"
+          },
+          {
+            "score": 3,
+            "total": 3,
+            "completedAt": "2026-10-04T11:35:41.212Z"
+          }
+        ],
+        "progress": {
+          "schema": "coastal-games-v1",
+          "results": {
+            "hazards": {
+              "score": 2,
+              "total": 3,
+              "completedAt": "2026-10-04T11:35:06.761Z"
+            },
+            "equipment": {
+              "score": 3,
+              "total": 3,
+              "completedAt": "2026-10-04T11:35:23.866Z"
+            },
+            "sequence": {
+              "score": 3,
+              "total": 3,
+              "completedAt": "2026-10-04T11:35:41.212Z"
+            }
+          }
+        },
+        "qualification": false,
+        "remotePassportSynced": false
+      }
+    },
+    {
+      "name": "Local Games progress restores after reload and exports a bounded local file",
+      "status": "passed",
+      "detail": {
+        "restoredCount": 3,
+        "exported": {
+          "schema": "coastal-games-v1",
+          "results": {
+            "hazards": {
+              "score": 2,
+              "total": 3,
+              "completedAt": "2026-10-04T11:35:06.761Z"
+            },
+            "equipment": {
+              "score": 3,
+              "total": 3,
+              "completedAt": "2026-10-04T11:35:23.866Z"
+            },
+            "sequence": {
+              "score": 3,
+              "total": 3,
+              "completedAt": "2026-10-04T11:35:41.212Z"
+            }
+          },
+          "scope": "Local learning activities only; not certification or synced passport"
+        }
+      }
+    },
+    {
+      "name": "390px Games layout and open question dialog fit",
+      "status": "passed",
+      "detail": {
+        "gameLayout": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "documentWidth": 390,
+          "horizontalOverflow": false,
+          "canvas": {
+            "width": 1218,
+            "height": 574
+          },
+          "outside": []
+        },
+        "dialog": {
+          "left": 19,
+          "right": 371,
+          "width": 352,
+          "scrollWidth": 350,
+          "clientWidth": 350,
+          "height": 504.953125
+        }
+      }
+    },
+    {
+      "name": "Inspection room renders verified sofa, source materials and hazard geometry",
+      "status": "passed",
+      "detail": {
+        "page": "/hazard-room.html",
+        "ready": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "contextLost": false,
+        "renderInfo": {
+          "frame": 22,
+          "calls": 47,
+          "triangles": 50052,
+          "points": 0,
+          "lines": 0
+        },
+        "memory": {
+          "geometries": 47,
+          "textures": 22
+        },
+        "canvasCSS": {
+          "width": 795,
+          "height": 556
+        },
+        "canvasBuffer": {
+          "width": 795,
+          "height": 556
+        },
+        "baked": null,
+        "exterior": null,
+        "obstacles": null,
+        "frameSamples": null,
+        "loadingVisible": false,
+        "devicePixelRatio": 1,
+        "windowWidth": 1280,
+        "elapsedUntilReadyMs": 12657
+      }
+    },
+    {
+      "name": "Object-list inspection distinguishes harmless objects, identifies three hazards and prevents duplicate count",
+      "status": "failed",
+      "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-object=\"sofa\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button data-object=\"sofa\">Lounge seating</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    19 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n",
+      "resolvedBy": "Accessible inspection list opens, teaches correct decisions and avoids duplicate counts"
+    },
+    {
+      "name": "390px inspection layout fits",
+      "status": "passed",
+      "detail": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "horizontalOverflow": false,
+        "canvas": {
+          "width": 795,
+          "height": 556
+        },
+        "outside": [
+          "2",
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "name": "Booth studio renders eight source-derived modules with editable local layout",
+      "status": "passed",
+      "detail": {
+        "page": "/booth-builder.html",
+        "ready": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "contextLost": false,
+        "renderInfo": {
+          "frame": 22,
+          "calls": 32,
+          "triangles": 15372,
+          "points": 0,
+          "lines": 12
+        },
+        "memory": {
+          "geometries": 32,
+          "textures": 14
+        },
+        "canvasCSS": {
+          "width": 874,
+          "height": 583
+        },
+        "canvasBuffer": {
+          "width": 874,
+          "height": 583
+        },
+        "baked": null,
+        "exterior": null,
+        "obstacles": null,
+        "frameSamples": null,
+        "loadingVisible": false,
+        "devicePixelRatio": 1,
+        "windowWidth": 1280,
+        "elapsedUntilReadyMs": 3409
+      }
+    },
+    {
+      "name": "Booth editing updates business name and refuses aisle-blocking movement",
+      "status": "passed",
+      "detail": {
+        "businessName": "Coastal Preview",
+        "moduleLibraryCount": 8,
+        "rejectedStatus": "Keep the central access aisle clear.",
+        "layoutUnchanged": true
+      }
+    },
+    {
+      "name": "Booth layout downloads as an unsubmitted unpriced draft",
+      "status": "passed",
+      "detail": {
+        "draft": {
+          "schema": "coastal-booth-layout-v1",
+          "businessName": "Coastal Preview",
+          "items": [
+            {
+              "module": "counter",
+              "x": -1.7,
+              "z": 0.95
+            },
+            {
+              "module": "poster",
+              "x": -1.6,
+              "z": -1.88
+            },
+            {
+              "module": "screen",
+              "x": 1.6,
+              "z": -1.88
+            },
+            {
+              "module": "planter",
+              "x": 2.35,
+              "z": 0.8
+            },
+            {
+              "module": "light",
+              "x": -1.6,
+              "z": 0
+            }
+          ],
+          "status": "local-draft-not-submitted",
+          "librarySchema": "coastal-booth-library-v1",
+          "price": null,
+          "scope": "No submission, booth booking, publication, payment or owner access established."
+        },
+        "status": "Layout draft downloaded."
+      }
+    },
+    {
+      "name": "390px booth studio layout fits",
+      "status": "passed",
+      "detail": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "horizontalOverflow": false,
+        "canvas": {
+          "width": 874,
+          "height": 583
+        },
+        "outside": []
+      }
+    },
+    {
+      "name": "Settled390px booth canvas resizes to host",
+      "status": "passed",
+      "detail": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "hostWidth": 356,
+        "canvasWidth": 356,
+        "canvasHeight": 403,
+        "canvasAspect": 0.8833746898263027,
+        "overflow": false
+      }
+    },
+    {
+      "name": "Accessible inspection list opens, teaches correct decisions and avoids duplicate counts",
+      "status": "passed",
+      "detail": {
+        "found": [
+          "electrical",
+          "ceiling",
+          "trip"
+        ],
+        "count": "3 of 3 hazards identified",
+        "completion": "Practice complete. You identified the three target hazards. This does not establish that a real room is safe.",
+        "openedDetailsByUserClick": true,
+        "initialFailureWasCollapsedListHarnessOmission": true
+      }
+    },
+    {
+      "name": "Settled390px inspection canvas resizes to host",
+      "status": "passed",
+      "detail": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "hostWidth": 356,
+        "canvasWidth": 356,
+        "canvasHeight": 403,
+        "canvasAspect": 0.8833746898263027,
+        "overflow": false
+      }
+    },
+    {
+      "name": "Settled390px Games canvas resizes to host",
+      "status": "passed",
+      "detail": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "hostWidth": 356,
+        "canvasWidth": 356,
+        "canvasHeight": 437,
+        "canvasAspect": 0.8146453089244852,
+        "overflow": false
+      }
+    },
+    {
+      "name": "Focused canvas keyboard hold advances hall on software-rendered frames",
+      "status": "passed",
+      "detail": {
+        "before": {
+          "position": [
+            0.3999999999999999,
+            1.6500000000000008,
+            9.2
+          ],
+          "frames": 8,
+          "active": "BODY",
+          "focus": true
+        },
+        "after": {
+          "position": [
+            0.39391547118229253,
+            1.6500000000000008,
+            9.125247217382451
+          ],
+          "frames": 9,
+          "active": "BODY",
+          "focus": true,
+          "trace": [
+            {
+              "type": "keydown",
+              "key": "w",
+              "target": "BODY",
+              "at": 19407.699999999255
+            },
+            {
+              "type": "keyup",
+              "key": "w",
+              "target": "BODY",
+              "at": 22413
+            }
+          ]
+        },
+        "moved": 0.07499999999999914,
+        "heldMs": 3000,
+        "initial600msCheckUnreliableForSoftwareFrameTiming": true,
+        "physicalPerformanceAcceptance": false
+      }
+    },
+    {
+      "name": "Settled390px hall canvas resizes to host",
+      "status": "passed",
+      "detail": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "hostWidth": 356,
+        "canvasWidth": 356,
+        "canvasHeight": 437,
+        "canvasAspect": 0.8146453089244852,
+        "overflow": false
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "page": "/depth.html",
+      "ready": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)",
+      "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "contextLost": false,
+      "renderInfo": {
+        "frame": 29,
+        "calls": 98,
+        "triangles": 615240,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 37,
+        "textures": 43
+      },
+      "canvasCSS": {
+        "width": 1218,
+        "height": 574
+      },
+      "canvasBuffer": {
+        "width": 1218,
+        "height": 574
+      },
+      "baked": 14,
+      "exterior": 12,
+      "obstacles": 29,
+      "frameSamples": 4,
+      "loadingVisible": false,
+      "devicePixelRatio": 1,
+      "windowWidth": 1280,
+      "elapsedUntilReadyMs": 25183
+    },
+    {
+      "page": "/games.html",
+      "ready": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)",
+      "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "contextLost": false,
+      "renderInfo": {
+        "frame": 23,
+        "calls": 70,
+        "triangles": 400704,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 28,
+        "textures": 30
+      },
+      "canvasCSS": {
+        "width": 1218,
+        "height": 574
+      },
+      "canvasBuffer": {
+        "width": 1218,
+        "height": 574
+      },
+      "baked": 14,
+      "exterior": 12,
+      "obstacles": 32,
+      "frameSamples": 1,
+      "loadingVisible": false,
+      "devicePixelRatio": 1,
+      "windowWidth": 1280,
+      "elapsedUntilReadyMs": 9072
+    },
+    {
+      "page": "/games.html",
+      "ready": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)",
+      "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "contextLost": false,
+      "renderInfo": {
+        "frame": 23,
+        "calls": 70,
+        "triangles": 400704,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 28,
+        "textures": 30
+      },
+      "canvasCSS": {
+        "width": 1218,
+        "height": 574
+      },
+      "canvasBuffer": {
+        "width": 1218,
+        "height": 574
+      },
+      "baked": 14,
+      "exterior": 12,
+      "obstacles": 32,
+      "frameSamples": 1,
+      "loadingVisible": false,
+      "devicePixelRatio": 1,
+      "windowWidth": 1280,
+      "elapsedUntilReadyMs": 9644
+    },
+    {
+      "page": "/hazard-room.html",
+      "ready": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)",
+      "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "contextLost": false,
+      "renderInfo": {
+        "frame": 22,
+        "calls": 47,
+        "triangles": 50052,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 47,
+        "textures": 22
+      },
+      "canvasCSS": {
+        "width": 795,
+        "height": 556
+      },
+      "canvasBuffer": {
+        "width": 795,
+        "height": 556
+      },
+      "baked": null,
+      "exterior": null,
+      "obstacles": null,
+      "frameSamples": null,
+      "loadingVisible": false,
+      "devicePixelRatio": 1,
+      "windowWidth": 1280,
+      "elapsedUntilReadyMs": 12657
+    },
+    {
+      "page": "/booth-builder.html",
+      "ready": true,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)",
+      "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "contextLost": false,
+      "renderInfo": {
+        "frame": 22,
+        "calls": 32,
+        "triangles": 15372,
+        "points": 0,
+        "lines": 12
+      },
+      "memory": {
+        "geometries": 32,
+        "textures": 14
+      },
+      "canvasCSS": {
+        "width": 874,
+        "height": 583
+      },
+      "canvasBuffer": {
+        "width": 874,
+        "height": 583
+      },
+      "baked": null,
+      "exterior": null,
+      "obstacles": null,
+      "frameSamples": null,
+      "loadingVisible": false,
+      "devicePixelRatio": 1,
+      "windowWidth": 1280,
+      "elapsedUntilReadyMs": 3409
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "depth-desktop.png",
+      "page": "/depth.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "unaltered": true,
+      "bytes": 771801,
+      "sha256": "de0b73c6e08e068aa00e3c48f92f0fa9de13b33d01b9600a80e0a6c3b247b6b0",
+      "imageSize": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "depth-mobile-390.png",
+      "page": "/depth.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "unaltered": true,
+      "bytes": 245674,
+      "sha256": "3cf50b6054f9181c1104f69762a6e9233cb4ef9d2dc4be17c3acdc4a4a582aeb",
+      "imageSize": {
+        "width": 390,
+        "height": 1670
+      }
+    },
+    {
+      "path": "games-desktop.png",
+      "page": "/games.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "unaltered": true,
+      "bytes": 374316,
+      "sha256": "2c5c79d8f03235613e2b0b825b5193f352d0c07ec41018eb333caeeb2ba10b99",
+      "imageSize": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "games-mobile-question-390.png",
+      "page": "/games.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "unaltered": true,
+      "bytes": 45369,
+      "sha256": "3779fea7fc3d089ee41bb2ded0e947ae851c7b33bd20451b2a60451c2936f84d",
+      "imageSize": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "inspection-desktop.png",
+      "page": "/hazard-room.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "unaltered": true,
+      "bytes": 277872,
+      "sha256": "8574f0c90c2026afcfcba4f4c969b3bd453263adb3645de7735d8b5e5a1e4162",
+      "imageSize": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "booth-studio-desktop.png",
+      "page": "/booth-builder.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "unaltered": true,
+      "bytes": 149743,
+      "sha256": "80d6ae7b02684dd60924e49373ad6b6455cd98e9095e3eabf94b05ad8e965a30",
+      "imageSize": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "booth-studio-desktop-full.png",
+      "page": "/booth-builder.html",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "fullPage": true,
+      "unaltered": true,
+      "readyBeforeCapture": true,
+      "captureTool": "agent-browser 0.38.2 in the same original-source Chromium session",
+      "businessName": "Coastal Preview",
+      "note": "Ready recapture showing the page title and editing controls. An earlier intermediate shot at this path showed loading and was replaced after readiness; this is the final unaltered screenshot.",
+      "bytes": 183951,
+      "sha256": "d286a7f38fba929b94fcfe7ff6599e1687bb9f4c28fe34825ca47e28921a0979",
+      "imageSize": {
+        "width": 1280,
+        "height": 1259
+      }
+    }
+  ],
+  "errors": [],
+  "console": [
+    {
+      "page": "/depth.html",
+      "type": "warning",
+      "message": "RGBELoader has been deprecated. Please use HDRLoader instead."
+    },
+    {
+      "page": "/games.html",
+      "type": "warning",
+      "message": "RGBELoader has been deprecated. Please use HDRLoader instead."
+    },
+    {
+      "page": "/games.html",
+      "type": "warning",
+      "message": "RGBELoader has been deprecated. Please use HDRLoader instead."
+    },
+    {
+      "page": "/hazard-room.html",
+      "type": "warning",
+      "message": "RGBELoader has been deprecated. Please use HDRLoader instead."
+    },
+    {
+      "page": "/booth-builder.html",
+      "type": "warning",
+      "message": "RGBELoader has been deprecated. Please use HDRLoader instead."
+    },
+    {
+      "page": "/hazard-room.html",
+      "type": "warning",
+      "message": "RGBELoader has been deprecated. Please use HDRLoader instead."
+    },
+    {
+      "page": "/games.html",
+      "type": "warning",
+      "message": "RGBELoader has been deprecated. Please use HDRLoader instead."
+    },
+    {
+      "page": "/depth.html",
+      "type": "warning",
+      "message": "RGBELoader has been deprecated. Please use HDRLoader instead."
+    }
+  ],
+  "requests": [
+    {
+      "page": "/depth.html",
+      "path": "/depth.html",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/review.css",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/depth.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/pavilion-scene.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/vendor/build/three.module.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/pavilion-details.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/games-gateway.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/vendor/examples/jsm/loaders/RGBELoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/vendor/examples/jsm/loaders/GLTFLoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/vendor/examples/jsm/controls/OrbitControls.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/vendor/examples/jsm/objects/Sky.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/vendor/examples/jsm/objects/Reflector.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/vendor/examples/jsm/utils/BufferGeometryUtils.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/vendor/examples/jsm/loaders/HDRLoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/vendor/build/three.core.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/assets/daylight.hdr",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/depth-light-range.json",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/depth.glb",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/depth-light.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/depth-obstacles.json",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/media-inventory.json",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/depth.html",
+      "path": "/games.html",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/review.css",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/games.css",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/games-ui.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/games-logic.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/games-pavilion.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/pavilion-scene.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/games-stations.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/pavilion-details.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/build/three.module.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/examples/jsm/loaders/GLTFLoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/examples/jsm/loaders/RGBELoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/examples/jsm/controls/OrbitControls.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/examples/jsm/objects/Reflector.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/examples/jsm/objects/Sky.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/examples/jsm/utils/BufferGeometryUtils.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/examples/jsm/loaders/HDRLoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/build/three.core.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/assets/daylight.hdr",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/depth.glb",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/depth-light-range.json",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/depth-obstacles.json",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/depth-light.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/media-inventory.json",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/games.html",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/games.css",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/review.css",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/games-ui.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/games-logic.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/games-pavilion.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/pavilion-scene.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/pavilion-details.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/games-stations.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/build/three.module.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/examples/jsm/loaders/GLTFLoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/examples/jsm/loaders/RGBELoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/examples/jsm/controls/OrbitControls.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/examples/jsm/objects/Sky.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/examples/jsm/objects/Reflector.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/examples/jsm/utils/BufferGeometryUtils.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/examples/jsm/loaders/HDRLoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/vendor/build/three.core.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/assets/daylight.hdr",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/depth.glb",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/depth-light-range.json",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/depth-obstacles.json",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/depth-light.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/media-inventory.json",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/games.html",
+      "path": "/hazard-room.html",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/review.css",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/games.css",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/hazard-room.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/vendor/examples/jsm/controls/OrbitControls.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/vendor/build/three.module.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/vendor/examples/jsm/loaders/GLTFLoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/vendor/examples/jsm/loaders/RGBELoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/vendor/examples/jsm/geometries/RoundedBoxGeometry.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/vendor/examples/jsm/utils/BufferGeometryUtils.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/vendor/examples/jsm/loaders/HDRLoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/vendor/build/three.core.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/depth.glb",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/assets/SheenWoodLeatherSofa.glb",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/assets/daylight.hdr",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/booth-builder.html",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/review.css",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/booth-builder.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/vendor/examples/jsm/controls/OrbitControls.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/vendor/examples/jsm/loaders/RGBELoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/vendor/examples/jsm/loaders/GLTFLoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/booth-layout.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/vendor/examples/jsm/geometries/RoundedBoxGeometry.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/vendor/build/three.module.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/vendor/examples/jsm/utils/BufferGeometryUtils.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/vendor/examples/jsm/loaders/HDRLoader.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/vendor/build/three.core.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/booth-library.json",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/depth.glb",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/assets/daylight.hdr",
+      "status": 200,
+      "method": "GET"
+    }
+  ],
+  "externalRequestsBlocked": [],
+  "failures": [
+    {
+      "page": "/depth.html",
+      "path": "/assets/daylight.hdr",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "page": "/games.html",
+      "path": "/assets/daylight.hdr",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "page": "/games.html",
+      "path": "/depth.glb",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "page": "/hazard-room.html",
+      "path": "/depth.glb",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "page": "/booth-builder.html",
+      "path": "/depth.glb",
+      "reason": "net::ERR_ABORTED"
+    }
+  ],
+  "limitations": [
+    "Cloud SwiftShader proves scene loading and mechanisms only; no physical mobile/GPU FPS, reference realism or owner acceptance.",
+    "Four recovered sections are isolated preview pages, not the completed twelve-zone public Expo.",
+    "Games detail stations remain generated over older baked depth.glb; Games-specific GI rebake is pending.",
+    "Original Previous study link /section-lit.html is intentionally excluded from custody.",
+    "Module/media drafts and local learning progress establish no remote receiving, booking, checkout, certification or synced Expo passport.",
+    "RGBELoader deprecation warnings reflect pinned version 0.180 source; custody originals were preserved."
+  ],
+  "finishedAt": "2026-10-04T11:47:17.226476+00:00",
+  "sourceHashes": {
+    "sources/mini-recovery/20261004/manifest.json": "e266ecd91f86913be81a612c69b423c5666074ca4fe3630fc6a73e373dcff58d",
+    "tools/coastal/recovered-source-server.mjs": "18f35d9ba8e53f85e805d62f28adca711e868ce1fa35eeb0879c959d2b629058",
+    "sources/mini-recovery/20261004/.claude/skills/coastal-blender/SKILL.md": "7becc1b0a8c7af0a83b930b498aa586c6dd094e221fd1932bdc4ca06a4cdf0c5",
+    "sources/mini-recovery/20261004/CLAUDE.md": "c9aba252ae4d4154b09b66e950eca1489dbd6a04de011fa0105eefbd4ea9365f",
+    "sources/mini-recovery/20261004/SESSION-HANDOFF-20261004.md": "0616ec03d9a250bff8e1c69592741059cc8bea6c4f3f9ea1097ff8eff69e3f65",
+    "sources/mini-recovery/20261004/models/coastal/cc0/provenance.json": "58aca66bae6185c053f0d342eca6a8e6dfc1dab5261238017da83deee6dc0eb1",
+    "sources/mini-recovery/20261004/models/coastal/coastal-daylight.hdr": "206c67e3a1b992282821cf06662bdd69bbb4915c1c4444a66338a40d6a7d4e34",
+    "sources/mini-recovery/20261004/models/coastal/fern-provenance.json": "bac721e3e36f3b2e9e901d637145c962a9506df1475a2ba26045dbad2e02994e",
+    "sources/mini-recovery/20261004/models/coastal/stone-provenance.json": "24fe17bd2d750e82c91c3c01dbb9d19ae0b64ae84627af9e5fc0a08e4bb0e7f0",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/bake-depth.py": "b764020065a243f1fcd881945107d1d72ca7e2101d04ac93d644544a23e8c34c",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/batch-games-displays.py": "778d29ff7ec9ac8db5de43ebbcbfef935ffb21b7a4f442fdc3bdcdcc4094c7f6",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/booth-layout-download-proof.json": "ed8a340658a04c8e0a8e6c5aedab0071a2b4531a318c09943df1dc643a56641e",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/booth-library-browser-receipt.json": "1955d3491b45e9654d6f69e30019cb9a19b4431b2495d08407bea51f2d90394a",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/build-depth.py": "973e79df15eec5989d6b4f0d2bb51318c44633ffab0fe567256e1553711245b9",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/build-games-master.py": "fcc5d865769445618cff53779e98dac99d8ab4775d79a9f6826c6d0d41ea12c5",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/build-section.py": "ce41c537383d68106f9882ee71b5179679051896476cfd9f6b03e2ca49100dae",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/correct-room-scale.py": "e5f7405f77ab7fc04f8b4811c2fc94f370f84b39b611ad6803f34c9c59d73ebc",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/dependency-receipt.json": "07fa7f09a877b188b3a0541143ce11920fdc1b74ec476113b398c6c1d9d118b6",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/depth-browser-receipt.json": "01c02409f2d72deb9837703f02edd79478c969ec76228886a0650b903715db2d",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/depth-interaction-receipt.json": "3be1d6d003880b86641bd06fce41eb2fb6261bd8c1a64a4929231d435a15062c",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/depth-pass/coastal-games-candidate.blend": "ba1413172537af4f3ad01d69c88dac9d72fb7c3cd69aa3500e42339964223d20",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/depth-pass/depth-proof.json": "af8975e620833bf8c3e84d4962f0f6ef03ff9629af7d1255a9aafc1ad0f24710",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/depth-pass/games-stations.glb": "9226fe30df9304ad1271216ed6702c8b43366038da4e6707987aa8326f040c53",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/depth-pass/lightmap-proof.json": "30a68c65588c5a4847f59013aea076cc6b59f3e2623737ef8b2dd110716adf78",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/depth-pass/lod-receipt.json": "4312dc63f50013365241b15c2ba49dc02bef96cee8de5d03a10dd9ea21ae43a2",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/depth-pass/media-master-receipt.json": "21a706cc543a8f4ca125049bf2c2ea4287c36dae1902a618ccab46cb8895e851",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/depth-pass/pavilion-surroundings-media.glb": "165accd297cbe8b79591fd7cc2a84bee6947bec2dacce0cee82496785fab06f0",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/depth-pass/tree-leaf-preserving-receipt.json": "7e6ee90e95bdae6d63f2082ddaffbb00a745e3f96d0a608a600b1e95ec2d3c33",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/depth-pass/tree-material-lod-receipt.json": "21d8e63f183e3324e09f7023bf257645f7bd3598172034da098382db651d4e65",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/export-booth-modules.cjs": "ca8df25b16dfaba9c5ce3faa9afa882ef873f8ab9e616afb6cd3a9365ea0d18d",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/export-games-stations.cjs": "919c24f798dbfcb1baab8fe3e2b84d32536af4edb75f320aa83b1147e533e09f",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/export-media.cjs": "2a9265736eb8a589705fe31fa4a16715923cb1a0fc79ed73879e9fb328a60b86",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/games-browser-receipt.json": "5a9377a6cbd9e591e84d08a9e24b03a2b2a6b5a05c416ca6eab92c3da8e54dc9",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/games-gateway-receipt.json": "a41834df7e18de29e1dfc29db2fd143bb7e49f20b0452f094280a0a5af08abf0",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/games-pavilion-render-receipt.json": "e626c8ac0932a49140cc6172af73226374e8b7bff10c5d1364e4ca1590d15918",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/games-source-receipt.json": "e798e9e7b8cd1965bac4623761f0e285faa57dd58da8094ee905f3c52634fe8e",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/improve-tree-lod.py": "e569b9245a97d8b0ae6649d1465eaf79e647633850436169fd4d7d94b12fcd21",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/landscape-source-receipt.json": "6e102c3ee999639449416cbbeb45eaa3e243b0dde078090460f148887a26605a",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/media-browser-receipt.json": "e4b8c0bbf18e84035f0916b32f597d22c19ad53e0e24ccb54d542cf6cad88261",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/media-clip-receipt.json": "4bac78366f1b0f3a7869daa22aaa0db0d7656f92c6a412cdadaa9b30b99ef98a",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/media-download-proof.json": "b4bfd66fb797995571511bda015290f0dc72930ba703c286f80b56789d3cbc6a",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/poster-click-receipt.json": "97fe777ff542803e9eb087d53e44195ef6d63124affcd1fca0758f138deced86",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/prepare-depth-lods.py": "380b84c44f1b9391d429e454fa2117ee120e5e9c65559adec051881c9345f697",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/preserve-tree-leaves.py": "e2d074e9a6bf94b9ebac123ca076ac7310e898e178a2b4bf5867746dc9d8402d",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/refine-games-materials.py": "f6ec331d065c5a033e336af7c0ff4be9ed3b234feda93d09773be86f989d4557",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/review-booth-library.cjs": "e72a4aa5191ac2e5d505a25334b83fe8fe1cbb403636cd59510d92489c5b0c91",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/save-media-master.py": "1ccd39f5f6ffcbac1dd3f53ed0b18c13eda9e67341ffa1a07c0519cc2f770c07",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/section/stone-receipt.json": "0800c41d63779675e3dfac3b22aa6c0a1a18656f9d38a27ba81161a4199dff47",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/serve.mjs": "4bdc0baa6518320107085d07071f81602f9ecc16cc3e092e729b0ec48c5662a4",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/verify-depth-interactions.cjs": "b8023a36421ebd61500964759cb1f2e5d693e9743e7e78d8f7f76fa19e1d8678",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/verify-games-gateway.cjs": "873d0431d705065231c33106b56c0a6897c2110d6639f54b5ff320423de6da2c",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/verify-games.cjs": "84adea2e97f76ae3f57eec6ef3aee6db466fad82b66db55039afcfdce1d4f4fd",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/verify-inspection.cjs": "d444fccd70f204dd1e8b52106fdf6d73d57e2badcb346b6ef0c537278690b2f5",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/verify-visitor-flow.cjs": "5632cbbc31562cb7e4179114b18ade21cb9e3e4f91c2240ee8a9ebdf234201c9",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/visitor-flow-receipt.json": "da6bca81d8c285c26d4aa2a4958978a6cc21159660784dcc89b2b39868d2f49a",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/visitor-review.md": "e5ff266295c5f6e410c698f3112cc14d0e62a7985633d6331ee0a0a67866a4f7",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/booth-builder.html": "fb794aa861a5bd7fa138b46c8f41a6754890643c8777f5c1ffa8025022f73a31",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/booth-builder.mjs": "57989e04f44b832713834c4dbece02a1b83670fed8f2dcccffbbd3b93eb9bfe9",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/booth-layout.mjs": "97c9611ce0dd0f2c478b2bdce261a0bbd9ef459517d81c625fc7444766a51798",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/booth-library.json": "a71185f4bc8984e1f9864a13d7008d0a808e8b0c060977078fcd0d6da2d90ec2",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/depth-light-range.json": "07de787b424c6fc3373986d2215aede6d180a937aa34850aa336c87b899f0be1",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/depth-light.png": "0a87a0bbc509a8ec996b54c831e3a99f8b2357e78ffe83890874a1db2962f345",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/depth-obstacles.json": "f991af2744875c47bdae619f3a41692b1a67d4a550d94859a02296f189aae57e",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/depth-walk.webm": "a5f3e426b2165ac97819fcd03ef7c5e62b469335362e02de9b85a48677e92236",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/depth.glb": "a92d68574c432f9188684d05779fa469b0a7f618a51e6b0c98f3bf2b6bafe3a6",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/depth.html": "a8bc3c6b015d7c4e9d4a9191f3d7aab3ef657bda2b3437742412116c99d2b249",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/depth.mjs": "ade4bd0cddebda2fdd9041041f4eb39d213f771fa962e440990b0fa53ff4c490",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/games-gateway.mjs": "cd1a90a70cfce40d752571a10ebe25feb6863e44a5b8ac7740b0b510bd0dd85e",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/games-logic.mjs": "a593169198dbbfcbf9d5da3399ff84296be486cd7f200fb5e495be246cf88c0d",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/games-pavilion.mjs": "c8d56b5260fa3433cacff43115c7823650473c5b691b0b3e65682b904a22cd2e",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/games-stations.mjs": "13c8167226b5451004b955f89fba62e856a674699d0890495e75da5f507a1935",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/games-ui.mjs": "a3146287fc0e0ea3fc7cb0577fa2f670ecb71a6ddeb65d5d1f29f235d0ec0717",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/games.css": "b826de031613fde35b9513c4b8f2febdaa3f874e2a166031e6d71d1c6229d6a3",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/games.html": "be1f9d7fe31a15383b11fe9243c69a33e68793c8a11f82a3ffec51cb8d0f4d71",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/hazard-room.html": "495d07b4b7b1501d17d8fd50884f02e67f36d1c31eda1db5a1c91d498e50f5dc",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/hazard-room.mjs": "7d6be7fe7308799ec0b2b4f43249eda250b9ce37edacaf6da39de029610594d0",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/marketing-packages.md": "2a10273c287940e4b554601016b5cbf64cb172123c3c141936bd4268a4635e1b",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/media-inventory.json": "3c0e2b855fbbe6bba02e68b70ff5c76eff3be13bf4e22f74c7676a86c27209f6",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/pavilion-details.mjs": "08f59893f1175fd1fafc39f1a877230b3d2eda191c98280722e72755e8256b41",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/pavilion-scene.mjs": "d88f9f39044b8cd14f0ae23f0be0aa819613f36a1bcf599afb2a4dc2cd5243a2",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/review.css": "e37be67fa76d78ce0d33330a46f892115c1a7b979d2fa7c151b95e3aab9824a3",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/vendor/LICENSE": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/vendor/build/three.core.js": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/vendor/build/three.module.js": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/vendor/examples/jsm/controls/OrbitControls.js": "b97879c748170baadeb3fb84cea1ffdf4674e283dc06042f34e2acb95a76042c",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/vendor/examples/jsm/exporters/GLTFExporter.js": "e7c29444454eb321b39e4c8b3062944f4fd5299a0e7483e9cb8c0594cdec829f",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/vendor/examples/jsm/geometries/RoundedBoxGeometry.js": "c1b7c9bd2cddff2e3f3a0723f618a3d364a47450e3d25771d21faed88410bec8",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/vendor/examples/jsm/loaders/GLTFLoader.js": "67ac5551fdafa6e349bd80c8f8e5e39c136d6b2fb1ad647db9abb21dc86f9e4a",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/vendor/examples/jsm/loaders/HDRLoader.js": "d7053cfc4019f520335ae07e0fe82b4ef5a66b6766e8b253d066616184995e89",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/vendor/examples/jsm/loaders/RGBELoader.js": "6c08f9c441040a61a188ad7711078da4df48f8c5ac3b3725dd6f10ac9ff81162",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/vendor/examples/jsm/objects/Reflector.js": "0908d87a7251268dd6d12310b9633f08fd3be9c6faf2e2a4076fce0e87bdd26d",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/vendor/examples/jsm/objects/Sky.js": "a19982b69e496e52d4cd7072029f0a8e5277203cbebf2277a23267e90b705640",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/vendor/examples/jsm/utils/BufferGeometryUtils.js": "fda7e946b8e0b5ab39b779206589e7a1079a22eb24efb89d7223e03fdfb1f751",
+    "sources/mini-recovery/20261004/work/coastal-proof-review/www/vendor/package.json": "aa42494664dba4cf76d89c6975ee38321a402f09a048672e190bad6f13beec93",
+    "sources/mini-recovery/20261004/work/free-source-kit/Classroom-ReadMe.txt": "12a546e6d33ec1d3280182cf5dfbb931aceda27e0fe30d37a173bedf2ce9586f",
+    "sources/mini-recovery/20261004/work/free-source-kit/README.md": "894b5b2f348f9ce172a9897d70766191ad03cc3ce36071a639428106408cdccb",
+    "sources/mini-recovery/20261004/work/free-source-kit/SheenChair-README.md": "7bbb705e0532711b80a512161da64ab0f2a719412121daf24b8177bdbdbaca7a",
+    "sources/mini-recovery/20261004/work/free-source-kit/SheenWoodLeatherSofa-README.md": "9b935a1afd709a187df9ab2ee4556d252ff58df324538fa23e4166439f9d529d",
+    "sources/mini-recovery/20261004/work/free-source-kit/SheenWoodLeatherSofa.glb": "5349e042ad41e695e89f1110230c4ee0c75b2bc62ef830c7016be6ecf665bfb6",
+    "sources/mini-recovery/20261004/work/free-source-kit/receipt.json": "6fe180d7bc586fe41ee64e50fc9abcfb0ea825c1421c789818a21a02725ca9a2",
+    "models/coastal/coastal-pavilion-master.blend": "83f92314ef3cc130902121cac3e4beb3495d540e42dece3e003ad1a1b4496c33",
+    "models/coastal/coastal-pavilion.glb": "c06bfea853a0f47f073f14d5c235ae164419be98807d3498c16fce4b8954b937"
+  },
+  "sourceStable": true,
+  "summary": {
+    "passed": 22,
+    "initialCheckFailures": 2,
+    "unresolvedCheckFailures": 0,
+    "pageErrors": 0,
+    "navigationAbortedRequests": 5,
+    "otherFailedResources": 0,
+    "externalRequests": 0,
+    "originalChecks": 18,
+    "originalChecksPassed": 16,
+    "diagnosticFollowUpChecks": 6,
+    "diagnosticFollowUpChecksPassed": 6
+  },
+  "mobileCanvasMeasurementNote": "Initial CSS layout checks were followed by explicit ResizeObserver-settled measurements for all four pages; no original source changes.",
+  "visualObservations": [
+    "Actual rendered pavilion includes authored timber structure, fitted booth, source plants, portal, lounge and reflections.",
+    "Games station headline texture is visibly soft/blurred and needs a separate artwork/atlas quality review before visual acceptance."
+  ],
+  "countingNote": "22 passed checks comprise 16 initial checks and 6 diagnostic follow-ups. The two initial harness failures remain recorded with resolvedBy; there are 24 recorded checks and zero unresolved failures.",
+  "selectedScreenshots": [
+    "depth-desktop.png",
+    "depth-mobile-390.png",
+    "inspection-desktop.png",
+    "games-mobile-question-390.png",
+    "booth-studio-desktop-full.png"
+  ],
+  "diagnosticScreenshots": [
+    "games-desktop.png"
+  ],
+  "excludedIntermediateScreenshots": {
+    "initial-state.png": "Browser configuration session reset to about:blank; not application evidence.",
+    "depth-desktop-initial.png": "Duplicate initial rendered hall screenshot; prefer measured depth-desktop.png.",
+    "booth-studio-desktop.png": "Ready view but scrolled; prefer full ready recapture with title and editing controls."
+  },
+  "sourceFinalVerifiedAt": "2026-10-04T11:47:17.207839+00:00",
+  "cleanup": {
+    "serverPid": 42525,
+    "serverExpectedCommand": "node tools/coastal/recovered-source-server.mjs --port 8897 ",
+    "signalSent": true,
+    "browserSession": "recovered-source-proof",
+    "browserCloseCommandCompleted": true,
+    "at": "2026-10-04T11:46:45.366700+00:00",
+    "serverNoLongerResponding": true,
+    "loopbackResult": "[Errno 111] Connection refused",
+    "serverPidExited": true,
+    "browserFinalErrors": "",
+    "browserFinalConsoleWarnings": "[warning] RGBELoader has been deprecated. Please use HDRLoader instead.\n[warning] RGBELoader has been deprecated. Please use HDRLoader instead.\n[warning] RGBELoader has been deprecated. Please use HDRLoader instead.\n[warning] RGBELoader has been deprecated. Please use HDRLoader instead.\n[warning] RGBELoader has been deprecated. Please use HDRLoader instead.\n[warning] RGBELoader has been deprecated. Please use HDRLoader instead.\n[warning] RGBELoader has been deprecated. Please use HDRLoader instead.\n[warning] RGBELoader has been deprecated. Please use HDRLoader instead.\n[warning] RGBELoader has been deprecated. Please use HDRLoader instead.\n[warning] RGBELoader has been deprecated. Please use HDRLoader instead."
+  }
+}

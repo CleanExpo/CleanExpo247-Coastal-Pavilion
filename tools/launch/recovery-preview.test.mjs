@@ -111,7 +111,6 @@ function glbJSON(file){
 test('actual recovered custody matches every hash and closes active runtime resources on exact Three 0.180',()=>{
  const bundle=inspectRecoveredSource();
  assert.equal(bundle.report.manifestSHA256,'e266ecd91f86913be81a612c69b423c5666074ca4fe3630fc6a73e373dcff58d');
- assert.equal(bundle.report.manifestSHA256,'e266ecd91f86913be81a612c69b423c5666074ca4fe3630fc6a73e373dcff58d');
  assert.equal(bundle.report.sourceFileCount,98);assert.equal(bundle.report.sourceTotalBytes,103705168);assert.equal(bundle.manifest.three.version,'0.180.0');assert.equal(bundle.manifest.three.closure.length,11);
  for(const [resource,record]of bundle.routes){
   if(/\.(?:mjs|js)$/.test(resource)){
@@ -133,4 +132,50 @@ test('actual recovered custody matches every hash and closes active runtime reso
  }
  for(const [index,name]of bundle.manifest.canonicalProtected.paths.entries())assert.equal(sha(fs.readFileSync(path.join(root,name))),bundle.manifest.canonicalProtected.sha256[index]);
  assert.ok(!bundle.routes.has('/section-lit.html'));assert.ok(bundle.routes.has('/marketing-packages.md'));
+});
+
+
+test('startup refuses metadata changes while hashing the same descriptor even when bytes match',t=>{
+ const f=fixture(t),file=path.join(f.source,www,'depth.glb'),initial=fs.statSync(file,{bigint:true}),read=fs.readSync;let changed=false;
+ fs.readSync=function(fd,...args){
+  const count=read.call(fs,fd,...args);
+  if(!changed&&count>0&&fs.fstatSync(fd,{bigint:true}).ino===initial.ino){
+   const stamp=fs.statSync(file);fs.utimesSync(file,stamp.atime, new Date(stamp.mtimeMs+5000));changed=true;
+  }
+  return count;
+ };
+ try{assert.throws(()=>inspectRecoveredSource(f.options),{code:'SOURCE_CHANGED'});}
+ finally{fs.readSync=read;}
+ assert.equal(changed,true);assert.equal(sha(fs.readFileSync(file)),sha(f.data.get(www+'/depth.glb')));
+});
+
+test('same-size byte edits with an exactly restored mtime remain refused by descriptor ctime',async t=>{
+ const f=fixture(t),file=path.join(f.source,www,'depth.mjs'),seconds=1600000000;
+ fs.utimesSync(file,seconds,seconds);const before=fs.statSync(file,{bigint:true}),port=await start(f),bytes=fs.readFileSync(file);
+ bytes[0]^=1;fs.writeFileSync(file,bytes);fs.utimesSync(file,seconds,seconds);
+ const after=fs.statSync(file,{bigint:true});
+ assert.equal(after.size,before.size);assert.equal(after.mtimeNs,before.mtimeNs);assert.notEqual(after.ctimeNs,before.ctimeNs);
+ assert.equal((await request(port,'/depth.mjs')).status,409);
+});
+
+test('an atomically replaced file with identical bytes and mtime is refused by inode identity',async t=>{
+ const f=fixture(t),file=path.join(f.source,www,'depth.glb'),seconds=1600000000;
+ fs.utimesSync(file,seconds,seconds);const before=fs.statSync(file,{bigint:true}),port=await start(f),replacement=file+'.replacement';
+ fs.writeFileSync(replacement,f.data.get(www+'/depth.glb'));fs.utimesSync(replacement,seconds,seconds);fs.renameSync(replacement,file);
+ const after=fs.statSync(file,{bigint:true});assert.notEqual(after.ino,before.ino);assert.equal(after.mtimeNs,before.mtimeNs);
+ assert.equal((await request(port,'/depth.glb')).status,409);
+});
+
+test('descriptor nanosecond ctime changes are rejected without converting through Number milliseconds',async t=>{
+ const f=fixture(t),file=path.join(f.source,www,'depth.glb'),inode=fs.statSync(file,{bigint:true}).ino,port=await start(f),original=fs.fstatSync;
+ fs.fstatSync=function(fd,options){const stat=original.call(fs,fd,options);if(options?.bigint&&stat.ino===inode)stat.ctimeNs+=1n;return stat};
+ try{assert.equal((await request(port,'/depth.glb')).status,409);}
+ finally{fs.fstatSync=original;}
+});
+
+test('synthetic Number timestamp rounding alone cannot reject unchanged exact descriptor stamps',async t=>{
+ const f=fixture(t),file=path.join(f.source,www,'depth.glb'),inode=fs.statSync(file).ino,port=await start(f),original=fs.fstatSync;
+ fs.fstatSync=function(fd,options){const stat=original.call(fs,fd,options);if(!options?.bigint&&stat.ino===inode)stat.ctimeMs+=0.000244140625;return stat};
+ try{const result=await request(port,'/depth.glb');assert.equal(result.status,200);assert.deepEqual(result.body,f.data.get(www+'/depth.glb'));}
+ finally{fs.fstatSync=original;}
 });

@@ -1,0 +1,29 @@
+{
+  "asset": "Oak Veneer 01",
+  "publisher": "Poly Haven",
+  "page": "https://polyhaven.com/a/oak_veneer_01",
+  "licence": "CC0-1.0",
+  "licence_source": "https://polyhaven.com/license",
+  "downloaded": "2026-10-03T03:19:45.686093+00:00",
+  "maps": [
+    {
+      "file": "oak_veneer_01_diffuse.jpg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_diff_1k.jpg",
+      "size": 641756,
+      "sha256": "c14681f72f59f17bff568cae7a837641443b607b899f0c279cd64a5638f877a7"
+    },
+    {
+      "file": "oak_veneer_01_rough.jpg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_rough_1k.jpg",
+      "size": 865194,
+      "sha256": "ca2af5649b628ef05f196793d68cdca874c12ceb6e9ae566976546d9dd5a2604"
+    },
+    {
+      "file": "oak_veneer_01_nor_gl.jpg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_nor_gl_1k.jpg",
+      "size": 484844,
+      "sha256": "1297acf7b4476d5ccd83cc8b27be96aa6110f7a9c3a40be0bd767bf81b17db01"
+    }
+  ],
+  "usage": "Original Coastal Pavilion glulam surfaces. No runtime asset API."
+}

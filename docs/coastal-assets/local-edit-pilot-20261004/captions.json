@@ -1,0 +1,21 @@
+{
+  "schema": "coastal-editorial-captions-v1",
+  "purpose": "on-screen-copy-not-transcript",
+  "cues": [
+    {
+      "start": 0,
+      "end": 4,
+      "text": "Recovered hall candidate. Original browser still; visual approval pending."
+    },
+    {
+      "start": 4,
+      "end": 8,
+      "text": "Games candidate. Local learning preview; headline clarity needs work."
+    },
+    {
+      "start": 8,
+      "end": 12,
+      "text": "Booth studio candidate. Local layout draft; bookings and payment not shown."
+    }
+  ]
+}

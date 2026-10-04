@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "L067_SCOPED_RUNTIME_FEATURE",
+  "title": "REPLACE_WITH_ONE_REVIEWED_INTEGRATED_RUNTIME_FEATURE",
+  "repository": "CleanExpo/CleanExpo247-Coastal-Pavilion",
+  "profileHash": "SUPERVISOR_ADMITTED_PROFILE_SHA256",
+  "workerId": "coastal-feature-worker",
+  "timeoutMs": 900000,
+  "paths": [
+    {"path":"tools/coastal/REVIEWED_RUNTIME_MODULE.mjs","operation":"modify","beforeHash":"REVIEWED_CURRENT_HEAD_BLOB_SHA256","mode":"100644","maxBytes":200000},
+    {"path":"tools/coastal/REVIEWED_RUNTIME_SCENARIOS.test.mjs","operation":"create","beforeHash":null,"mode":"100644","maxBytes":100000}
+  ],
+  "referencePaths": ["intent.md","build.md","PRODUCT.md","DESIGN.md","docs/launch/journeys.md","docs/launch/cross-product-contracts.md"],
+  "checkIds": ["node-syntax","expo-contracts","expo-launch-contracts","task-node-tests"],
+  "testPaths": ["tools/coastal/REVIEWED_RUNTIME_SCENARIOS.test.mjs"],
+  "acceptance": [
+    {"id":"selected-real-journey","scenario":"REPLACE with concrete integrated runtime trigger and observable correct result, plus forbidden/invalid counterpart.","checkId":"task-node-tests"},
+    {"id":"existing-regressions","scenario":"Existing purchase/host/advice/commercial and launch boundaries continue to pass unchanged baseline suites.","checkId":"expo-contracts"}
+  ],
+  "note": "This draft is intentionally invalid until exact task, paths, before hashes, source profile and scenarios are independently reviewed. It cannot complete L067 or a downstream launch task."
+}

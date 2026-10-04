@@ -1,0 +1,192 @@
+{
+  "schema": "coastal-vip-curated-publication-v1",
+  "date": "2026-10-04",
+  "status": "review-draft-not-approved-or-live",
+  "root": "docs/launch/vip",
+  "task": "L040 research/development deliverable; exact benefit version approval and live integration remain pending",
+  "artifacts": [
+    {
+      "file": "proposal.md",
+      "purpose": "Recommended package, fulfilment, cost and review criteria",
+      "bytes": 19017,
+      "sha256": "cbbc34829702cbf76f03c833b88ef8dbb58b04d236cb90d38a3d9ecb4fd68057",
+      "repositoryPath": "docs/launch/vip/proposal.md"
+    },
+    {
+      "file": "benefit-catalogue.json",
+      "purpose": "Machine-readable proposed benefit version and decided base/tax policy",
+      "bytes": 9577,
+      "sha256": "c25264cf515eb9ae58ca725d0c357461764ad4ed45edfdfe5c729bd8613671c7",
+      "repositoryPath": "docs/launch/vip/benefit-catalogue.json"
+    },
+    {
+      "file": "regulatory-evidence.md",
+      "purpose": "Qualified official AU/NZ programme and consumer evidence",
+      "bytes": 13512,
+      "sha256": "dd75efb765adc1970900b5bd3bfb9ca212f713b7482c75a7154a23bd10a07103",
+      "repositoryPath": "docs/launch/vip/regulatory-evidence.md"
+    },
+    {
+      "file": "integration-proposal.md",
+      "purpose": "Backend/API model and meaningful integration acceptance",
+      "bytes": 13794,
+      "sha256": "d0ffa832b18a7d0a3214aafcde122b0307edbf352ac778ddaa10de6d2ff275dc",
+      "repositoryPath": "docs/launch/vip/integration-proposal.md"
+    },
+    {
+      "file": "phase2-programmes.md",
+      "purpose": "Specific uncommitted awards, scholarship, prizes and collectibles",
+      "bytes": 6833,
+      "sha256": "676643f25092943b89839f4e883b9c5a1843fe35022368529865640d754474a7",
+      "repositoryPath": "docs/launch/vip/phase2-programmes.md"
+    },
+    {
+      "file": "practitioner-pack-001.md",
+      "purpose": "Original unreviewed practitioner sample; not released content",
+      "bytes": 4242,
+      "sha256": "523933dbe17e548aa7f1ef24ee0f47a4ff760bf0fe88b426e92d8f2ef6d85ec2",
+      "repositoryPath": "docs/launch/vip/practitioner-pack-001.md"
+    },
+    {
+      "file": "recognition-preview.svg",
+      "purpose": "Original offchain layout preview; no issued recognition or mint",
+      "bytes": 1667,
+      "sha256": "04ff2435cff9b44a60b2cb8a46ee89b0a5dc02f8620b30be404abe83944747fc",
+      "repositoryPath": "docs/launch/vip/recognition-preview.svg"
+    },
+    {
+      "file": "sources.md",
+      "purpose": "Curated links to 26 primary official sources; no captured page bodies",
+      "bytes": 6079,
+      "sha256": "6d5b2aaae9a18092c9c00a42f40ec0e2cfaba5ba4b95324bba7b33c8d52b814b",
+      "repositoryPath": "docs/launch/vip/sources.md"
+    },
+    {
+      "file": "vip-policy.mjs",
+      "purpose": "Synthetic policy demonstration; no real entitlement authority",
+      "bytes": 5925,
+      "sha256": "9556d9b9b4b22dc9455fc918bfd4a314dbf8adf387b956376e25193e52d5a017",
+      "repositoryPath": "tools/launch/vip-policy.mjs"
+    },
+    {
+      "file": "vip-policy.test.mjs",
+      "purpose": "Twelve provider-free synthetic invariant tests",
+      "bytes": 10157,
+      "sha256": "dc0a5c25b795340f73433c80dabc2d67253eb7ba2776e61fe62309cfac56be49",
+      "repositoryPath": "tools/launch/vip-policy.test.mjs"
+    },
+    {
+      "file": "research-receipt.json",
+      "purpose": "Actual research/validation scope and nonactivation receipt",
+      "bytes": 3504,
+      "sha256": "6d29d80751655076de92e77737b8526e9bf81a0ceaf96ce65ba6c98f8eaa8380",
+      "repositoryPath": "docs/launch/vip/research-receipt.json"
+    },
+    {
+      "file": "PUBLISH.md",
+      "purpose": "Explicit publication boundary and verification commands",
+      "bytes": 2570,
+      "sha256": "723bcb1c8100dc67ee6add82ec251419a9c5dd7ceba9e3c513e9f3bb41ddff3c",
+      "repositoryPath": "docs/launch/vip/PUBLISH.md"
+    },
+    {
+      "file": "verify-deliverables.py",
+      "purpose": "Deterministic allowlist/hash/format/decision verification",
+      "bytes": 2871,
+      "sha256": "35bd6ec5fba4abf29c8499a1c1a9035e3637df6cfd60d02df89a3e186bbb7f43",
+      "repositoryPath": "docs/launch/vip/verify-deliverables.py"
+    }
+  ],
+  "excludedPatterns": [
+    "raw-*.json",
+    "fetch-*.json",
+    "source-*.md",
+    "source-register.json"
+  ],
+  "excludedReason": "Uncurated external search/fetch extracts, captured page bodies or raw HTML; retained privately as research provenance only",
+  "publicationRule": "Publish only explicit artifacts plus this manifest; never recursively publish the directory or execute/deploy the synthetic policy as a service",
+  "liveProviderReadbackEstablished": false,
+  "publicSaleActivated": false,
+  "prizeCommitted": false,
+  "minted": false,
+  "sourceArtifacts": [
+    {
+      "file": "proposal.md",
+      "purpose": "Recommended package, fulfilment, cost and review criteria",
+      "bytes": 19017,
+      "sha256": "cbbc34829702cbf76f03c833b88ef8dbb58b04d236cb90d38a3d9ecb4fd68057"
+    },
+    {
+      "file": "benefit-catalogue.json",
+      "purpose": "Machine-readable proposed benefit version and decided base/tax policy",
+      "bytes": 9577,
+      "sha256": "c25264cf515eb9ae58ca725d0c357461764ad4ed45edfdfe5c729bd8613671c7"
+    },
+    {
+      "file": "regulatory-evidence.md",
+      "purpose": "Qualified official AU/NZ programme and consumer evidence",
+      "bytes": 13512,
+      "sha256": "dd75efb765adc1970900b5bd3bfb9ca212f713b7482c75a7154a23bd10a07103"
+    },
+    {
+      "file": "integration-proposal.md",
+      "purpose": "Backend/API model and meaningful integration acceptance",
+      "bytes": 13794,
+      "sha256": "d0ffa832b18a7d0a3214aafcde122b0307edbf352ac778ddaa10de6d2ff275dc"
+    },
+    {
+      "file": "phase2-programmes.md",
+      "purpose": "Specific uncommitted awards, scholarship, prizes and collectibles",
+      "bytes": 6833,
+      "sha256": "676643f25092943b89839f4e883b9c5a1843fe35022368529865640d754474a7"
+    },
+    {
+      "file": "practitioner-pack-001.md",
+      "purpose": "Original unreviewed practitioner sample; not released content",
+      "bytes": 4242,
+      "sha256": "523933dbe17e548aa7f1ef24ee0f47a4ff760bf0fe88b426e92d8f2ef6d85ec2"
+    },
+    {
+      "file": "recognition-preview.svg",
+      "purpose": "Original offchain layout preview; no issued recognition or mint",
+      "bytes": 1667,
+      "sha256": "04ff2435cff9b44a60b2cb8a46ee89b0a5dc02f8620b30be404abe83944747fc"
+    },
+    {
+      "file": "sources.md",
+      "purpose": "Curated links to 26 primary official sources; no captured page bodies",
+      "bytes": 6079,
+      "sha256": "6d5b2aaae9a18092c9c00a42f40ec0e2cfaba5ba4b95324bba7b33c8d52b814b"
+    },
+    {
+      "file": "vip-policy.mjs",
+      "purpose": "Synthetic policy demonstration; no real entitlement authority",
+      "bytes": 5925,
+      "sha256": "9556d9b9b4b22dc9455fc918bfd4a314dbf8adf387b956376e25193e52d5a017"
+    },
+    {
+      "file": "vip-policy.test.mjs",
+      "purpose": "Twelve provider-free synthetic invariant tests",
+      "bytes": 10157,
+      "sha256": "dc0a5c25b795340f73433c80dabc2d67253eb7ba2776e61fe62309cfac56be49"
+    },
+    {
+      "file": "research-receipt.json",
+      "purpose": "Actual research/validation scope and nonactivation receipt",
+      "bytes": 3504,
+      "sha256": "6d29d80751655076de92e77737b8526e9bf81a0ceaf96ce65ba6c98f8eaa8380"
+    },
+    {
+      "file": "PUBLISH.md",
+      "purpose": "Explicit publication boundary and verification commands",
+      "bytes": 2232,
+      "sha256": "3b13cd52572b30432d0a1ea7774d82c514bb83dfd5ce5ecff2f830ee7b7f9c69"
+    },
+    {
+      "file": "verify-deliverables.py",
+      "purpose": "Deterministic allowlist/hash/format/decision verification",
+      "bytes": 2736,
+      "sha256": "10d524d5b45a77d837fcc6c5cb4964f1f178a1c86562f36dcfab49fe74c4b0ad"
+    }
+  ]
+}

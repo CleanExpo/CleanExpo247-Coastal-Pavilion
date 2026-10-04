@@ -1,0 +1,64 @@
+{
+  "stopSafetyObserved": {
+    "service-stop-observed.json": {
+      "observedAt": "2026-10-04T11:51:42.539665+00:00",
+      "operation": "normal-stop-verified",
+      "before": {
+        "launchctlExit": 0,
+        "serviceState": "running",
+        "servicePid": 21065,
+        "lastExitCode": null,
+        "mutexPresent": true,
+        "stopPresent": false
+      },
+      "after": {
+        "launchctlExit": 0,
+        "serviceState": "active",
+        "servicePid": null,
+        "lastExitCode": 0,
+        "mutexPresent": false,
+        "stopPresent": true
+      },
+      "stableAfterFiveSeconds": {
+        "launchctlExit": 0,
+        "serviceState": "active",
+        "servicePid": null,
+        "lastExitCode": 0,
+        "mutexPresent": false,
+        "stopPresent": true
+      },
+      "stopSha256": "ed1c2f89faef1bda7745503328da4e90b35294edd01313594d5152d6274c6607",
+      "durableStopRetained": true,
+      "normalExitNoAutomaticResume": true,
+      "receiptsRetained": true,
+      "providerProbeUnchanged": true,
+      "rebootPersistenceVerified": false
+    },
+    "service-restart-with-stop-observed.json": {
+      "observedAt": "2026-10-04T11:53:47.544746+00:00",
+      "operation": "managed-start-with-stop-verified",
+      "before": {
+        "launchctlExit": 0,
+        "servicePid": null,
+        "runs": 1,
+        "lastExitCode": 0,
+        "mutexPresent": false,
+        "stopPresent": true,
+        "stateUpdatedAt": "2026-10-04T11:51:37.290Z"
+      },
+      "after": {
+        "launchctlExit": 0,
+        "servicePid": null,
+        "runs": 2,
+        "lastExitCode": 0,
+        "mutexPresent": false,
+        "stopPresent": true,
+        "stateUpdatedAt": "2026-10-04T11:53:47.465Z"
+      },
+      "newManagedRunObserved": true,
+      "stopMarkerRetained": true,
+      "normalExitWhileStopPresent": true,
+      "providerProbeUnchanged": true
+    }
+  }
+}

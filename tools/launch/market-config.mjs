@@ -8,7 +8,7 @@ export function resolveLaunchPrice(input){
  if(typeof input.tier!=='string'||!Object.hasOwn(amounts,input.tier))throw new MarketError('UNKNOWN_TIER');
  if(typeof input.billingCountry!=='string'||!/^[A-Z]{2}$/.test(input.billingCountry))throw new MarketError('INVALID_BILLING_COUNTRY');
  if(!marketPolicy.activePaidCountries.includes(input.billingCountry))throw new MarketError('MARKET_NOT_OPEN');
- return Object.freeze({tier:input.tier,country:input.billingCountry,currency:'AUD',amountMinor:amounts[input.tier],interval:'month',taxTreatment:'unconfirmed',liveCheckoutReady:false});
+ return Object.freeze({tier:input.tier,country:input.billingCountry,currency:'AUD',amountMinor:amounts[input.tier],interval:'month',taxTreatment:'exclusive',taxPolicySource:'TODO/01-stripe-payment-links.md',liveCheckoutReady:false});
 }
 export function preparedInternationalPrice(tier){
  if(typeof tier!=='string'||!Object.hasOwn(amounts,tier))throw new MarketError('UNKNOWN_TIER');

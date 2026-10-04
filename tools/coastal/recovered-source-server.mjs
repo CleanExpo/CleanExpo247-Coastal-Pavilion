@@ -27,13 +27,19 @@ function regularFile(root,relativePath){
  return cursor;
 }
 
-function fingerprint(stat){return [stat.dev,stat.ino,stat.size,stat.mtimeMs,stat.ctimeMs].join(':')}
-function hashFile(file){
+function fingerprint(stat){return [stat.dev,stat.ino,stat.size,stat.mtimeNs,stat.ctimeNs].join(':')}
+function verifiedFile(file){
  const fd=fs.openSync(file,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW),hash=createHash('sha256'),buffer=Buffer.allocUnsafe(1024*1024);
- try{let count;while((count=fs.readSync(fd,buffer,0,buffer.length,null))>0)hash.update(buffer.subarray(0,count));return hash.digest('hex');}
- finally{fs.closeSync(fd)}
+ try{
+  const before=fs.fstatSync(fd,{bigint:true});
+  if(!before.isFile())fail('REGULAR_FILE_REQUIRED');
+  let count;while((count=fs.readSync(fd,buffer,0,buffer.length,null))>0)hash.update(buffer.subarray(0,count));
+  const after=fs.fstatSync(fd,{bigint:true});
+  if(fingerprint(before)!==fingerprint(after))fail('SOURCE_CHANGED');
+  return {sha256:hash.digest('hex'),size:after.size,fingerprint:fingerprint(after)};
+ }finally{fs.closeSync(fd)}
 }
-
+function hashFile(file){return verifiedFile(file).sha256}
 // No recovered source file is changed, remapped into the default hall, or executed here.
 export function inspectRecoveredSource({repositoryRoot=repositoryDefault,manifestPath=DEFAULT_MANIFEST}={}){
  const root=fs.realpathSync(repositoryRoot);
@@ -47,9 +53,9 @@ export function inspectRecoveredSource({repositoryRoot=repositoryDefault,manifes
  const records=new Map(),routes=new Map();let totalBytes=0;
  for(const record of manifest.files){
   if(!object(record)||!relative(record.path)||records.has(record.path)||!Number.isSafeInteger(record.bytes)||record.bytes<0||typeof record.sha256!=='string'||!/^[a-f0-9]{64}$/.test(record.sha256))fail('INVALID_FILE_RECORD');
-  const relativePath=RECOVERY_PREFIX+'/'+record.path,file=regularFile(root,relativePath),stat=fs.statSync(file);
-  if(stat.size!==record.bytes||hashFile(file)!==record.sha256)fail('SOURCE_HASH_MISMATCH');
-  records.set(record.path,{...record,file,relativePath,fingerprint:fingerprint(stat)});totalBytes+=record.bytes;
+  const relativePath=RECOVERY_PREFIX+'/'+record.path,file=regularFile(root,relativePath),verified=verifiedFile(file);
+  if(verified.size!==BigInt(record.bytes)||verified.sha256!==record.sha256)fail('SOURCE_HASH_MISMATCH');
+  records.set(record.path,{...record,file,relativePath,fingerprint:verified.fingerprint});totalBytes+=record.bytes;
  }
  if(!Number.isSafeInteger(totalBytes)||totalBytes!==manifest.sourceTotalBytes)fail('SOURCE_SIZE_MISMATCH');
  const www=manifest.runtime.wwwPath+'/';
@@ -116,7 +122,7 @@ export function createRecoveredSourceServer(options={}){
   try{
    const file=regularFile(bundle.root,record.relativePath);
    fd=fs.openSync(file,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW);
-   const stat=fs.fstatSync(fd);
+   const stat=fs.fstatSync(fd,{bigint:true});
    if(!stat.isFile()||fingerprint(stat)!==record.fingerprint)fail('SOURCE_CHANGED');
   }catch(failure){if(fd!==undefined)fs.closeSync(fd);return reply(request,response,failure.code==='SOURCE_CHANGED'?409:403,'SOURCE_UNAVAILABLE')}
   const etag='"sha256-'+record.sha256+'"';

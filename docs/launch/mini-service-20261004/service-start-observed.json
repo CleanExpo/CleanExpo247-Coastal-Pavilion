@@ -1,0 +1,144 @@
+{
+  "hostSetup": {
+    "preflight-fixed-source-observed.json": {
+      "observedAt": "2026-10-04T11:45:36.905843+00:00",
+      "exitCode": 0,
+      "result": {
+        "schemaVersion": 1,
+        "status": "local_checks_ready",
+        "deterministicReady": true,
+        "hostReady": false,
+        "durabilityVerified": false,
+        "rebootPersistenceVerified": false,
+        "nodeExecutable": "/Users/phill-mac/.hermes/node/bin/node",
+        "checkout": "/Users/phill-mac/Documents/Codex/Coastal-Assistance-20261003/work/continuation/CleanExpo247-Coastal-Pavilion",
+        "stateDirectory": "/Users/phill-mac/Documents/Codex/Coastal-Assistance-20261003/work/continuation/CleanExpo247-Coastal-Pavilion/work/automation",
+        "revision": "8b2e7d0bfa970e741b99fbde16d96edfde4b3489",
+        "account": {
+          "uid": 501,
+          "home": "/Users/phill-mac"
+        },
+        "coding": {
+          "status": "probe_verified",
+          "available": true,
+          "reason": "A current explicit probe permits the isolated artifact adapter; feature completion and current quota are not proved"
+        },
+        "checks": [
+          {
+            "name": "normal_user",
+            "passed": true,
+            "detail": "Run through the selected normal user account; root execution is refused"
+          },
+          {
+            "name": "supported_host",
+            "passed": true,
+            "detail": "Use a normal-user Linux/systemd or macOS/launchd host"
+          },
+          {
+            "name": "supported_node",
+            "passed": true,
+            "detail": "Observed Node 22.23.1; Node 22 or later is required"
+          },
+          {
+            "name": "node_executable",
+            "passed": true,
+            "detail": "/Users/phill-mac/.hermes/node/bin/node"
+          },
+          {
+            "name": "explicit_paths",
+            "passed": true,
+            "detail": "Provide explicit absolute checkout and state-dir paths for the intended host"
+          },
+          {
+            "name": "checkout_owner",
+            "passed": true,
+            "detail": "Checkout must be a directory owned by the service account"
+          },
+          {
+            "name": "required_files",
+            "passed": true,
+            "detail": "Runner modules and authoritative product/build/task files are present"
+          },
+          {
+            "name": "task_graph",
+            "passed": true,
+            "detail": "78 source tasks validated"
+          },
+          {
+            "name": "checkout_revision",
+            "passed": true,
+            "detail": "8b2e7d0bfa970e741b99fbde16d96edfde4b3489"
+          },
+          {
+            "name": "state_path_owner",
+            "passed": true,
+            "detail": "State must be the existing user-owned, unsymlinked checkout/work/automation directory used by this runner"
+          },
+          {
+            "name": "persistent_storage_candidate",
+            "passed": true,
+            "detail": "apfs is a local-storage candidate; reboot durability is still unverified"
+          },
+          {
+            "name": "stop_absent",
+            "passed": true,
+            "detail": "An existing durable STOP must be resolved deliberately; preflight and service restart never remove it"
+          },
+          {
+            "name": "storage_write_sync",
+            "passed": true,
+            "detail": "Temporary write, sync, read-back, removal and directory sync succeeded"
+          }
+        ],
+        "nextEvidence": "Validate the actual user service, logout/reboot restart, retained receipts and ownership on the chosen host before completing L050"
+      }
+    },
+    "corrected-timeout-targeted-observed.json": {
+      "observedAt": "2026-10-04T11:46:07.958375+00:00",
+      "operation": "corrected-timeout-targeted",
+      "sourceRevision": "8b2e7d0bfa970e741b99fbde16d96edfde4b3489",
+      "exitCode": 0,
+      "summaryLines": [
+        "ok 1 - real worker timeout kills owned commands and creates an interrupted receipt",
+        "# tests 1",
+        "# pass 1",
+        "# fail 0",
+        "# cancelled 0",
+        "# duration_ms 31027.448792"
+      ]
+    },
+    "service-start-observed.json": {
+      "launchctlExit": 0,
+      "serviceState": "running",
+      "servicePid": 21065,
+      "mutexPid": 21065,
+      "mutexMatchesService": true,
+      "duplicateRunnerRefused": true,
+      "observedAt": "2026-10-04T11:47:37.025037+00:00",
+      "sourceRevision": "8b2e7d0bfa970e741b99fbde16d96edfde4b3489",
+      "installed": true,
+      "persistentUserAgentConfigured": true,
+      "rebootPersistenceVerified": false,
+      "priorReceiptCount": 15,
+      "priorReceiptsRetained": true,
+      "initialCodingProviderProbeUnchanged": true
+    },
+    "pre-service-receipt-inventory.json": {
+      "L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339.result.json": "fc26826390c636d664f3bfca0b5bc6cab1455f29662900000ae86c6351552400",
+      "L053-f5dd176d-03ca-4042-a08c-25e5f9f7919d.result.json": "5cb81266229a2e9a94715734bbf3629c4f36e8001b2bc57c4045045adcd7013f",
+      "L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339.artifacts.json": "8cdb200d52006b815ca18022b0c8cbde773acc3c9c9a6e53653815fa20ed0daf",
+      "L056-42652916-f07f-4406-9832-aba618bf9538.result.json": "59cb520c103fec0d5df5dc3cbdc3508469a862f5ee85ef7cde17b85adb07927c",
+      "L054-4817373b-6dce-4a8e-b97a-dc471cac1e5d.json": "eb7b6e10c484d5340ba7872406dd8f4a7b1dbf0435b2852c60886cda1f00e49d",
+      "L074-e57d469e-872f-4f2e-9955-525fd0ef7aaa.json": "8d0c381f35b8bbc4bcf369eae6f604f7d3dc9ec22d981c50e74e6e8226a4f421",
+      "L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339.json": "7331443443ca1839f9e5d14cc250fcf18d58055e661f1f7fb9748e3ba5745615",
+      "L055-7a65f2ea-34cb-4a6c-8967-f5f849df4d4e.json": "dd9df621b46168096ad943006b7239db20503512ffe6ccbe7af375266791c4e4",
+      "L074-e57d469e-872f-4f2e-9955-525fd0ef7aaa.result.json": "e1f3c35a79fd49b67bbf8024b27d001d02f6775635039a2841d0cb74aeb53e56",
+      "L055-7a65f2ea-34cb-4a6c-8967-f5f849df4d4e.result.json": "4fe6cd653625d8c1ddce46f4530d4b66547b23a451fb8fb5fb7fb83757e827b8",
+      "L053-f5dd176d-03ca-4042-a08c-25e5f9f7919d.json": "dbc2cb62e288e1609d79d24c2f1d8a60989b426ce78cc7ec2dfbf087079398d7",
+      "L056-42652916-f07f-4406-9832-aba618bf9538.json": "ecf2ad4059db983c7d33ba52158cdf117562832bb77d068243a469a01fc2975d",
+      "L056-0095dc16-18fa-40b0-a0d2-9c10a660af6b.result.json": "e6ac2012d2ae1fc59b8fec7179e869a0785823c61a1cc5ae9d45f2cf1a0470e4",
+      "L054-4817373b-6dce-4a8e-b97a-dc471cac1e5d.result.json": "80307287f5961e1b6cca258a445f0a0debc1156d641bc40a2fd8726f1d7b1964",
+      "L056-0095dc16-18fa-40b0-a0d2-9c10a660af6b.json": "b4d0130897db4b85a58f00f94c1fc57c8052f17d9aa85b865b8db492f2a48d1c"
+    }
+  }
+}

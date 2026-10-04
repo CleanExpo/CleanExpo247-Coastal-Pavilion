@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-10-04T10:38:12.893813+00:00",
+  "checkedAt": "2026-10-04T12:10:20Z",
   "status": "blocked-authentication",
   "operations": [
-    "list_teams",
-    "list_projects(query=Coastal)"
+    "linear_get_workspace"
   ],
   "errorCode": "UNAUTHORIZED",
   "reason": "This app connection requires reauthentication. Reconnect the app and try again.",
   "remoteWritesPerformed": false,
   "localExecutionSource": "launch-tasks.json",
   "preparedImport": "linear-import.json",
-  "requiredAction": "Reconnect the Linear app, discover the existing project/team, then idempotently mirror documents and stable task keys."
+  "requiredAction": "Connector read access must work before idempotent discovery/upsert; do not ask the owner to redefine project or billing setup.",
+  "previousCheckedAt": "2026-10-04T10:38:12.893813+00:00",
+  "ownerReconnected": true
 }

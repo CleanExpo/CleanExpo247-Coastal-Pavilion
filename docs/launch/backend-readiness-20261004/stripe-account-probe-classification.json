@@ -1,0 +1,7 @@
+{
+  "httpStatus": 401,
+  "errorType": "invalid_request_error",
+  "errorCode": null,
+  "classification": "invalid_api_key",
+  "rawMessageSuppressed": true
+}

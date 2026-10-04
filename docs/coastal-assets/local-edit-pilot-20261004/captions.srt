@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,000
+Recovered hall candidate. Original browser still; visual approval pending.
+
+2
+00:00:04,000 --> 00:00:08,000
+Games candidate. Local learning preview; headline clarity needs work.
+
+3
+00:00:08,000 --> 00:00:12,000
+Booth studio candidate. Local layout draft; bookings and payment not shown.

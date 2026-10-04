@@ -1,0 +1,427 @@
+{
+  "launchdDiagnosis": {
+    "observedAt": "2026-10-04T12:08:08.977151+00:00",
+    "operation": "one-shot-launchd-diagnostic",
+    "label": "au.cleanexpo.coastal-recovery-diagnostic-99a0143e286041d69f6d13e520600d8d",
+    "sourceRevision": "8b2e7d0bfa970e741b99fbde16d96edfde4b3489",
+    "boundedResultReceived": true,
+    "bootstrapExit": 0,
+    "cleanupBootoutExit": 0,
+    "workOnlyPlistRemoved": true,
+    "continuationStopUnchanged": true,
+    "continuationMutexAbsent": true,
+    "scriptHashes": {
+      "launch-metadata-probe.mjs": "66a5c9a1f8ee7eb19fca1abc96da24e0254f08be2b0fad5352e83aef7bcb2f97",
+      "server.launchdiag.original.mjs": "2dbb165236f34ecdd22c03b8d5fb05aed0416df5ec0f4b0fcba788b4b74dddf7",
+      "server.launchdiag.candidate.mjs": "1c77400109ed6516d48ae6982df7ca37dd04b02b66e4a7202787a95e5d75027d"
+    },
+    "result": {
+      "schema": "coastal-owned-fixture-metadata-diagnostic-v1",
+      "startedAt": "2026-10-04T12:08:02.171Z",
+      "node": "v22.23.1",
+      "platform": "darwin",
+      "parentPid": 1,
+      "iterationsPerAdapter": 32,
+      "requests": 832,
+      "mismatches": [],
+      "samples": [
+        {
+          "adapter": "original",
+          "resource": "/assets/daylight.hdr",
+          "startup": {
+            "beforeHash": {
+              "dev": 16777230,
+              "ino": 613213897,
+              "size": 18,
+              "mtimeMs": 1791115682429.8816,
+              "ctimeMs": 1791115682513.2905,
+              "atimeMs": 1791115682429.7449
+            },
+            "beforeHashBig": {
+              "dev": "16777230",
+              "ino": "613213897",
+              "size": "18",
+              "mtimeMs": "1791115682429",
+              "ctimeMs": "1791115682513",
+              "mtimeNs": "1791115682429881564",
+              "ctimeNs": "1791115682513290410",
+              "atimeMs": "1791115682429",
+              "atimeNs": "1791115682429744813"
+            },
+            "afterHash": {
+              "dev": 16777230,
+              "ino": 613213897,
+              "size": 18,
+              "mtimeMs": 1791115682429.8816,
+              "ctimeMs": 1791115682513.2905,
+              "atimeMs": 1791115682537.568
+            },
+            "afterHashBig": {
+              "dev": "16777230",
+              "ino": "613213897",
+              "size": "18",
+              "mtimeMs": "1791115682429",
+              "ctimeMs": "1791115682513",
+              "mtimeNs": "1791115682429881564",
+              "ctimeNs": "1791115682513290410",
+              "atimeMs": "1791115682537",
+              "atimeNs": "1791115682537568236"
+            }
+          },
+          "observed": {
+            "pathNumber": {
+              "dev": 16777230,
+              "ino": 613213897,
+              "size": 18,
+              "mtimeMs": 1791115682429.8816,
+              "ctimeMs": 1791115682513.2905,
+              "atimeMs": 1791115682537.568
+            },
+            "pathBigint": {
+              "dev": "16777230",
+              "ino": "613213897",
+              "size": "18",
+              "mtimeMs": "1791115682429",
+              "ctimeMs": "1791115682513",
+              "mtimeNs": "1791115682429881564",
+              "ctimeNs": "1791115682513290410",
+              "atimeMs": "1791115682537",
+              "atimeNs": "1791115682537568236"
+            },
+            "descriptorNumber": {
+              "dev": 16777230,
+              "ino": 613213897,
+              "size": 18,
+              "mtimeMs": 1791115682429.8816,
+              "ctimeMs": 1791115682513.2905,
+              "atimeMs": 1791115682537.568
+            },
+            "descriptorBigint": {
+              "dev": "16777230",
+              "ino": "613213897",
+              "size": "18",
+              "mtimeMs": "1791115682429",
+              "ctimeMs": "1791115682513",
+              "mtimeNs": "1791115682429881564",
+              "ctimeNs": "1791115682513290410",
+              "atimeMs": "1791115682537",
+              "atimeNs": "1791115682537568236"
+            }
+          }
+        },
+        {
+          "adapter": "original",
+          "resource": "/depth.glb",
+          "startup": {
+            "beforeHash": {
+              "dev": 16777230,
+              "ino": 613213866,
+              "size": 52,
+              "mtimeMs": 1791115682178.1807,
+              "ctimeMs": 1791115682323.1526,
+              "atimeMs": 1791115682177.9663
+            },
+            "beforeHashBig": {
+              "dev": "16777230",
+              "ino": "613213866",
+              "size": "52",
+              "mtimeMs": "1791115682178",
+              "ctimeMs": "1791115682323",
+              "mtimeNs": "1791115682178180729",
+              "ctimeNs": "1791115682323152519",
+              "atimeMs": "1791115682177",
+              "atimeNs": "1791115682177966270"
+            },
+            "afterHash": {
+              "dev": 16777230,
+              "ino": 613213866,
+              "size": 52,
+              "mtimeMs": 1791115682178.1807,
+              "ctimeMs": 1791115682323.1526,
+              "atimeMs": 1791115682533.1243
+            },
+            "afterHashBig": {
+              "dev": "16777230",
+              "ino": "613213866",
+              "size": "52",
+              "mtimeMs": "1791115682178",
+              "ctimeMs": "1791115682323",
+              "mtimeNs": "1791115682178180729",
+              "ctimeNs": "1791115682323152519",
+              "atimeMs": "1791115682533",
+              "atimeNs": "1791115682533124347"
+            }
+          },
+          "observed": {
+            "pathNumber": {
+              "dev": 16777230,
+              "ino": 613213866,
+              "size": 52,
+              "mtimeMs": 1791115682178.1807,
+              "ctimeMs": 1791115682323.1526,
+              "atimeMs": 1791115682533.1243
+            },
+            "pathBigint": {
+              "dev": "16777230",
+              "ino": "613213866",
+              "size": "52",
+              "mtimeMs": "1791115682178",
+              "ctimeMs": "1791115682323",
+              "mtimeNs": "1791115682178180729",
+              "ctimeNs": "1791115682323152519",
+              "atimeMs": "1791115682533",
+              "atimeNs": "1791115682533124347"
+            },
+            "descriptorNumber": {
+              "dev": 16777230,
+              "ino": 613213866,
+              "size": 52,
+              "mtimeMs": 1791115682178.1807,
+              "ctimeMs": 1791115682323.1526,
+              "atimeMs": 1791115682533.1243
+            },
+            "descriptorBigint": {
+              "dev": "16777230",
+              "ino": "613213866",
+              "size": "52",
+              "mtimeMs": "1791115682178",
+              "ctimeMs": "1791115682323",
+              "mtimeNs": "1791115682178180729",
+              "ctimeNs": "1791115682323152519",
+              "atimeMs": "1791115682533",
+              "atimeNs": "1791115682533124347"
+            }
+          }
+        },
+        {
+          "adapter": "descriptor-candidate",
+          "resource": "/assets/daylight.hdr",
+          "startup": {
+            "beforeHash": {
+              "dev": 16777230,
+              "ino": 613215496,
+              "size": 18,
+              "mtimeMs": 1791115685724.994,
+              "ctimeMs": 1791115685724.994,
+              "atimeMs": 1791115685724.774
+            },
+            "beforeHashBig": {
+              "dev": "16777230",
+              "ino": "613215496",
+              "size": "18",
+              "mtimeMs": "1791115685724",
+              "ctimeMs": "1791115685724",
+              "mtimeNs": "1791115685724993777",
+              "ctimeNs": "1791115685724993777",
+              "atimeMs": "1791115685724",
+              "atimeNs": "1791115685724773985"
+            },
+            "afterHash": {
+              "dev": 16777230,
+              "ino": 613215496,
+              "size": 18,
+              "mtimeMs": 1791115685724.994,
+              "ctimeMs": 1791115685724.994,
+              "atimeMs": 1791115685772.9216
+            },
+            "afterHashBig": {
+              "dev": "16777230",
+              "ino": "613215496",
+              "size": "18",
+              "mtimeMs": "1791115685724",
+              "ctimeMs": "1791115685724",
+              "mtimeNs": "1791115685724993777",
+              "ctimeNs": "1791115685724993777",
+              "atimeMs": "1791115685772",
+              "atimeNs": "1791115685772921720"
+            }
+          },
+          "observed": {
+            "pathNumber": {
+              "dev": 16777230,
+              "ino": 613215496,
+              "size": 18,
+              "mtimeMs": 1791115685724.994,
+              "ctimeMs": 1791115685724.994,
+              "atimeMs": 1791115685772.9216
+            },
+            "pathBigint": {
+              "dev": "16777230",
+              "ino": "613215496",
+              "size": "18",
+              "mtimeMs": "1791115685724",
+              "ctimeMs": "1791115685724",
+              "mtimeNs": "1791115685724993777",
+              "ctimeNs": "1791115685724993777",
+              "atimeMs": "1791115685772",
+              "atimeNs": "1791115685772921720"
+            },
+            "descriptorNumber": {
+              "dev": 16777230,
+              "ino": 613215496,
+              "size": 18,
+              "mtimeMs": 1791115685724.994,
+              "ctimeMs": 1791115685724.994,
+              "atimeMs": 1791115685772.9216
+            },
+            "descriptorBigint": {
+              "dev": "16777230",
+              "ino": "613215496",
+              "size": "18",
+              "mtimeMs": "1791115685724",
+              "ctimeMs": "1791115685724",
+              "mtimeNs": "1791115685724993777",
+              "ctimeNs": "1791115685724993777",
+              "atimeMs": "1791115685772",
+              "atimeNs": "1791115685772921720"
+            }
+          }
+        },
+        {
+          "adapter": "descriptor-candidate",
+          "resource": "/depth.glb",
+          "startup": {
+            "beforeHash": {
+              "dev": 16777230,
+              "ino": 613215467,
+              "size": 52,
+              "mtimeMs": 1791115685701.3281,
+              "ctimeMs": 1791115685701.3281,
+              "atimeMs": 1791115685701.227
+            },
+            "beforeHashBig": {
+              "dev": "16777230",
+              "ino": "613215467",
+              "size": "52",
+              "mtimeMs": "1791115685701",
+              "ctimeMs": "1791115685701",
+              "mtimeNs": "1791115685701328202",
+              "ctimeNs": "1791115685701328202",
+              "atimeMs": "1791115685701",
+              "atimeNs": "1791115685701226994"
+            },
+            "afterHash": {
+              "dev": 16777230,
+              "ino": 613215467,
+              "size": 52,
+              "mtimeMs": 1791115685701.3281,
+              "ctimeMs": 1791115685701.3281,
+              "atimeMs": 1791115685768.2185
+            },
+            "afterHashBig": {
+              "dev": "16777230",
+              "ino": "613215467",
+              "size": "52",
+              "mtimeMs": "1791115685701",
+              "ctimeMs": "1791115685701",
+              "mtimeNs": "1791115685701328202",
+              "ctimeNs": "1791115685701328202",
+              "atimeMs": "1791115685768",
+              "atimeNs": "1791115685768218538"
+            }
+          },
+          "observed": {
+            "pathNumber": {
+              "dev": 16777230,
+              "ino": 613215467,
+              "size": 52,
+              "mtimeMs": 1791115685701.3281,
+              "ctimeMs": 1791115685701.3281,
+              "atimeMs": 1791115685768.2185
+            },
+            "pathBigint": {
+              "dev": "16777230",
+              "ino": "613215467",
+              "size": "52",
+              "mtimeMs": "1791115685701",
+              "ctimeMs": "1791115685701",
+              "mtimeNs": "1791115685701328202",
+              "ctimeNs": "1791115685701328202",
+              "atimeMs": "1791115685768",
+              "atimeNs": "1791115685768218538"
+            },
+            "descriptorNumber": {
+              "dev": 16777230,
+              "ino": 613215467,
+              "size": 52,
+              "mtimeMs": 1791115685701.3281,
+              "ctimeMs": 1791115685701.3281,
+              "atimeMs": 1791115685768.2185
+            },
+            "descriptorBigint": {
+              "dev": "16777230",
+              "ino": "613215467",
+              "size": "52",
+              "mtimeMs": "1791115685701",
+              "ctimeMs": "1791115685701",
+              "mtimeNs": "1791115685701328202",
+              "ctimeNs": "1791115685701328202",
+              "atimeMs": "1791115685768",
+              "atimeNs": "1791115685768218538"
+            }
+          }
+        }
+      ],
+      "adapters": [
+        {
+          "name": "original",
+          "fixtures": 32,
+          "requests": 416,
+          "mismatches": 0
+        },
+        {
+          "name": "descriptor-candidate",
+          "fixtures": 32,
+          "requests": 416,
+          "mismatches": 0
+        }
+      ],
+      "sourceBefore": {
+        "tools/coastal/recovered-source-server.mjs": "18f35d9ba8e53f85e805d62f28adca711e868ce1fa35eeb0879c959d2b629058",
+        "tools/launch/recovery-preview.test.mjs": "c0dee12182fee1ade9189f9adaabb42ff6aa47370d8bbf71bf4fcee96456feda",
+        "sources/mini-recovery/20261004/manifest.json": "e266ecd91f86913be81a612c69b423c5666074ca4fe3630fc6a73e373dcff58d"
+      },
+      "finishedAt": "2026-10-04T12:08:08.820Z",
+      "elapsedMs": 6652,
+      "sourceAfter": {
+        "tools/coastal/recovered-source-server.mjs": "18f35d9ba8e53f85e805d62f28adca711e868ce1fa35eeb0879c959d2b629058",
+        "tools/launch/recovery-preview.test.mjs": "c0dee12182fee1ade9189f9adaabb42ff6aa47370d8bbf71bf4fcee96456feda",
+        "sources/mini-recovery/20261004/manifest.json": "e266ecd91f86913be81a612c69b423c5666074ca4fe3630fc6a73e373dcff58d"
+      },
+      "sourceUnchanged": true
+    },
+    "provenanceQualification": {
+      "originalWorkCopyChangedDuringMessageCrossing": true,
+      "reviewedBeforeBootstrapSha256": "2dbb165236f34ecdd22c03b8d5fb05aed0416df5ec0f4b0fcba788b4b74dddf7",
+      "currentOriginalSha256": "67503cea43683ee906b91c101f092e909c82c017119c6f1b4e6ab19bc99c0662",
+      "currentOriginalModifiedAt": "2026-10-04T12:08:31.431355+00:00",
+      "originalSampleStartupFieldKeys": [
+        [
+          "afterHash",
+          "afterHashBig",
+          "beforeHash",
+          "beforeHashBig"
+        ],
+        [
+          "afterHash",
+          "afterHashBig",
+          "beforeHash",
+          "beforeHashBig"
+        ]
+      ],
+      "exactOriginalImportedVersion": "Observed timing and original sample field keys support the reviewed 2dbb1652 instrumentation loaded and completed before the later 67503cea update; module bytes were not independently hashed inside the process.",
+      "causeReproduced": false,
+      "noAdditionalProbeStarted": true,
+      "originalModificationOccurredAfterProbeCompleted": true,
+      "probeStartedAt": "2026-10-04T12:08:02.171Z",
+      "probeFinishedAt": "2026-10-04T12:08:08.820Z"
+    },
+    "cleanupReadback": {
+      "diagnosticJobAbsent": true,
+      "workOnlyPlistAbsent": true,
+      "remainingOwnedFixtureDirectories": 0,
+      "continuationStopPresent": true,
+      "continuationMutexAbsent": true
+    }
+  }
+}

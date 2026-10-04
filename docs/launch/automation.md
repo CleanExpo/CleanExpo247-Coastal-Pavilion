@@ -2,7 +2,7 @@
 
 The launch queue is `launch-tasks.json`. `intent.md` states the outcome; `build.md` defines the launch work. The dependency-free Node runner executes approved local handlers, saves progress, waits on blockers, and resumes after a process restart. It does not turn a passing syntax check into a finished Expo Hall or a live commercial service.
 
-As of 4 October 2026, deterministic execution is implemented. The cloud Codex request returned HTTP401 despite a signed-in status. A subsequent actual ephemeral read-only request on the Mini passed at 10:42:29 UTC using its existing account; see `mini-worker-readiness.json`. The prepared adapter still needs a fresh runner probe/configuration on that host, bounded artifact verification and reviewed integration. No credential file was opened or paid fallback dispatched.
+As of 4 October 2026, deterministic execution is implemented. The cloud Codex request returned HTTP401 despite a signed-in status. A subsequent actual ephemeral read-only request on the Mini passed at 10:42:29 UTC using its existing account; see `mini-worker-readiness.json`. The exact published runner probe subsequently passed at 11:31:33 UTC, and one actual bounded artifact passed independent review; see [proof custody](worker-proof/20261004/README.md). The normal-user Mini LaunchAgent is installed. STOP and explicit restart safety passed; managed-suite fixes are being verified, and actual reboot/full-source feature execution remain separate gates. No credential file was opened or paid fallback dispatched.
 
 ## Start, inspect, stop and resume
 
@@ -81,7 +81,7 @@ Avoid committing runtime state, logs, private configuration or staged workspaces
 
 ## Activating the prepared agent adapter
 
-Use the actual selected host. The Mini account passed an independent request; it still needs this runner's explicit probe in its own checkout. For a failing account, repair through the normal operator sign-in flow before probing. The cloud failure must not be replaced by an invented success:
+Use the actual selected host. The Mini account passed an independent request; its own checkout has now passed this runner's explicit probe and a bounded staged-artifact proof. For a failing account, repair through the normal operator sign-in flow before probing. The cloud failure must not be replaced by an invented success:
 
 ```sh
 codex login
@@ -126,7 +126,7 @@ L066 and L067 are supervised implementation tasks. Source tasks with no reviewed
 
 ## What keeps working, and what still needs infrastructure
 
-The runner preserves progress across local restarts. It does not keep this chat running after the turn, keep a sleeping machine awake, reconnect the private Mini renderer, schedule promotion, deploy a site, take payments, or send messages. A local watch can continue checks while this machine remains available; inspect `work/automation/state.json` and `lock.json` for its actual process/state. No boot service, cloud compute job or paid generation was started as part of this implementation.
+The runner preserves progress across local restarts. It does not keep this chat running after the turn, keep a sleeping machine awake, reconnect the private Mini renderer, schedule promotion, deploy a site, take payments, or send messages. A local watch can continue checks while this machine remains available; inspect `work/automation/state.json` and `lock.json` for its actual process/state. A normal-user Mini LaunchAgent is installed; actual STOP and explicit restart safety passed. It is deliberately paused while managed source-check fixes are published. No cloud compute job or paid generation was started.
 
 The existing Windows overnight supervisor and paired PC/Mini render queue remain separate systems. They rely on their documented local machines, addresses, tools and source scene, and do not establish that the Expo Hall has passed visual acceptance. Their historical start commands should be used only on those matching machines.
 
@@ -134,4 +134,4 @@ True unattended availability needs an operator-managed always-on host or service
 
 ## Verification
 
-The automated suite exercises graph/path validation, duplicate locks, dependency waits, restart persistence, bounded failure/backoff/retry, source changes, cancellation, durable stop, crash recovery, live-wrapper waits, provider gating, staged artifacts, unapproved output, symlink rejection, actual owned-command timeout/cancellation and SIGKILL recovery. Real provider execution remains unverified because the authenticated readiness request failed; fake-provider tests prove adapter mechanics only.
+The automated suite exercises graph/path validation, duplicate locks, dependency waits, restart persistence, bounded failure/backoff/retry, source changes, cancellation, durable stop, crash recovery, live-wrapper waits, provider gating, staged artifacts, unapproved output, symlink rejection, actual owned-command timeout/cancellation and SIGKILL recovery. Real Mini provider execution is verified for the exact read-only runner probe and one independently reviewed bounded document artifact. Fake-provider tests separately prove adapter mechanics. Full current-tree runtime feature execution remains unimplemented; no passing provider request substitutes for it.

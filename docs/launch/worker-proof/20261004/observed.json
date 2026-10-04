@@ -1,0 +1,19 @@
+{
+  "observedAt": "2026-10-04T11:39:32.281389+00:00",
+  "operation": "isolated-proof",
+  "exitCode": 0,
+  "task": {
+    "status": "review_required",
+    "attempts": 1,
+    "runId": "L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339",
+    "startedAt": "2026-10-04T11:38:04.412Z",
+    "reason": null,
+    "receipt": "work/automation/receipts/L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339.json",
+    "finishedAt": "2026-10-04T11:39:32.257Z"
+  },
+  "queueHashBefore": "049c7491ade7fc517e68aa1f1c6ded2f40dffb7f41365b3469c3b434a4dfdfe0",
+  "queueHashAfter": "049c7491ade7fc517e68aa1f1c6ded2f40dffb7f41365b3469c3b434a4dfdfe0",
+  "trackedSourceUnchanged": true,
+  "originalOutputStillAbsent": true,
+  "sourceRevision": "0c6692f074c07649baed4e8b3abc9f121c97fc6a"
+}

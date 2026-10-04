@@ -1,0 +1,444 @@
+{
+  "schema": "open-edits-source-review-v1",
+  "requestedRepository": "https://github.com/kevinbadi/open-edits.git",
+  "observedCommit": "7fbd74651ea945711792b207e8a9f0a167f78132",
+  "codeLicense": "MIT",
+  "reviewMode": "static-source-read-only-no-install-or-upstream-execution",
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 264,
+      "sha256": "e1de63114dd96b153cca2a2591e3e6f8b6b967cde18f9a8e587781e88c0f24e9"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 69,
+      "sha256": "1768ecfa6697a3731d258061076088538be2a0a399f51134a35a12afa1c16714"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1072,
+      "sha256": "12238db4b885369309df36049692fb4387d46257b090a28b9c5e58aa8304f7a4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8207,
+      "sha256": "5f23f164ed35c2e1cf183bee5d410c452848f4ea74aafb04cbdd56bacc2b4f6c"
+    },
+    {
+      "path": "examples/claude-ads-api/render.py",
+      "bytes": 47187,
+      "sha256": "7b7f9ec5381fc68f2c91fe3fe68435ac16af70adadd89eb2bf8dbe322361a0c7"
+    },
+    {
+      "path": "examples/claude-hunger-games/render.py",
+      "bytes": 46370,
+      "sha256": "ec5be67b5fc6c97dd765ac33eb5a9a38519bdadb10621cea68077ce36055aaee"
+    },
+    {
+      "path": "examples/gitnexus/render.py",
+      "bytes": 62134,
+      "sha256": "501badf2df87ad4e264fbee527a381fa536f00d2236cbb80faf2c43184e72c26"
+    },
+    {
+      "path": "examples/jev-app-store/render.py",
+      "bytes": 33531,
+      "sha256": "d54b6049df3d1bbb6c4480c64bc9732dedc4b6197bced3bf070b33134cbe01fa"
+    },
+    {
+      "path": "examples/name-is-jef/render.py",
+      "bytes": 48295,
+      "sha256": "473074dba542d051d27b669cc6335a3e4942e784b5009eabfc49fd59734ab48c"
+    },
+    {
+      "path": "examples/prompt-injection-fireship/render.py",
+      "bytes": 15966,
+      "sha256": "ee9a90669c0cb695877e4bc213c9981ccb5ca27fc3f9d8f84b52900ec5137d04"
+    },
+    {
+      "path": "examples/social-agents/render.py",
+      "bytes": 44812,
+      "sha256": "a3e68a29762b7cdc684c2179d611bef9b7c0a4059202b0cae6c324cb8928e063"
+    },
+    {
+      "path": "examples/social-agents/render_head.py",
+      "bytes": 11018,
+      "sha256": "5a312667999058d857cae1ddbcbd63928fcd550dfb4e87fd6a259f9134edd366"
+    },
+    {
+      "path": "examples/viktor-intro-longform/render.py",
+      "bytes": 42811,
+      "sha256": "b07484db18ef4d0b3a03863c2e9b11521e4fa26843dd093363403219331825b7"
+    },
+    {
+      "path": "examples/viktor-short/render.py",
+      "bytes": 37094,
+      "sha256": "f9ee162f30c069b09f96f0793943fab98d231a889595b69878d40f9aad98ae25"
+    },
+    {
+      "path": "examples/viktor-short/viktor_scene.py",
+      "bytes": 23458,
+      "sha256": "59ec214474165bb5005919cd6c90e2175a18d9f113fb83daa42373a00c1040c8"
+    },
+    {
+      "path": "examples/weird-hack-fireship/render.py",
+      "bytes": 14264,
+      "sha256": "d84ba71b82989b99b1d5e020c50662a80ee727e95ca11b846a7af9e343777138"
+    },
+    {
+      "path": "examples/weird-hack-short/render.py",
+      "bytes": 12188,
+      "sha256": "80da538b05821072481b2fcc014fe6ee7cf571c203094fbe55c6f66b2978eac4"
+    },
+    {
+      "path": "install.sh",
+      "bytes": 486,
+      "sha256": "ed883c29f0b433c9db0a9a7f7d13c6f9d3ed15e34746287833ce983fc8970f34"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 64,
+      "sha256": "cd02e5b77b45c88fb988f5b6b08bc98de64e81dc72231b6d0deb470b02b6e3b7"
+    },
+    {
+      "path": "skills/fireship-style-edit/SKILL.md",
+      "bytes": 13897,
+      "sha256": "668e0f815bfd48d34a103816d5dc4a67a0c5ff3683b2d4076d47f1145a2c1c8a"
+    },
+    {
+      "path": "skills/fireship-style-edit/scripts/capture_page.mjs",
+      "bytes": 4836,
+      "sha256": "3cfbb5baf38642dcddcf54e545ba149abed8408f93d2616c22e1cd6a0d3c4088"
+    },
+    {
+      "path": "skills/fireship-style-edit/scripts/fetch_footage.py",
+      "bytes": 7552,
+      "sha256": "03380edab2e936bdbebbc810394ea8fa6fe583fb691e085434bd7dd17f88d035"
+    },
+    {
+      "path": "skills/fireship-style-edit/templates/assets/x-mark.png",
+      "bytes": 16276,
+      "sha256": "7bee97cf6e7584c7846c27eae4469b95ab262d5d9477533515e1c6769f4cbf2c"
+    },
+    {
+      "path": "skills/fireship-style-edit/templates/fireship_engine.py",
+      "bytes": 42554,
+      "sha256": "ab1857b04e6a9159eaf282965ca0a1b25e439ee6f8c5b271844dd84056d6d0a3"
+    },
+    {
+      "path": "skills/fireship-style-edit/templates/fonts/Anton-Regular.ttf",
+      "bytes": 170812,
+      "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab"
+    },
+    {
+      "path": "skills/fireship-style-edit/templates/fonts/Bangers-Regular.ttf",
+      "bytes": 93148,
+      "sha256": "4160a7311de9342674cce9160cde9fcbb30f48190397d86ff1b70b455af65824"
+    },
+    {
+      "path": "skills/fireship-style-edit/templates/fonts/Inter.ttf",
+      "bytes": 876576,
+      "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+    },
+    {
+      "path": "skills/fireship-style-edit/templates/fonts/LuckiestGuy-Regular.ttf",
+      "bytes": 73320,
+      "sha256": "cfbdd68a039f92df51cf3721506af6242e64594c6325fe0bedbeff3fe385d980"
+    },
+    {
+      "path": "skills/fireship-style-edit/templates/fonts/Oswald-Bold.ttf",
+      "bytes": 86416,
+      "sha256": "a6ee8b91ec269a6f48631ba4ba1a3ab7e5039e5482dda8dc9672ee4620d7bd68"
+    },
+    {
+      "path": "skills/fireship-style-edit/templates/fonts/PressStart2P-Regular.ttf",
+      "bytes": 118204,
+      "sha256": "034c77f1f05ec89421e4a63f0e3a4ca1ecf852cc6d2bf611f126f275728e017d"
+    },
+    {
+      "path": "skills/fireship-style-edit/templates/fonts/SpaceMono-Bold.ttf",
+      "bytes": 98232,
+      "sha256": "405e73d41afb7e5906efce206a326af5c956f38e255f35421c260e861e599c59"
+    },
+    {
+      "path": "skills/fireship-style-edit/templates/render_template.py",
+      "bytes": 5837,
+      "sha256": "ef26bc651eb9221502091eec3b288ecb867238aaf6ae37919dc780fad6e73d04"
+    },
+    {
+      "path": "skills/fireship-style-short/SKILL.md",
+      "bytes": 5761,
+      "sha256": "8219c31779bbe07f50730d1466703fe72f69367f3cbf3e9d7b5cafae56e52978"
+    },
+    {
+      "path": "skills/fireship-style-short/scripts/setup_short.sh",
+      "bytes": 854,
+      "sha256": "0b0d72dc1dcbfe663f5ce497fd27d72e380bbcdbf531248dd43eef8fec52e8fe"
+    },
+    {
+      "path": "skills/fireship-style-short/templates/render_short_template.py",
+      "bytes": 1835,
+      "sha256": "7092d76e3443ee89ef7c1db2385516ebd22cfed5ab047493919a13bf98c650c5"
+    },
+    {
+      "path": "skills/fireship-style-short/templates/short_kit.py",
+      "bytes": 6511,
+      "sha256": "21ec9b4e79df464cc40e79ef6bc66954e109508e0b173fa0e22cb69e73a9e384"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/SKILL.md",
+      "bytes": 9426,
+      "sha256": "2f5f415a6a728bb855d3d22b2107f810cc458597545569167dbc09282d4b3ffa"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/assets/claude-invader.png",
+      "bytes": 5587,
+      "sha256": "9b95aa4336d12ab982606afc1559048c8c99ba947eddc45dff98810dd5d9d6a9"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/assets/claude-sphinx.png",
+      "bytes": 32260,
+      "sha256": "4027c98d985a6076db498c5fae46846fe42122eaaae61aab51ff46191673ad61"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/scripts/prep_longform_head.py",
+      "bytes": 5854,
+      "sha256": "d7cb5d197925fd7e5354359d0827cdafe19ef181ad05a8e500275a7408c12357"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/scripts/render_parallel.sh",
+      "bytes": 1184,
+      "sha256": "45966a8943c6434be8f6140c4c103d33c2a385bce51050e4479d2c72c3050776"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/scripts/setup_workdir.sh",
+      "bytes": 784,
+      "sha256": "2897dbc178732aad8798e6b3835cdfc70b8c047478ceb9ad3791711a047b0349"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/templates/apple_counter.py",
+      "bytes": 12006,
+      "sha256": "7826ded133965be712d1c39f2e4e0c4de5966aa017c8a27a5f90d9ee5c7498e4"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/templates/claude_marks.py",
+      "bytes": 13611,
+      "sha256": "55662cf88c610fb8b70a17ec0c7200abc74b58ef1b049faecae0100fa0f43218"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/templates/fonts/LuckiestGuy-Regular.ttf",
+      "bytes": 73320,
+      "sha256": "cfbdd68a039f92df51cf3721506af6242e64594c6325fe0bedbeff3fe385d980"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/templates/fonts/Oswald-Bold.ttf",
+      "bytes": 86416,
+      "sha256": "a6ee8b91ec269a6f48631ba4ba1a3ab7e5039e5482dda8dc9672ee4620d7bd68"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/templates/fonts.py",
+      "bytes": 2367,
+      "sha256": "3fa367aeb07cbc00ffd058c7d764b19f3581b99c55dcf03ae5a5c0e88f35616c"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/templates/hyper_edits.py",
+      "bytes": 27798,
+      "sha256": "48807404535708916d7ccf523056e9fdbf44f1b6d98f8350e17e7a4256583963"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/templates/light_fx.py",
+      "bytes": 9136,
+      "sha256": "8143fbb75c498c5de82bbf82f5d71047072b51775b8f0531bd4659e8202c5b65"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/templates/longform_engine.py",
+      "bytes": 31781,
+      "sha256": "d99b8525bdec6a9d203841b262913ed7618dce9e048461f037ecee3f48791f72"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/templates/media_marks.py",
+      "bytes": 21687,
+      "sha256": "92eb7e85af305bf9ed9f3dcb893cd102c5266fe8a11eefe674804b78e615302a"
+    },
+    {
+      "path": "skills/longform-animated-talking-head/templates/render_template.py",
+      "bytes": 5770,
+      "sha256": "b4e0db8cfbc6ffafdde7972f113b0b256234e49e1fb8e00f723b1db76c583a34"
+    },
+    {
+      "path": "skills/reverse-engineer/SKILL.md",
+      "bytes": 6898,
+      "sha256": "de1fca9b2d7756be094609bfa9a53aeb0ef4a41651b836752f71530d7561cdcb"
+    },
+    {
+      "path": "skills/reverse-engineer/scripts/scaffold_skill.py",
+      "bytes": 10410,
+      "sha256": "7250168ff8e7dfd004404ca35b43a1d3208b6c099e99e6b80669cbd623191fa6"
+    },
+    {
+      "path": "skills/reverse-engineer/scripts/study.py",
+      "bytes": 22475,
+      "sha256": "ded0aae972666f5a784b215b583db3f68168ee99d82b91bb3f7f464e3736cf54"
+    },
+    {
+      "path": "skills/split-animated-short/SKILL.md",
+      "bytes": 8010,
+      "sha256": "38cb80506329e1f115bccb56d3c9c40cb0a10eff69083c21ec896a88128e170b"
+    },
+    {
+      "path": "skills/split-animated-short/assets/claude-invader.png",
+      "bytes": 5587,
+      "sha256": "9b95aa4336d12ab982606afc1559048c8c99ba947eddc45dff98810dd5d9d6a9"
+    },
+    {
+      "path": "skills/split-animated-short/assets/claude-sphinx.png",
+      "bytes": 32260,
+      "sha256": "4027c98d985a6076db498c5fae46846fe42122eaaae61aab51ff46191673ad61"
+    },
+    {
+      "path": "skills/split-animated-short/scripts/fetch_figure.py",
+      "bytes": 15612,
+      "sha256": "0bad39d94d0f47ecd3f9f097d19c78b0c989c40bc0a59c16a199ed9c59c7ea28"
+    },
+    {
+      "path": "skills/split-animated-short/scripts/fetch_giphy.py",
+      "bytes": 9354,
+      "sha256": "ecf8be8453ada17b385ab7080cd12c73e739b106e0c0dd96b4b293c8d2364a81"
+    },
+    {
+      "path": "skills/split-animated-short/scripts/number_beats.py",
+      "bytes": 897,
+      "sha256": "c2aa55e597d375eb3a864c06779d3130e2efca8608dfae84e0fd9533021c6496"
+    },
+    {
+      "path": "skills/split-animated-short/scripts/prep_talking_head.py",
+      "bytes": 12700,
+      "sha256": "98f178d94b62dbf7df9c40c9889af8bedd1812c989061049bdb5112fd6e65f43"
+    },
+    {
+      "path": "skills/split-animated-short/templates/animation_assets_and_beats.py",
+      "bytes": 20274,
+      "sha256": "d77128db370987a8d1ea3e17adf59f70a7fb8f5555662bdad18f60057815c349"
+    },
+    {
+      "path": "skills/split-animated-short/templates/claude_marks.py",
+      "bytes": 13734,
+      "sha256": "5ce8c6948b092f608a9323b84829b87804f83c22674c74deb82b5f0cf297272e"
+    },
+    {
+      "path": "skills/split-animated-short/templates/hyper_edits.py",
+      "bytes": 24677,
+      "sha256": "ca204c7082729148632ff6ea8421eb8d13e44d8a3cfe9758334c2d5ac8480162"
+    },
+    {
+      "path": "skills/split-animated-short/templates/media_marks.py",
+      "bytes": 14359,
+      "sha256": "6d9512b64c391a346b7dae6a59c4409e29a7ae1a2525d7287191e6266cf59f83"
+    },
+    {
+      "path": "skills/split-animated-short/templates/split_55_45_compositor.py",
+      "bytes": 11599,
+      "sha256": "f508391dc6ae339beb8da5413f788769fd752a512cbd3ed66319928f4d55d625"
+    },
+    {
+      "path": "skills/split-animated-talking-head/SKILL.md",
+      "bytes": 54217,
+      "sha256": "18e601727dd2240f6e930bbdea6c68ac2ee0d01751a4a24de98d9915ac53ceab"
+    },
+    {
+      "path": "skills/split-animated-talking-head/assets/claude-invader.png",
+      "bytes": 5587,
+      "sha256": "9b95aa4336d12ab982606afc1559048c8c99ba947eddc45dff98810dd5d9d6a9"
+    },
+    {
+      "path": "skills/split-animated-talking-head/assets/claude-sphinx.png",
+      "bytes": 32260,
+      "sha256": "4027c98d985a6076db498c5fae46846fe42122eaaae61aab51ff46191673ad61"
+    },
+    {
+      "path": "skills/split-animated-talking-head/scripts/demo_claude_dance.py",
+      "bytes": 5608,
+      "sha256": "bea638864ef49a7a400900e39cb8cce61453b57fc417155b8c57231a86fbdcb3"
+    },
+    {
+      "path": "skills/split-animated-talking-head/scripts/fetch_brand_asset.py",
+      "bytes": 5424,
+      "sha256": "c950e184fd55167e08a045dc4e301fdbf45c1c50e0e92a6898840650c5e23fea"
+    },
+    {
+      "path": "skills/split-animated-talking-head/scripts/fetch_figure.py",
+      "bytes": 15612,
+      "sha256": "e6fd170ef1700c01c165c51dca1d3d68d403d5613b4539c00d10e1618cdf929e"
+    },
+    {
+      "path": "skills/split-animated-talking-head/scripts/fetch_giphy.py",
+      "bytes": 9354,
+      "sha256": "ecf8be8453ada17b385ab7080cd12c73e739b106e0c0dd96b4b293c8d2364a81"
+    },
+    {
+      "path": "skills/split-animated-talking-head/scripts/number_beats.py",
+      "bytes": 897,
+      "sha256": "c2aa55e597d375eb3a864c06779d3130e2efca8608dfae84e0fd9533021c6496"
+    },
+    {
+      "path": "skills/split-animated-talking-head/scripts/prep_talking_head.py",
+      "bytes": 13414,
+      "sha256": "59dbe29e2d8f28f79f87b1ccaa058b26917d489134d1640d4bff82d77a9a937f"
+    },
+    {
+      "path": "skills/split-animated-talking-head/templates/animation_assets_and_beats.py",
+      "bytes": 28193,
+      "sha256": "7920956ad4320367e74fba1f107be82c49d1d676196d938d7a55a37a9effb0fd"
+    },
+    {
+      "path": "skills/split-animated-talking-head/templates/apple_counter.py",
+      "bytes": 12273,
+      "sha256": "bdbda164f99b44e59e140e0c523443e9f0789008b087148df4704f79b238e5ac"
+    },
+    {
+      "path": "skills/split-animated-talking-head/templates/claude_marks.py",
+      "bytes": 13611,
+      "sha256": "55662cf88c610fb8b70a17ec0c7200abc74b58ef1b049faecae0100fa0f43218"
+    },
+    {
+      "path": "skills/split-animated-talking-head/templates/fonts/LuckiestGuy-Regular.ttf",
+      "bytes": 73320,
+      "sha256": "cfbdd68a039f92df51cf3721506af6242e64594c6325fe0bedbeff3fe385d980"
+    },
+    {
+      "path": "skills/split-animated-talking-head/templates/fonts/Oswald-Bold.ttf",
+      "bytes": 86416,
+      "sha256": "a6ee8b91ec269a6f48631ba4ba1a3ab7e5039e5482dda8dc9672ee4620d7bd68"
+    },
+    {
+      "path": "skills/split-animated-talking-head/templates/fonts.py",
+      "bytes": 2367,
+      "sha256": "3fa367aeb07cbc00ffd058c7d764b19f3581b99c55dcf03ae5a5c0e88f35616c"
+    },
+    {
+      "path": "skills/split-animated-talking-head/templates/hyper_edits.py",
+      "bytes": 27782,
+      "sha256": "9b242c77d4a2cbfec78eda3dd636eaaf99cdbc7846746497deb7051b88ea766f"
+    },
+    {
+      "path": "skills/split-animated-talking-head/templates/light_fx.py",
+      "bytes": 9136,
+      "sha256": "8143fbb75c498c5de82bbf82f5d71047072b51775b8f0531bd4659e8202c5b65"
+    },
+    {
+      "path": "skills/split-animated-talking-head/templates/media_marks.py",
+      "bytes": 21687,
+      "sha256": "92eb7e85af305bf9ed9f3dcb893cd102c5266fe8a11eefe674804b78e615302a"
+    },
+    {
+      "path": "skills/split-animated-talking-head/templates/split_55_45_compositor.py",
+      "bytes": 13399,
+      "sha256": "e798fb4cf11b016d473f6221fe8cacf6e970e193d88ce6ca5707fa455685fa8c"
+    }
+  ],
+  "transcript": {
+    "path": "/workspace/attachments/d8bf5db2-14f4-434e-a8bd-2faf882c52de/Pasted text.txt",
+    "sha256": "10198f3b2f2f9b0893585a2824a6106e54a02c67c1e8508b08115e9c3cb116a7"
+  },
+  "fontMetadata": "font-metadata.json"
+}

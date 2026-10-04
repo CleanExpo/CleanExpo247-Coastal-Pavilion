@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {resolveLaunchPrice,preparedInternationalPrice,walkingAccess} from './market-config.mjs';
 import fs from 'node:fs';
-test('AU and NZ monthly offers use the approved AUD amounts',()=>{
- for(const billingCountry of ['AU','NZ'])for(const [tier,amountMinor]of Object.entries({booth:49500,podcaster:9900,vip:1100}))assert.deepEqual(resolveLaunchPrice({tier,billingCountry}),{tier,country:billingCountry,currency:'AUD',amountMinor,interval:'month',taxTreatment:'unconfirmed',liveCheckoutReady:false});
+test('AU and NZ monthly base offers preserve approved amounts and the established exclusive-tax policy',()=>{
+ for(const billingCountry of ['AU','NZ'])for(const [tier,amountMinor]of Object.entries({booth:49500,podcaster:9900,vip:1100}))assert.deepEqual(resolveLaunchPrice({tier,billingCountry}),{tier,country:billingCountry,currency:'AUD',amountMinor,interval:'month',taxTreatment:'exclusive',taxPolicySource:'TODO/01-stripe-payment-links.md',liveCheckoutReady:false});
 });
 test('international fixed USD prices are prepared but unavailable to paid checkout',()=>{
  for(const country of ['US','CA','GB','DE','JP','FJ'])assert.throws(()=>resolveLaunchPrice({tier:'booth',billingCountry:country}),{code:'MARKET_NOT_OPEN'});
@@ -18,7 +18,10 @@ test('executable policy agrees with authoritative owner decisions',()=>{
  const plan=JSON.parse(fs.readFileSync(new URL('../../launch-tasks.json',import.meta.url),'utf8'));
  assert.equal(plan.pricing.freeWalking,true);assert.deepEqual(plan.pricing.rollout.activePaidCountries,['AU','NZ']);
  for(const tier of ['booth','podcaster','vip']){assert.equal(resolveLaunchPrice({tier,billingCountry:'NZ'}).amountMinor,plan.pricing.tiers[tier].AUD);assert.equal(preparedInternationalPrice(tier).amountMinor,plan.pricing.tiers[tier].USD)}
- assert.equal(plan.pricing.taxTreatment,'pending owner/tax review');assert.equal(plan.pricing.vipBenefits.status,'pending owner definition');
+ assert.equal(plan.pricing.taxPolicy.behavior,'exclusive');assert.equal(plan.pricing.taxPolicy.sourceFile,'TODO/01-stripe-payment-links.md');
+ assert.equal(plan.pricing.taxPolicy.currentProviderBindingsVerified,false);
+ const taxSource=fs.readFileSync(new URL('../../'+plan.pricing.taxPolicy.sourceFile,import.meta.url),'utf8');assert(taxSource.includes('price excludes tax'));
+ assert.equal(plan.pricing.vipBenefits.approved.length,0);
 });
 test('first-release account/entry routing supports AU/NZ and holds other markets for later',async()=>{
  const {resolveEntryMarket}=await import('./market-config.mjs');

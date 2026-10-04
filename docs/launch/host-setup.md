@@ -1,6 +1,6 @@
 # Preparing the persistent launch worker host
 
-L050 remains incomplete. This document and `tools/automation/host/` prepare normal-user Linux/systemd and macOS/launchd services; they do not install them or establish that any machine survives logout, sleep, network loss or reboot. The generated cloud workspace is not the selected permanent host.
+L050 remains incomplete. This document and `tools/automation/host/` prepare normal-user Linux/systemd and macOS/launchd services. The selected Mini normal-user LaunchAgent is now installed and STOP/restart safety passed; actual logout, sleep, network loss and reboot availability remain unproved. The generated cloud workspace is not the selected permanent host.
 
 The existing runner uses `<checkout>/work/automation` for state, command requests, provider status, receipts and staged artifacts. Its CLI does not support a separate state-directory override. Keep the checkout and that work directory on the selected operator-owned persistent local volume. Do not symlink `work` or `work/automation`, share it between hosts, or put it in temporary/container-overlay storage. Keep the established PC/Mini Blender renderer and its existing source checkout separate from this continuation checkout. Neither template installs Windows supervision.
 

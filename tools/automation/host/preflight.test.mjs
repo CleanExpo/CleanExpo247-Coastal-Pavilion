@@ -7,7 +7,9 @@ import {spawnSync} from 'node:child_process';
 import {inspectHost, codingStatus, writeProbe, parseDarwinMounts} from './preflight.mjs';
 
 function fixture(t) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'coastal-host-fixture-'));
+  // launchd can supply /tmp, a symlink to /private/tmp on macOS. The fixture
+  // must use a canonical checkout just as real host preflight requires.
+  const root = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'coastal-host-fixture-'));
   t.after(() => fs.rmSync(root, {recursive: true, force: true}));
   for (const file of ['intent.md', 'build.md', 'PRODUCT.md', 'DESIGN.md',
     'tools/automation/runner.mjs', 'tools/automation/engine.mjs', 'tools/automation/handlers.mjs',

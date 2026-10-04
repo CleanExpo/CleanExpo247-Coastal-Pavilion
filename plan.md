@@ -6,7 +6,7 @@ Generated from [launch-tasks.json](launch-tasks.json). Edit the authoritative JS
 
 Complete the Expo and all verified owned products. Launch Australia/New Zealand first: free walking/visitor signup, instant paid AUD booth booking, reviewed paid podcasters and a defined optional VIP tier. Monthly prices: A$495 / A$99 / A$11. Later global prices: US$495 / US$99 / US$11; USD activation stays disabled until the separate international gate.
 
-Current GST/tax and VIP benefits are unresolved; amounts and country/currency policy are owner decisions. Chase is owner-stated future USD settlement preparation.
+The owner confirms the merchant/GST setup is established and linked. Preserve the existing Unite-Group merchant and Expo tax-exclusive policy; verify current Price/invoice/country bindings. VIP research and delivery design are delegated to us; the researched package remains inactive until fulfilment and entitlements pass. Chase is owner-stated future USD settlement preparation.
 
 ## Execution contract
 
@@ -14,12 +14,12 @@ Read [intent.md](intent.md) and [build.md](build.md). Source truth and product b
 
 Independent visual, backend, owned-product, commercial, programme and operations work can proceed in parallel. Scene promotion still requires visual acceptance. One scene writer; separate repository rules/reviews apply.
 
-Automatic tasks execute fixed local checks. Agent tasks require a working provider and a reviewed path/test contract; they never complete from self-report. The cloud Codex request failed HTTP401; an actual Mini provider request subsequently passed, with runner/host/source execution still requiring verification. Linear requires reauthentication. A boot-supervised always-on host is still needed for unattended continuity. [Runner operations](docs/launch/automation.md).
+Automatic tasks execute fixed local checks. Agent tasks require a working provider and a reviewed path/test contract; they never complete from self-report. The cloud Codex request failed HTTP401. The exact Mini runner probe and one independently reviewed staged artifact passed; the normal-user LaunchAgent is installed and its persistent STOP/restart safety passed. Full-source feature execution and actual reboot availability remain separate gates. Linear still rejects reads after the owner reconnected it. [Runner operations](docs/launch/automation.md).
 
 ## Ready-work priorities
 
 1. Use recovered Mini source/assets (L002 complete) for the accepted art/lighting/integration work, verify selected backend/merchant/tax/terms (L013/L021/L072/L073), define VIP benefits (L040).
-2. Deploy/probe the selected Mini worker and prove supervised execution (L049–L051/L057/L067–L068); local checks continue independently (L053–L056/L074).
+2. Finish managed source-check verification and reboot proof on the installed Mini service, then integrate the contained full-source worker (L050/L067–L068); L057 bounded artifact proof is complete. Local checks continue independently (L053–L056/L074).
 3. Complete per-product changes, real receiving/account/billing/inventory and programmes while the art pass proceeds.
 4. Prove exact-revision ANZ release (L046–L047), then activate and promote the authorised AU/NZ release (L069–L071).
 5. Complete and approve global USD readiness before widening markets (L075–L078).
@@ -69,7 +69,7 @@ Completion needs the deliverables/criteria/evidence in JSON. `pending` is queued
 | L037 | Register approved local media production and assets | P1 | pending | agent | L007, L011, L039, L067 |
 | L038 | Repair independently bounded paid rendering before unattended use | P1 | blocked | manual | L002 |
 | L039 | Review learning, Games and member content claims | P1 | pending | manual | L008 |
-| L040 | Define and approve optional VIP tier | P0 | pending | manual | L021 |
+| L040 | Define and approve optional VIP tier | P0 | in_progress | manual | L001 |
 | L041 | Implement VIP subscription and free-access boundary | P1 | pending | agent | L015, L024, L040, L067 |
 | L042 | Correct production routing/build and API deployment parity | P1 | pending | agent | L013, L009, L014, L067 |
 | L043 | Verify backup/restore, monitoring and support recovery | P1 | pending | agent | L017, L018, L042, L067 |
@@ -86,7 +86,7 @@ Completion needs the deliverables/criteria/evidence in JSON. `pending` is queued
 | L054 | Syntax-check current runtime and runner | P1 | pending | automatic | L053 |
 | L055 | Verify catalogue/advice/commercial contracts | P1 | pending | automatic | L053 |
 | L056 | Verify runner failure/recovery contracts | P1 | pending | automatic | L053 |
-| L057 | Prove one bounded coding task with independent review | P1 | pending | manual | L049, L051 |
+| L057 | Prove one bounded coding task with independent review | P1 | completed | manual | L049, L051 |
 | L058 | Map all owned-product canonical repositories and gaps | P1 | completed | manual | L001 |
 | L059 | Design cross-product identity, data and ownership contracts | P1 | completed | agent | L058 |
 | L060 | Complete NRPG production receiving and Expo journeys | P1 | pending | agent | L059, L014, L019, L067 |
@@ -96,18 +96,21 @@ Completion needs the deliverables/criteria/evidence in JSON. `pending` is queued
 | L064 | Complete Unite-Group and remaining confirmed owned-product work | P1 | pending | agent | L059, L013, L072, L067 |
 | L065 | Verify cross-product end-to-end journeys | P1 | pending | agent | L060, L061, L062, L063, L064, L027, L031, L036, L041, L067 |
 | L066 | Prepare per-product build/review/release pipelines | P1 | pending | manual | L058, L059 |
-| L067 | Extend worker to verified multi-repository feature builds | P1 | pending | manual | L050, L051, L057, L066 |
+| L067 | Extend worker to verified multi-repository feature builds | P1 | pending | manual | L051, L057, L066 |
 | L068 | Activate and prove supervised continuation service | P0 | pending | manual | L049, L050, L051, L057, L067 |
 | L069 | Release accepted products and AUD billing for AU/NZ | P1 | pending | manual | L047, L072 |
 | L070 | Publish and distribute approved Australia/New Zealand campaign | P1 | pending | manual | L069 |
 | L071 | Measure useful return, replies and commercial fulfilment | P1 | pending | agent | L070, L044, L043, L067 |
 | L072 | Verify selected AUD merchant/payee and AU/NZ settlement | P0 | pending | manual | L001, L058 |
-| L073 | Resolve AU/NZ GST, tax display and invoices | P0 | pending | manual | L001, L072 |
+| L073 | Verify established AU/NZ tax policy and current invoices | P0 | pending | manual | L001, L072 |
 | L074 | Verify revenue contracts and currency/entitlement consistency | P1 | pending | automatic | L053 |
 | L075 | Prepare and verify global USD billing and Chase settlement | P2 | pending | manual | L024, L072 |
 | L076 | Prove international paid-market readiness | P2 | pending | manual | L069, L075, L026, L043, L044, L065 |
 | L077 | Review concrete international release | P2 | pending | manual | L076 |
 | L078 | Activate and promote international USD markets | P2 | pending | manual | L077 |
+| L079 | Review Open Edits source/transcript for Expo production | P1 | completed | manual | — |
+| L080 | Integrate trusted local-edit handoff and actual still-preview pilot | P1 | completed | manual | L079, L002 |
+| L081 | Verify consenting podcast video and subtitle production profile | P1 | pending | manual | L080, L033 |
 
 ## History and external mirror
 

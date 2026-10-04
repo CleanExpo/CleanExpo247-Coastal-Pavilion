@@ -3,7 +3,7 @@
   "updatedDate": "2026-10-04",
   "timezone": "Australia/Brisbane",
   "purpose": "Complete Coastal Expo and all verified owned products, then launch free visitor entry and instant paid booth bookings with persistent supervised automation.",
-  "sourceRevision": "8ccdafa0c3c2f9f6b7e21364ab12bb6abfebe7fc",
+  "sourceRevision": "8b2e7d0bfa970e741b99fbde16d96edfde4b3489",
   "scope": {
     "products": "Expo plus changes across all owned products",
     "repositoriesRemainSeparate": true,
@@ -38,14 +38,15 @@
       "default": "USD",
       "authority": "validated billing country; not IP alone"
     },
-    "taxTreatment": "pending owner/tax review",
+    "taxTreatment": "Existing Expo tax-exclusive policy retained; current 495/99/11 Price, AU/NZ tax and invoice bindings require verification through the established Unite-Group connection.",
     "vipBenefits": {
-      "status": "pending owner definition",
-      "approved": []
+      "status": "Researched Expo VIP Toolkit proposal: practical packs/briefcase/digest plus separately gated merit awards, funded promotions and optional collectibles; paid activation pending actual fulfilment.",
+      "approved": [],
+      "proposal": "docs/launch/vip/proposal.md"
     },
     "settlement": {
       "USD": "Owner states Chase US bank exists; future global provider/entity/payout verification. Not an ANZ launch dependency.",
-      "AUD": "Selected merchant/settlement verification pending"
+      "AUD": "Owner-established linked Unite-Group merchant retained; current runtime access, AUD capabilities, invoices and settlement require read-back."
     },
     "rollout": {
       "activePaidCountries": [
@@ -54,16 +55,27 @@
       ],
       "activeCurrency": "AUD",
       "international": "prepared-disabled-until-global-release"
+    },
+    "taxPolicy": {
+      "behavior": "exclusive",
+      "sourceFile": "TODO/01-stripe-payment-links.md",
+      "currentProviderBindingsVerified": false,
+      "registrationEvidence": "docs/launch/backend-readiness-20261004/legal-public-probes.json"
     }
   },
   "automation": {
     "stateDirectory": "work/automation",
-    "providerStatus": "Cloud Codex request failed HTTP401; actual Mini read-only provider request passed. Exact Mini runner probe and bounded artifact proof still pending.",
+    "providerStatus": "Cloud request failed HTTP401; exact published Mini runner probe passed 11:31:33 UTC and one real bounded artifact passed independent review. Full-source feature handler remains pending.",
     "workerEnabled": false,
-    "alwaysOnHost": "Existing Mac Mini selected as candidate; separate continuation checkout, supervision and reboot retention remain unverified.",
+    "alwaysOnHost": "Selected Mini normal-user LaunchAgent installed; STOP and explicit restart safety passed. Managed-suite fix verification and actual reboot retention remain pending.",
     "linearStatus": "UNAUTHORIZED; local queue authoritative",
     "paidFallback": false,
-    "paidUnattendedRendering": "blocked pending independent termination test"
+    "paidUnattendedRendering": "blocked pending independent termination test",
+    "workerConfiguration": {
+      "cloud": "disabled; provider authentication unavailable",
+      "Mini": "narrow staged-artifact adapter verified and enabled for one proof; full-source feature dispatch pending L067"
+    },
+    "workerEnabledScope": "Cloud checkout disabled; per-host Mini operator configuration verified for narrow staged artifact only. This field does not declare full-source feature dispatch ready."
   },
   "tasks": [
     {
@@ -776,12 +788,12 @@
       },
       "deliverable": "Approved booth/podcaster package, capacity and ANZ recurring terms",
       "acceptance": [
-        "AUD/USD amounts and country mapping are owner-set; AU/NZ GST/tax treatment, booth/podcaster inclusions, capacity and cancellation terms resolved.",
+        "AUD/USD amounts and country mapping are owner-set; existing Expo exclusive-tax/current invoice bindings, booth/podcaster inclusions, capacity and cancellation terms resolved.",
         "Podcast A$99 participation does not buy unconditional editorial publication; VIP benefits remain a separate L040 gate and do not block booth checkout implementation."
       ],
       "evidence": [],
       "blockers": [
-        "AU/NZ GST/tax treatment and complete recurring offer terms remain unresolved."
+        "Existing merchant/tax setup is retained; current Price/invoice/country verification and complete recurring offer terms remain unfinished."
       ],
       "legacyIds": [
         "C16"
@@ -1443,23 +1455,30 @@
       "title": "Define and approve optional VIP tier",
       "workstream": "commercial",
       "priority": "P0",
-      "ownerRole": "product owner",
+      "ownerRole": "VIP product research and member operations",
       "launchPhase": "build",
       "dependencies": [
-        "L021"
+        "L001"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "execution": {
         "mode": "manual"
       },
-      "deliverable": "VIP benefits, limits, cancellation and entitlement specification",
+      "deliverable": "Researched VIP benefits, awards/prize/optional collectible eligibility, costs, fulfilment and entitlement specification",
       "acceptance": [
-        "A$11/US$11 monthly benefits are concrete, buildable and deliverable.",
-        "Free walking remains free; undefined VIP benefits are never advertised as live."
+        "A$11/US$11 monthly benefits are concrete, buildable and deliverable, with recurring service value and separately specified prizes, merit awards and optional digital collectibles/NFTs.",
+        "Research and development proceeds independently of billing terms; approved actual benefits, eligibility, costs and fulfilment are required before activation.",
+        "Free walking remains free; proposed benefits and uncommitted prizes are never advertised as live."
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/launch/vip/proposal.md",
+        "docs/launch/vip/benefit-catalogue.json",
+        "docs/launch/vip/regulatory-evidence.md",
+        "docs/launch/vip/integration-proposal.md",
+        "docs/launch/vip/research-receipt.json"
+      ],
       "blockers": [
-        "Owner has set VIP price but has not defined benefits."
+        "Actual benefit version and two reviewed published packs/editor capacity, account fulfilment and current provider binding verification precede sale; no committed prize or NFT inventory."
       ],
       "legacyIds": []
     },
@@ -1832,7 +1851,8 @@
         "Failure cannot trigger paid fallback, repeated login attempts or manufactured task progress."
       ],
       "evidence": [
-        "docs/launch/mini-worker-readiness.json"
+        "docs/launch/mini-worker-readiness.json",
+        "docs/launch/worker-proof/20261004/observed.json"
       ],
       "blockers": [],
       "legacyIds": []
@@ -1985,7 +2005,7 @@
         "L049",
         "L051"
       ],
-      "status": "pending",
+      "status": "completed",
       "execution": {
         "mode": "manual"
       },
@@ -1994,7 +2014,12 @@
         "Actual authenticated worker creates bounded allowed output.",
         "Independent source/criteria review precedes promotion and completion; untouched original work preserved."
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/launch/worker-proof/20261004/receipt.json",
+        "docs/launch/worker-proof/20261004/artifacts.json",
+        "docs/launch/worker-proof/20261004/independent-review.json",
+        "docs/launch/worker-proof/20261004/artifact/docs/launch/worker-proof-20261004.md"
+      ],
       "blockers": [],
       "legacyIds": []
     },
@@ -2315,7 +2340,9 @@
         "Each active product has reproducible checks and exact-revision manifests.",
         "Applicable AGENTS independent-review/human-merge/migration requirements recorded and followed."
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/launch/feature-pipeline.md"
+      ],
       "blockers": [
         "Requires supervised implementation and independently reviewed source contracts; the current narrow artifact adapter cannot bootstrap this pipeline."
       ],
@@ -2329,7 +2356,6 @@
       "ownerRole": "supervised automation engineering lead",
       "launchPhase": "build",
       "dependencies": [
-        "L050",
         "L051",
         "L057",
         "L066"
@@ -2344,7 +2370,9 @@
         "Worker can implement real source feature, run appropriate checks and hand off concrete review; no self-report completion or unapproved merge/deploy.",
         "Before dispatch, populate reviewed repository/path/reference/test contracts for downstream source tasks and assign a registered independently tested feature handler; do not leave empty allowedPaths on codex-task or reinterpret the narrow artifact adapter as full feature execution."
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/launch/feature-pipeline.md"
+      ],
       "blockers": [
         "Requires supervised implementation and independently reviewed source contracts; the current narrow artifact adapter cannot bootstrap this pipeline."
       ],
@@ -2485,15 +2513,19 @@
         "Selected legal entity/merchant account supports AUD receipts/payouts for Australia/New Zealand launch.",
         "Owner-stated Chase bank remains future USD settlement preparation; no bank numbers or credentials in docs/chat."
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/launch/backend-readiness-20261004/readiness-report.md",
+        "docs/launch/backend-readiness-20261004/provider-metadata-evidence.json",
+        "docs/launch/backend-readiness-20261004/legal-public-probes.json"
+      ],
       "blockers": [
-        "Selected AUD merchant/payee/entity/settlement setup is not verified."
+        "Owner confirms the merchant arrangement is already established and linked; trace and verify that existing configuration. The current cloud Stripe binding returns HTTP401 and cannot establish live account access."
       ],
       "legacyIds": []
     },
     {
       "id": "L073",
-      "title": "Resolve AU/NZ GST, tax display and invoices",
+      "title": "Verify established AU/NZ tax policy and current invoices",
       "workstream": "commercial",
       "priority": "P0",
       "ownerRole": "finance and tax reviewer",
@@ -2508,12 +2540,15 @@
       },
       "deliverable": "Approved AU/NZ tax/display/invoice specification",
       "acceptance": [
-        "Owner/tax reviewer specifies inclusive/exclusive GST and AU/NZ tax treatment for the selected entity.",
+        "Preserve the established Expo tax-exclusive policy and verify AU/NZ treatment/current provider Prices/tax invoices for the selected entity.",
         "AU/NZ AUD amount/currency/tax/cancellation invoice cases reviewed and inactive USD/overseas checkout rejection verified; actual global tax/invoice/settlement proof remains in L075/L076."
       ],
-      "evidence": [],
+      "evidence": [
+        "TODO/01-stripe-payment-links.md",
+        "docs/launch/backend-readiness-20261004/legal-public-probes.json"
+      ],
       "blockers": [
-        "Owner has not specified whether monthly prices include GST."
+        "Verify the established Expo exclusive-tax policy against current495/99/11 Price bindings and AU/NZ invoices through the existing connection; this cloud binding cannot access Stripe."
       ],
       "legacyIds": []
     },
@@ -2637,6 +2672,84 @@
       "acceptance": [
         "Server-side market policy opens approved global countries, retains AU/NZ AUD and verifies live smoke.",
         "Only authorised messages/channel plans distributed with supported programme/fulfilment claims."
+      ],
+      "evidence": [],
+      "blockers": [],
+      "legacyIds": []
+    },
+    {
+      "id": "L079",
+      "title": "Review Open Edits source/transcript for Expo production",
+      "workstream": "media",
+      "priority": "P1",
+      "ownerRole": "media editor and independent technical reviewer",
+      "launchPhase": "build",
+      "dependencies": [],
+      "status": "completed",
+      "execution": {
+        "mode": "manual"
+      },
+      "deliverable": "Source-pinned capability, licence/cost and workflow assessment",
+      "acceptance": [
+        "Six upstream skills and transcript claims compared with actual pinned source.",
+        "No global install, upstream execution, provider/DB fetch or media rights assumed."
+      ],
+      "evidence": [
+        "docs/launch/open-edits/assessment.md",
+        "docs/launch/open-edits/source-receipt.json"
+      ],
+      "blockers": [],
+      "legacyIds": []
+    },
+    {
+      "id": "L080",
+      "title": "Integrate trusted local-edit handoff and actual still-preview pilot",
+      "workstream": "media",
+      "priority": "P1",
+      "ownerRole": "media editor and independent technical reviewer",
+      "launchPhase": "build",
+      "dependencies": [
+        "L079",
+        "L002"
+      ],
+      "status": "completed",
+      "execution": {
+        "mode": "manual"
+      },
+      "deliverable": "Bounded original adapter, editable captions, credited actual private montage and review evidence",
+      "acceptance": [
+        "Strict local/hash/rights/file-type/caption/output gates pass independent review and meaningful tests.",
+        "Actual 12-second still montage has probed stream/duration, full decode and original source custody; visual/public approval remains false."
+      ],
+      "evidence": [
+        "tools/coastal/local-edit.mjs",
+        "tools/coastal/local-edit.test.mjs",
+        "docs/coastal-assets/local-edit-pilot-20261004/receipt.json",
+        "docs/coastal-assets/local-edit-pilot-20261004/draft.mp4",
+        "docs/coastal-assets/local-edit-pilot-20261004/independent-review.json"
+      ],
+      "blockers": [],
+      "legacyIds": []
+    },
+    {
+      "id": "L081",
+      "title": "Verify consenting podcast video and subtitle production profile",
+      "workstream": "media",
+      "priority": "P1",
+      "ownerRole": "media editor and independent technical reviewer",
+      "launchPhase": "build",
+      "dependencies": [
+        "L080",
+        "L033"
+      ],
+      "status": "pending",
+      "execution": {
+        "mode": "manual"
+      },
+      "deliverable": "Fixed reviewed video/audio edit recipe with editable transcript, SRT/VTT and actual host proof",
+      "acceptance": [
+        "Use a real consenting speaker release, original source hashes and corrected reviewed words/timestamps; no invented speech.",
+        "Actual crop/audio/caption accessibility, source and licence preservation, bounded cancellation/recovery and host tool/font profile pass before registering production assets."
       ],
       "evidence": [],
       "blockers": [],

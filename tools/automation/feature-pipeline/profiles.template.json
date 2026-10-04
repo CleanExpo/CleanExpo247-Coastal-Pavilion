@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Disabled source-policy profile drafts. Historical observed commits are references, not active expected HEADs.",
+  "profiles": [
+    {
+      "schemaVersion": 1,
+      "repository": "CleanExpo/CleanExpo247-Coastal-Pavilion",
+      "repositoryId": 1404058134,
+      "enabled": false,
+      "expectedHead": "REVIEW_CURRENT_PUBLISHED_FULL_HEAD",
+      "allowedPrefixes": [
+        "tools/coastal/",
+        "tools/purchases/"
+      ],
+      "instructionHashes": {},
+      "checkIds": [
+        "node-syntax",
+        "expo-contracts",
+        "expo-launch-contracts"
+      ],
+      "migrationPolicy": "No migration approved by this disabled draft; receiving/auth/payment changes require chosen backend review.",
+      "releasePolicy": "Independently review exact candidate then supervised integration; no automatic deployment.",
+      "rollbackPolicy": "Operator-owned rollback with exact source/artifact and preserved persistent records.",
+      "independentReviewPolicy": "Separate verifier and reviewer admitted by trusted supervisor at exact final candidate commit.",
+      "reviewEvidence": "UNREVIEWED_DRAFT",
+      "ancestorInstructionHashes": {}
+    },
+    {
+      "schemaVersion": 1,
+      "repository": "CleanExpo/DR-NRPG",
+      "repositoryId": 1056606402,
+      "enabled": false,
+      "expectedHead": "REVIEW_CURRENT_FULL_HEAD",
+      "allowedPrefixes": [
+        "apps/web/"
+      ],
+      "instructionHashes": {},
+      "checkIds": [
+        "node-syntax"
+      ],
+      "observedLocalHead": "31aee871a88ba0ca6606da9527c528896fdedb1f",
+      "requirements": [
+        "Resolve local/remote divergence",
+        "Root and nested AGENTS; no-phone marketing-agency model",
+        "Register immutable auth/receiving/search/build/migration tests"
+      ],
+      "ancestorInstructionHashes": {}
+    },
+    {
+      "schemaVersion": 1,
+      "repository": "CleanExpo/CARSI",
+      "repositoryId": 1171262846,
+      "enabled": false,
+      "expectedHead": "REVIEW_CURRENT_FULL_HEAD",
+      "allowedPrefixes": [],
+      "instructionHashes": {},
+      "checkIds": [],
+      "requirements": [
+        "Inspect current source and scopes",
+        "Licence/CEC/course billing and certificate authority",
+        "Register immutable enrolment/progress/release checks"
+      ],
+      "ancestorInstructionHashes": {}
+    },
+    {
+      "schemaVersion": 1,
+      "repository": "CleanExpo/RestoreAssist",
+      "repositoryId": 1078569568,
+      "enabled": false,
+      "expectedHead": "REVIEW_CURRENT_FULL_HEAD",
+      "allowedPrefixes": [],
+      "instructionHashes": {},
+      "checkIds": [],
+      "requirements": [
+        "Inspect current source and scopes",
+        "Preserve scoped DR-NRPG connection",
+        "Separate web/mobile/iOS billing/release checks"
+      ],
+      "ancestorInstructionHashes": {}
+    },
+    {
+      "schemaVersion": 1,
+      "repository": "CleanExpo/CCW-CRM",
+      "repositoryId": 1132441841,
+      "enabled": false,
+      "expectedHead": "REVIEW_CURRENT_FULL_HEAD",
+      "allowedPrefixes": [],
+      "instructionHashes": {},
+      "checkIds": [],
+      "requirements": [
+        "Current AGENTS/CLAUDE and all eleven quality gates",
+        "Dedicated persistent private worktree",
+        "Exact final commit independent review and human merge"
+      ],
+      "ancestorInstructionHashes": {}
+    },
+    {
+      "schemaVersion": 1,
+      "repository": "CleanExpo/Unite-Group",
+      "repositoryId": 1195653032,
+      "enabled": false,
+      "expectedHead": "REVIEW_CURRENT_FULL_HEAD",
+      "allowedPrefixes": [
+        "apps/web/"
+      ],
+      "instructionHashes": {},
+      "checkIds": [],
+      "requirements": [
+        "Current SOURCE-OF-TRUTH/control plane",
+        "No retired CRM/Linear executor/design-only autopilot activation",
+        "No frozen external repository writes"
+      ],
+      "ancestorInstructionHashes": {}
+    },
+    {
+      "schemaVersion": 1,
+      "repository": "CleanExpo/Disaster-Recovery",
+      "repositoryId": 1043639583,
+      "enabled": false,
+      "expectedHead": "REVIEW_CURRENT_FULL_HEAD",
+      "allowedPrefixes": [],
+      "instructionHashes": {},
+      "checkIds": [],
+      "requirements": [
+        "Inspect current consumer claim/support authority and source instructions",
+        "Register real immutable checks/migrations/release/rollback"
+      ],
+      "ancestorInstructionHashes": {}
+    },
+    {
+      "schemaVersion": 1,
+      "repository": "CleanExpo/Synthex",
+      "repositoryId": 1031531685,
+      "enabled": false,
+      "expectedHead": "REVIEW_CURRENT_FULL_HEAD",
+      "allowedPrefixes": [],
+      "instructionHashes": {},
+      "checkIds": [],
+      "requirements": [
+        "Inspect current actual customer/commercial journeys",
+        "Register real immutable checks/migrations/release/rollback"
+      ],
+      "ancestorInstructionHashes": {}
+    },
+    {
+      "schemaVersion": 1,
+      "repository": "CleanExpo/ATO",
+      "repositoryId": 1137187407,
+      "enabled": false,
+      "expectedHead": "REVIEW_CURRENT_FULL_HEAD",
+      "allowedPrefixes": [],
+      "instructionHashes": {},
+      "checkIds": [],
+      "requirements": [
+        "Establish actual product and data authority from current source",
+        "Register real immutable checks/migrations/release/rollback"
+      ],
+      "ancestorInstructionHashes": {}
+    },
+    {
+      "schemaVersion": 1,
+      "repository": "CleanExpo/Pi-Dev-Ops",
+      "repositoryId": 1203131792,
+      "enabled": false,
+      "expectedHead": "REVIEW_CURRENT_FULL_HEAD",
+      "allowedPrefixes": [],
+      "instructionHashes": {},
+      "checkIds": [],
+      "requirements": [
+        "Inspect actual launcher/lease/STOP/budget authority before selecting it",
+        "Register immutable delivery/runtime checks; no identity-only launcher activation"
+      ],
+      "ancestorInstructionHashes": {}
+    }
+  ]
+}

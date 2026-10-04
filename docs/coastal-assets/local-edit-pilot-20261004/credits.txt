@@ -1,0 +1,4 @@
+SheenWoodLeatherSofa: (c) 2024 Darmstadt Graphics Group GmbH; improvements: Eric Chadwick; CC BY 4.0.
+Original (c) 2021 Fran Calvente, CC0. Candidate adaptations; stills resized/padded. creativecommons.org/licenses/by/4.0/
+SheenChair: (c) 2020 Wayfair LLC / Eric Chadwick, CC0. Poly Haven: CC0. Three.js: MIT. Full notices in handoff.
+Private candidate preview. Games headline blurry; visual/content approval pending.

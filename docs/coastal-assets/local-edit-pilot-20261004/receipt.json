@@ -1,0 +1,58 @@
+{
+  "schema": "coastal-local-edit-receipt-v1",
+  "status": "rendered-private-draft-pending-human-review",
+  "sourceRevision": "0c6692f074c07649baed4e8b3abc9f121c97fc6a",
+  "upstreamPin": "7fbd74651ea945711792b207e8a9f0a167f78132",
+  "upstreamExecuted": false,
+  "planSha256": "b26b4f2664ab4e41a1195b0e4960bafdf48f2ff6d5972538970f234c27b5dde1",
+  "manifestSha256": "306b1450de358180a18f759ccdad47460fbe4bc0c40bee2c7ad45bc92917b00d",
+  "workflow": {
+    "workflowSha256": "4fe7ad4d1551b5cce351faa0e4526a71ab5af3c81aea61dc4cfc95584bb854d8",
+    "adapterSha256": "7b243c3d2fd9c86733420fc4cc7644656d03aebe0fb301c326996776381b0fd4",
+    "plannerSha256": "ce225924d746e4e4ed7513e6b46e50f913d0585df6370a63f8680b9a7f586d1f"
+  },
+  "inputHashes": [
+    {
+      "path": "work/recovered-preview-proof/depth-desktop.png",
+      "sha256": "de0b73c6e08e068aa00e3c48f92f0fa9de13b33d01b9600a80e0a6c3b247b6b0"
+    },
+    {
+      "path": "work/recovered-preview-proof/games-desktop.png",
+      "sha256": "2c5c79d8f03235613e2b0b825b5193f352d0c07ec41018eb333caeeb2ba10b99"
+    },
+    {
+      "path": "work/recovered-preview-proof/booth-studio-desktop-full.png",
+      "sha256": "d286a7f38fba929b94fcfe7ff6599e1687bb9f4c28fe34825ca47e28921a0979"
+    }
+  ],
+  "originalsPreserved": true,
+  "output": {
+    "path": "work/media-edits/recovered-still-preview-D2GexX/draft.mp4",
+    "sha256": "90adca422d500bf2367afee81c2162fee341cac0a67ed25c4adbb1cd9b6ecb38",
+    "bytes": 719628
+  },
+  "codec": "h264",
+  "width": 1920,
+  "height": 1080,
+  "fps": "30/1",
+  "frames": 360,
+  "durationSeconds": 12,
+  "audio": false,
+  "label": "WORKING PREVIEW | STILL-PREVIEW MONTAGE",
+  "captionsBurnedIn": false,
+  "captionsSeparate": true,
+  "cost": {
+    "providerCharge": 0,
+    "newDependencies": false,
+    "localCompute": true
+  },
+  "humanApprovalRequired": true,
+  "publicationAuthorized": false,
+  "paidFallback": false,
+  "limitations": [
+    "Static recovered candidate captures, not a filmed walkthrough",
+    "Games headline remains blurry; visual approval pending",
+    "Software WebGL capture, not a physical-device or GPU acceptance test",
+    "No booth booking, payment, qualification or launch readiness established"
+  ]
+}

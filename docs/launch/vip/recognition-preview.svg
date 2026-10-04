@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-labelledby="title description">
+  <title id="title">Expo Practice Participant badge layout preview</title>
+  <desc id="description">Original offchain concept in forest green, warm cream and bronze. This is a preview layout, not an issued achievement, token or certification.</desc>
+  <rect width="640" height="640" rx="36" fill="#f5f0e5"/>
+  <circle cx="320" cy="294" r="220" fill="#183c31"/>
+  <circle cx="320" cy="294" r="200" fill="none" stroke="#b28a58" stroke-width="4"/>
+  <path d="M175 355V235Q320 130 465 235V355M210 340V248Q320 167 430 248V340M250 323V257Q320 205 390 257V323" fill="none" stroke="#b28a58" stroke-width="10" stroke-linecap="round"/>
+  <path d="M160 372Q220 350 280 372T400 372T480 372" fill="none" stroke="#f5f0e5" stroke-width="6"/>
+  <text x="320" y="105" text-anchor="middle" fill="#f5f0e5" font-family="system-ui,sans-serif" font-size="22" letter-spacing="4">COASTAL PAVILION</text>
+  <text x="320" y="417" text-anchor="middle" fill="#f5f0e5" font-family="system-ui,sans-serif" font-size="26" font-weight="700">PRACTICE PARTICIPANT</text>
+  <text x="320" y="457" text-anchor="middle" fill="#f5f0e5" font-family="system-ui,sans-serif" font-size="18">Activity · Version · Verified date</text>
+  <text x="320" y="553" text-anchor="middle" fill="#183c31" font-family="system-ui,sans-serif" font-size="21" font-weight="700">PREVIEW LAYOUT · OFFCHAIN</text>
+  <text x="320" y="585" text-anchor="middle" fill="#183c31" font-family="system-ui,sans-serif" font-size="17">Not an issued achievement or professional certification</text>
+</svg>

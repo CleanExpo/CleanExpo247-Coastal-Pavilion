@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "runId": "L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339",
+  "taskId": "L057-PROOF-20261004",
+  "taskHash": "65c1e83f774473cbe1043f1e536128da9cbc99bec1a8707c3c63a20b6a256ee2",
+  "status": "review_required",
+  "originalHashes": {
+    "docs/launch/worker-proof-20261004.md": null
+  },
+  "artifactHashes": {
+    "docs/launch/worker-proof-20261004.md": "93955597abfa2a88263c542435d1116ed4e40db6ff3af3dd1860a3c8500370c0"
+  },
+  "directory": "work/automation/agents/L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339",
+  "originalTreeUpdated": false
+}

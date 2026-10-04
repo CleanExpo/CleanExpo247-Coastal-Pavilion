@@ -1,0 +1,21 @@
+{
+  "schema": "coastal-local-edit-independent-review-v1",
+  "reviewer": "/root/final_launch_review",
+  "verdict": "passed-for-local-private-pilot",
+  "implementationSha256": "7b243c3d2fd9c86733420fc4cc7644656d03aebe0fb301c326996776381b0fd4",
+  "actualVideoSha256": "90adca422d500bf2367afee81c2162fee341cac0a67ed25c4adbb1cd9b6ecb38",
+  "tests": {
+    "passed": 20,
+    "failed": 0,
+    "scope": "input/handoff/file-type/rights/caption/output gates"
+  },
+  "rootFullDecode": {
+    "command": "ffmpeg -v error -i draft.mp4 -f null -",
+    "exitCode": 0
+  },
+  "actualStillMontage": true,
+  "speechTranscript": false,
+  "ownerVisualApproval": false,
+  "publicPublicationAuthorized": false,
+  "MiniMediaExecutionVerified": false
+}

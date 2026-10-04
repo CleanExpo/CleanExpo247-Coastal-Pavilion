@@ -57,7 +57,8 @@ export function fingerprint(root, task, planFile) {
     case 'launch-tests':
       files = [...listFiles(path.join(root, 'tools/launch')), ...listFiles(path.join(root, 'docs/launch')),
         'launch-tasks.json', 'legacy-task-map.json', 'plan.md', 'linear-backlog.csv', 'linear-import.json', 'PRODUCT.md', 'DESIGN.md', 'intent.md', 'build.md'];
-      files.push('tools/coastal/recovered-source-server.mjs', 'sources/mini-recovery/20261004/manifest.json');
+      files.push('tools/coastal/recovered-source-server.mjs', 'sources/mini-recovery/20261004/manifest.json',
+        'tools/coastal/local-edit.mjs', 'tools/coastal/local-edit.test.mjs', 'tools/coastal/media-job-plan.mjs', 'tools/coastal/media-job-plan.test.mjs');
       {
         const prefix = 'sources/mini-recovery/20261004';
         const manifestFile = regularFile(root, `${prefix}/manifest.json`);
@@ -203,7 +204,8 @@ export async function executeHandler(context) {
       await command(process.execPath, ['--test', 'tools/purchases/purchase-cli.test.mjs', 'tools/purchases/host-adapter.test.mjs', 'tools/coastal/expo-advice.test.mjs', 'tools/coastal/expo-commercial.test.mjs'], {cwd: root, signal, log});
       return {status: 'passed'};
     case 'launch-tests': {
-      const files = listFiles(path.join(root, 'tools/launch'), file => /\.test\.mjs$/.test(file));
+      const files = [...listFiles(path.join(root, 'tools/launch'), file => /\.test\.mjs$/.test(file)),
+        'tools/coastal/local-edit.test.mjs', 'tools/coastal/media-job-plan.test.mjs'];
       if (!files.length) throw new Blocked('Launch test suite is not implemented yet');
       await command(process.execPath, ['--test', ...files], {cwd: root, signal, log});
       return {status: 'passed', suiteCount: files.length};

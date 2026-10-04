@@ -1,0 +1,194 @@
+[
+  {
+    "path": "skills/fireship-style-edit/templates/fonts/Anton-Regular.ttf",
+    "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+    "names": {
+      "0": [
+        "Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)"
+      ],
+      "1": [
+        "Anton"
+      ],
+      "13": [
+        "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL"
+      ],
+      "14": [
+        "https://scripts.sil.org/OFL"
+      ]
+    }
+  },
+  {
+    "path": "skills/fireship-style-edit/templates/fonts/Bangers-Regular.ttf",
+    "sha256": "4160a7311de9342674cce9160cde9fcbb30f48190397d86ff1b70b455af65824",
+    "names": {
+      "0": [
+        "Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)"
+      ],
+      "1": [
+        "Bangers"
+      ],
+      "13": [
+        "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL"
+      ],
+      "14": [
+        "https://scripts.sil.org/OFL"
+      ]
+    }
+  },
+  {
+    "path": "skills/fireship-style-edit/templates/fonts/Inter.ttf",
+    "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "names": {
+      "0": [
+        "Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)"
+      ],
+      "1": [
+        "Inter"
+      ],
+      "13": [
+        "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org"
+      ],
+      "14": [
+        "https://openfontlicense.org"
+      ]
+    }
+  },
+  {
+    "path": "skills/fireship-style-edit/templates/fonts/LuckiestGuy-Regular.ttf",
+    "sha256": "cfbdd68a039f92df51cf3721506af6242e64594c6325fe0bedbeff3fe385d980",
+    "names": {
+      "0": [
+        "Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). All rights reserved. Available under the Apache 2.0 licence.\rhttp://www.apache.org/licenses/LICENSE-2.0.html"
+      ],
+      "1": [
+        "Luckiest Guy"
+      ],
+      "13": [
+        "Licensed under the Apache License, Version 2.0"
+      ],
+      "14": [
+        "http://www.apache.org/licenses/LICENSE-2.0"
+      ]
+    }
+  },
+  {
+    "path": "skills/fireship-style-edit/templates/fonts/Oswald-Bold.ttf",
+    "sha256": "a6ee8b91ec269a6f48631ba4ba1a3ab7e5039e5482dda8dc9672ee4620d7bd68",
+    "names": {
+      "0": [
+        "Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)"
+      ],
+      "1": [
+        "Oswald"
+      ],
+      "13": [],
+      "14": [
+        "https://scripts.sil.org/OFL"
+      ]
+    }
+  },
+  {
+    "path": "skills/fireship-style-edit/templates/fonts/PressStart2P-Regular.ttf",
+    "sha256": "034c77f1f05ec89421e4a63f0e3a4ca1ecf852cc6d2bf611f126f275728e017d",
+    "names": {
+      "0": [
+        "Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name \"Press Start 2P\""
+      ],
+      "1": [
+        "Press Start 2P"
+      ],
+      "13": [
+        "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL"
+      ],
+      "14": [
+        "http://scripts.sil.org/OFL"
+      ]
+    }
+  },
+  {
+    "path": "skills/fireship-style-edit/templates/fonts/SpaceMono-Bold.ttf",
+    "sha256": "405e73d41afb7e5906efce206a326af5c956f38e255f35421c260e861e599c59",
+    "names": {
+      "0": [
+        "Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono)"
+      ],
+      "1": [
+        "Space Mono"
+      ],
+      "13": [
+        "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org"
+      ],
+      "14": [
+        "https://openfontlicense.org"
+      ]
+    }
+  },
+  {
+    "path": "skills/longform-animated-talking-head/templates/fonts/LuckiestGuy-Regular.ttf",
+    "sha256": "cfbdd68a039f92df51cf3721506af6242e64594c6325fe0bedbeff3fe385d980",
+    "names": {
+      "0": [
+        "Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). All rights reserved. Available under the Apache 2.0 licence.\rhttp://www.apache.org/licenses/LICENSE-2.0.html"
+      ],
+      "1": [
+        "Luckiest Guy"
+      ],
+      "13": [
+        "Licensed under the Apache License, Version 2.0"
+      ],
+      "14": [
+        "http://www.apache.org/licenses/LICENSE-2.0"
+      ]
+    }
+  },
+  {
+    "path": "skills/longform-animated-talking-head/templates/fonts/Oswald-Bold.ttf",
+    "sha256": "a6ee8b91ec269a6f48631ba4ba1a3ab7e5039e5482dda8dc9672ee4620d7bd68",
+    "names": {
+      "0": [
+        "Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)"
+      ],
+      "1": [
+        "Oswald"
+      ],
+      "13": [],
+      "14": [
+        "https://scripts.sil.org/OFL"
+      ]
+    }
+  },
+  {
+    "path": "skills/split-animated-talking-head/templates/fonts/LuckiestGuy-Regular.ttf",
+    "sha256": "cfbdd68a039f92df51cf3721506af6242e64594c6325fe0bedbeff3fe385d980",
+    "names": {
+      "0": [
+        "Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). All rights reserved. Available under the Apache 2.0 licence.\rhttp://www.apache.org/licenses/LICENSE-2.0.html"
+      ],
+      "1": [
+        "Luckiest Guy"
+      ],
+      "13": [
+        "Licensed under the Apache License, Version 2.0"
+      ],
+      "14": [
+        "http://www.apache.org/licenses/LICENSE-2.0"
+      ]
+    }
+  },
+  {
+    "path": "skills/split-animated-talking-head/templates/fonts/Oswald-Bold.ttf",
+    "sha256": "a6ee8b91ec269a6f48631ba4ba1a3ab7e5039e5482dda8dc9672ee4620d7bd68",
+    "names": {
+      "0": [
+        "Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)"
+      ],
+      "1": [
+        "Oswald"
+      ],
+      "13": [],
+      "14": [
+        "https://scripts.sil.org/OFL"
+      ]
+    }
+  }
+]

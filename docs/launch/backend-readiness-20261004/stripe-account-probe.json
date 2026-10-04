@@ -1,0 +1,8 @@
+{
+  "provider": "stripe",
+  "probe": "GET /v1/account",
+  "httpStatus": 401,
+  "errorType": "invalid_request_error",
+  "errorCode": null,
+  "result": "request failed; raw response suppressed"
+}

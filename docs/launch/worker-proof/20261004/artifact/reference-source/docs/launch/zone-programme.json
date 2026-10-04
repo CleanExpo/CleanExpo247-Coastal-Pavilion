@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "scope": "programme/register specification; not completed production rooms",
+  "source": "Current twelve destination IDs from tools/coastal/expo.mjs",
+  "marketPhase": "Australia/New Zealand first",
+  "zones": [
+    {
+      "id": "plaza",
+      "name": "Arrival Plaza",
+      "purpose": "Entry, orientation and first-market signup",
+      "accountableRole": "visitor operations",
+      "namedOwnerStatus": "role assigned; person/acceptance pending operations task",
+      "runtimeSource": "tools/coastal/expo.mjs",
+      "contentSource": "tools/coastal/expo.mjs resources and route handler",
+      "contentStatus": "entry UI exists; production signup absent",
+      "accessibleRoute": {
+        "current": "Explore hall/resources panels; navigation supports keyboard",
+        "planned": "Task/content pages in production runtime",
+        "productionAccepted": false
+      },
+      "releaseApproval": "pending content and visual gate"
+    },
+    {
+      "id": "foyer",
+      "name": "Foyer",
+      "purpose": "Wayfinding, help and owned resources",
+      "accountableRole": "visitor operations",
+      "namedOwnerStatus": "role assigned; person/acceptance pending operations task",
+      "runtimeSource": "tools/coastal/expo.mjs",
+      "contentSource": "tools/coastal/expo.mjs resources and route handler",
+      "contentStatus": "resource links and local preview",
+      "accessibleRoute": {
+        "current": "Explore hall/resources panels; navigation supports keyboard",
+        "planned": "Task/content pages in production runtime",
+        "productionAccepted": false
+      },
+      "releaseApproval": "pending content and visual gate"
+    },
+    {
+      "id": "blvd",
+      "name": "Supplier Boulevard",
+      "purpose": "Genuine equipment discovery/compare/saved kit",
+      "accountableRole": "CCW catalogue owner",
+      "namedOwnerStatus": "role assigned; person/acceptance pending operations task",
+      "runtimeSource": "tools/coastal/expo.mjs",
+      "contentSource": "tools/coastal/expo.mjs resources and route handler",
+      "contentStatus": "read-only tools and local drafts",
+      "accessibleRoute": {
+        "current": "Explore hall/resources panels; navigation supports keyboard",
+        "planned": "Task/content pages in production runtime",
+        "productionAccepted": false
+      },
+      "releaseApproval": "pending content and visual gate"
+    },
+    {
+      "id": "theatre",
+      "name": "Demo Theatre",
+      "purpose": "Reviewed restoration demonstrations and replay",
+      "accountableRole": "learning editorial owner",
+      "namedOwnerStatus": "role assigned; person/acceptance pending operations task",
+      "runtimeSource": "tools/coastal/expo.mjs",
+      "contentSource": "media/first-60-minutes.mp4",
+      "contentStatus": "recorded sample; AI imagery disclosure; no live event",
+      "accessibleRoute": {
+        "current": "Explore hall/resources panels; navigation supports keyboard",
+        "planned": "Task/content pages in production runtime",
+        "productionAccepted": false
+      },
+      "releaseApproval": "pending content and visual gate"
+    },
+    {
+      "id": "standards",
+      "name": "Standards Chamber",
+      "purpose": "BRII inspection/training resources",
+      "accountableRole": "BRII content reviewer",
+      "namedOwnerStatus": "role assigned; person/acceptance pending operations task",
+      "runtimeSource": "tools/coastal/expo.mjs",
+      "contentSource": "tools/coastal/expo.mjs resources and route handler",
+      "contentStatus": "official links; no accreditation or earned CPD claim",
+      "accessibleRoute": {
+        "current": "Explore hall/resources panels; navigation supports keyboard",
+        "planned": "Task/content pages in production runtime",
+        "productionAccepted": false
+      },
+      "releaseApproval": "pending content and visual gate"
+    },
+    {
+      "id": "awards",
+      "name": "Awards Gallery",
+      "purpose": "Industry recognition information and reviewed nominations",
+      "accountableRole": "NRPG editorial owner",
+      "namedOwnerStatus": "role assigned; person/acceptance pending operations task",
+      "runtimeSource": "tools/coastal/expo.mjs",
+      "contentSource": "tools/coastal/expo.mjs resources and route handler",
+      "contentStatus": "no supplied nominees or winners; enquiry only",
+      "accessibleRoute": {
+        "current": "Explore hall/resources panels; navigation supports keyboard",
+        "planned": "Task/content pages in production runtime",
+        "productionAccepted": false
+      },
+      "releaseApproval": "pending content and visual gate"
+    },
+    {
+      "id": "lounge",
+      "name": "Member Lounge",
+      "purpose": "Free networking, saved member work and approved optional VIP services",
+      "accountableRole": "community operations",
+      "namedOwnerStatus": "role assigned; person/acceptance pending operations task",
+      "runtimeSource": "tools/coastal/expo.mjs",
+      "contentSource": "tools/coastal/expo.mjs resources and route handler",
+      "contentStatus": "local preview; VIP benefits not defined",
+      "accessibleRoute": {
+        "current": "Explore hall/resources panels; navigation supports keyboard",
+        "planned": "Task/content pages in production runtime",
+        "productionAccepted": false
+      },
+      "releaseApproval": "pending content and visual gate"
+    },
+    {
+      "id": "carsi",
+      "name": "CARSI Theatre",
+      "purpose": "CARSI water restoration learning introduction",
+      "accountableRole": "CARSI content reviewer",
+      "namedOwnerStatus": "role assigned; person/acceptance pending operations task",
+      "runtimeSource": "tools/coastal/expo.mjs",
+      "contentSource": "media/wrt.mp4",
+      "contentStatus": "recording includes AI presenter; course links are official",
+      "accessibleRoute": {
+        "current": "Explore hall/resources panels; navigation supports keyboard",
+        "planned": "Task/content pages in production runtime",
+        "productionAccepted": false
+      },
+      "releaseApproval": "pending content and visual gate"
+    },
+    {
+      "id": "break1",
+      "name": "Breakout 1",
+      "purpose": "Structural drying learning and practical discussion",
+      "accountableRole": "CARSI content reviewer",
+      "namedOwnerStatus": "role assigned; person/acceptance pending operations task",
+      "runtimeSource": "tools/coastal/expo.mjs",
+      "contentSource": "media/drying.mp4",
+      "contentStatus": "recorded introduction; no certification awarded",
+      "accessibleRoute": {
+        "current": "Explore hall/resources panels; navigation supports keyboard",
+        "planned": "Task/content pages in production runtime",
+        "productionAccepted": false
+      },
+      "releaseApproval": "pending content and visual gate"
+    },
+    {
+      "id": "break2",
+      "name": "Breakout 2",
+      "purpose": "Mould learning and reviewed practical Games subspace",
+      "accountableRole": "CARSI content reviewer",
+      "namedOwnerStatus": "role assigned; person/acceptance pending operations task",
+      "runtimeSource": "tools/coastal/expo.mjs",
+      "contentSource": "media/mould.mp4",
+      "contentStatus": "recording; Games candidate not integrated",
+      "accessibleRoute": {
+        "current": "Explore hall/resources panels; navigation supports keyboard",
+        "planned": "Task/content pages in production runtime",
+        "productionAccepted": false
+      },
+      "releaseApproval": "pending content and visual gate"
+    },
+    {
+      "id": "demo",
+      "name": "Live Demo Area",
+      "purpose": "Equipment discovery and clearly labelled recorded illustrations",
+      "accountableRole": "CCW demonstration owner",
+      "namedOwnerStatus": "role assigned; person/acceptance pending operations task",
+      "runtimeSource": "tools/coastal/expo.mjs",
+      "contentSource": "media/story-see-it-work.mp4",
+      "contentStatus": "AI-generated story illustration is not SKU performance evidence",
+      "accessibleRoute": {
+        "current": "Explore hall/resources panels; navigation supports keyboard",
+        "planned": "Task/content pages in production runtime",
+        "productionAccepted": false
+      },
+      "releaseApproval": "pending content and visual gate"
+    },
+    {
+      "id": "party",
+      "name": "After Party",
+      "purpose": "Community networking and reviewed podcast subspace",
+      "accountableRole": "podcast editorial owner",
+      "namedOwnerStatus": "role assigned; person/acceptance pending operations task",
+      "runtimeSource": "tools/coastal/expo.mjs",
+      "contentSource": "tools/coastal/expo.mjs resources and route handler",
+      "contentStatus": "no live after-party or programme schedule established",
+      "accessibleRoute": {
+        "current": "Explore hall/resources panels; navigation supports keyboard",
+        "planned": "Task/content pages in production runtime",
+        "productionAccepted": false
+      },
+      "releaseApproval": "pending content and visual gate"
+    }
+  ],
+  "subspaces": [
+    {
+      "id": "games",
+      "parentZone": "break2",
+      "source": "tools/coastal/games-candidate/",
+      "purpose": "Professionally reviewed practical learning with accessible alternatives",
+      "status": "Missing Mini assets; not integrated; no certification/CPD/prizes"
+    },
+    {
+      "id": "podcast-pavilion",
+      "parentZone": "party",
+      "source": "docs/launch/journeys.md",
+      "purpose": "Reviewed paid contributors, programmes, replay and accessible transcripts",
+      "status": "Programme/receiving/rights/monthly subscription implementation pending"
+    }
+  ]
+}

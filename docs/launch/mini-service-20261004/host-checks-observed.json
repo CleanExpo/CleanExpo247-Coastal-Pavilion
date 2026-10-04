@@ -1,0 +1,126 @@
+{
+  "preflight-observed.json": {
+    "observedAt": "2026-10-04T11:26:14.818163+00:00",
+    "operation": "preflight",
+    "exitCode": 0,
+    "result": {
+      "schemaVersion": 1,
+      "status": "local_checks_ready",
+      "deterministicReady": true,
+      "hostReady": false,
+      "durabilityVerified": false,
+      "rebootPersistenceVerified": false,
+      "nodeExecutable": "/Users/phill-mac/.hermes/node/bin/node",
+      "checkout": "/Users/phill-mac/Documents/Codex/Coastal-Assistance-20261003/work/continuation/CleanExpo247-Coastal-Pavilion",
+      "stateDirectory": "/Users/phill-mac/Documents/Codex/Coastal-Assistance-20261003/work/continuation/CleanExpo247-Coastal-Pavilion/work/automation",
+      "revision": "0c6692f074c07649baed4e8b3abc9f121c97fc6a",
+      "account": {
+        "uid": 501,
+        "home": "/Users/phill-mac"
+      },
+      "coding": {
+        "status": "disabled",
+        "available": false,
+        "reason": "Operator disabled coding; deterministic handlers remain usable"
+      },
+      "checks": [
+        {
+          "name": "normal_user",
+          "passed": true,
+          "detail": "Run through the selected normal user account; root execution is refused"
+        },
+        {
+          "name": "supported_host",
+          "passed": true,
+          "detail": "Use a normal-user Linux/systemd or macOS/launchd host"
+        },
+        {
+          "name": "supported_node",
+          "passed": true,
+          "detail": "Observed Node 22.23.1; Node 22 or later is required"
+        },
+        {
+          "name": "node_executable",
+          "passed": true,
+          "detail": "/Users/phill-mac/.hermes/node/bin/node"
+        },
+        {
+          "name": "explicit_paths",
+          "passed": true,
+          "detail": "Provide explicit absolute checkout and state-dir paths for the intended host"
+        },
+        {
+          "name": "checkout_owner",
+          "passed": true,
+          "detail": "Checkout must be a directory owned by the service account"
+        },
+        {
+          "name": "required_files",
+          "passed": true,
+          "detail": "Runner modules and authoritative product/build/task files are present"
+        },
+        {
+          "name": "task_graph",
+          "passed": true,
+          "detail": "78 source tasks validated"
+        },
+        {
+          "name": "checkout_revision",
+          "passed": true,
+          "detail": "0c6692f074c07649baed4e8b3abc9f121c97fc6a"
+        },
+        {
+          "name": "state_path_owner",
+          "passed": true,
+          "detail": "State must be the existing user-owned, unsymlinked checkout/work/automation directory used by this runner"
+        },
+        {
+          "name": "persistent_storage_candidate",
+          "passed": true,
+          "detail": "apfs is a local-storage candidate; reboot durability is still unverified"
+        },
+        {
+          "name": "stop_absent",
+          "passed": true,
+          "detail": "An existing durable STOP must be resolved deliberately; preflight and service restart never remove it"
+        },
+        {
+          "name": "storage_write_sync",
+          "passed": true,
+          "detail": "Temporary write, sync, read-back, removal and directory sync succeeded"
+        }
+      ],
+      "nextEvidence": "Validate the actual user service, logout/reboot restart, retained receipts and ownership on the chosen host before completing L050"
+    }
+  },
+  "validate-observed.json": {
+    "observedAt": "2026-10-04T11:26:14.847257+00:00",
+    "operation": "validate",
+    "exitCode": 0,
+    "result": {
+      "valid": true,
+      "taskCount": 78,
+      "planHash": "049c7491ade7fc517e68aa1f1c6ded2f40dffb7f41365b3469c3b434a4dfdfe0",
+      "handlers": [
+        "validate-plan",
+        "js-syntax",
+        "purchase-tests",
+        "launch-tests",
+        "automation-tests",
+        "codex-task"
+      ]
+    }
+  },
+  "provider-probe-observed.json": {
+    "observedAt": "2026-10-04T11:31:33.423187+00:00",
+    "operation": "exact-runner-probe",
+    "exitCode": 0,
+    "result": {
+      "schemaVersion": 1,
+      "provider": "codex",
+      "status": "ready",
+      "checkedAt": "2026-10-04T11:31:33.411Z",
+      "reason": null
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "L057-PROOF-20261004",
+  "taskHash": "65c1e83f774473cbe1043f1e536128da9cbc99bec1a8707c3c63a20b6a256ee2",
+  "planHash": "4788f71ff6811feaa63b3da41c7b48a67f0b2fbae7a388ae23b3d968a3f6241a",
+  "planHashAfter": "4788f71ff6811feaa63b3da41c7b48a67f0b2fbae7a388ae23b3d968a3f6241a",
+  "runId": "L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339",
+  "attempt": 1,
+  "handler": "codex-task",
+  "status": "review_required",
+  "result": {
+    "status": "review_required",
+    "result": {
+      "status": "review_required",
+      "manifest": {
+        "schemaVersion": 1,
+        "runId": "L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339",
+        "taskId": "L057-PROOF-20261004",
+        "taskHash": "65c1e83f774473cbe1043f1e536128da9cbc99bec1a8707c3c63a20b6a256ee2",
+        "status": "review_required",
+        "originalHashes": {
+          "docs/launch/worker-proof-20261004.md": null
+        },
+        "artifactHashes": {
+          "docs/launch/worker-proof-20261004.md": "93955597abfa2a88263c542435d1116ed4e40db6ff3af3dd1860a3c8500370c0"
+        },
+        "directory": "work/automation/agents/L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339",
+        "originalTreeUpdated": false
+      }
+    },
+    "finishedAt": "2026-10-04T11:39:32.238Z"
+  },
+  "sourceBefore": {
+    "revision": "0c6692f074c07649baed4e8b3abc9f121c97fc6a",
+    "hashes": {
+      "build.md": "b27067f14543377b2218972e6b8e89861f4a1939f29321af7e2d889da2c643ca",
+      "docs/launch/worker-proof-20261004.md": null,
+      "docs/launch/zone-programme.json": "772b2a2917e117c66e4ed2773d7cd0c5a02a50ebedb5bd1e6d2ae8a5c9a487a7",
+      "intent.md": "b05153d8f5f1ac7e80778139db93c5d8dae6f10c1781ad9649fe7ef26d39aeb1",
+      "tools/automation/engine.mjs": "46ea9aee7640174f313a54a0e17a0e78f488d9444cc1d6c0884cac999870d94b",
+      "tools/automation/handlers.mjs": "8c195e5b5c7b109e1184be0a06fc5fd60afaef60cc03342577d18cd7341e04f7",
+      "tools/automation/host/preflight.mjs": "c654eb15bc84bd63db9f6ed6da446ecf3cdecc1a48f195a1215df7c9c8858406",
+      "tools/automation/host/preflight.test.mjs": "b2956ed6c82f9d45ce0796461ae87df6dd6e4d8178d112de7538a79e4cfd76c0",
+      "tools/automation/job-worker.mjs": "752101017318650d458c635df2111d6d0e6a3d580d729c5db3a4565c61fe559d",
+      "tools/automation/plan.mjs": "6ea563b58ce82eda1b9b6c024a075b503a61f9850f1affb7e6467b4f2029ccac",
+      "tools/automation/runner.mjs": "70fd7de7df26c4cd1fd22964a26902a7f94a95fec2add2c0e874fd8fc1c42ffe",
+      "tools/automation/runner.test.mjs": "215d003c81e55073b833eab96f4309dc00a43d358ca35d80411df122fc77d62e"
+    },
+    "hash": "431ff2f65bf016906dd65ca6a0368d91b247c6131788dfa0df906a5daf10d864",
+    "dependencyHashes": {}
+  },
+  "sourceAfter": {
+    "revision": "0c6692f074c07649baed4e8b3abc9f121c97fc6a",
+    "hashes": {
+      "build.md": "b27067f14543377b2218972e6b8e89861f4a1939f29321af7e2d889da2c643ca",
+      "docs/launch/worker-proof-20261004.md": null,
+      "docs/launch/zone-programme.json": "772b2a2917e117c66e4ed2773d7cd0c5a02a50ebedb5bd1e6d2ae8a5c9a487a7",
+      "intent.md": "b05153d8f5f1ac7e80778139db93c5d8dae6f10c1781ad9649fe7ef26d39aeb1",
+      "tools/automation/engine.mjs": "46ea9aee7640174f313a54a0e17a0e78f488d9444cc1d6c0884cac999870d94b",
+      "tools/automation/handlers.mjs": "8c195e5b5c7b109e1184be0a06fc5fd60afaef60cc03342577d18cd7341e04f7",
+      "tools/automation/host/preflight.mjs": "c654eb15bc84bd63db9f6ed6da446ecf3cdecc1a48f195a1215df7c9c8858406",
+      "tools/automation/host/preflight.test.mjs": "b2956ed6c82f9d45ce0796461ae87df6dd6e4d8178d112de7538a79e4cfd76c0",
+      "tools/automation/job-worker.mjs": "752101017318650d458c635df2111d6d0e6a3d580d729c5db3a4565c61fe559d",
+      "tools/automation/plan.mjs": "6ea563b58ce82eda1b9b6c024a075b503a61f9850f1affb7e6467b4f2029ccac",
+      "tools/automation/runner.mjs": "70fd7de7df26c4cd1fd22964a26902a7f94a95fec2add2c0e874fd8fc1c42ffe",
+      "tools/automation/runner.test.mjs": "215d003c81e55073b833eab96f4309dc00a43d358ca35d80411df122fc77d62e"
+    },
+    "hash": "431ff2f65bf016906dd65ca6a0368d91b247c6131788dfa0df906a5daf10d864",
+    "dependencyHashes": {}
+  },
+  "sourceUnchanged": true,
+  "startedAt": "2026-10-04T11:38:04.412Z",
+  "finishedAt": "2026-10-04T11:39:32.257Z"
+}

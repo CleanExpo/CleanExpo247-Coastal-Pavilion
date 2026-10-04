@@ -1,0 +1,12 @@
+{
+  "url": "https://cleanexpo247-hall.vercel.app/",
+  "httpStatus": 200,
+  "contentType": "text/html; charset=utf-8",
+  "responseBytes": 148090,
+  "sha256": "7be9ad9804a844c75d08ea85f62337f89a37aee5a28836cb6e04aeeaa288c41b",
+  "title": "NRPG Trade Hall",
+  "containsCoastalEntryName": false,
+  "containsSupabaseReference": false,
+  "containsStripeReference": true,
+  "containsSignUpText": true
+}
