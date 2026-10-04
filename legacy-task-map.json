@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "updatedDate": "2026-10-04",
+  "meaning": "Historical C/A states are preserved, not carried forward as completed production launch tasks.",
+  "tasks": [
+    {
+      "legacyId": "C01",
+      "legacyTitle": "Lock the Coastal reference and visual acceptance contract",
+      "historicalState": "done",
+      "historicalEvidence": "intent.md and plan.md authored from the supplied Coastal reference; visual acceptance itself remains open.",
+      "launchTaskIds": [
+        "L001"
+      ]
+    },
+    {
+      "legacyId": "C02",
+      "legacyTitle": "Provide a visible Mac Mini review with stable revisions and snapshots",
+      "historicalState": "done",
+      "historicalEvidence": "Dedicated visible Mini source review with stable revision reload; browser receipts and snapshots checked.",
+      "launchTaskIds": [
+        "L005",
+        "L049"
+      ]
+    },
+    {
+      "legacyId": "C03",
+      "legacyTitle": "Inspect the free source kit and verify material fidelity",
+      "historicalState": "done",
+      "historicalEvidence": "Pinned hashes verified; safe Blender import of chair/sofa and Classroom chairs/desks/lamps; no missing images. Browser source material receipts saved.",
+      "launchTaskIds": [
+        "L002"
+      ]
+    },
+    {
+      "legacyId": "C04",
+      "legacyTitle": "Author a new open Coastal entrance, owned booth and lounge section",
+      "historicalState": "in_progress",
+      "historicalEvidence": "Depth candidate with foreground/middle/distant geometry and softened actual-scene reflections;243346 source triangles. Playwright parallax/2.7m move/views/narrow layout pass;71aggregate arrival draws. Visual reference acceptance and source-LOD fidelity remain open. Mini depth-browser-receipt.json.",
+      "launchTaskIds": [
+        "L003"
+      ]
+    },
+    {
+      "legacyId": "C05",
+      "legacyTitle": "Bake full-surface indirect lighting for the first section",
+      "historicalState": "blocked",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L004"
+      ]
+    },
+    {
+      "legacyId": "C06",
+      "legacyTitle": "Export and verify the first section in the walking browser",
+      "historicalState": "blocked",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L005"
+      ]
+    },
+    {
+      "legacyId": "C07",
+      "legacyTitle": "Review first-section visual match before expanding the hall",
+      "historicalState": "blocked",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L006"
+      ]
+    },
+    {
+      "legacyId": "C08",
+      "legacyTitle": "Integrate the accepted environment across the twelve-zone Expo",
+      "historicalState": "blocked",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L009"
+      ]
+    },
+    {
+      "legacyId": "C09",
+      "legacyTitle": "Connect and verify the read-only catalogue feed",
+      "historicalState": "blocked",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L020"
+      ]
+    },
+    {
+      "legacyId": "C10",
+      "legacyTitle": "Complete trusted product advice and the LLM host adapter",
+      "historicalState": "blocked",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L031"
+      ]
+    },
+    {
+      "legacyId": "C11",
+      "legacyTitle": "Complete booth, sponsorship and member receiving workflows",
+      "historicalState": "blocked",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L014",
+        "L031"
+      ]
+    },
+    {
+      "legacyId": "C12",
+      "legacyTitle": "Verify physical mobile use, accessibility and whole-Expo performance",
+      "historicalState": "blocked",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L010"
+      ]
+    },
+    {
+      "legacyId": "C13",
+      "legacyTitle": "Repair overnight reporting and define bounded task execution",
+      "historicalState": "ready",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L049"
+      ]
+    },
+    {
+      "legacyId": "C14",
+      "legacyTitle": "Create marketing and educational media from the verified environment",
+      "historicalState": "blocked",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L045"
+      ]
+    },
+    {
+      "legacyId": "C15",
+      "legacyTitle": "Complete release readiness and prepare a reviewable launch",
+      "historicalState": "blocked",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L042"
+      ]
+    },
+    {
+      "legacyId": "A01",
+      "legacyTitle": "Restore Linear authentication and publish the prioritised backlog",
+      "historicalState": "blocked",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L052"
+      ]
+    },
+    {
+      "legacyId": "A02",
+      "legacyTitle": "Reconnect the authoritative PC and sync the planning/proof artifacts",
+      "historicalState": "in_progress",
+      "historicalEvidence": "PC reconnected under device b3f890ad-1911-41c7-8c56-06b249fe4e3d. Required guides/parent AGENTS/Git read; intent.md and plan.md synchronized with exact matching hashes. Candidate asset promotion pending.",
+      "launchTaskIds": [
+        "L002"
+      ]
+    },
+    {
+      "legacyId": "C16",
+      "legacyTitle": "Author dimensioned pavilion posters and proposed marketing packages",
+      "historicalState": "in_progress",
+      "historicalEvidence": "Five placements, terrace details, editable isolated master244024tri. Browser receipt2026-10-04T03:09:41.899Z verifies three views, walking, narrow layout, compatible draft download and invalid selection rejection.92aggregate entrance draws. Visual acceptance and production receiving pending.",
+      "launchTaskIds": [
+        "L021"
+      ]
+    },
+    {
+      "legacyId": "C17",
+      "legacyTitle": "Integrate approved marketing inventory with Expo enquiries and campaign operations",
+      "historicalState": "blocked",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L022",
+        "L030"
+      ]
+    },
+    {
+      "legacyId": "C18",
+      "legacyTitle": "Research media platforms and add provider-independent media planning contract",
+      "historicalState": "done",
+      "historicalEvidence": "Parallel public research recorded in media-agent-research.md. GTX1050/2048MiB verified; Mini FFmpeg/whisper-cli found. media-job-plan.mjs five contract tests passed on Mini; The same five contract tests pass on PC.",
+      "launchTaskIds": [
+        "L037"
+      ]
+    },
+    {
+      "legacyId": "C19",
+      "legacyTitle": "Connect bounded media execution and reviewed output registration",
+      "historicalState": "ready",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L037"
+      ]
+    },
+    {
+      "legacyId": "C20",
+      "legacyTitle": "Build reusable booth module library and visual layout drafts",
+      "historicalState": "in_progress",
+      "historicalEvidence": "Eight starter modules and individual GLB exports on Mini; three presets. Browser receipt2026-10-04T03:33:50.431Z: add/move/remove/download, six invalid-layout cases and mobile-width layout pass; no errors/failed requests. Original fixtures and CC0 source plant. PC source staging only; full Expo integration pending.",
+      "launchTaskIds": [
+        "L028"
+      ]
+    },
+    {
+      "legacyId": "C21",
+      "legacyTitle": "Connect booth-owner permissions, saved layouts and operator approval",
+      "historicalState": "blocked",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L029"
+      ]
+    },
+    {
+      "legacyId": "C22",
+      "legacyTitle": "Install official Runpod agent plugin and connect account on Mini",
+      "historicalState": "done",
+      "historicalEvidence": "Codex OAuth and five authenticated read-only infrastructure calls verified; ordinaryChrome billing shows$100balance andAutoPayDisabled. Claude plugin enabled; separateClaudeOAuthunverified. No activecloudPod.",
+      "launchTaskIds": [
+        "L038"
+      ]
+    },
+    {
+      "legacyId": "C23",
+      "legacyTitle": "Run bounded cloud ComfyUI pilot with verified cost and termination",
+      "historicalState": "in_progress",
+      "historicalEvidence": "A40SecureUS-MO-1 atUSD0.49/hr. ComfyUI/CUDA/SSH/Playwrightpass. ActualCylesscene64samples1280x800 rendered9.36s,downloadhashverified. Poddeletionread-backpasses; noongoingvolume. Pod-sideguard403failure blocksunattendedruns; pretrainedmodelgenerationandsettledcostremainunverified.",
+      "launchTaskIds": [
+        "L038"
+      ]
+    },
+    {
+      "legacyId": "C24",
+      "legacyTitle": "Develop playable Games area and restoration practice room",
+      "historicalState": "in_progress",
+      "historicalEvidence": "Shared entry/Pavilion rendering factory and fitted CARSI Games stations; browser views/walk, interactions and local progress verified. Editable244536tri Games master; actual-source MetalGPU Cycles study. See games-source-receipt.json and games-pavilion-render-receipt.json. Production visual/content/passport acceptance open.",
+      "launchTaskIds": [
+        "L012"
+      ]
+    },
+    {
+      "legacyId": "C25",
+      "legacyTitle": "Research global competitors and define evidence-based Expo growth strategy",
+      "historicalState": "done",
+      "historicalEvidence": "industry-growth-research.md: 33 search-result slots; 11 unique primary-source pages fetched. Interview, conversion and willingness-to-pay evidence remain uncollected.",
+      "launchTaskIds": [
+        "L045"
+      ]
+    },
+    {
+      "legacyId": "C26",
+      "legacyTitle": "Specify useful first-session routes and retention measurement",
+      "historicalState": "ready",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L044",
+        "L071"
+      ]
+    },
+    {
+      "legacyId": "C27",
+      "legacyTitle": "Prepare contractor interviews and founding exhibitor pilot",
+      "historicalState": "ready",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L045",
+        "L071"
+      ]
+    },
+    {
+      "legacyId": "C28",
+      "legacyTitle": "Connect buying-intent matching and advertiser delivery reports",
+      "historicalState": "blocked",
+      "historicalEvidence": "",
+      "launchTaskIds": [
+        "L030",
+        "L044",
+        "L071"
+      ]
+    }
+  ]
+}

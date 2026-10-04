@@ -1,25 +1,29 @@
-# NRPG Coastal Pavilion product context
-## Purpose
-An Australian restoration trade hall connecting visitors to genuine equipment, learning resources and owned exhibitor experiences.
-## Audience
-Restoration contractors, carpet cleaners, indoor air quality practitioners and people researching equipment and training.
-## Product truth
-The selected NRPG Australian Coastal Trade Pavilion image is a visual target. The complete Expo is not yet implemented to that standard.
-The authored Blender/GLB environment now extends to a 90 metre promenade. coastal-expo.html connects the twelve inherited destination names, recordings, owned resources, tab-local passport, catalogue comparison and draft baskets. Chrome desktop and 390px mobile-layout mechanics checks pass.
-Reference-level visual acceptance remains open. The inherited index.html and its booth builder/calculator are preserved; those editing tools have not migrated into the new visitor surface. Awards, member admission, live events and remote bookings remain unestablished.
-## Identity
-Use approved NRPG, CARSI, RestoreAssist, Carpet Cleaners Warehouse, IAQ Magazine, BRII and podcast identities. Preserve genuine product catalogue names.
-Unpaid third-party exhibit previews need original, clearly labelled identities; do not imitate another brand.
-## Commerce
-Payment implementation is deferred. The authorised purchase CLI supports product advice and draft baskets only.
-Prices, stock, variants, shipping, tax and totals require current authoritative verification. A product link does not establish stock, suitability or exhibitor admission.
-## Communication
-Australian English. Concrete descriptions, evidence and online journeys. NRPG requests go to online forms; do not introduce phone CTAs.
-## Tools
-Use the available Pro/Max agent tools first. OpenRouter is secondary, uses OPENROUTER_API_KEY_VISUALS only, and currently permits explicit zero-priced routes only.
-A GitHub repository secret was confirmed in CleanExpo/DR-NRPG; its value was not retrieved. Authenticated inference remains untested.
+# Coastal Expo and owned-product context
 
-## Current local journeys — 3 October 2026
-The visitor product guide filters verified catalogue references, shows source/variant caveats, supports comparison and adds references to tab-local draft baskets. It uses the existing read-only purchase tools; hosted LLM advice is not connected.
-Booth/sponsor enquiries and member opportunity profiles can be validated, reviewed, copied, downloaded or deleted as local drafts. No receiving backend, approved admission/reservation, live membership, earnings or remote order exists.
-Private PC/Mini automation can render changed snapshots and monitor the development build in a bounded overnight window. Generated studies and assistant-authored code need review before promotion; their completion does not establish reference realism or production readiness.
+Current contract: [intent.md](intent.md), [build.md](build.md), [launch-tasks.json](launch-tasks.json). Previous context preserved in docs/history/2026-10-04-pre-launch-rebuild/.
+
+## Purpose and scope
+
+A high-end Australian Coastal Expo for restoration, cleaning and indoor-environment professionals: practical learning, genuine equipment discovery, saved useful work, supplier replies, instant paid booth bookings and reviewed podcast contribution. The owner selected build work across all owned products, not just external links. Canonical repositories and source-backed gaps are in [product-projects.md](docs/launch/product-projects.md).
+
+## Owner-set market and commercial policy
+
+Launch Australia and New Zealand first. Walking/visitor access is free. Monthly AUD prices: booth A$495, podcaster A$99, optional VIP A$11. Later global monthly prices are US$495/US$99/US$11, with AU/NZ retaining AUD. International registration/checkout remains disabled until the later gate. GST/tax, VIP benefits and subscription terms still need definition. Owner-stated Chase US banking is future settlement preparation, not verified billing capability.
+
+The first launch requires instant eligible paid booth booking; checkout holds, trusted payment confirmation, receipts and capacity conflict prevention are real requirements. Artwork/editorial approval is separate from payment. Podcaster contribution requires reviewed identity/topic/rights and a defined paid participation plan. No unsupported certification, earnings, audience or guaranteed lead promise.
+
+## Current product truth
+
+The standalone runtime has twelve destinations, keyboard/touch walking, recordings, owned resources, tab-local passport, catalogue comparison, advice and draft baskets. Booth/sponsor/member proposals remain local drafts. Production signup, persisted receiving/booking, owner permissions, subscription checkout, podcast submission and full-scene visual/device acceptance are unfinished.
+
+The canonical Blender/GLB is older than the newest Mini candidate. Complete Mini master/depth/Games/lightmap/furniture/source-kit assets are missing from the repository. The last fitout candidate is source-backed and browser-reviewed with software WebGL; it is not reference acceptance or full mobile GPU proof.
+
+The new local task runner performs verified checks and stores durable receipts. Coding-worker execution remains disabled because a real provider probe failed authentication; reboot/unattended continuity needs a verified host service. Do not describe this as autonomous feature delivery already running.
+
+## Identity, commerce and language
+
+Preserve approved NRPG, CARSI, RestoreAssist, Carpet Cleaners Warehouse, IAQ Magazine, BRII and podcast identities; factual catalogue names remain genuine. Unpaid preview exhibitors stay original and labelled. Association/resource listing is not paid exhibitor admission.
+
+Catalogue prices/stock/variants/sizing/totals require current authoritative evidence. Expo subscription prices above are owner decisions and separate from product catalogue pricing. Owned products keep their own repositories, accounts, permissions and source-of-truth rules until a verified integration explicitly changes them.
+
+Australian English. Concrete online journeys and readable controls. NRPG enquiry calls to action use online forms rather than introducing phone CTAs. Protect free walking and provide accessible non-3D paths to meaningful tasks.

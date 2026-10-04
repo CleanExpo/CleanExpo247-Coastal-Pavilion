@@ -1,26 +1,27 @@
-# Coastal Pavilion visual direction
-## Status
-This is the intended design direction, not a record of finished visual acceptance.
-## Architecture
-Generous curved timber ribs, forked structural supports, warm stone, cream curved booths, native planting, glazing and a convincing Australian coastal outlook.
-Authored geometry, PBR materials and lighting must carry the appearance into the runnable 3D environment. A concept image or new background is not evidence of completion.
-## Interface
-A quiet, useful layer around the architecture: forest green, warm cream and bronze accents; clear location labels; visible keyboard focus; readable mobile text.
-Choose typography deliberately after checking font rights. Do not treat a font blacklist as a quality test.
-Use pavilion curves and locally designed wayfinding symbols as recurring brand forms. Avoid loading a gallery of animated template components.
-## Marketing
-Use the same master scene and verified product information for the Expo, landing pages, stills and walkthroughs.
-Potential feature stories: a guided route from drying equipment to learning; an editorial IAQ reading lounge; a CCW equipment comparison station.
-Do not publish future interaction concepts, fabricated testimonials, unverified performance claims or rendered scenery as footage of a finished interactive product.
-## Motion
-Movement explains arrival, orientation and product inspection. Provide reduced-motion alternatives and visitor-controlled navigation. Avoid scroll trapping and compulsory cinematic tours.
-## Gates
-Inspect entrance, CCW booth and coastal lounge at desktop and mobile; verify walking, focus, catalogue links, usable touch controls and source identities.
-Preserve the proposed module budget of 100 draw calls and 250k geometry triangles; full-scene performance must be measured separately.
-Impeccable detection supports interface reviews. It cannot certify 3D art quality, accessibility completeness or release readiness.
-## Implementation order
-1. Complete and visually review the architectural slice against the selected image.
-2. Integrate it with real Expo navigation and content.
-3. Connect product advice and basket previews to shared catalogue data.
-4. Derive marketing assets from the verified working scene.
-5. Revisit payment only after build quality is established.
+# Coastal Expo design contract
+
+Read intent.md/build.md for current scope and release rules. Previous design context is preserved under docs/history/2026-10-04-pre-launch-rebuild/.
+
+## Environment
+
+The selected Australian Coastal Pavilion remains the target: angular pitched timber structure/clerestories, diagonal supports, warm stone, dense credible native planting, glazing/coastal outlook, fitted white/timber booths, a curved learning theatre and integrated lounge. Entry/corridor quality is the minimum for every area. Do not restart the rejected flat tunnel approach.
+
+Use editable authored source, licensed detailed models, PBR texture scale, coherent baked indirect light/contact and separately view-dependent reflections. Promote complete geometry/material/lightmap/collision/provenance bundles atomically; reject stale lighting. Actual browser walking, matched reference captures and owner review determine visual acceptance.
+
+## Product surfaces
+
+Keep forest green, warm cream and bronze accents with readable labels/focus, deliberate typography and visitor-controlled/reduced-motion paths. Task destinations should be reachable through concise non-3D navigation, not only WASD. No compulsory cinematic sequence or long empty-room tour.
+
+The first AU/NZ launch includes free entry/signup and instant paid booth booking. Show current capacity and correct AUD prices; distinguish held, paid booked and published. Prepare USD interfaces for later markets without enabling them. Podcast editorial status and subscription entitlement are distinct. Optional VIP benefits must be concrete before promotion; free walking stays free.
+
+Owners need clear layout/artwork review states, revision restore and package/module/circulation feedback. Operators need receipts, queues, assignments and honest failures. Visual polish does not conceal absent receiving or billing.
+
+## Programme and marketing
+
+Preserve twelve named destinations with actual content owner/source and approved Games/podcast routes. Use the same accepted scene for reveal footage, screenshots and walk-throughs. Generated concept images or offline source renders are labelled separately; never market them as finished interactive footage. Genuine resource, price/currency and identity claims match source/owner decisions.
+
+## Review gates
+
+Capture entrance, CCW, theatre, lounge and all other zones at matched desktop/mobile-width views plus a continuous walk. Review proportions/materials/light/planting/fitout/backdrop against the selected reference. Validate physical touch/focus/loading/collision/task routes on actual devices, then record whole-scene frame distributions, pass counts and texture footprint.
+
+Retain proposed 100-draw/250k-source-triangle module budgets; they do not certify full-Hall performance. Source licences/credits ship with derivatives. The owner reviews visual evidence; syntax, mechanics or detector passes cannot substitute for it.
