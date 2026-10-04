@@ -1,9 +1,11 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {addBoothFitout} from './booth-fitout.candidate.mjs';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 // Reuse the existing Expo models. Equipment geometry is illustrative, not a verified SKU replica.
 export async function populate(scene){
+ const fitoutCandidate=new URLSearchParams(location.search).get('candidate')==='fitout';
  const loader=new GLTFLoader(),mixers=[],assets={},errors=[];
  await Promise.all(['tech','rep','pm','idle_m','idle_f','dehu','mover','plant'].map(async name=>{
   try{assets[name]=await loader.loadAsync('models/'+name+'.json')}catch(e){errors.push(name)}
@@ -11,7 +13,7 @@ export async function populate(scene){
  function place(name,height,x,z,yaw){
   if(!assets[name])return null;x+=x>13?3:x>4?2:x< -4?-2:0;const g=clone(assets[name].scene),box=new T.Box3().setFromObject(g),size=box.getSize(new T.Vector3());
   const human=['tech','rep','pm'].includes(name);g.scale.setScalar(human?height/1.78:height/size.y);g.position.set(x,0,z);g.rotation.y=yaw;scene.add(g);g.updateMatrixWorld(true);
-  const bounds=new T.Box3().setFromObject(g);if(!human)g.position.y-=bounds.min.y;g.userData.population={name,human};if(human)g.visible=false; // Low-fidelity figures held out of architectural visual review.
+  const bounds=new T.Box3().setFromObject(g);if(!human){g.position.y-=bounds.min.y;if(fitoutCandidate&&['dehu','mover'].includes(name)&&z>0)g.position.y+=.275;}g.userData.population={name,human};if(human)g.visible=false; // Low-fidelity figures held out of architectural visual review.
   g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(human){const materials=Array.isArray(o.material)?o.material:[o.material];for(const m of materials){m.metalness=0;m.roughness=.82}}}});return g;
  }
  function rest(g){const m={};g.traverse(o=>{if(o.name)m[o.name]={q:o.quaternion.clone(),p:o.position.clone()}});return m}
@@ -31,7 +33,8 @@ export async function populate(scene){
  await plantFerns(scene,loader,planting,errors);
  await plantCanopies(scene,loader,errors);
  await ownedPosters(scene,errors);
- return {mixers,errors,loaded:Object.keys(assets)};
+ const fitout=fitoutCandidate?addBoothFitout(scene):null;
+ return {mixers,errors,loaded:Object.keys(assets),fitout};
 }
 async function decorateOwnedBooths(scene,errors){
  const names=['Dri-Eaz LGR 7000XLi Dehumidifier 230V','XPOWER X-400 Air Mover 1600 CFM','Razorback MaxxAir AAM Axial Air Mover'];

@@ -1,0 +1,116 @@
+{
+  "date": "2026-10-04T09:20:08.716Z",
+  "scope": "First-section candidate; no visual acceptance or full Expo/mobile-device performance claim",
+  "renderer": "Headless Chromium software WebGL on cloud executor; not PC/Mini GPU evidence",
+  "imports": "Exact three@0.186.0 locally fulfilled at CDN URLs for browser review",
+  "records": [
+    {
+      "candidate": {
+        "revision": "first-section-fitout-3",
+        "scope": "CCW and CARSI first-section joinery only; owner visual acceptance pending",
+        "geometry": "Original project authored procedural joinery",
+        "sourceTriangles": 936,
+        "materialBatches": 4,
+        "footprints": [
+          [
+            -10.925,
+            -9.875,
+            9.575,
+            10.625
+          ],
+          [
+            -10.575,
+            -9.625,
+            11.5,
+            12.5
+          ],
+          [
+            -13.1,
+            -9.4,
+            3.3499999999999983,
+            4.649999999999999
+          ],
+          [
+            -11.58,
+            -10.92,
+            2.42,
+            3.08
+          ]
+        ],
+        "lightmapStatus": "Unbaked candidate; existing scene lighting only",
+        "equipment": "Existing illustrative models, with official photographs retained"
+      },
+      "populationErrors": [],
+      "footprints": 11,
+      "geometry": {
+        "revision": "first-section-fitout-3",
+        "scope": "CCW and CARSI first-section joinery only; owner visual acceptance pending",
+        "geometry": "Original project authored procedural joinery",
+        "sourceTriangles": 936,
+        "materialBatches": 4,
+        "footprints": [
+          [
+            -10.925,
+            -9.875,
+            9.575,
+            10.625
+          ],
+          [
+            -10.575,
+            -9.625,
+            11.5,
+            12.5
+          ],
+          [
+            -13.1,
+            -9.4,
+            3.3499999999999983,
+            4.649999999999999
+          ],
+          [
+            -11.58,
+            -10.92,
+            2.42,
+            3.08
+          ]
+        ],
+        "lightmapStatus": "Unbaked candidate; existing scene lighting only",
+        "equipment": "Existing illustrative models, with official photographs retained"
+      }
+    }
+  ],
+  "walking": {
+    "before": [
+      -5,
+      1.7,
+      11
+    ],
+    "after": [
+      -5.719999999999999,
+      1.7,
+      11
+    ],
+    "collisionStop": [
+      -10.67,
+      1.7,
+      2.75
+    ]
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "overflow": false
+  },
+  "errors": [],
+  "failures": [],
+  "requestFailureNote": "Completed scene loads; aborted requests are retained separately from failed assets",
+  "sourceHashes": {
+    "tools/coastal/booth-fitout.candidate.mjs": "d4e9d21726aa489adc0bc67f763521dc628a9b26b309c442007d22805acd0f5b",
+    "tools/coastal/expo-population.mjs": "fab9dba65472eb8078812527eaffa666b7570caa765ac082f765b022e496d368",
+    "tools/coastal/expo.mjs": "fb89a930a7e4a6e4a88b42c28a68f7fdc41cb02e6395cdd06530b5d7d0099800",
+    "models/coastal/coastal-pavilion.glb": "c06bfea853a0f47f073f14d5c235ae164419be98807d3498c16fce4b8954b937"
+  },
+  "sourceStable": true
+}
