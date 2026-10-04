@@ -1,0 +1,60 @@
+{
+  "schema": "coastal-mini-managed-checkpoint-summary-v1",
+  "observedAt": "2026-10-04T12:52:20.801129+00:00",
+  "sourceRevision": "a5184763494ef40f2a847be167facf8333e26e54",
+  "sourceTree": "95a11bf10c4a04ca018f52fa678661f417ce0f35",
+  "managedPID": 69253,
+  "pidMatchesMutexAndState": true,
+  "stateStatus": "idle",
+  "STOPPresent": false,
+  "allFiveCurrentChecksPassed": true,
+  "graphTasks": 81,
+  "syntaxFiles": 67,
+  "testTotals": {
+    "L055": {
+      "tests": 35,
+      "pass": 35,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "L056": {
+      "tests": 73,
+      "pass": 73,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "L074": {
+      "tests": 60,
+      "pass": 60,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "providerReceiptUnchanged": true,
+  "priorReceiptsPreserved": true,
+  "sourceUnchanged": {
+    "L053": true,
+    "L054": true,
+    "L055": true,
+    "L056": true,
+    "L074": true
+  },
+  "attempts": {
+    "L053": 1,
+    "L054": 1,
+    "L055": 1,
+    "L056": 1,
+    "L074": 1
+  },
+  "fullReceiptFile": "post-fixture-managed-observed.json",
+  "fullReceiptSHA256": "2322c7f976d3b256e0525db216d30163548c2808e72538c6a04d64fbb256df83",
+  "rebootPersistenceVerified": false,
+  "fullFeaturePipelineVerified": false,
+  "diagnosticOutcome": "A single instrumented full-chain run passed 60/60 and logged only intentional regression mutations. The earlier normal-serving failure was not reproduced; its cause remains unconfirmed."
+}

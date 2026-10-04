@@ -44,3 +44,7 @@ Independent implementation can proceed in a reviewed active work session without
 Continue reversible implementation/testing and reviewed feature-branch checkpoints. Payment and subscription implementation plus sandbox tests are authorised scope. First public release must support free visitors and instant paid AUD booth booking together. L046/L047 precede ANZ release/billing activation and promotion; L075–L078 govern later USD expansion.
 
 Prepare an exact-revision reviewable release before live activation. No public deployment, real charge, merge or external outreach was performed in this rebuild. Preserve the additional A$100/month operating budget and the existing prohibition on unverified unattended paid rendering; independent cloud termination remains unresolved.
+
+## Actual managed service checkpoint
+
+The normal-user Mini LaunchAgent passed all168tests,67syntax checks and81-task graph on exacta518476; each automatic task used one attempt and unchanged inputs. It remains active, with PID/mutex/receipt retention verified. Evidence is docs/launch/mini-service-20261004/post-fixture-managed-summary.json. Earlier59/60 failures and non-reproducing diagnostics remain preserved; no source guard was weakened. This documentation checkpoint follows that checked build. Core runner/runtime code is unchanged; the supervisor verifies any further source transition. Actual reboot and contained full-source feature delivery remain pending L050/L067/L068.

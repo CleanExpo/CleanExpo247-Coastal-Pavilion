@@ -3,7 +3,7 @@
   "updatedDate": "2026-10-04",
   "timezone": "Australia/Brisbane",
   "purpose": "Complete Coastal Expo and all verified owned products, then launch free visitor entry and instant paid booth bookings with persistent supervised automation.",
-  "sourceRevision": "8b2e7d0bfa970e741b99fbde16d96edfde4b3489",
+  "sourceRevision": "a5184763494ef40f2a847be167facf8333e26e54",
   "scope": {
     "products": "Expo plus changes across all owned products",
     "repositoriesRemainSeparate": true,
@@ -67,7 +67,7 @@
     "stateDirectory": "work/automation",
     "providerStatus": "Cloud request failed HTTP401; exact published Mini runner probe passed 11:31:33 UTC and one real bounded artifact passed independent review. Full-source feature handler remains pending.",
     "workerEnabled": false,
-    "alwaysOnHost": "Selected Mini normal-user LaunchAgent installed; STOP and explicit restart safety passed. Managed-suite fix verification and actual reboot retention remain pending.",
+    "alwaysOnHost": "Mini normal-user LaunchAgent active; exact managed81 graph/67syntax/168tests passed after private-fixture migration. STOP/restart/receipt retention verified. Actual reboot and full-source feature execution remain pending.",
     "linearStatus": "UNAUTHORIZED; local queue authoritative",
     "paidFallback": false,
     "paidUnattendedRendering": "blocked pending independent termination test",
@@ -75,7 +75,8 @@
       "cloud": "disabled; provider authentication unavailable",
       "Mini": "narrow staged-artifact adapter verified and enabled for one proof; full-source feature dispatch pending L067"
     },
-    "workerEnabledScope": "Cloud checkout disabled; per-host Mini operator configuration verified for narrow staged artifact only. This field does not declare full-source feature dispatch ready."
+    "workerEnabledScope": "Cloud checkout disabled; per-host Mini operator configuration verified for narrow staged artifact only. This field does not declare full-source feature dispatch ready.",
+    "operationalEvidence": "docs/launch/mini-service-20261004/post-fixture-managed-summary.json"
   },
   "tasks": [
     {
@@ -1825,9 +1826,11 @@
         "Approved host starts runner after reboot and exposes health/backlog without secret values.",
         "No claim of 24/7 development from chat lifetime or untested background process."
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/launch/mini-service-20261004/post-fixture-managed-summary.json"
+      ],
       "blockers": [
-        "Always-on worker host/reboot service not yet selected/installed/verified."
+        "Installed normal-user service and managed checks are verified; actual reboot/logout/sleep availability remains unproved."
       ],
       "legacyIds": []
     },

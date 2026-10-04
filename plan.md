@@ -14,7 +14,7 @@ Read [intent.md](intent.md) and [build.md](build.md). Source truth and product b
 
 Independent visual, backend, owned-product, commercial, programme and operations work can proceed in parallel. Scene promotion still requires visual acceptance. One scene writer; separate repository rules/reviews apply.
 
-Automatic tasks execute fixed local checks. Agent tasks require a working provider and a reviewed path/test contract; they never complete from self-report. The cloud Codex request failed HTTP401. The exact Mini runner probe and one independently reviewed staged artifact passed; the normal-user LaunchAgent is installed and its persistent STOP/restart safety passed. Full-source feature execution and actual reboot availability remain separate gates. Linear still rejects reads after the owner reconnected it. [Runner operations](docs/launch/automation.md).
+Automatic tasks execute fixed local checks. Agent tasks require a working provider and a reviewed path/test contract; they never complete from self-report. The cloud Codex request failed HTTP401. The exact Mini runner probe and one independently reviewed staged artifact passed; the normal-user LaunchAgent is active and its exact managed checks, persistent STOP/restart safety and receipt retention passed. Full-source feature execution and actual reboot availability remain separate gates. Linear still rejects reads after the owner reconnected it. [Runner operations](docs/launch/automation.md).
 
 ## Ready-work priorities
 
