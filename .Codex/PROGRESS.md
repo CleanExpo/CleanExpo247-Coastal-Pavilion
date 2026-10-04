@@ -255,3 +255,8 @@ Editable master onMini: work/coastal-proof-review/depth-pass/coastal-games-candi
 
 ## Competitor and growth R&D — 4 October 2026
 Saved industry-growth-research.md on PC/Mini; source-backed US/EU/China competitor matrix, task-based retention loop, bounded founding-partner pilot and measured advertiser value. C25 research done; C26/C27 ready for specification/preparation; C28 blocked by production dependencies. Local ledger now30tasks, no Linear issue IDs. No external messages, paid services, new cloud compute, push, merge or public launch. Visual Pavilion work remains open; growth targets are hypotheses, not delivered traffic/revenue.
+
+
+## Session handoff and authorised push — 4 October 2026
+User authorised push; private repository https://github.com/CleanExpo/CleanExpo247-Coastal-Pavilion created because this standalone workspace had no remote. Feature branch feat/coastal-authored-assets-20261003 pushed at build checkpoint e9c5af09a9a8b75fc1b8f41fa9069ca8f69edd38, remote read-back verified. 116 changed files committed;31 tests passed and38 JavaScript files syntax-checked. Local captures/logs/work preserved. No merge/public deployment/payments. Earlier statements that nothing was pushed are historical and superseded.
+Resume from .Codex/SESSION-HANDOFF-20261004.md (also saved on Mini). Latest Mini visual candidate still needs complete asset promotion and actual twelve-zone integration; pushed Games staging is not that integration. Keep entry/corridor visual minimum and continue actual source/browser construction. Competitor R&D and30-task local ledger saved; Linear authentication remains unresolved. Documentation-only handoff commit follows the build checkpoint; inspect git log for current HEAD.
