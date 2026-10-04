@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-10-04T05:53:57.978Z",
+  "views": [
+    {
+      "view": "entrance",
+      "calls": 100,
+      "sourceTriangles": 244512,
+      "bakedMeshes": 14
+    },
+    {
+      "view": "games",
+      "calls": 70,
+      "sourceTriangles": 244512,
+      "bakedMeshes": 14
+    },
+    {
+      "view": "lounge",
+      "calls": 85,
+      "sourceTriangles": 244512,
+      "bakedMeshes": 14
+    }
+  ],
+  "scope": "Shared Pavilion candidate, not full Expo/reference acceptance",
+  "displayBatching": "one atlas material for four faces"
+}

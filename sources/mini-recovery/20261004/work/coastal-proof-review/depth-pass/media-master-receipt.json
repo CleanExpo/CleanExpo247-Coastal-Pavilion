@@ -1,0 +1,11 @@
+{
+  "scope": "Isolated editable depth scene plus original poster/surroundings supplement; not promoted or visually accepted",
+  "triangles": 244024,
+  "addedObjects": 10,
+  "master": {
+    "bytes": 37564791,
+    "sha256": "1ce60be35e1882cc465d87eaa8899e69ad7eb4bebc5414d90fced2a2145e3855"
+  },
+  "supplementSha256": "165accd297cbe8b79591fd7cc2a84bee6947bec2dacce0cee82496785fab06f0",
+  "artwork": "Original editorial canvas artwork, owned NRPG/CARSI wordmarks and clearly labelled original sponsor previews"
+}

@@ -1,0 +1,9 @@
+{
+  "sourceLeaves": 44168,
+  "representedWholeLeaves": 5521,
+  "leafTriangles": 11042,
+  "totalTriangles": 26042,
+  "method": "Deterministic 1-in-8 whole leaf positions; 4 original outline vertices/UVs per leaf; 2.2x leaflet size for sampled-crown coverage; wood simplified separately",
+  "scope": "Candidate approximation; no accepted fidelity or native-species claim",
+  "sha256": "78f6ff032484840a5f3333c34ce8894ec62c4ab7b6b54acef8d07df68e7879f7"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "coastal-booth-layout-v1",
+  "businessName": "Coastal Demo Business",
+  "items": [
+    {
+      "module": "seat",
+      "x": -1.6,
+      "z": 0.65
+    },
+    {
+      "module": "seat",
+      "x": 1.6,
+      "z": 0.65
+    },
+    {
+      "module": "poster",
+      "x": -1.6,
+      "z": -1.88
+    },
+    {
+      "module": "screen",
+      "x": 1.6,
+      "z": -1.88
+    },
+    {
+      "module": "shelf",
+      "x": -2.25,
+      "z": -0.7
+    },
+    {
+      "module": "planter",
+      "x": 2.25,
+      "z": -0.7
+    }
+  ],
+  "status": "local-draft-not-submitted",
+  "librarySchema": "coastal-booth-library-v1",
+  "price": null,
+  "scope": "No submission, booth booking, publication, payment or owner access established."
+}

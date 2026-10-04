@@ -1,0 +1,11 @@
+from pathlib import Path
+w=Path('/Users/phill-mac/Documents/Codex/Coastal-Assistance-20261003/work/coastal-proof-review/www')
+p=w/'games-stations.mjs';s=p.read_text()
+s=s.replace("x.font='58px Georgia';words.forEach((line,i)=>x.fillText(line,55,180+i*80,900));x.font='30px Arial';x.fillText('SELECT TO PLAY',55,c.height-60);","if(h<1){x.clearRect(0,0,c.width,c.height);x.fillStyle='#244a3d';x.fillRect(0,0,c.width,c.height);x.fillStyle='#f4eddc';x.font='55px Georgia';x.fillText(words[0],55,c.height*.67,900)}else{x.font='58px Georgia';words.forEach((line,i)=>x.fillText(line,55,180+i*80,900));x.strokeStyle='#c6b389';x.lineWidth=10;const cy=c.height*.61;x.beginPath();if(id==='hazards'){x.moveTo(512,cy-115);x.lineTo(650,cy+100);x.lineTo(374,cy+100);x.closePath();x.stroke();x.fillStyle='#c6b389';x.font='bold 130px Arial';x.fillText('!',490,cy+58)}else if(id==='equipment'){x.arc(512,cy,115,0,Math.PI*2);x.stroke();x.beginPath();x.moveTo(512,cy);x.lineTo(565,cy-75);x.stroke()}else{for(let i=0;i<3;i++){x.strokeRect(305+i*145,cy-65,110,130);x.font='68px Georgia';x.fillText(String(i+1),340+i*145,cy+25)}}x.font='30px Arial';x.fillStyle='#f4eddc';x.fillText('SELECT TO PLAY',55,c.height-60)}")
+p.write_text(s)
+p=w/'games-pavilion.mjs';s=p.read_text().replace("p:[-1.4,1.65,-5.8],t:[-2,1.85,-9.3]","p:[-.8,1.65,-2.5],t:[-1.8,2,-9.3]");p.write_text(s)
+p=w/'hazard-room.mjs';s=p.read_text()
+s=s.replace("const targets={};","let floorMaterial; pavilion.scene.traverse(o=>{for(const m of Array.isArray(o.material)?o.material:[o.material])if(m?.name==='CC0 honed marble'&&!floorMaterial)floorMaterial=m.clone()});if(!floorMaterial)throw Error('Verified floor material unavailable');\nconst targets={};")
+s=s.replace("box([0,-.1,0],[7,.2,6.5],stone);","const floor=box([0,-.1,0],[7,.2,6.5],floorMaterial);const floorPos=floor.geometry.attributes.position,floorUv=floor.geometry.attributes.uv;for(let i=0;i<floorPos.count;i++)floorUv.setXY(i,floorPos.getX(i)/4,floorPos.getZ(i)/4);")
+p.write_text(s)
+print('Station artwork and camera refined; practice room now uses verified PBR floor.')

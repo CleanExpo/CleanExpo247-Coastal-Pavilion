@@ -1,0 +1,33 @@
+{
+  "scope": "Diagnostic full-surface diffuse bake; not visual acceptance",
+  "device": [
+    "Apple M4 (GPU - 10 cores)"
+  ],
+  "seconds": 35.09,
+  "resolution": 4096,
+  "samples": 256,
+  "passes": [
+    "direct",
+    "indirect"
+  ],
+  "colourIncluded": false,
+  "uvLayers": [
+    "UVMap",
+    "SourceUV1",
+    "LightmapUV"
+  ],
+  "files": {
+    "coastal-section-lightmapped.blend": {
+      "bytes": 43035427,
+      "sha256": "77f35bceae525d7f723ed2afb04c645b14b65c1052ffeca5e82909e838d66dd1"
+    },
+    "coastal-section-lightmapped.glb": {
+      "bytes": 30966164,
+      "sha256": "a92d68574c432f9188684d05779fa469b0a7f618a51e6b0c98f3bf2b6bafe3a6"
+    },
+    "section-diffuse-light.png": {
+      "bytes": 12895982,
+      "sha256": "0a87a0bbc509a8ec996b54c831e3a99f8b2357e78ffe83890874a1db2962f345"
+    }
+  }
+}

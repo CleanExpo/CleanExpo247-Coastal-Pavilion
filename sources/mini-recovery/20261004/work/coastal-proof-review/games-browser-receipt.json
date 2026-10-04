@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-10-04T05:53:36.245Z",
+  "scope": "Mini-only Games candidate; no Expo passport sync or certification",
+  "scene": {
+    "screens": 3,
+    "drawCalls": 70,
+    "triangles": 400632,
+    "moved": true,
+    "distance": 0.4000000000000001
+  },
+  "passed": [
+    "3D load",
+    "walking",
+    "three complete games",
+    "correct and incorrect feedback",
+    "disabled repeated answer",
+    "Escape close",
+    "reload persistence",
+    "progress download",
+    "clear persistence",
+    "mobile width and interaction",
+    "invalid game and answer rejected",
+    "completed attempt rejected",
+    "invalid stored result ignored"
+  ],
+  "errors": []
+}

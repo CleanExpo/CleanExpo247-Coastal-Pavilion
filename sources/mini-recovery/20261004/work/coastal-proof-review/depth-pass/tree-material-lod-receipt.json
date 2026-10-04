@@ -1,0 +1,24 @@
+{
+  "parts": [
+    {
+      "material": "island_tree_01_branches",
+      "sourceTriangles": 504584,
+      "planarTriangles": 504584,
+      "triangles": 11000
+    },
+    {
+      "material": "island_tree_01",
+      "sourceTriangles": 34787,
+      "planarTriangles": 34787,
+      "triangles": 4000
+    },
+    {
+      "material": "island_tree_01_leaves",
+      "sourceTriangles": 1060032,
+      "planarTriangles": 689218,
+      "triangles": 19000
+    }
+  ],
+  "scope": "Material-separated candidate; visual fidelity pending",
+  "sha256": "efa8c17998aec9d448a2c22b205c65496994c011017855a97381b08b54318020"
+}

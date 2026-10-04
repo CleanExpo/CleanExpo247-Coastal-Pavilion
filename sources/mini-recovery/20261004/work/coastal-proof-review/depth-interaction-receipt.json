@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-04T02:15:08.108Z",
+  "scope": "Bounded counter collision, emulated narrow viewport button, and decoded camera recording",
+  "collision": {
+    "name": "Fitted reception counter",
+    "rejected": true
+  },
+  "stepMoved": true,
+  "video": {
+    "readyState": 4,
+    "duration": 6.04
+  }
+}

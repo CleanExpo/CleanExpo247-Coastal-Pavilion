@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-10-04T05:48:58.325Z",
+  "method": "Playwright visitor flow through visible links, inspection-point buttons and decision controls; no scene-coordinate or scoring-function shortcuts",
+  "passed": [
+    "primary game visible without scrolling on desktop/mobile",
+    "navigation to practice room",
+    "selecting alone gives no credit",
+    "incorrect flag feedback and no credit",
+    "correct non-hazard decision",
+    "all three hazards classified",
+    "duplicates prevented",
+    "reload persistence",
+    "restart persistence",
+    "mobile accessible route and width"
+  ],
+  "errors": [],
+  "visualAcceptance": "open; reference realism not established"
+}

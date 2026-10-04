@@ -1,0 +1,19 @@
+{
+  "scope": "Layered depth candidate; no visual acceptance",
+  "triangles": 243346,
+  "objects": 170,
+  "sources": [
+    "CC0 Poly Haven island_tree_01/coast_land_rocks_02/potted_plant_02",
+    "CC0 Wayfair chair peacock textile variant"
+  ],
+  "files": {
+    "coastal-depth.blend": {
+      "bytes": 35112546,
+      "sha256": "595a7bdd50d4f3ea6990ddef06144cc21dceed49a493d40fa78536333fb7e9d3"
+    },
+    "coastal-depth.glb": {
+      "bytes": 26375120,
+      "sha256": "b995a19d3b1a6e3b41698c67fd713b562d112a32f04794203ee4b763c25a230e"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-04T03:21:04.473Z",
+  "scope": "Local FFmpeg assembly of three actual candidate browser stills; not walking footage or public marketing approval",
+  "video": {
+    "duration": 6,
+    "width": 1440,
+    "height": 1000,
+    "error": null
+  },
+  "hashes": {
+    "captures/media-entrance.png": "94d0724acdd3175e53112ff26df58ee7f6bc523c9aa9789506d5591e3bab33c8",
+    "captures/media-booth.png": "6f2c52d5e62b056223f086c3bb578389131fd61c6991405cadf8694f1e163cae",
+    "captures/media-lounge.png": "03aa3ee91d560e855e9f1953a6715c400051c2e82b93ef011834b8b939fa14b7",
+    "www/pavilion-media-review.mp4": "a6c271e726b8d72dcb6d858197d97cef58f6616f243a4d3b9232904b698762cb"
+  }
+}

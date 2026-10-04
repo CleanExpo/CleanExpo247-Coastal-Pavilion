@@ -1,0 +1,15 @@
+{
+  "schema": "coastal-media-draft-v1",
+  "status": "local-draft-not-submitted",
+  "packageId": "pavilion-feature",
+  "placementId": "promenade-02",
+  "requestedDays": 90,
+  "dimensionsMetres": [
+    2,
+    3
+  ],
+  "price": null,
+  "currency": null,
+  "availability": "unconfirmed",
+  "scope": "No booking, reservation, sponsor admission, submission or payment."
+}

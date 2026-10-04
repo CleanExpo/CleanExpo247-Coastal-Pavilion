@@ -1,0 +1,9 @@
+import * as THREE from 'three';
+export function addGamesGateway({scene,camera,renderer}){
+ const c=document.createElement('canvas');c.width=1024;c.height=400;const x=c.getContext('2d');x.fillStyle='#244a3d';x.fillRect(0,0,1024,400);x.fillStyle='#f1eadb';x.font='26px Arial';x.fillText('NRPG · LEARN THROUGH PLAY',56,64);x.font='74px Georgia';x.fillText('Games lounge →',56,180);x.font='30px Arial';x.fillText('Hazards · Equipment · Response',56,270);x.fillText('SELECT TO EXPLORE',56,340);
+ const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;const group=new THREE.Group();group.name='Games lounge wayfinding';scene.add(group);
+ const sign=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.33),new THREE.MeshStandardMaterial({map:texture,roughness:.9,emissive:'#ffffff',emissiveIntensity:.055}));sign.position.set(3.2,4.55,-4.7);sign.layers.set(1);sign.userData.gamesGateway=true;group.add(sign);
+ const material=new THREE.MeshStandardMaterial({color:'#a98750',roughness:.4,metalness:.6});for(const x of [1.85,4.55]){const cable=new THREE.Mesh(new THREE.BoxGeometry(.02,1.2,.02),material);cable.position.set(x,5.8,-4.74);cable.layers.set(1);group.add(cable)}
+ const frame=new THREE.Mesh(new THREE.BoxGeometry(3.52,1.45,.07),material);frame.position.set(3.2,4.55,-4.75);frame.layers.set(1);group.add(frame);
+ const ray=new THREE.Raycaster();ray.layers.enable(1);let down;renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);if(ray.intersectObjects(scene.children,true)[0]?.object===sign)location.assign('/games.html')});return {group,sign,triangles:38};
+}

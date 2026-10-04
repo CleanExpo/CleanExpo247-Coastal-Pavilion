@@ -1,0 +1,79 @@
+{
+  "at": "2026-10-04T03:33:50.431Z",
+  "scope": "Isolated original modular booth preview, not owner authentication or production approval",
+  "views": [
+    {
+      "items": 5,
+      "draws": 32,
+      "triangles": 15372
+    },
+    {
+      "items": 6,
+      "draws": 26,
+      "triangles": 2382
+    },
+    {
+      "items": 6,
+      "draws": 36,
+      "triangles": 17244
+    }
+  ],
+  "addMoveRemove": true,
+  "invalidPlacementsRejected": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "draft": {
+    "schema": "coastal-booth-layout-v1",
+    "businessName": "Coastal Demo Business",
+    "items": [
+      {
+        "module": "seat",
+        "x": -1.6,
+        "z": 0.65
+      },
+      {
+        "module": "seat",
+        "x": 1.6,
+        "z": 0.65
+      },
+      {
+        "module": "poster",
+        "x": -1.6,
+        "z": -1.88
+      },
+      {
+        "module": "screen",
+        "x": 1.6,
+        "z": -1.88
+      },
+      {
+        "module": "shelf",
+        "x": -2.25,
+        "z": -0.7
+      },
+      {
+        "module": "planter",
+        "x": 2.25,
+        "z": -0.7
+      }
+    ],
+    "status": "local-draft-not-submitted",
+    "librarySchema": "coastal-booth-library-v1",
+    "price": null,
+    "scope": "No submission, booth booking, publication, payment or owner access established."
+  },
+  "mobile": true,
+  "errors": [],
+  "failures": [],
+  "hashes": {
+    "booth-library.json": "a71185f4bc8984e1f9864a13d7008d0a808e8b0c060977078fcd0d6da2d90ec2",
+    "booth-layout.mjs": "97c9611ce0dd0f2c478b2bdce261a0bbd9ef459517d81c625fc7444766a51798",
+    "booth-builder.mjs": "57989e04f44b832713834c4dbece02a1b83670fed8f2dcccffbbd3b93eb9bfe9",
+    "booth-builder.html": "fb794aa861a5bd7fa138b46c8f41a6754890643c8777f5c1ffa8025022f73a31"
+  }
+}

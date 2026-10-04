@@ -1,0 +1,59 @@
+[
+  {
+    "name": "coast_land_rocks_02",
+    "sourceTriangles": 1291146,
+    "lodTriangles": 7999,
+    "bounds": {
+      "min": [
+        -2.4443767070770264,
+        -5.450475215911865,
+        -0.14804524183273315
+      ],
+      "max": [
+        2.4424564838409424,
+        4.9907660484313965,
+        1.2240102291107178
+      ]
+    },
+    "scope": "Candidate LOD; source silhouette/material fidelity not yet accepted",
+    "sha256": "bfa5805463960cfdba8a4f3367ee27b488e1462b2c0133ac36bc72580eabb8e6"
+  },
+  {
+    "name": "island_tree_01",
+    "sourceTriangles": 1599403,
+    "lodTriangles": 20000,
+    "bounds": {
+      "min": [
+        -2.340670585632324,
+        -2.2231810092926025,
+        -0.019878048449754715
+      ],
+      "max": [
+        2.4059910774230957,
+        2.580608367919922,
+        4.998412609100342
+      ]
+    },
+    "scope": "Candidate LOD; source silhouette/material fidelity not yet accepted",
+    "sha256": "84afe8d37c5a28b060cc617cd8b16e820cc5098129fb2b60da34c2edfd7fa1e8"
+  },
+  {
+    "name": "potted_plant_02",
+    "sourceTriangles": 69806,
+    "lodTriangles": 13998,
+    "bounds": {
+      "min": [
+        -0.3966728746891022,
+        -0.23707397282123566,
+        5.280888217384927e-05
+      ],
+      "max": [
+        0.30449700355529785,
+        0.4203126132488251,
+        0.8412317037582397
+      ]
+    },
+    "scope": "Candidate LOD; source silhouette/material fidelity not yet accepted",
+    "sha256": "413f01af92b6dedbc37f67e21c35c90dd4a72be3a5070f385f167c8c86ebfca0"
+  }
+]
