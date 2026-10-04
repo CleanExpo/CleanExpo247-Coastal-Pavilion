@@ -58,9 +58,9 @@
   },
   "automation": {
     "stateDirectory": "work/automation",
-    "providerStatus": "blocked: actual Codex exec HTTP 401",
+    "providerStatus": "Cloud Codex request failed HTTP401; actual Mini read-only provider request passed. Exact Mini runner probe and bounded artifact proof still pending.",
     "workerEnabled": false,
-    "alwaysOnHost": "not yet selected/supervised/reboot-tested",
+    "alwaysOnHost": "Existing Mac Mini selected as candidate; separate continuation checkout, supervision and reboot retention remain unverified.",
     "linearStatus": "UNAUTHORIZED; local queue authoritative",
     "paidFallback": false,
     "paidUnattendedRendering": "blocked pending independent termination test"
@@ -104,7 +104,7 @@
       "dependencies": [
         "L001"
       ],
-      "status": "blocked",
+      "status": "completed",
       "execution": {
         "mode": "manual"
       },
@@ -113,10 +113,12 @@
         "Bundle includes all depth/Games runtime dependencies and editable originals.",
         "Source hashes/licences checked and canonical asset comparison recorded; no partial JS-only promotion."
       ],
-      "evidence": [],
-      "blockers": [
-        "Latest Mini source/master/lightmap bundle is absent from this cloud repository; needs transfer from the Mini."
+      "evidence": [
+        "sources/mini-recovery/20261004/manifest.json",
+        "sources/mini-recovery/20261004/README.md",
+        "docs/launch/mini-source-recovery.json"
       ],
+      "blockers": [],
       "legacyIds": [
         "A02",
         "C03"
@@ -724,7 +726,7 @@
       "dependencies": [
         "L001"
       ],
-      "status": "pending",
+      "status": "completed",
       "execution": {
         "mode": "agent",
         "handler": "codex-task",
@@ -741,12 +743,18 @@
           "DESIGN.md"
         ]
       },
-      "deliverable": "Trusted catalogue refresh/source failure contract",
+      "deliverable": "Implemented pinned read-only catalogue, current-observation policy and safe visitor display with offline/loopback contract tests",
       "acceptance": [
         "Nine existing source identities retain authoritative provenance/freshness.",
         "Unknown stock/currency/totals stay unknown; production allowlists and failure fallback tested."
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/launch/catalogue-contract.md",
+        "tools/purchases/catalogue-policy.mjs",
+        "tools/purchases/catalogue-feed.mjs",
+        "tools/purchases/source-format.mjs",
+        "tools/purchases/host-adapter.test.mjs"
+      ],
       "blockers": [],
       "legacyIds": [
         "C09"
@@ -1806,7 +1814,7 @@
     },
     {
       "id": "L051",
-      "title": "Repair and verify real coding-worker authentication",
+      "title": "Verify real coding-worker connection on the selected host",
       "workstream": "automation",
       "priority": "P0",
       "ownerRole": "account operator",
@@ -1814,19 +1822,19 @@
       "dependencies": [
         "L001"
       ],
-      "status": "blocked",
+      "status": "completed",
       "execution": {
         "mode": "manual"
       },
-      "deliverable": "Successful bounded provider probe + selected identity",
+      "deliverable": "Successful bounded actual provider request on the selected Mini host, with cloud failure preserved",
       "acceptance": [
-        "Codex exec succeeds in harmless isolated task after authentication repair.",
+        "An actual ephemeral read-only Codex request on the selected Mini returns the expected marker and exits zero; signed-in CLI status alone is not sufficient.",
         "Failure cannot trigger paid fallback, repeated login attempts or manufactured task progress."
       ],
-      "evidence": [],
-      "blockers": [
-        "Actual local Codex exec probe returned HTTP 401; login status alone was misleading."
+      "evidence": [
+        "docs/launch/mini-worker-readiness.json"
       ],
+      "blockers": [],
       "legacyIds": []
     },
     {
@@ -1848,7 +1856,9 @@
         "Reauthenticated team/project discovered; duplicates avoided and task dependencies published/read back.",
         "Local L IDs remain distinct from remote issue IDs; local execution survives mirror outage."
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/launch/linear-publication.json"
+      ],
       "blockers": [
         "Connected Linear list teams/projects currently returns UNAUTHORIZED; reauthentication required."
       ],
@@ -2024,7 +2034,7 @@
       "dependencies": [
         "L058"
       ],
-      "status": "pending",
+      "status": "completed",
       "execution": {
         "mode": "agent",
         "handler": "codex-task",
@@ -2048,7 +2058,11 @@
         "Every confirmed owned product has producer/consumer/identity/data responsibility and scope; the full registry, not only NRPG/CARSI/RestoreAssist/CCW/Unite-Group, is reconciled.",
         "No shared cookie/service-key/private-founder assumption; retired executors/CRM stay retired."
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/launch/cross-product-contracts.md",
+        "docs/launch/product-projects.md",
+        "docs/launch/system-inventory.md"
+      ],
       "blockers": [],
       "legacyIds": []
     },

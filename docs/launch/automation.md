@@ -2,7 +2,7 @@
 
 The launch queue is `launch-tasks.json`. `intent.md` states the outcome; `build.md` defines the launch work. The dependency-free Node runner executes approved local handlers, saves progress, waits on blockers, and resumes after a process restart. It does not turn a passing syntax check into a finished Expo Hall or a live commercial service.
 
-As of 4 October 2026, deterministic execution is implemented. A prepared Codex adapter can produce isolated artifacts for review, but the real provider is **blocked**: the read-only readiness probe returned HTTP 401 and rejected token refresh. `codex login status` said “Logged in using ChatGPT”; that alone did not establish a usable worker. No credential file was opened, and no paid-provider fallback was dispatched.
+As of 4 October 2026, deterministic execution is implemented. The cloud Codex request returned HTTP401 despite a signed-in status. A subsequent actual ephemeral read-only request on the Mini passed at 10:42:29 UTC using its existing account; see `mini-worker-readiness.json`. The prepared adapter still needs a fresh runner probe/configuration on that host, bounded artifact verification and reviewed integration. No credential file was opened or paid fallback dispatched.
 
 ## Start, inspect, stop and resume
 
@@ -52,7 +52,7 @@ The registry accepts these handler names only. A task cannot supply an executabl
 | --- | --- |
 | `validate-plan` | Validate IDs, dependency graph, execution modes, limits and paths; require populated root intent/build files. |
 | `js-syntax` | Enumerate repository JavaScript tools and run `node --check` on each. |
-| `purchase-tests` | Run purchase CLI, host-adapter, product-advice and commercial-draft Node test suites (24 existing contract tests). |
+| `purchase-tests` | Run purchase CLI, host-adapter, product-advice and commercial-draft Node test suites (35 contracts, including bounded offline feed/HTTP fixtures). |
 | `launch-tests` | Enumerate and run implemented `tools/launch/*.test.mjs` suites; block if absent. |
 | `automation-tests` | Enumerate and run this runner’s actual Node tests. |
 | `codex-task` | When explicitly enabled and probed, launch a bounded isolated Codex task and produce reviewable artifacts. |
@@ -81,7 +81,7 @@ Avoid committing runtime state, logs, private configuration or staged workspaces
 
 ## Activating the prepared agent adapter
 
-Authentication must first be repaired by the account operator through the normal CLI sign-in flow. The known failed probe must not be replaced with an invented success. After repair, run the explicit bounded readiness probe:
+Use the actual selected host. The Mini account passed an independent request; it still needs this runner's explicit probe in its own checkout. For a failing account, repair through the normal operator sign-in flow before probing. The cloud failure must not be replaced by an invented success:
 
 ```sh
 codex login

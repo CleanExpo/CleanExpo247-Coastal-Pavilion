@@ -2,7 +2,7 @@
 Dependency-free Node.js CLI for the NRPG Coastal Pavilion. Runs locally with no key or paid subscription.
 ## Scope
 Five tools: catalogue_list, catalogue_search, catalogue_get, catalogue_compare and basket_preview.
-The shared catalogue-feed.mjs defines nine bounded CCW references. The CLI reads this local snapshot without network calls. The Expo host revalidates only those official product JSON endpoints and supplies its trusted catalogue to createExecutor. All nine returned valid identity and variant data in the latest check. Failures are explicit; feed currency is absent, so displayed prices and basket totals remain null.
+The shared catalogue-feed.mjs defines nine bounded CCW references pinned to exact official URLs by catalogue-policy.mjs. The CLI reads its frozen local snapshot without network calls. The Expo host revalidates only the pinned official product JSON endpoints and supplies its trusted catalogue to createExecutor. Sources expire at tool/API reads after thirty minutes; unknown variant flags remain unknown. The historical reviewed receipt is separate from current runtime observations. Displayed prices and basket totals remain null because no verified product currency contract exists.
 This does not create a remote basket, checkout, reservation, order or payment. It does not size equipment or decide technical suitability.
 ## Run
 From tools/purchases:
@@ -27,7 +27,7 @@ GitHub encrypted secrets cannot be retrieved through ordinary read APIs. The DR-
 Catalogue data and prices come from trusted host data, never LLM arguments. Unknown fields, products, malformed quantities, duplicate basket lines and transaction tools are rejected.
 The CLI performs no network operations, credential reads or persistent basket writes. A host integrating it must handle customer sessions and output as data.
 ## Verification
-Seven tests pass: unpriced basket; rejected fabricated fields and products; quantity/transaction constraints; comparison category semantics; source failures; request bounds; multiline CLI recovery.
-The local Expo visitor interface now uses the shared executor for list, search, comparison and draft baskets. host-adapter.mjs exports createHostAdapter(catalogue), which maps OpenAI-compatible function tool calls to bounded tool responses; four additional host/feed tests pass. Authenticated hosted-model inference remains untested. Payment remains deferred.
+The CLI suite verifies unpriced drafts, rejected fabricated fields and products, quantity and transaction constraints, comparison semantics, source failures, request bounds and multiline recovery. The host/feed suite verifies the exact registry, schema and response limits, deadlines, cancellation, partial failures, expiry and truthful tri-state display, including a real loopback HTTP host using an offline supplier fixture. See [the catalogue contract](../../docs/launch/catalogue-contract.md) for the implemented boundaries and verification command.
+The local Expo visitor interface uses the shared executor for list, search, comparison and draft baskets. host-adapter.mjs exports createHostAdapter(catalogue), which maps OpenAI-compatible function tool calls to bounded tool responses. Authenticated hosted-model inference remains untested. Product purchases remain outside this tool contract; Expo subscription checkout is a separate launch task.
 
 Run the integrated preview from the repository root: node tools/coastal/expo-server.mjs. Open http://127.0.0.1:8896/trade-hall/ on Phill_Desktop. This loopback service performs read-only catalogue checks; it has no order/cart/checkout mutation endpoint.

@@ -47,15 +47,33 @@ export function command(program, args, {cwd, signal, log = () => {}, input} = {}
 }
 export function fingerprint(root, task, planFile) {
   let files = [];
+  const reviewedCustodyFiles = new Set();
   switch (task.execution.handler) {
     case 'validate-plan': files = [planFile, 'intent.md', 'build.md']; break;
     case 'js-syntax': files = listFiles(path.join(root, 'tools'), file => /\.(?:cjs|mjs|js)$/.test(file)); break;
     case 'purchase-tests':
-      files = [...listFiles(path.join(root, 'tools/purchases')), ...['expo-advice.mjs', 'expo-advice.css', 'expo-advice.test.mjs', 'expo-commercial.mjs', 'expo-commercial.css', 'expo-commercial.test.mjs'].map(file => `tools/coastal/${file}`)];
+      files = [...listFiles(path.join(root, 'tools/purchases')), ...['expo.mjs', 'expo-server.mjs', 'expo-advice.mjs', 'expo-advice.css', 'expo-advice.test.mjs', 'expo-commercial.mjs', 'expo-commercial.css', 'expo-commercial.test.mjs'].map(file => `tools/coastal/${file}`)];
       break;
     case 'launch-tests':
       files = [...listFiles(path.join(root, 'tools/launch')), ...listFiles(path.join(root, 'docs/launch')),
         'launch-tasks.json', 'legacy-task-map.json', 'plan.md', 'linear-backlog.csv', 'linear-import.json', 'PRODUCT.md', 'DESIGN.md', 'intent.md', 'build.md'];
+      files.push('tools/coastal/recovered-source-server.mjs', 'sources/mini-recovery/20261004/manifest.json');
+      {
+        const prefix = 'sources/mini-recovery/20261004';
+        const manifestFile = regularFile(root, `${prefix}/manifest.json`);
+        if (fs.existsSync(manifestFile) && fs.lstatSync(manifestFile).isFile() && fs.statSync(manifestFile).size < 100000) {
+          const raw = fs.readFileSync(manifestFile);
+          // Only the independently reviewed archive can expand this source list.
+          // A changed manifest is still bound above and fails its acceptance test;
+          // it cannot nominate arbitrary files or credentials for the runner to read.
+          if (sha(raw) === 'e266ecd91f86913be81a612c69b423c5666074ca4fe3630fc6a73e373dcff58d') {
+            for (const entry of JSON.parse(raw).files) {
+              const file = `${prefix}/${entry.path}`;
+              reviewedCustodyFiles.add(file); files.push(file);
+            }
+          }
+        }
+      }
       break;
     case 'automation-tests': files = listFiles(path.join(root, 'tools/automation')); break;
     case 'codex-task': files = [...task.execution.allowedPaths || [], ...agentReferences(task)]; break;
@@ -63,7 +81,8 @@ export function fingerprint(root, task, planFile) {
   files.push(...listFiles(path.join(root, 'tools/automation'), file => /\.mjs$/.test(file)));
   const hashes = Object.fromEntries([...new Set(files.map(file => path.isAbsolute(file) ? path.relative(root, file) : file))].sort().map(file => {
     const full = path.join(root, file);
-    if (!safePath(file)) throw Error(`Unsafe source path: ${file}`);
+    if (!safePath(file) && !reviewedCustodyFiles.has(file)) throw Error(`Unsafe source path: ${file}`);
+    regularFile(root, file);
     const stat = fs.existsSync(full) ? fs.lstatSync(full) : null;
     if (stat?.isSymbolicLink() || (stat && !stat.isFile())) throw Error(`Source must be a regular file: ${file}`);
     return [file, stat ? sha(fs.readFileSync(full)) : null];

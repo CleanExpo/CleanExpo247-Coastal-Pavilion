@@ -21,8 +21,8 @@ Recorded 4 October 2026, Australia/Brisbane. Amounts and scope below are explici
 2. **VIP benefits:** The price is fixed but no perks, limits or fulfilment responsibilities were specified. L040 records a concrete approved benefit set before its build/sale.
 3. **Subscription terms:** Capacity, programme inclusions, renewal, grace, cancellation effective dates, refunds/disputes and publication treatment need current written terms. Price amounts do not need reapproval.
 4. **Selected accounts:** Verify the AUD merchant/payee/legal entity, backend/runtime and sender. Setup-ready variables are not evidence of selected production API access. Separate USD/Chase verification belongs to the later global phase.
-5. **Source custody:** Transfer the complete newer Mini scene/master/lightmap bundle, not unsupported JS alone.
-6. **Automation activation:** Repair actual Codex worker authentication (probe returned 401), select/test a boot-supervised always-on host and restore Linear authentication if it is to mirror the local queue. No paid provider fallback is enabled.
+5. **Source integration:** The complete newer Mini scene/master/lightmap bundle is recovered and hash-verified in isolated custody (L002 complete). Finish the art/Games rebake and accepted scene integration while preserving the originals.
+6. **Automation activation:** The cloud probe returned401; an actual Mini provider request subsequently passed. Deploy/probe its reviewed runner, verify bounded artifact/source execution and boot-supervised hosting, and restore Linear authentication for the mirror. No paid provider fallback is enabled.
 7. **Release:** Review exact ready revisions and account/terms/market/campaign scope before live deployment, charging and external publication. This turn builds setup/contracts; it does not activate customer billing or outreach.
 
 Independent work continues while these tasks wait. Unanswered questions and elapsed time are not configuration values or approval.

@@ -29,7 +29,14 @@ test('all thirty historical keys map to real launch work without carrying protot
  const {byId}=readPlan(root);const map=JSON.parse(read('legacy-task-map.json'));
  assert.equal(map.tasks.length,30);assert.equal(new Set(map.tasks.map(t=>t.legacyId)).size,30);
  for(const t of map.tasks){assert(t.launchTaskIds.length,t.legacyId);for(const id of t.launchTaskIds)assert(byId.has(id),id)}
- for(const id of ['L002','L006','L009','L014','L024','L046','L069'])assert.notEqual(byId.get(id).status,'completed',id);
+ for(const id of ['L006','L009','L014','L024','L046','L069'])assert.notEqual(byId.get(id).status,'completed',id);
+ // L002 was subsequently completed by an actual source transfer, independently
+ // verified below and in recovery-preview.test.mjs, rather than inherited state.
+ const recovery=JSON.parse(read('docs/launch/mini-source-recovery.json'));
+ assert.equal(byId.get('L002').status,'completed');
+ assert(byId.get('L002').evidence.includes('sources/mini-recovery/20261004/manifest.json'));
+ assert.equal(recovery.filesVerified,98);assert.equal(recovery.canonicalHashesUnchanged,true);
+ assert.equal(recovery.manifestSha256,'e266ecd91f86913be81a612c69b423c5666074ca4fe3630fc6a73e373dcff58d');
 });
 test('programme register preserves the actual twelve runtime IDs and labels unbuilt programmes',()=>{
  const source=read('tools/coastal/expo.mjs');const section=source.slice(source.indexOf('const zones='),source.indexOf('const resources='));

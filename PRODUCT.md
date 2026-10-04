@@ -16,9 +16,9 @@ The first launch requires instant eligible paid booth booking; checkout holds, t
 
 The standalone runtime has twelve destinations, keyboard/touch walking, recordings, owned resources, tab-local passport, catalogue comparison, advice and draft baskets. Booth/sponsor/member proposals remain local drafts. Production signup, persisted receiving/booking, owner permissions, subscription checkout, podcast submission and full-scene visual/device acceptance are unfinished.
 
-The canonical Blender/GLB is older than the newest Mini candidate. Complete Mini master/depth/Games/lightmap/furniture/source-kit assets are missing from the repository. The last fitout candidate is source-backed and browser-reviewed with software WebGL; it is not reference acceptance or full mobile GPU proof.
+The canonical Blender/GLB is older than the newest Mini candidate. The complete latest Mini candidate is now recovered under `sources/mini-recovery/20261004` with independently verified hashes and packed editable source. It remains isolated pending art, lighting and integration acceptance. The last fitout candidate is source-backed and browser-reviewed with software WebGL; it is not reference acceptance or full mobile GPU proof.
 
-The new local task runner performs verified checks and stores durable receipts. Coding-worker execution remains disabled because a real provider probe failed authentication; reboot/unattended continuity needs a verified host service. Do not describe this as autonomous feature delivery already running.
+The new local task runner performs verified checks and stores durable receipts. Cloud coding-worker execution remains disabled after a real authentication failure. A later Mini provider request passed, but deploying/probing its runner and verifying reboot supervision remain separate tasks. Do not describe this as autonomous feature delivery already running.
 
 ## Identity, commerce and language
 

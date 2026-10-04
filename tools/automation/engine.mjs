@@ -145,7 +145,9 @@ export class Runner {
     for (const task of plan.tasks) {
       let record = this.consumeCommands(task);
       if (task.status === 'completed' || task.status === 'cancelled') {
-        this.state.tasks[task.id] = {...record, status: task.status, authority: 'launch-tasks.json', taskHash: taskHash(task)};
+        const terminal = {...record, status: task.status, authority: 'launch-tasks.json', taskHash: taskHash(task), reason: task.status === 'cancelled' ? 'Cancelled in authoritative queue' : null};
+        delete terminal.blockedOn; delete terminal.missingDependencies; delete terminal.nextAttemptAt;
+        this.state.tasks[task.id] = terminal;
         continue;
       }
       if (record?.status === 'cancelled') continue;

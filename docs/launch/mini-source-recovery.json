@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-04T11:07:11.654290+00:00",
+  "sourceCommit": "5b800a9fcabe8c824e95a727d572779121eff8ec",
+  "custodyPath": "sources/mini-recovery/20261004",
+  "manifestSha256": "e266ecd91f86913be81a612c69b423c5666074ca4fe3630fc6a73e373dcff58d",
+  "filesVerified": 98,
+  "sourceBytesVerified": 103705168,
+  "canonicalHashesUnchanged": true,
+  "threeVersion": "0.180.0",
+  "latestMasterImagesPacked": 47,
+  "scope": "Source custody verified; no scene promotion, new render, visual acceptance or public deployment.",
+  "limitations": [
+    "The original serve.mjs and author scripts have absolute Mini paths. Custody originals remain byte-exact; the separate tools/coastal/recovered-source-server.mjs adapter provides portable private preview.",
+    "Depth HTML retains an old section-lit.html historical-study link whose older scene was intentionally excluded. It is outside the latest runtime scene scope.",
+    "The latest packed editable master includes Games stations, while the active runtime reuses the older baked depth.glb plus generated current Games/details modules. A Games-specific rebake remains pending.",
+    "Historical author scripts reference older source masters intentionally excluded. The packed latest master is independently editable and can be re-exported through a new reviewed script.",
+    "Source custody and past mechanism receipts do not establish selected-reference realism, physical mobile acceptance, full Expo performance, owner acceptance or production readiness."
+  ]
+}

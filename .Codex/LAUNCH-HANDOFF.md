@@ -25,14 +25,14 @@ node tools/automation/runner.mjs status
 
 To observe changes on an available machine, run `node tools/automation/runner.mjs watch --interval-ms 30000`. Use `stop` and `resume` for durable pause/restart. Full operation is documented in `docs/launch/automation.md`. Runtime state and receipts remain under ignored `work/automation/`; preserve that directory before replacing this temporary workspace.
 
-The implemented checks cover the 78-task graph, 52 JavaScript files, 24 existing contracts, 30 runner tests and 12 launch tests. Passing automatic tasks complete only those checks. Source/business tasks and runtime evidence have separate statuses. The checked ANZ market resolver is not a deployed signup or payment API.
+The implemented checks cover the 78-task graph, 58 JavaScript files, 35 catalogue/advice/commercial contracts, 48 runner/host tests and 18 launch/source tests. Passing automatic tasks complete only those checks. Source/business tasks and runtime evidence have separate statuses. The checked ANZ market resolver is not a deployed signup or payment API.
 
 ## Immediate build dependencies
 
-- L002: recover the complete latest Mini scene/master, exported depth/Games geometry, lightmaps/range/textures, obstacles/daylight/furniture and provenance. Staged Games code and the older cloud fitout are not that bundle. Visual acceptance and full twelve-zone integration are open. No new render was started in this rebuild.
+- L002 is complete: 98 original source files recovered under `sources/mini-recovery/20261004` and independently hash-checked, including a master with 47 packed images, runtime assets and exact Three 0.180.0. Canonical assets remain unchanged. The separately tested portable private preview is available through `tools/coastal/recovered-source-server.mjs`; art/Games rebake, owner visual acceptance and full twelve-zone integration remain open. No new render was started.
 - L059/L013/L072: verify product-specific architecture, selected backend, AUD merchant/payee/entity and payout arrangement. Ready environment bindings are not production API proof. Do not expose secret values.
 - L021/L073/L040: establish GST/tax, recurring offer terms and VIP benefits before selling those offers.
-- L051: the actual read-only Codex execution probe failed HTTP 401 despite signed-in CLI status. Repair through the normal operator login flow, then explicitly run `node tools/automation/runner.mjs probe`. Never fabricate readiness or repeatedly retry a failed provider in watch.
+- L051: cloud request failed HTTP401; a later actual Mini read-only provider request passed (dated mini-worker-readiness.json). The existing awake Mini is a candidate continuation host. Deploy/probe the reviewed runner there and independently verify bounded artifact creation before enabling its adapter. Never fabricate readiness or repeatedly retry failed providers.
 - L050/L057/L067/L068: verify an always-on host and actual bounded coding, repository-specific checks, independent review and supervised continuation. The narrow artifact adapter remains disabled; it is not full unattended feature delivery.
 - L052: Linear returned UNAUTHORIZED. Keep the local queue authoritative until reauthentication and verified mirror publication.
 

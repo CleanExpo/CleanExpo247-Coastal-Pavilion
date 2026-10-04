@@ -13,14 +13,14 @@ Scope includes the Expo and changes required across **all owned products**, in t
 | Source inspected | What it establishes | What remains open |
 | --- | --- | --- |
 | [expo.mjs](../../tools/coastal/expo.mjs), [PRODUCT.md](../../PRODUCT.md) | Twelve destination names, keyboard/touch controls, resources, recordings, tab-local passport and draft baskets exist in the older visitor runtime | Completed reference-level hall, durable visitor registration, account saves, live community and events |
-| [first-section-fitout.md](../coastal-assets/first-section-fitout.md), [fitout receipt](../coastal-assets/fitout-proof/receipt.json) | An opt-in CCW/CARSI fitout candidate has actual browser views, collision/walking checks and a 390px layout check | Newer Mini master/GLB/lightmaps/source kit, visual acceptance, physical-phone and whole-Expo performance |
+| [first-section-fitout.md](../coastal-assets/first-section-fitout.md), [fitout receipt](../coastal-assets/fitout-proof/receipt.json), [source recovery](mini-source-recovery.json) | An opt-in CCW/CARSI fitout candidate has actual browser views, collision/walking checks and a 390px layout check; the newer Mini master/runtime/source kit is recovered and hash-verified in isolated custody | Scene promotion, Games rebake, visual acceptance, physical-phone and whole-Expo performance |
 | [expo-commercial.mjs](../../tools/coastal/expo-commercial.mjs) | Booth, sponsor and member drafts validate and save in `sessionStorage`; their status explicitly says not submitted | No remote receipt, application queue, registration, booth reservation, podcast application or operator access control |
 | [expo-server.mjs](../../tools/coastal/expo-server.mjs), [purchase tools](../../tools/purchases/README.md) | A loopback server supplies read-only catalogue/tools; nine bounded product references; draft selections do not order | Public server deployment, registration/receiving endpoints, account authentication and hosted-model inference |
 | [vercel.json](../../vercel.json), [deploy.sh](../../deploy.sh) | Current public route rewrites `/trade-hall` to inherited `index.html`; deploy script checks that page's inline syntax | Deployment of the Coastal runtime/API, environment configuration and a production release check |
 | [Games notes](../../games-area.md), [marketing packages](../../marketing-packages.md) | Isolated Mini Games and dimensioned poster/module proposals have recorded development evidence | Accepted full-hall integration, expert approval, saleable allocation, receiving and delivery reporting |
 | [TODO sales record](../../TODO/README.md), [old outreach](../../TODO/03-outreach.md), [CCW ERP research](../../TODO/06-ccw-erp-connection.md) | Historical prices, offers and a dated ERP investigation are preserved | Reconcile these with the rebuilt scope; old statements about lead delivery, 48-hour setup, prices or a live ERP do not establish current delivery |
 
-The newer Mini source is a dependency for its scene integration, not a reason to stop backend, accessibility, operational or promotion preparation. No successful test of the older scene establishes acceptance of the missing one.
+The newer Mini source is now available in isolated custody for scene integration. Its hashes and the private preview are independently checked; accepted art, Games rebake and promotion remain open. Backend, accessibility, operational and promotion preparation can continue independently. Tests of the older scene do not establish acceptance of the recovered candidate.
 
 ## Release stages
 
@@ -46,9 +46,9 @@ Each gate records status, source revision, environment, accountable person, chec
 **Trigger:** importing a scene, promoting a candidate or preparing a release. **Accountable:** engineering lead.
 
 - Preserve dirty files and active worktrees; record branch, commit and input hashes. Confirm the intended PC authoritative source before promoting cloud/Mini changes.
-- Receive the complete Mini `.blend`, exported GLB, all lightmaps/textures, scene scripts, reference/camera details and source licence/hash receipt. Verify required assets load and hashes match. JavaScript copied without its geometry/materials is incomplete.
+- Reverify the recovered Mini `.blend`, runtime GLB, lightmaps/textures, scene scripts and source licence/hash receipt against the exact release manifest. Preserve the byte-exact custody archive. Record the reference/camera inputs used for the new art pass. Verify required assets load and hashes match. JavaScript copied without its geometry/materials is incomplete.
 - Build in a clean staging directory; syntax/import checks and deterministic export checks pass. Record runtime/source correspondence, not just an output filename.
-- Evidence: release manifest with included paths/hashes, clean-build log, missing-file check and source/export comparison. Missing Mini assets block their promotion; work on independent lanes continues.
+- Evidence: release manifest with included paths/hashes, clean-build log, missing-file check and source/export comparison. Current custody evidence is `mini-source-recovery.json`; that receipt does not approve scene promotion or a later export. Work on independent lanes continues.
 
 ### G02 — rights and identity for every released asset
 

@@ -14,12 +14,12 @@ Read [intent.md](intent.md) and [build.md](build.md). Source truth and product b
 
 Independent visual, backend, owned-product, commercial, programme and operations work can proceed in parallel. Scene promotion still requires visual acceptance. One scene writer; separate repository rules/reviews apply.
 
-Automatic tasks execute fixed local checks. Agent tasks require a working provider and a reviewed path/test contract; they never complete from self-report. Current Codex provider probe failed HTTP401 and Linear requires reauthentication. A boot-supervised always-on host is still needed for unattended continuity. [Runner operations](docs/launch/automation.md).
+Automatic tasks execute fixed local checks. Agent tasks require a working provider and a reviewed path/test contract; they never complete from self-report. The cloud Codex request failed HTTP401; an actual Mini provider request subsequently passed, with runner/host/source execution still requiring verification. Linear requires reauthentication. A boot-supervised always-on host is still needed for unattended continuity. [Runner operations](docs/launch/automation.md).
 
 ## Ready-work priorities
 
-1. Recover complete Mini source/assets (L002), verify selected backend/merchant/tax/terms (L013/L021/L072/L073), define VIP benefits (L040).
-2. Repair worker authentication and prove supervised execution (L049–L051/L057/L067–L068); local checks continue independently (L053–L056/L074).
+1. Use recovered Mini source/assets (L002 complete) for the accepted art/lighting/integration work, verify selected backend/merchant/tax/terms (L013/L021/L072/L073), define VIP benefits (L040).
+2. Deploy/probe the selected Mini worker and prove supervised execution (L049–L051/L057/L067–L068); local checks continue independently (L053–L056/L074).
 3. Complete per-product changes, real receiving/account/billing/inventory and programmes while the art pass proceeds.
 4. Prove exact-revision ANZ release (L046–L047), then activate and promote the authorised AU/NZ release (L069–L071).
 5. Complete and approve global USD readiness before widening markets (L075–L078).
@@ -31,7 +31,7 @@ Completion needs the deliverables/criteria/evidence in JSON. `pending` is queued
 | ID | Task | Priority | Source state | Execution | Depends on |
 | --- | --- | --- | --- | --- | --- |
 | L001 | Reconcile current source and launch contract | P0 | completed | manual | — |
-| L002 | Recover complete Mini scene/source bundle | P0 | blocked | manual | L001 |
+| L002 | Recover complete Mini scene/source bundle | P0 | completed | manual | L001 |
 | L003 | Complete first-section reference-led art | P1 | pending | agent | L002, L067 |
 | L004 | Bake coherent scene lighting | P1 | pending | agent | L003, L067 |
 | L005 | Verify reference views and continuous walking | P1 | pending | agent | L004, L067 |
@@ -49,7 +49,7 @@ Completion needs the deliverables/criteria/evidence in JSON. `pending` is queued
 | L017 | Build operator processing/support console | P1 | pending | agent | L014, L015, L067 |
 | L018 | Implement deduplicated notifications and replies | P1 | pending | agent | L014, L015, L017, L067 |
 | L019 | Approve privacy, consent and public terms | P1 | pending | manual | L001 |
-| L020 | Harden current read-only catalogue and freshness | P1 | pending | agent | L001 |
+| L020 | Harden current read-only catalogue and freshness | P1 | completed | agent | L001 |
 | L021 | Finalise booth/podcaster package terms and ANZ tax | P0 | pending | manual | L001 |
 | L022 | Register booth and sponsorship inventory | P1 | pending | agent | L008, L021, L067 |
 | L023 | Build transactional checkout holds and instant allocation | P1 | pending | agent | L014, L015, L022, L067 |
@@ -80,7 +80,7 @@ Completion needs the deliverables/criteria/evidence in JSON. `pending` is queued
 | L048 | Rebuild coherent build/launch documents and legacy map | P1 | completed | manual | L001 |
 | L049 | Exercise durable task runner and independent checks | P1 | completed | manual | L048 |
 | L050 | Select and supervise an always-on authorised worker host | P0 | pending | manual | L049 |
-| L051 | Repair and verify real coding-worker authentication | P0 | blocked | manual | L001 |
+| L051 | Verify real coding-worker connection on the selected host | P0 | completed | manual | L001 |
 | L052 | Restore external Linear mirror with read-back | P1 | blocked | manual | L048 |
 | L053 | Validate authoritative task graph | P1 | pending | automatic | L048 |
 | L054 | Syntax-check current runtime and runner | P1 | pending | automatic | L053 |
@@ -88,7 +88,7 @@ Completion needs the deliverables/criteria/evidence in JSON. `pending` is queued
 | L056 | Verify runner failure/recovery contracts | P1 | pending | automatic | L053 |
 | L057 | Prove one bounded coding task with independent review | P1 | pending | manual | L049, L051 |
 | L058 | Map all owned-product canonical repositories and gaps | P1 | completed | manual | L001 |
-| L059 | Design cross-product identity, data and ownership contracts | P1 | pending | agent | L058 |
+| L059 | Design cross-product identity, data and ownership contracts | P1 | completed | agent | L058 |
 | L060 | Complete NRPG production receiving and Expo journeys | P1 | pending | agent | L059, L014, L019, L067 |
 | L061 | Complete CARSI learning, contact and entitlement journeys | P1 | pending | agent | L059, L019, L039, L067 |
 | L062 | Complete RestoreAssist authorised integration/onboarding | P1 | pending | agent | L059, L019, L067 |

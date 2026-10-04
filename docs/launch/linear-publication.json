@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-04T10:38:12.893813+00:00",
+  "status": "blocked-authentication",
+  "operations": [
+    "list_teams",
+    "list_projects(query=Coastal)"
+  ],
+  "errorCode": "UNAUTHORIZED",
+  "reason": "This app connection requires reauthentication. Reconnect the app and try again.",
+  "remoteWritesPerformed": false,
+  "localExecutionSource": "launch-tasks.json",
+  "preparedImport": "linear-import.json",
+  "requiredAction": "Reconnect the Linear app, discover the existing project/team, then idempotently mirror documents and stable task keys."
+}

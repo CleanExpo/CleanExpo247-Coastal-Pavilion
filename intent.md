@@ -30,7 +30,7 @@ The selected Australian Coastal Pavilion remains the architectural target: open 
 
 Preserve the twelve named destinations and approve a programme/navigation register for each. Integrate Games and podcasts through explicit routes/subspaces, with readable wayfinding and accessible non-3D alternatives. Empty rooms and placeholder recordings do not count as completed programmes. Owned identities and original unpaid previews remain distinguishable.
 
-The newer Mini master, exported scene, lightmaps, textures, source-kit provenance and collision data must be recovered as a complete bundle before promotion. The current cloud fitout is an isolated study in the older canonical environment, not a substitute for that source.
+The newer Mini candidate is recovered as byte-exact source custody under `sources/mini-recovery/20261004`: packed editable master, runtime/lightmaps/collisions/furniture, provenance and exact Three0.180.0 closure. Its 98 original file hashes are independently verified. Source recovery does not promote the candidate, rebake Games lighting or establish reference acceptance; the default canonical scene remains unchanged.
 
 Visual completion needs matched reference cameras, actual desktop/mobile-width browser captures, a continuous walk, source-to-export hashes and recorded owner acceptance or specific gaps. Physical-phone tests and PC/Mini GPU measurements are distinct from cloud software-WebGL evidence. Preserve the 250k proposed source-geometry and 100-draw module budgets; measure full-scene draw passes, frame times, loading and texture/memory costs separately.
 
@@ -60,7 +60,7 @@ The runner continues independent eligible work when another task is blocked. It 
 
 Automatic checks may complete only their own check tasks. A coding worker's exit or assertion is not feature acceptance. Feature work needs a verified provider connection, a bounded task contract, isolated changes, independent acceptance evidence and review/promotion. Manual business/content/visual decisions remain explicit tasks. Idle or blocked work is reported as such; it never becomes synthetic progress.
 
-Currently the local Codex worker probe returned HTTP 401 despite a signed-in status, and Linear returned UNAUTHORIZED. Their repair is an activation dependency, not evidence of running autonomous development. Prepare the runner and execute verified local checks without inventing a working agent connection.
+The cloud Codex probe returned HTTP401 despite signed-in status. A subsequent actual ephemeral read-only request on the Mini succeeded; its dated receipt is `docs/launch/mini-worker-readiness.json`. Deploying/probing the runner on that host, bounded artifact verification and supervised full-source execution remain separate activation tasks. Linear still returns UNAUTHORIZED. Continue verified work without treating one host failure as universal or a passing request as an operating feature service.
 
 ## Working authority, budget and release
 

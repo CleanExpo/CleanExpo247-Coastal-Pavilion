@@ -7,7 +7,7 @@ import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {Runner} from './engine.mjs';
 import {atomicJson, json, readPlan} from './plan.mjs';
-import {agentGate, stageAgent, command} from './handlers.mjs';
+import {agentGate, stageAgent, command, fingerprint} from './handlers.mjs';
 
 const cli = fileURLToPath(new URL('./runner.mjs', import.meta.url));
 const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
@@ -332,4 +332,37 @@ test('launch-check receipts invalidate when root pricing or zone programme input
   await runner.tick(); assert.equal(calls, 2);
   atomicJson(programme, {zones: ['Arrival', 'Podcast Pavilion']});
   await runner.tick(); assert.equal(calls, 3);
+});
+test('catalogue-check receipts invalidate after server or visitor display changes', async t => {
+  const root = fixture(t, [task('catalogue', {execution: {mode: 'automatic', handler: 'purchase-tests'}})]);
+  fs.mkdirSync(path.join(root, 'tools/coastal'), {recursive: true});
+  for (const file of ['expo.mjs', 'expo-server.mjs']) fs.writeFileSync(path.join(root, 'tools/coastal', file), '// initial');
+  let calls = 0;
+  const runner = await withRunner(t, root, {runJob: async () => { calls++; return {status: 'passed'}; }});
+  await runner.tick(); await runner.tick(); assert.equal(calls, 1);
+  fs.appendFileSync(path.join(root, 'tools/coastal/expo-server.mjs'), '\n// refresh changed');
+  await runner.tick(); assert.equal(calls, 2);
+  fs.appendFileSync(path.join(root, 'tools/coastal/expo.mjs'), '\n// availability display changed');
+  await runner.tick(); assert.equal(calls, 3);
+});
+test('launch receipts bind every independently reviewed source-custody file', () => {
+  const root = fileURLToPath(new URL('../../', import.meta.url));
+  const prefix = 'sources/mini-recovery/20261004';
+  const manifest = json(path.join(root, prefix, 'manifest.json'));
+  const result = fingerprint(root, task('custody', {execution: {mode: 'automatic', handler: 'launch-tests'}}), 'launch-tasks.json');
+  assert.equal(manifest.files.length, 98);
+  for (const entry of manifest.files) assert.equal(result.hashes[`${prefix}/${entry.path}`], entry.sha256, entry.path);
+  assert.ok(result.hashes['tools/coastal/recovered-source-server.mjs']);
+});
+test('evidence-backed source completion clears stale blocker explanations in persisted status', async t => {
+  const root = fixture(t, [task('recovered', {status: 'blocked', blockers: ['Source absent'], execution: {mode: 'manual'}})]);
+  const runner = await withRunner(t, root);
+  await runner.tick(); assert.equal(runner.state.tasks.recovered.reason, 'Source absent');
+  const plan = json(path.join(root, 'launch-tasks.json'));
+  Object.assign(plan.tasks[0], {status: 'completed', blockers: [], evidence: ['intent.md']});
+  atomicJson(path.join(root, 'launch-tasks.json'), plan);
+  await runner.tick();
+  const record = json(path.join(root, 'work/automation/state.json')).tasks.recovered;
+  assert.equal(record.status, 'completed'); assert.equal(record.authority, 'launch-tasks.json');
+  assert.equal(record.reason, null); assert.equal(record.blockedOn, undefined);
 });

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-04T10:42:29.730927Z",
+  "host": "Phills-Mac-mini.local",
+  "nodeVersion": "22.23.1",
+  "codexVersion": "0.153.3",
+  "probe": {
+    "mode": "ephemeral read-only actual provider request",
+    "expectedResponse": "COASTAL_READINESS_OK",
+    "responseMatched": true,
+    "exitCode": 0,
+    "durationSeconds": 11.41,
+    "modelOverride": false,
+    "paidFallback": false,
+    "credentialFilesRead": false,
+    "sourceOrServiceWrites": false
+  },
+  "providerConnection": "verified on Mini at observation time",
+  "cloudWorkerConnection": "HTTP401 remains unresolved in cloud workspace",
+  "runnerAdapterOnMini": "not yet deployed/probed",
+  "supervisedFeatureService": "not yet installed or verified",
+  "hostObservations": {
+    "acSleepDisabled": true,
+    "automaticRestartEnabled": true,
+    "coastalLaunchdServiceFound": false,
+    "historicalOvernightSupervisor": "deadline complete; not continuous feature delivery"
+  },
+  "limits": [
+    "Provider readiness can expire or be interrupted by quota/auth/network.",
+    "Actual runner configuration and bounded artifact proof are separate tasks.",
+    "No whole-product, boot-supervision or visual completion follows from this request."
+  ]
+}

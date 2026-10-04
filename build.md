@@ -9,14 +9,14 @@ Source checkpoint at planning start: `8ccdafa` in the standalone private `CleanE
 | Area | Actual source/evidence | Gap to close |
 | --- | --- | --- |
 | Hall/navigation | `coastal-expo.html`, `tools/coastal/expo.mjs` | Twelve named routes exist; reference realism, completed programmes and whole-scene acceptance are open. |
-| Scene | `models/coastal/`, `fitout-proof/receipt.json` | Older canonical master exists. Latest Mini depth/Games master and dependent assets are absent. Fitout evidence is cloud software WebGL. |
-| Games | `tools/coastal/games-candidate/` | Source staging requires missing depth scene, lightmaps, obstacles, daylight and furniture; not integrated. |
+| Scene | `models/coastal/`, `fitout-proof/receipt.json` | Older canonical master remains the default. Latest Mini source/runtime is recovered in isolated custody with hashes verified; reference finish, Games rebake and scene promotion remain open. Fitout evidence is cloud software WebGL. |
+| Games | `tools/coastal/games-candidate/` | Complete dependency custody now exists with exact Mini Three0.180.0; portable preview and authored integration/rebake are distinct from production integration. |
 | Commerce | `expo-commercial.mjs`, `tools/purchases/` | Local booth/sponsor/member drafts and read-only comparison exist; no production booking, signup, owner receiving or podcast workflow. |
 | Legacy backend | `index.html` injected `window.claude.use` | Viewer API is not a standalone production connection. Do not copy its apparent permissions as an operational backend. |
 | Hosting | `vercel.json`, `deploy.sh`, `expo-server.mjs` | Rewrite still selects inherited index.html; deployment check targets old inline scripts. Current Node service is localhost-only, not a production API. |
 | Cross-product integration | DR-NRPG `apps/web/next.config.mjs` | Separate Hall origin deliberately does not share NRPG cookies/APIs. Integration/auth must be designed explicitly. |
 | Receiving reuse | DR-NRPG public routes | Lead-capture logs then claims success while DB save is TODO; do not use it as trusted Expo receiving. Contractor-inquiry persists a different contract, not a booth booking. |
-| Automation/accounts | Existing supervisors, runtime observations | Render monitors are bounded Windows/host-specific processes. Linear reauth and local Codex worker 401 are current blockers. Setup-ready Stripe/Supabase bindings do not establish selected production account/API acceptance. |
+| Automation/accounts | Existing supervisors, runtime observations | Render monitors are bounded Windows/host-specific processes. Linear reauth and cloud Codex HTTP401 remain host-specific blockers; a real Mini provider request subsequently passed, with runner/host activation still separate. Setup-ready Stripe/Supabase bindings do not establish selected production account/API acceptance. |
 
 Full inventory: `docs/launch/system-inventory.md`. Historical claims/rates are preserved under `docs/history/` and in the original TODO; they are not current launch acceptance.
 
@@ -99,7 +99,7 @@ The first public launch in Australia/New Zealand requires free visitor entry and
 
 ## Automation operation
 
-Use `docs/launch/automation.md` for exact runner commands and recovery procedures. Local execution state stays in `work/automation/` and is not committed as production truth. Automatic source/plan/syntax/purchase checks are useful but do not build the missing commercial systems. The observed coding-worker authentication error remains a blocker until a real bounded worker probe succeeds.
+Use `docs/launch/automation.md` for exact runner commands and recovery procedures. Local execution state stays in `work/automation/` and is not committed as production truth. Automatic source/plan/syntax/purchase checks are useful but do not build the missing commercial systems. The cloud worker still fails authentication; an actual Mini provider request passed. The selected host still needs the runner's own fresh probe, bounded artifact proof and supervised source-build/review pipeline before unattended execution.
 
 Host supervision must survive process exit/reboot on an approved always-on host. Verify stop, stale-lock recovery, timeout, retries, source binding, independent validation and operator status before unattended operation. Do not install a paid hosted runner or activate an unverified coding provider as a fallback. When no eligible task remains, persist the blockers and idle status; resume on evidence/queue change, rather than hammering the same failed provider.
 

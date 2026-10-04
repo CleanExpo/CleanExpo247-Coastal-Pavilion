@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>au.cleanexpo.coastal-continuation</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>NODE_BIN</string>
+    <string>RUNNER_PATH</string>
+    <string>watch</string>
+    <string>--root</string><string>CHECKOUT_ROOT</string>
+    <string>--interval-ms</string><string>30000</string>
+  </array>
+  <key>WorkingDirectory</key><string>CHECKOUT_ROOT</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>USER_PATH</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+  <key>ThrottleInterval</key><integer>300</integer>
+  <key>ExitTimeOut</key><integer>45</integer>
+  <key>ProcessType</key><string>Background</string>
+  <key>StandardOutPath</key><string>CHECKOUT_ROOT/work/automation/host.stdout.log</string>
+  <key>StandardErrorPath</key><string>CHECKOUT_ROOT/work/automation/host.stderr.log</string>
+</dict>
+</plist>

@@ -10,7 +10,7 @@ Current programme intent and price decisions are maintained in [intent.md](../..
 | --- | --- | --- |
 | Visitor application | `coastal-expo.html`, `expo.mjs` render the GLB and expose resources, theatre recordings, catalogue, advice, commercial drafts and navigation. Three.js is pinned to 0.186.0 through CDN imports. | Select deployed entrypoint; package dependencies/assets reproducibly; loading/failure and non-3D journeys; release candidate browser/device verification. |
 | Twelve destinations | `expo.mjs:9–21` defines Arrival Plaza, Foyer, Supplier Boulevard, Demo Theatre, Standards Chamber, Awards Gallery, Member Lounge, CARSI Theatre, Breakout 1, Breakout 2, Live Demo Area and After Party. Walking, teleport/navigation, touch controls and collision logic exist. | Accepted visual standard and coherent contents for every destination; all routes/collisions/loading; real event programme. “Live” area names currently open recorded/sample resources, not scheduled live programmes. |
-| Authored architecture | Editable master and exported canonical GLB exist under `models/coastal/`; manifest describes a 32 × 90 metre hall. Genuine official product photographs and asset provenance files exist. | Newer Mini source/asset/provenance bundle; coherent first-section promotion; authored detail, coast, planting and full hall expansion; documented asset licences and credits. |
+| Authored architecture | Editable master and exported canonical GLB exist under `models/coastal/`; manifest describes a 32 × 90 metre hall. Genuine official product photographs and asset provenance files exist. | Recovered Mini custody is now hash-verified; coherent first-section acceptance/promotion; authored detail, coast, planting and full hall expansion; documented asset licences and credits. |
 | Lighting | `floor-bake-status.mjs` currently validates source GLB/master and floor artifacts. Direct read-only inspector returned current=true, 1024 resolution. | This pass explicitly covers architecture-only world-aligned indirect/contact light; runtime population excluded. Full-surface baked lighting for the accepted source and game fitout remains open. |
 | First CCW/CARSI fitout | `booth-fitout.candidate.mjs` creates original joinery, plinths/resource shelving and collision footprints when `?candidate=fitout` is enabled. | Unbaked candidate in the older scene; selected-reference visual acceptance remains open. Do not claim new Mini scene reproduction or exact dimensional SKU geometry. |
 | Games / hazard room | `tools/coastal/games-candidate/` stages logic, three introductory activities, hazard room, local progress and browser receipts from the Mini. | Missing runtime assets prevent reproduction here; approve professional content, integrate hall routes/passport and remeasure lighting/performance. No certification, prizes or earning entitlement exists. |
@@ -36,7 +36,7 @@ Current programme intent and price decisions are maintained in [intent.md](../..
 
 The inherited page's “live” database, user and assets layer depends on `window.claude.use('db'/'user'/'assets')` (`index.html:774–782`). It saves visitor leads/booth records only when that injected interface exists. Its ownership checks and analytics are useful source references, not an established standalone Expo backend. Legacy local member wristband opens a gate without real NRPG identity.
 
-The newer Games scene imports `/depth.glb`, `/depth-light-range.json`, `/depth-obstacles.json`, `/depth-light.png`, `/assets/daylight.hdr` and a detailed sofa GLB. Those exact bundled assets are missing here. The source must be supplied as a complete, licensed, hash-verified bundle rather than reconstructed from screenshots or older GLBs.
+The newer Games scene imports `/depth.glb`, `/depth-light-range.json`, `/depth-obstacles.json`, `/depth-light.png`, `/assets/daylight.hdr` and a detailed sofa GLB. Those exact dependencies and the packed editable latest master are now recovered under `sources/mini-recovery/20261004`, including the original Three0.180.0 runtime closure and licences/credits. All 98 original file hashes were independently checked; see `mini-source-recovery.json`. Default scene promotion, a portable preview, Games-specific rebake and visual acceptance are separate steps.
 
 ## Evidence and performance limits
 
@@ -64,7 +64,7 @@ Recommended event envelope for these **proposed** service boundaries: `schemaVer
 
 The Windows supervisor has an exclusive lock, status/log files, a STOP sentinel, scoped awake request and maximum sixteen-hour window. It monitors reviewed Expo/render-queue processes, can restart missing owned services at most twice, and attempts bounded final browser verification. These scripts do not continue creative development independently.
 
-Mini/PC queue documentation describes immutable source snapshots, input/output hashes, exclusive worker ownership, bounded download retries, render process group termination and durable failure markers. Their documented deployment was background processes rather than boot services. Current remote PC/Mini process status, awake/network conditions and boot recovery were not observed in this cloud audit.
+Mini/PC queue documentation describes immutable source snapshots, input/output hashes, exclusive worker ownership, bounded download retries, render process group termination and durable failure markers. Their documented deployment was background processes rather than boot services. Those conditions were not observed in the initial cloud audit. A later Mini check observed AC sleep disabled, automatic restart enabled and a successful real provider request; its old overnight supervisor was deadline-complete and no Coastal launchd service existed. Boot recovery remains unverified.
 
 The cloud pilot's account read-back previously proved pod deletion, but independent pod-side shutdown returned 403. That dated failure blocks unbounded unattended cloud runs until repaired and verified. Do not treat a historical fast render or successful metadata status as a budget/shutdown guarantee.
 
@@ -83,7 +83,7 @@ Those were local states, not verified remote Linear issues. The recorded queue w
 
 ## Explicit blockers / access limits
 
-- Missing current Mini scene and source-kit bundle; first-section/reference acceptance unresolved.
+- First-section/reference acceptance, Games-specific lighting and production scene integration remain unresolved; source custody has been recovered.
 - Production backend/hosting/payee account and authenticated data-plane access unverified; secrets were not inspected.
 - Ordinary walking is free. Booth/podcaster/VIP monthly prices are confirmed as AUD495/99/11 and USD495/99/11. Launch Australia/New Zealand first with AUD; prepare rest-of-world USD checkout later and keep it disabled in phase one. Tax/GST treatment and VIP benefits remain unresolved before binding paid offers.
 - The owner states Chase exists for future USD settlement; account/connection/payout readiness are unverified. This later-phase work is not an Australia/New Zealand release blocker; the first-phase AUD account/payee still requires verification.
