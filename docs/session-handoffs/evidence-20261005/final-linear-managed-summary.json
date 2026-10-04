@@ -1,0 +1,77 @@
+{
+  "schema": "coastal-final-linear-mini-summary-v1",
+  "observedAt": "2026-10-04T13:48:25.530292+00:00",
+  "sourceRevision": "33782d7d477808013a2f682998657877d5f992e1",
+  "sourceTree": "fee4d4814bfb04f6581b58943a119bb9fec777e6",
+  "managedPID": 55658,
+  "pidMatchesMutexAndState": true,
+  "stateStatus": "idle",
+  "STOPPresent": false,
+  "allFiveCurrentChecksPassed": true,
+  "graphTasks": 81,
+  "syntaxFiles": 69,
+  "testTotals": {
+    "L055": {
+      "tests": 35,
+      "pass": 35,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "L056": {
+      "tests": 73,
+      "pass": 73,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "L074": {
+      "tests": 73,
+      "pass": 73,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "testsPassedTotal": 181,
+  "providerReceiptUnchanged": true,
+  "priorReceiptsPreserved": true,
+  "sourceUnchanged": {
+    "L053": true,
+    "L054": true,
+    "L055": true,
+    "L056": true,
+    "L074": true
+  },
+  "attempts": {
+    "L053": 1,
+    "L054": 1,
+    "L055": 1,
+    "L056": 1,
+    "L074": 1
+  },
+  "receiptPaths": {
+    "L053": "work/automation/receipts/L053-8872c57f-86a4-4712-85b0-1b3a1fe0ec62.json",
+    "L054": "work/automation/receipts/L054-28124a6f-b657-4f25-8739-b9d41cf42e2f.json",
+    "L055": "work/automation/receipts/L055-0588bb65-775f-438c-836c-1c7fca332b46.json",
+    "L056": "work/automation/receipts/L056-2964b0b6-babf-49c9-9884-197873e3f68c.json",
+    "L074": "work/automation/receipts/L074-fdc7d993-f678-48db-940d-636e1cc413c0.json"
+  },
+  "stateCounts": {
+    "blocked": 8,
+    "completed": 18,
+    "review_required": 1,
+    "waiting_dependencies": 53,
+    "waiting_manual": 2
+  },
+  "fullReceiptFile": "final-linear-managed-observed.json",
+  "fullReceiptSHA256": "9cb1e624bd1b25e5836a782c051f69b02b04f518338373e9100f6a99313b6dbe",
+  "transitionReceiptFile": "final-linear-transition-observed.json",
+  "stopReceiptFile": "final-linear-stop-observed.json",
+  "rebootPersistenceVerified": false,
+  "fullFeaturePipelineVerified": false,
+  "limits": "Watch remains active for local checks and the narrowly verified artifact adapter. Authoritative dependencies, reviewed output scopes and manual launch decisions still gate feature work. The earlier normal-serving failure cause remains unconfirmed; all prior failure evidence is preserved."
+}

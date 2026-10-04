@@ -1,0 +1,285 @@
+{
+  "schema": "coastal-final-linear-transition-v1",
+  "startedAt": "2026-10-04T13:47:47.865185+00:00",
+  "expectedRevision": "33782d7d477808013a2f682998657877d5f992e1",
+  "expectedTree": "fee4d4814bfb04f6581b58943a119bb9fec777e6",
+  "stopBefore": "9d5589ea3d72290473031411522f0809fb5b2b9185139fe29f40b49a5384e100",
+  "retainedReceiptsBefore": {
+    "L053-66350d51-21e5-4f50-872d-a948a1f72e34.json": "8c04a1c3f071e69eeb86b7d643ab2eb6da6d936621b46f5019625bb3c3d87006",
+    "L053-66350d51-21e5-4f50-872d-a948a1f72e34.result.json": "5985f232bb8c3731b2916bbddac4fdb4d74970d93a805b6161af977ba2a451db",
+    "L053-666814ea-d866-4eb0-ba82-05c3663b18b2.json": "c5dbde990be20ff969d1a8c4c1a8a88f9338da4d59eec67c58280968af6ce584",
+    "L053-666814ea-d866-4eb0-ba82-05c3663b18b2.result.json": "2c13adbca759da10aac406315bfd6b7252cca98e0cea04a335e89a602c014b47",
+    "L053-97d97be9-1028-4af8-93e9-99222875d98e.json": "24965b6c03c8baf739b7f161eeb78afff16e86c665b21efe23a00566824336d2",
+    "L053-97d97be9-1028-4af8-93e9-99222875d98e.result.json": "0303445665ebf334a13cb6b4ec6a898f58958c842e0b9d1ec92ed51e38d04ab2",
+    "L053-d70af303-3d0c-4c8b-a899-de0d2595f25f.json": "e95498a0f3427297d92abb6c50e4f49dc5c97ed276ca685952d73e83f3b6c65a",
+    "L053-d70af303-3d0c-4c8b-a899-de0d2595f25f.result.json": "928cf389840e24d9e886e8acca1ada28a62f501352bdf5c1a92de20aa028e402",
+    "L053-f5dd176d-03ca-4042-a08c-25e5f9f7919d.json": "dbc2cb62e288e1609d79d24c2f1d8a60989b426ce78cc7ec2dfbf087079398d7",
+    "L053-f5dd176d-03ca-4042-a08c-25e5f9f7919d.result.json": "5cb81266229a2e9a94715734bbf3629c4f36e8001b2bc57c4045045adcd7013f",
+    "L054-1fd9f7dd-b0b2-4042-a3a4-0f04c2159393.json": "dae6df0151c720d66427ae2a809dc7b3cc0ff8e1cb60bb15da7a5ec8ba53d322",
+    "L054-1fd9f7dd-b0b2-4042-a3a4-0f04c2159393.result.json": "9579978cbb183190f5d7e7869fc4525211cc63725e21f5bb9a0279a2800f4094",
+    "L054-3dbf11fe-6104-479a-9a5e-7073a4cd657d.json": "fb5db314146f207127dc5284a4bdabff7e12d63c8c7a57decce8e55358eddf2b",
+    "L054-3dbf11fe-6104-479a-9a5e-7073a4cd657d.result.json": "e2b71dbd92833cffaaf9e9f4af7511cbb20ba4e6f5505bedc8abbe74a1bd5f20",
+    "L054-4817373b-6dce-4a8e-b97a-dc471cac1e5d.json": "eb7b6e10c484d5340ba7872406dd8f4a7b1dbf0435b2852c60886cda1f00e49d",
+    "L054-4817373b-6dce-4a8e-b97a-dc471cac1e5d.result.json": "80307287f5961e1b6cca258a445f0a0debc1156d641bc40a2fd8726f1d7b1964",
+    "L054-628e16ca-3636-4339-ae86-b219d0bcd660.json": "183c7f4c864a2bbd0b9968acd6781e69496df5c797cd44d2232459b09c90e011",
+    "L054-628e16ca-3636-4339-ae86-b219d0bcd660.result.json": "82fbf0f17ad990a421915399a2ccb5ec9534ad5b9379ff8076df5ecd65673160",
+    "L054-f98b0bab-451d-4328-b8ca-ddd595de17fa.json": "1bd1cafd220b63796fe37e96e41557311b25c7a5c87d4f4f789ae69974b71835",
+    "L054-f98b0bab-451d-4328-b8ca-ddd595de17fa.result.json": "a1f11db3b57acbe7f2e930767023557920d9860479b1bae46e41d5bfa71b50fd",
+    "L055-0a8ed809-a6ef-4062-bdb3-53fcd01dc46b.json": "ea2e9c49e046f3c4b52578ae159a3bca5e3d334d59d3107c7f49823611d902bb",
+    "L055-0a8ed809-a6ef-4062-bdb3-53fcd01dc46b.result.json": "0b84b1818a89efc8f6c7badeddcc279b07ffdcf40e7158d6a69b5825e9907fff",
+    "L055-7a65f2ea-34cb-4a6c-8967-f5f849df4d4e.json": "dd9df621b46168096ad943006b7239db20503512ffe6ccbe7af375266791c4e4",
+    "L055-7a65f2ea-34cb-4a6c-8967-f5f849df4d4e.result.json": "4fe6cd653625d8c1ddce46f4530d4b66547b23a451fb8fb5fb7fb83757e827b8",
+    "L055-96af1038-95a8-4896-a8c8-622162912eba.json": "2a3b7db60130b3b99df71a246ad249d7f26e735f3d46eb248827d565f2e36ab8",
+    "L055-96af1038-95a8-4896-a8c8-622162912eba.result.json": "4317a43c754300718b782fa0677e0f05c58985c4a82222dcdab4ed45ee3ff88e",
+    "L055-9c1ea4bf-6e7e-4dfd-8ad5-78148520d12d.json": "ceabefa0b135e88a14cd49a9eef156a9bbb3aa064ca83d4c99f7936b10d63382",
+    "L055-9c1ea4bf-6e7e-4dfd-8ad5-78148520d12d.result.json": "9f9f2c3f9c3086583a0e9e1f8811a29af0ff02046a7419821b7d5d0514c1d824",
+    "L055-a5024283-cb59-4c84-b8cf-3b487c852a6b.json": "e82b8c882e4dca54bdd0244ce3804cfb4ee2ad0a950fad8aef5d19a5a376dd11",
+    "L055-a5024283-cb59-4c84-b8cf-3b487c852a6b.result.json": "e6cf6ae65b61ca118d6529469ff2152c76603e33906cd1f4e707168fd706d1d6",
+    "L056-0095dc16-18fa-40b0-a0d2-9c10a660af6b.json": "b4d0130897db4b85a58f00f94c1fc57c8052f17d9aa85b865b8db492f2a48d1c",
+    "L056-0095dc16-18fa-40b0-a0d2-9c10a660af6b.result.json": "e6ac2012d2ae1fc59b8fec7179e869a0785823c61a1cc5ae9d45f2cf1a0470e4",
+    "L056-0f76c36c-20ce-471d-b5a4-39f6639899db.json": "a50d173c8d4dc6dc507d101e1191b8ace538701e13c9a38998e3f233e7bc26c2",
+    "L056-0f76c36c-20ce-471d-b5a4-39f6639899db.result.json": "bd3daef34ce5fe9d1f1e4eb74238fbd0825b9332030b4aadf966d9b85555603e",
+    "L056-42652916-f07f-4406-9832-aba618bf9538.json": "ecf2ad4059db983c7d33ba52158cdf117562832bb77d068243a469a01fc2975d",
+    "L056-42652916-f07f-4406-9832-aba618bf9538.result.json": "59cb520c103fec0d5df5dc3cbdc3508469a862f5ee85ef7cde17b85adb07927c",
+    "L056-7cd91992-6c85-4b26-897d-3e5770f4dcd8.json": "9aecbcc75187f6352a5fa80c8b20af6ae0f33ad6004545277f2b3691bc4b31d8",
+    "L056-7cd91992-6c85-4b26-897d-3e5770f4dcd8.result.json": "84783df00d4eb486d5801c4b26da104f0aafa0746890265cd04742b4674120fd",
+    "L056-7e7353d9-b53e-4c03-9d7e-4a706ffb5682.json": "919685b7bccf3b2e46546f48ddd0a0eb860338614d0dda1465469de7ab77c6b1",
+    "L056-7e7353d9-b53e-4c03-9d7e-4a706ffb5682.result.json": "3b218c2d6b2387d80f1e3f216c9a988209449e643b6e5fe33c41bfdcbf4ab576",
+    "L056-bd3a4826-9c92-428b-80ca-a79dafc350d0.json": "23c0505575873416cbae0008ed029761a6e0bc2253f2a2f2692669f374725075",
+    "L056-bd3a4826-9c92-428b-80ca-a79dafc350d0.result.json": "33e51dbeb70ffd7bc778aa5087ce5925ecbb6db67479cd65c99edb4ee0c1315d",
+    "L056-c09f6472-bd73-4478-841a-471f1c41d05e.json": "4a3c7135d57b7c76558a724b1958d2290e4bd72f13a8ec8dee436ece5b670a40",
+    "L056-c09f6472-bd73-4478-841a-471f1c41d05e.result.json": "ea85693886b617e0b3d5dc9f0f8e8081b11c5515de871fe0b770fad42ccb6313",
+    "L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339.artifacts.json": "8cdb200d52006b815ca18022b0c8cbde773acc3c9c9a6e53653815fa20ed0daf",
+    "L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339.json": "7331443443ca1839f9e5d14cc250fcf18d58055e661f1f7fb9748e3ba5745615",
+    "L057-PROOF-20261004-1e98a3ec-82b8-4b23-89df-f0fc18328339.result.json": "fc26826390c636d664f3bfca0b5bc6cab1455f29662900000ae86c6351552400",
+    "L074-1ec807f9-f35b-4a50-a116-660b2953ccd4.json": "7446774a71c124310f05a2c999b12714bf3d874b2c7a12764f12638c131ea66e",
+    "L074-1ec807f9-f35b-4a50-a116-660b2953ccd4.result.json": "336660326a4a186fa47fbd3490fdeda44d966d999cec59645f8440e3e6d031e1",
+    "L074-27a45002-9348-4c78-936d-cc4bbec42a65.json": "48d21e6e4048168407c2028e3a92c6a381717b86ea40dbebb9f205df6867b557",
+    "L074-27a45002-9348-4c78-936d-cc4bbec42a65.result.json": "7c99d543ea2eef67c6d47310db5ec732bfdca1b68af8653c0445de6f944ce7c3",
+    "L074-51b7d979-1eca-476f-970b-664504f5715e.json": "f8c59c758ac6cec71ccf93a6d2a7ea48a705667c600c2432012647f22b2a1a09",
+    "L074-51b7d979-1eca-476f-970b-664504f5715e.result.json": "3b4373d0f263b39b639868aafea7dc52468c8a7421120c2fc7f5dd32929a6609",
+    "L074-53482e74-4392-426b-bc50-6c35beb16ecc.json": "ab3aba1752aabf3c5211923d4d8d971e7920507f3c12f6cee4c62f93e6f3b4bd",
+    "L074-53482e74-4392-426b-bc50-6c35beb16ecc.result.json": "e88e4c65b389addcbc684e1eabd62c6065585599ef215329c22b29cad8fdc7d3",
+    "L074-7ee94a7b-23be-4e1c-b193-d0eb5bbef434.json": "b73dcdfb14133faa593ad79c07d654dc26bab6f307abaa9b5cb099934f08bd0f",
+    "L074-7ee94a7b-23be-4e1c-b193-d0eb5bbef434.result.json": "1f2b4c6db15400c68f91008cfb37530e5f3fba408a9b0adfed17c63a40dee736",
+    "L074-ae75d033-90bf-497a-8fbf-a4ffdc0d1167.json": "c4ab7e53cb99da29785b1207b5508311bcc1db4b1fa6fb2f47cad441057c5010",
+    "L074-ae75d033-90bf-497a-8fbf-a4ffdc0d1167.result.json": "251c768147849a917c3c5da130185d93145b7ee7eacd5bb5707013192ec8b0f4",
+    "L074-e57d469e-872f-4f2e-9955-525fd0ef7aaa.json": "8d0c381f35b8bbc4bcf369eae6f604f7d3dc9ec22d981c50e74e6e8226a4f421",
+    "L074-e57d469e-872f-4f2e-9955-525fd0ef7aaa.result.json": "e1f3c35a79fd49b67bbf8024b27d001d02f6775635039a2841d0cb74aeb53e56"
+  },
+  "providerBefore": "7656f41f897f16ffd7f1ed290eba0e7096774a5be717ed1f883117f7e438f422",
+  "fetchExitCode": 0,
+  "fastForwardExitCode": 0,
+  "revision": "33782d7d477808013a2f682998657877d5f992e1",
+  "tree": "fee4d4814bfb04f6581b58943a119bb9fec777e6",
+  "stoppedPreflight": {
+    "schemaVersion": 1,
+    "status": "blocked",
+    "deterministicReady": false,
+    "hostReady": false,
+    "durabilityVerified": false,
+    "rebootPersistenceVerified": false,
+    "nodeExecutable": "/Users/phill-mac/.hermes/node/bin/node",
+    "checkout": "/Users/phill-mac/Documents/Codex/Coastal-Assistance-20261003/work/continuation/CleanExpo247-Coastal-Pavilion",
+    "stateDirectory": "/Users/phill-mac/Documents/Codex/Coastal-Assistance-20261003/work/continuation/CleanExpo247-Coastal-Pavilion/work/automation",
+    "revision": "33782d7d477808013a2f682998657877d5f992e1",
+    "account": {
+      "uid": 501,
+      "home": "/Users/phill-mac"
+    },
+    "coding": {
+      "status": "probe_verified",
+      "available": true,
+      "reason": "A current explicit probe permits the isolated artifact adapter; feature completion and current quota are not proved"
+    },
+    "checks": [
+      {
+        "name": "normal_user",
+        "passed": true,
+        "detail": "Run through the selected normal user account; root execution is refused"
+      },
+      {
+        "name": "supported_host",
+        "passed": true,
+        "detail": "Use a normal-user Linux/systemd or macOS/launchd host"
+      },
+      {
+        "name": "supported_node",
+        "passed": true,
+        "detail": "Observed Node 22.23.1; Node 22 or later is required"
+      },
+      {
+        "name": "node_executable",
+        "passed": true,
+        "detail": "/Users/phill-mac/.hermes/node/bin/node"
+      },
+      {
+        "name": "explicit_paths",
+        "passed": true,
+        "detail": "Provide explicit absolute checkout and state-dir paths for the intended host"
+      },
+      {
+        "name": "checkout_owner",
+        "passed": true,
+        "detail": "Checkout must be a directory owned by the service account"
+      },
+      {
+        "name": "required_files",
+        "passed": true,
+        "detail": "Runner modules and authoritative product/build/task files are present"
+      },
+      {
+        "name": "task_graph",
+        "passed": true,
+        "detail": "81 source tasks validated"
+      },
+      {
+        "name": "checkout_revision",
+        "passed": true,
+        "detail": "33782d7d477808013a2f682998657877d5f992e1"
+      },
+      {
+        "name": "state_path_owner",
+        "passed": true,
+        "detail": "State must be the existing user-owned, unsymlinked checkout/work/automation directory used by this runner"
+      },
+      {
+        "name": "persistent_storage_candidate",
+        "passed": true,
+        "detail": "apfs is a local-storage candidate; reboot durability is still unverified"
+      },
+      {
+        "name": "stop_absent",
+        "passed": false,
+        "detail": "An existing durable STOP must be resolved deliberately; preflight and service restart never remove it"
+      },
+      {
+        "name": "storage_write_sync",
+        "passed": false,
+        "detail": "Write probe skipped because a prerequisite failed"
+      }
+    ],
+    "nextEvidence": "Validate the actual user service, logout/reboot restart, retained receipts and ownership on the chosen host before completing L050"
+  },
+  "planValidation": {
+    "valid": true,
+    "taskCount": 81,
+    "planHash": "1e0253bd3aabe47b26d557250ea399902132a865892495d50c82edc7939e6e2a",
+    "handlers": [
+      "validate-plan",
+      "js-syntax",
+      "purchase-tests",
+      "launch-tests",
+      "automation-tests",
+      "codex-task"
+    ]
+  },
+  "installedPlistSHA256": "28b57bd9863c2a4dee08d77342cd472c978b0a60a76f3ae7702977078f1faeac",
+  "stopDeliberatelyClearedAt": "2026-10-04T13:47:49.250760+00:00",
+  "readyPreflight": {
+    "schemaVersion": 1,
+    "status": "local_checks_ready",
+    "deterministicReady": true,
+    "hostReady": false,
+    "durabilityVerified": false,
+    "rebootPersistenceVerified": false,
+    "nodeExecutable": "/Users/phill-mac/.hermes/node/bin/node",
+    "checkout": "/Users/phill-mac/Documents/Codex/Coastal-Assistance-20261003/work/continuation/CleanExpo247-Coastal-Pavilion",
+    "stateDirectory": "/Users/phill-mac/Documents/Codex/Coastal-Assistance-20261003/work/continuation/CleanExpo247-Coastal-Pavilion/work/automation",
+    "revision": "33782d7d477808013a2f682998657877d5f992e1",
+    "account": {
+      "uid": 501,
+      "home": "/Users/phill-mac"
+    },
+    "coding": {
+      "status": "probe_verified",
+      "available": true,
+      "reason": "A current explicit probe permits the isolated artifact adapter; feature completion and current quota are not proved"
+    },
+    "checks": [
+      {
+        "name": "normal_user",
+        "passed": true,
+        "detail": "Run through the selected normal user account; root execution is refused"
+      },
+      {
+        "name": "supported_host",
+        "passed": true,
+        "detail": "Use a normal-user Linux/systemd or macOS/launchd host"
+      },
+      {
+        "name": "supported_node",
+        "passed": true,
+        "detail": "Observed Node 22.23.1; Node 22 or later is required"
+      },
+      {
+        "name": "node_executable",
+        "passed": true,
+        "detail": "/Users/phill-mac/.hermes/node/bin/node"
+      },
+      {
+        "name": "explicit_paths",
+        "passed": true,
+        "detail": "Provide explicit absolute checkout and state-dir paths for the intended host"
+      },
+      {
+        "name": "checkout_owner",
+        "passed": true,
+        "detail": "Checkout must be a directory owned by the service account"
+      },
+      {
+        "name": "required_files",
+        "passed": true,
+        "detail": "Runner modules and authoritative product/build/task files are present"
+      },
+      {
+        "name": "task_graph",
+        "passed": true,
+        "detail": "81 source tasks validated"
+      },
+      {
+        "name": "checkout_revision",
+        "passed": true,
+        "detail": "33782d7d477808013a2f682998657877d5f992e1"
+      },
+      {
+        "name": "state_path_owner",
+        "passed": true,
+        "detail": "State must be the existing user-owned, unsymlinked checkout/work/automation directory used by this runner"
+      },
+      {
+        "name": "persistent_storage_candidate",
+        "passed": true,
+        "detail": "apfs is a local-storage candidate; reboot durability is still unverified"
+      },
+      {
+        "name": "stop_absent",
+        "passed": true,
+        "detail": "An existing durable STOP must be resolved deliberately; preflight and service restart never remove it"
+      },
+      {
+        "name": "storage_write_sync",
+        "passed": true,
+        "detail": "Temporary write, sync, read-back, removal and directory sync succeeded"
+      }
+    ],
+    "nextEvidence": "Validate the actual user service, logout/reboot restart, retained receipts and ownership on the chosen host before completing L050"
+  },
+  "kickstartExitCode": 0,
+  "serviceFields": [
+    "state = running",
+    "runs = 6",
+    "pid = 55658",
+    "last exit code = 0",
+    "state = active",
+    "state = active"
+  ],
+  "launchdPID": 55658,
+  "mutexPID": 55658,
+  "stateWorkerPID": 55658,
+  "mutexPort": 44246,
+  "providerAfter": "7656f41f897f16ffd7f1ed290eba0e7096774a5be717ed1f883117f7e438f422",
+  "providerUnchanged": true,
+  "retainedReceiptsUnchanged": true,
+  "finishedAt": "2026-10-04T13:47:52.253432+00:00"
+}

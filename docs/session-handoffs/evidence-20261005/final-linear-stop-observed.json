@@ -1,0 +1,17 @@
+{
+  "schema": "coastal-final-linear-stop-v1",
+  "startedAt": "2026-10-04T13:46:37.174687+00:00",
+  "priorPID": 78375,
+  "priorRevision": "b16aa6c2ffdf8d0024da711713f4b4d44da154a3",
+  "finishedAt": "2026-10-04T13:47:03.455588+00:00",
+  "stopSHA256": "9d5589ea3d72290473031411522f0809fb5b2b9185139fe29f40b49a5384e100",
+  "stateStatus": "stopped",
+  "mutexAbsent": true,
+  "serviceFields": [
+    "state = not running",
+    "runs = 5",
+    "last exit code = 0",
+    "state = active",
+    "state = active"
+  ]
+}

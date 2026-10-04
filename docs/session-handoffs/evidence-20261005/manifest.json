@@ -1,0 +1,22 @@
+[
+  {
+    "name": "final-linear-managed-summary.json",
+    "sha256": "2647f7b9ef6450e87d24cbb71f6978b99d333eacbc781ea54983be6d584ba8f3",
+    "bytes": 2407
+  },
+  {
+    "name": "final-linear-managed-observed.json",
+    "sha256": "9cb1e624bd1b25e5836a782c051f69b02b04f518338373e9100f6a99313b6dbe",
+    "bytes": 165705
+  },
+  {
+    "name": "final-linear-transition-observed.json",
+    "sha256": "da9dddae8881451ad53a924bc91257f88fbe353025e14849d97024050e9841e7",
+    "bytes": 15574
+  },
+  {
+    "name": "final-linear-stop-observed.json",
+    "sha256": "d1b87ca36ac1dbb3e174f312548a39e867a2fe09dfd7ef8ce8635f18dd095182",
+    "bytes": 507
+  }
+]
