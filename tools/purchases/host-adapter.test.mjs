@@ -7,6 +7,7 @@ import {catalogueSourceText} from './source-format.mjs';
 import {createExecutor} from './purchase-cli.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import net from 'node:net';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
@@ -152,7 +153,8 @@ test('loopback host serves the exact browser helper and preserves unknown stock 
  const probe=net.createServer();probe.listen(0,'127.0.0.1');await once(probe,'listening');const port=probe.address().port;
  await new Promise(resolve=>probe.close(resolve));
  const reviewedReceipt=path.join(root,'docs/coastal-assets/catalogue-feed-evidence.json'),before=fs.readFileSync(reviewedReceipt);
- fs.mkdirSync(path.join(root,'work'),{recursive:true});const directory=fs.mkdtempSync(path.join(root,'work/catalogue-test-'));
+ // The fixture import is private scratch; source and reviewed receipts remain read-only.
+ const directory=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'coastal-catalogue-test-'));
  const fixture=path.join(directory,'offline-feed-fixture.mjs');
  fs.writeFileSync(fixture,"globalThis.fetch=async url=>{if(!url.startsWith('https://ccwonline.com.au/products/')||!url.endsWith('.js'))throw Error('Unapproved fixture endpoint');return new Response(JSON.stringify({handle:new URL(url).pathname.split('/').pop().slice(0,-3),title:'Offline fixture reference',variants:[{id:47,title:'EACH',price:12300}]}),{headers:{'Content-Type':'application/json'}})};\n");
  const child=spawn(process.execPath,['--import',fixture,'tools/coastal/expo-server.mjs'],{cwd:root,env:{...process.env,COASTAL_PORT:String(port)},stdio:['ignore','pipe','pipe']});

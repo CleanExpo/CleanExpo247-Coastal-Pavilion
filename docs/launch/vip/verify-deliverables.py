@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent
 ALLOWED = {
     'proposal.md', 'benefit-catalogue.json', 'regulatory-evidence.md',
     'integration-proposal.md', 'practitioner-pack-001.md',
+    'practitioner-pack-002.md', 'content-review.md',
     'phase2-programmes.md', 'recognition-preview.svg', 'sources.md',
     'vip-policy.mjs', 'vip-policy.test.mjs', 'research-receipt.json',
     'PUBLISH.md', 'verify-deliverables.py',

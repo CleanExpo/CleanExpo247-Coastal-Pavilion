@@ -37,7 +37,9 @@
     "recognition-preview.svg",
     "sources.md",
     "PUBLISH.md",
-    "verify-deliverables.py"
+    "verify-deliverables.py",
+    "practitioner-pack-002.md",
+    "content-review.md"
   ],
   "validation": {
     "command": "node --test work/vip-research/vip-policy.test.mjs",
@@ -80,5 +82,27 @@
       "taxMinor": 110,
       "grossMinor": 1210
     }
+  },
+  "contentReview": {
+    "date": "2026-10-04",
+    "reviewer": "Separate practitioner_sample_review AI agent",
+    "scope": "Independent retained-source/text editorial checks, with requested draft corrections resolved; no fresh external calls",
+    "note": "content-review.md",
+    "samples": [
+      {
+        "file": "practitioner-pack-001.md",
+        "version": "0.2",
+        "status": "editorial-draft-not-release-approved"
+      },
+      {
+        "file": "practitioner-pack-002.md",
+        "version": "0.1",
+        "status": "editorial-draft-not-release-approved"
+      }
+    ],
+    "professionalTradeApproval": false,
+    "renderedAccessibilityVerified": false,
+    "memberDeliveryVerified": false,
+    "twoReviewedPublishedPackGateComplete": false
   }
 }

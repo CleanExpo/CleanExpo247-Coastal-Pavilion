@@ -65,3 +65,5 @@ Next L067 implementation checkpoint should:
 The author wrote only preparation files and authorised temporary offline toy Git fixtures. Root subsequently integrated the reviewed helpers and design into this Expo branch. No operational product feature was dispatched; provider/auth, payment, merge and public deployment were not performed for this preparation.
 
 Before enabling a real read-only contained verifier, migrate the current host-adapter and recovery-preview fixture writers out of root/work into supervisor-admitted private temporary scratch. Their current writes are compatible with the supervised local checks, but not with the proposed read-only candidate mount. L067 remains open for that integration proof.
+
+A subsequent root integration checkpoint moved the recovery-preview and host-adapter mutable test fixtures into canonical OS temporary scratch. Their response expectations, fixture bytes and strict source guards are unchanged. This removes the known root/work fixture-write conflict; actual contained-verifier and operational pipeline proof still remain gates.

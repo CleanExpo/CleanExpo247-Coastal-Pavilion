@@ -42,9 +42,9 @@
     },
     {
       "file": "practitioner-pack-001.md",
-      "purpose": "Original unreviewed practitioner sample; not released content",
-      "bytes": 4242,
-      "sha256": "523933dbe17e548aa7f1ef24ee0f47a4ff760bf0fe88b426e92d8f2ef6d85ec2",
+      "purpose": "Original source-checked equipment-question draft v0.2; not released content",
+      "bytes": 5946,
+      "sha256": "05f438ae33a3d6883781378afef63552811659c4e52773d32b6a3cff530a7430",
       "repositoryPath": "docs/launch/vip/practitioner-pack-001.md"
     },
     {
@@ -78,23 +78,37 @@
     {
       "file": "research-receipt.json",
       "purpose": "Actual research/validation scope and nonactivation receipt",
-      "bytes": 3504,
-      "sha256": "6d29d80751655076de92e77737b8526e9bf81a0ceaf96ce65ba6c98f8eaa8380",
+      "bytes": 4326,
+      "sha256": "6ae68d176259f538bfd82f03fdc56348c965e6f96377ed090442b7c3ad193170",
       "repositoryPath": "docs/launch/vip/research-receipt.json"
     },
     {
       "file": "PUBLISH.md",
       "purpose": "Explicit publication boundary and verification commands",
-      "bytes": 2570,
-      "sha256": "723bcb1c8100dc67ee6add82ec251419a9c5dd7ceba9e3c513e9f3bb41ddff3c",
+      "bytes": 2761,
+      "sha256": "2607ec0b11a6045670c67a5de396bc70229a8bfa8dfba12e022c0867ac7e272c",
       "repositoryPath": "docs/launch/vip/PUBLISH.md"
     },
     {
       "file": "verify-deliverables.py",
       "purpose": "Deterministic allowlist/hash/format/decision verification",
-      "bytes": 2871,
-      "sha256": "35bd6ec5fba4abf29c8499a1c1a9035e3637df6cfd60d02df89a3e186bbb7f43",
+      "bytes": 2924,
+      "sha256": "af0e927f70d6fc4c5af0d857c3a741cce5b4c5391635ec961aa1654948eaed6b",
       "repositoryPath": "docs/launch/vip/verify-deliverables.py"
+    },
+    {
+      "file": "practitioner-pack-002.md",
+      "purpose": "Original source-checked booth/podcast conversation draft; not released content",
+      "bytes": 7143,
+      "sha256": "6c9dc5a68c61a708a01b853a3e3feea53abac5aeba7f7d8dcacf09b99bb02303",
+      "repositoryPath": "docs/launch/vip/practitioner-pack-002.md"
+    },
+    {
+      "file": "content-review.md",
+      "purpose": "Independent AI source/editorial review and unresolved professional/accessibility/delivery acceptance",
+      "bytes": 6316,
+      "sha256": "47de8f13cfc94b95996cb0cc2a858544489519e842f73d3c78e36e19e709e541",
+      "repositoryPath": "docs/launch/vip/content-review.md"
     }
   ],
   "excludedPatterns": [
@@ -142,9 +156,9 @@
     },
     {
       "file": "practitioner-pack-001.md",
-      "purpose": "Original unreviewed practitioner sample; not released content",
-      "bytes": 4242,
-      "sha256": "523933dbe17e548aa7f1ef24ee0f47a4ff760bf0fe88b426e92d8f2ef6d85ec2"
+      "purpose": "Original source-checked equipment-question draft v0.2; not released content",
+      "bytes": 5946,
+      "sha256": "05f438ae33a3d6883781378afef63552811659c4e52773d32b6a3cff530a7430"
     },
     {
       "file": "recognition-preview.svg",
@@ -173,20 +187,32 @@
     {
       "file": "research-receipt.json",
       "purpose": "Actual research/validation scope and nonactivation receipt",
-      "bytes": 3504,
-      "sha256": "6d29d80751655076de92e77737b8526e9bf81a0ceaf96ce65ba6c98f8eaa8380"
+      "bytes": 4326,
+      "sha256": "6ae68d176259f538bfd82f03fdc56348c965e6f96377ed090442b7c3ad193170"
     },
     {
       "file": "PUBLISH.md",
       "purpose": "Explicit publication boundary and verification commands",
-      "bytes": 2232,
-      "sha256": "3b13cd52572b30432d0a1ea7774d82c514bb83dfd5ce5ecff2f830ee7b7f9c69"
+      "bytes": 2436,
+      "sha256": "cc52ca6b41a690402c849bacb6876ef46b73cf070a3fd5fdbb68338ef2e9502d"
     },
     {
       "file": "verify-deliverables.py",
       "purpose": "Deterministic allowlist/hash/format/decision verification",
-      "bytes": 2736,
-      "sha256": "10d524d5b45a77d837fcc6c5cb4964f1f178a1c86562f36dcfab49fe74c4b0ad"
+      "bytes": 2789,
+      "sha256": "6f46cb9438809104e25247ac90a86bc14b12934d37f9ceb07df5e54a72de72ec"
+    },
+    {
+      "file": "practitioner-pack-002.md",
+      "purpose": "Original source-checked booth/podcast conversation draft; not released content",
+      "bytes": 7143,
+      "sha256": "6c9dc5a68c61a708a01b853a3e3feea53abac5aeba7f7d8dcacf09b99bb02303"
+    },
+    {
+      "file": "content-review.md",
+      "purpose": "Independent AI source/editorial review and unresolved professional/accessibility/delivery acceptance",
+      "bytes": 6316,
+      "sha256": "47de8f13cfc94b95996cb0cc2a858544489519e842f73d3c78e36e19e709e541"
     }
   ]
 }

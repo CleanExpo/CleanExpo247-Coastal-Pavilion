@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import http from 'node:http';
 import {once} from 'node:events';
 import {createHash} from 'node:crypto';
@@ -16,7 +17,8 @@ function smallGLB(){
  data.write('glTF');data.writeUInt32LE(2,4);data.writeUInt32LE(data.length,8);data.writeUInt32LE(json.length,12);data.writeUInt32LE(0x4e4f534a,16);json.copy(data,20);return data;
 }
 function fixture(t){
- fs.mkdirSync(path.join(root,'work'),{recursive:true});const directory=fs.mkdtempSync(path.join(root,'work/recovery-preview-test-')),source=path.join(directory,RECOVERY_PREFIX);
+ // Keep mutable toy files outside the reviewed source and a future read-only candidate mount.
+ const directory=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'coastal-recovery-preview-')),source=path.join(directory,RECOVERY_PREFIX);
  const data=new Map(),html='<script type="importmap">{"imports":{"three":"/vendor/build/three.module.js","three/addons/":"/vendor/examples/jsm/"}}</script><script type="module" src="/depth.mjs"></script>';
  for(const entry of ['depth.html','games.html','hazard-room.html','booth-builder.html'])data.set(www+'/'+entry,Buffer.from(html));
  data.set(www+'/depth.mjs',Buffer.from("import * as THREE from 'three';\nfetch('/depth-obstacles.json');\n"));
