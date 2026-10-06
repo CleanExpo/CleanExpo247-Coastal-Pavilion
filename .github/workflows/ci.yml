@@ -2,7 +2,7 @@ name: Hall source verification
 
 on:
   push:
-    branches: [main, codex/tradehall-nexus-integration]
+    branches: [main, codex/tradehall-nexus-integration, codex/tradehall-coach8-exclusion]
   pull_request:
     branches: [main]
 
@@ -31,7 +31,7 @@ jobs:
           import fs from 'node:fs';
           import {execFileSync} from 'node:child_process';
           const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):e.name.endsWith('.mjs')?[d+'/'+e.name]:[]);
-          const files=[...walk('tools'),...walk('api')];
+          const files=['middleware.js',...walk('tools'),...walk('api')];
           for(const file of files)execFileSync(process.execPath,['--check',file]);
           console.log(files.length+' syntax checks passed');
           JS
