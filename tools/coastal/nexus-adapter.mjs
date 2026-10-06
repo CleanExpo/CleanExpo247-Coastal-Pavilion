@@ -3,6 +3,8 @@ import {createExecutor,tools} from '../purchases/purchase-cli.mjs';
 import {validateCommercialDraft} from './expo-commercial.mjs';
 
 const schemaVersion='xp-enquiry-v1';
+// Only the current approved CCW catalogue has a supplier-enquiry recipient contract.
+const supplierProducts=new Map([['ccw-erp',{vendor:'Carpet Cleaners Warehouse',host:'ccwonline.com.au'}]]);
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const fail=code=>{throw Object.assign(new Error(code),{code});};
 function fields(v,allowed){if(!object(v)||Object.keys(v).some(k=>!allowed.includes(k)))fail('INVALID_ENQUIRY');}
@@ -23,17 +25,19 @@ export function prepareHallEnquiry(input,catalogue,{recipient,sourceRevision,con
  fields(input,['eventId','draft','productIds','consent']);
  fields(recipient,['product','organisationId']);
  const product=text(recipient.product,80),organisationId=text(recipient.organisationId,120);
+ const supplier=supplierProducts.get(product);if(!supplier)fail('INVALID_RECIPIENT');
  const revision=text(sourceRevision,80),version=text(consentVersion,80),clock=now();
  if(!Number.isSafeInteger(clock)||clock<0)fail('INVALID_CLOCK');
  const draft=validateCommercialDraft(input.draft);
  if(!draft.ok||draft.draft.kind!=='member')fail('INVALID_ENQUIRY');
- fields(input.consent,['granted','recipientOrganisationId','purpose','version','recordedAt','reference']);
+ fields(input.consent,['granted','recipientProduct','recipientOrganisationId','purpose','version','recordedAt','reference']);
  const consent=input.consent;
- if(consent.granted!==true||consent.recipientOrganisationId!==organisationId||consent.purpose!=='supplier-enquiry'||consent.version!==version)fail('INVALID_CONSENT');
+ if(consent.granted!==true||consent.recipientProduct!==product||consent.recipientOrganisationId!==organisationId||consent.purpose!=='supplier-enquiry'||consent.version!==version)fail('INVALID_CONSENT');
  if(!Array.isArray(input.productIds)||input.productIds.length<1||input.productIds.length>6||new Set(input.productIds).size!==input.productIds.length)fail('INVALID_PRODUCTS');
  const execute=createExecutor(catalogue,{now:()=>clock});
  const references=input.productIds.map(productId=>{
   const {data:{product:p}}=execute({tool:'catalogue_get',arguments:{productId}});
+  if(p.vendor!==supplier.vendor||new URL(p.source.url).hostname!==supplier.host)fail('RECIPIENT_PRODUCT_MISMATCH');
   return {id:p.id,name:p.name,url:p.source.url,sourceStatus:p.source.status,checkedAt:p.source.retrievedAt??null,current:p.source.current};
  });
  const envelope={schemaVersion,eventId:text(input.eventId),eventType:'enquiry.proposed',sourceProduct:'dr-nrpg',recipientProduct:product,

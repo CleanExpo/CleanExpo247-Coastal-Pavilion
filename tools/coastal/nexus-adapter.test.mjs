@@ -5,7 +5,7 @@ import {createHallRegistry,prepareHallEnquiry,createHallHandoff} from './nexus-a
 
 const now=()=>Date.parse('2026-10-06T00:00:00Z');
 const config={recipient:{product:'ccw-erp',organisationId:'ccw-test'},sourceRevision:'test-revision',consentVersion:'test-consent-v1',now};
-const input=()=>({eventId:'event-001',draft:{kind:'member',name:'Synthetic Visitor',email:'visitor@example.invalid',message:'Please explain compatible probes.'},productIds:['ccw-totalcheck','ccw-probe'],consent:{granted:true,recipientOrganisationId:'ccw-test',purpose:'supplier-enquiry',version:'test-consent-v1',recordedAt:'2026-10-05T00:00:00Z',reference:'consent-001'}});
+const input=()=>({eventId:'event-001',draft:{kind:'member',name:'Synthetic Visitor',email:'visitor@example.invalid',message:'Please explain compatible probes.'},productIds:['ccw-totalcheck','ccw-probe'],consent:{granted:true,recipientProduct:'ccw-erp',recipientOrganisationId:'ccw-test',purpose:'supplier-enquiry',version:'test-consent-v1',recordedAt:'2026-10-05T00:00:00Z',reference:'consent-001'}});
 const prepare=data=>prepareHallEnquiry(data,snapshot,config);
 
 test('NEXUS receives existing bounded read tools, never an ungated write',async()=>{
@@ -29,7 +29,7 @@ test('enquiry reuses member validation and records minimal consent/attribution w
 });
 
 test('missing, wrong, future consent and untrusted recipient/catalogue data are rejected',()=>{
- for(const patch of [{granted:false},{recipientOrganisationId:'other'},{purpose:'marketing'},{version:'invented'},{recordedAt:'2027-01-01T00:00:00Z'},{role:'admin'}]){
+ for(const patch of [{granted:false},{recipientProduct:'restoreassist'},{recipientProduct:'unrelated-private-product'},{recipientProduct:undefined},{recipientOrganisationId:'other'},{purpose:'marketing'},{version:'invented'},{recordedAt:'2027-01-01T00:00:00Z'},{role:'admin'}]){
   const data=input();Object.assign(data.consent,patch);assert.throws(()=>prepare(data));
  }
  for(const productIds of [[],['unknown'],['ccw-probe','ccw-probe']]){const data=input();data.productIds=productIds;assert.throws(()=>prepare(data));}
@@ -69,4 +69,12 @@ test('real staging/production transfer stays closed while source/outbox backend 
   let writes=0;const handoff=createHallHandoff({prepare,receiver:{environment,deliver:async()=>writes++,lookup:async()=>null}});
   const result=await handoff(input(),{confirmed:true});assert.equal(result.status,'not_connected');assert.equal(result.reason,'SOURCE_OUTBOX_REQUIRED');assert.equal(result.submitted,false);assert.equal(writes,0);
  }
+});
+
+test('recipient contract rejects arbitrary products and catalogue ownership mismatch',()=>{
+ for(const product of ['restoreassist','unrelated-private-product']){
+ const data=input();assert.throws(()=>prepareHallEnquiry(data,snapshot,{...config,recipient:{...config.recipient,product}}));
+ data.consent.recipientProduct=product;assert.throws(()=>prepareHallEnquiry(data,snapshot,{...config,recipient:{...config.recipient,product}}));
+ }
+ const mixed=structuredClone(snapshot);mixed.products.find(p=>p.id==='ccw-probe').vendor='Other exhibitor';assert.throws(()=>prepareHallEnquiry(input(),mixed,config),/RECIPIENT_PRODUCT_MISMATCH/);
 });
