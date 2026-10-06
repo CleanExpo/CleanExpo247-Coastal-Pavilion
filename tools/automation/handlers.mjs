@@ -50,9 +50,9 @@ export function fingerprint(root, task, planFile) {
   const reviewedCustodyFiles = new Set();
   switch (task.execution.handler) {
     case 'validate-plan': files = [planFile, 'intent.md', 'build.md']; break;
-    case 'js-syntax': files = listFiles(path.join(root, 'tools'), file => /\.(?:cjs|mjs|js)$/.test(file)); break;
+    case 'js-syntax': files = ['tools','api'].flatMap(directory => listFiles(path.join(root,directory), file => /\.(?:cjs|mjs|js)$/.test(file))); break;
     case 'purchase-tests':
-      files = [...listFiles(path.join(root, 'tools/purchases')), ...['expo.mjs', 'expo-server.mjs', 'expo-advice.mjs', 'expo-advice.css', 'expo-advice.test.mjs', 'expo-commercial.mjs', 'expo-commercial.css', 'expo-commercial.test.mjs'].map(file => `tools/coastal/${file}`)];
+      files = [...listFiles(path.join(root, 'tools/purchases')), ...['expo.mjs', 'expo-server.mjs', 'expo-advice.mjs', 'expo-advice.css', 'expo-advice.test.mjs', 'expo-commercial.mjs', 'expo-commercial.css', 'expo-commercial.test.mjs', 'nexus-adapter.mjs', 'nexus-adapter.test.mjs', 'enquiry-api.mjs', 'enquiry-api.test.mjs', 'enquiry-store.mjs', 'enquiry-postgres.integration.mjs'].map(file => `tools/coastal/${file}`), 'api/enquiries.mjs', 'package.json', 'package-lock.json', 'docs/launch/enquiry-schema.sql'];
       break;
     case 'launch-tests':
       files = [...listFiles(path.join(root, 'tools/launch')), ...listFiles(path.join(root, 'docs/launch')),
@@ -195,13 +195,13 @@ export async function executeHandler(context) {
       return {status: 'passed', taskCount: plan.tasks.length};
     }
     case 'js-syntax': {
-      const files = listFiles(path.join(root, 'tools'), file => /\.(?:mjs|cjs|js)$/.test(file));
+      const files = ['tools','api'].flatMap(directory => listFiles(path.join(root,directory), file => /\.(?:mjs|cjs|js)$/.test(file)));
       if (!files.length) throw new Blocked('No JavaScript tools to check');
       for (const file of files) await command(process.execPath, ['--check', file], {cwd: root, signal, log});
       return {status: 'passed', fileCount: files.length};
     }
     case 'purchase-tests':
-      await command(process.execPath, ['--test', 'tools/purchases/purchase-cli.test.mjs', 'tools/purchases/host-adapter.test.mjs', 'tools/coastal/expo-advice.test.mjs', 'tools/coastal/expo-commercial.test.mjs'], {cwd: root, signal, log});
+      await command(process.execPath, ['--test', 'tools/purchases/purchase-cli.test.mjs', 'tools/purchases/host-adapter.test.mjs', 'tools/coastal/expo-advice.test.mjs', 'tools/coastal/expo-commercial.test.mjs', 'tools/coastal/nexus-adapter.test.mjs', 'tools/coastal/enquiry-api.test.mjs'], {cwd: root, signal, log});
       return {status: 'passed'};
     case 'launch-tests': {
       const files = [...listFiles(path.join(root, 'tools/launch'), file => /\.test\.mjs$/.test(file)),

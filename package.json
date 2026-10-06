@@ -1,0 +1,11 @@
+{
+  "name": "cleanexpo247-coastal-pavilion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tools/purchases/*.test.mjs tools/coastal/*.test.mjs tools/automation/*.test.mjs tools/automation/host/*.test.mjs tools/automation/feature-pipeline/*.test.mjs tools/launch/*.test.mjs",
+    "test:receiving": "node --test tools/coastal/enquiry-api.test.mjs",
+    "test:receiving:postgres": "node tools/coastal/enquiry-postgres.integration.mjs"
+  },
+  "dependencies": {"pg": "8.23.1"}
+}

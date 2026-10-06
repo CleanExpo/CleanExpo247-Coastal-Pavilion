@@ -5,3 +5,4 @@ models/coastal/*.blend1
 
 # Local task state, logs, provider controls and isolated review workspaces.
 /work/
+/node_modules/
