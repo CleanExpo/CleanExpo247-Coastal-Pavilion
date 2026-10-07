@@ -11,7 +11,7 @@ function fixture(){
 }
 test('no load or playback until explicit sound gesture; quiet arrival remains quiet',()=>{
  const {music,audio}=fixture();music.setZone('lounge');assert.equal(audio.src,'');assert.equal(audio.playCalls,0);music.enter(false);assert.equal(audio.playCalls,0);
- music.setEnabled(true);assert.equal(audio.src,'https://nrpg.business/hall/view/media/ash-and-timber/smoke-black-sky.webm');assert.equal(audio.paused,false);
+ music.setEnabled(true);assert.equal(audio.src,'https://nrpg.business/hall/view/media/ash-and-timber/smoke-black-sky.mp4');assert.equal(audio.paused,false);
 });
 test('welcome, gathering areas and spoken rooms share one music element without repeat',()=>{
  const {music,audio,handlers}=fixture();music.enter(true);assert.match(audio.src,/know-our-name/);music.setZone('l2coffee');assert.match(audio.src,/smoke-black-sky/);
@@ -20,7 +20,7 @@ test('welcome, gathering areas and spoken rooms share one music element without 
 });
 test('mute, hidden page and spoken video pause and preserve position',()=>{
  const {music,audio}=fixture();music.enter(true);audio.currentTime=23;music.setHidden(true);assert.equal(audio.paused,true);music.setHidden(false);assert.equal(audio.currentTime,23);
- music.setPresenting(true);assert.equal(audio.paused,true);music.setPresenting(false);assert.equal(audio.paused,false);
+ music.setPresenting(true);assert.equal(audio.paused,true);assert.match(music.state().pauseReason,/presentations/);music.setPresenting(false);assert.equal(audio.paused,false);
  music.setEnabled(false);music.setZone('lounge');assert.equal(audio.paused,true);music.setEnabled(true);assert.match(audio.src,/smoke-black-sky/);
 });
 test('volume and quiet preference persist; unavailable storage does not stop music',()=>{

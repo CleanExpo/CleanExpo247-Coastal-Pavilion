@@ -6,24 +6,24 @@
     {
       "title": "Know Our Name",
       "artist": "Ash and Timber",
-      "filename": "know-our-name.webm",
+      "filename": "know-our-name.mp4",
       "placement": "entrance",
       "sourceSha256": "5408b82834b713eee2ed7d5e5bb8a17b6b718d9b8a1a164184c4fae4331eed5a",
-      "sha256": "73520441098d64f4bedc2e4db127c772a4f9f5ef9ec4b7336df0efebe3bb3c9c",
-      "bytes": 3611561,
-      "durationSeconds": 148.985,
-      "codec": "opus"
+      "sha256": "618689206ef9ee8d0ccfb410691eeec2be3ab921347c5066d9884d65aa8c6c15",
+      "bytes": 3677139,
+      "durationSeconds": 148.978,
+      "codec": "aac"
     },
     {
       "title": "Smoke Black Sky",
       "artist": "Ash and Timber",
-      "filename": "smoke-black-sky.webm",
+      "filename": "smoke-black-sky.mp4",
       "placement": "coffee-meetup",
       "sourceSha256": "252d366d368c3abc086cc37c512efa1ffee835ff9b1be305e44edb5402525ea3",
-      "sha256": "9167b1bbd42df147bc996140c09ac962e48adda8b9aa88fdfeb2dfe7968290dc",
-      "bytes": 4370114,
-      "durationSeconds": 177.745,
-      "codec": "opus"
+      "sha256": "75ea8a7381f5faaa4b8b194f45caf7848ea1f176e75c7e25db0bf785a4ca36cd",
+      "bytes": 4410769,
+      "durationSeconds": 177.738,
+      "codec": "aac"
     }
   ],
   "playback": {
@@ -32,5 +32,5 @@
     "controls": "One audio controller, mute/volume/replay, quiet entry; pause on zone changes and during spoken presentations.",
     "loading": "Do not preload both full tracks before entrance; use metadata/none and stream selected track."
   },
-  "verification": "WebM/Opus exports from accepted WAVs; unchanged timing. WebM extension and video/webm MIME are supported by the existing protected NRPG Hall proxy. Runtime evidence is recorded separately."
+  "verification": "AAC audio in fast-start MP4, exported directly from accepted WAVs without retiming. Existing NRPG path and MIME policies support .mp4/video-mp4. In-app browser playback still requires confirmation."
 }
