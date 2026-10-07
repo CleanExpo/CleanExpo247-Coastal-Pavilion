@@ -2,7 +2,7 @@ name: Hall source verification
 
 on:
   push:
-    branches: [main, codex/tradehall-nexus-integration, codex/tradehall-coach8-exclusion]
+    branches: [main, codex/tradehall-nexus-integration, codex/tradehall-coach8-exclusion, codex/tradehall-ash-timber-audio]
   pull_request:
     branches: [main]
 

@@ -1,0 +1,34 @@
+{
+  "date": "07/10/2026",
+  "organisation": "National Restoration Professionals Group",
+  "status": "Accepted recordings bundled for reviewed Hall integration; live deployment separate.",
+  "tracks": [
+    {
+      "title": "Know Our Name",
+      "artist": "Ash and Timber",
+      "filename": "know-our-name.mp3",
+      "placement": "entrance",
+      "sourceSha256": "5408b82834b713eee2ed7d5e5bb8a17b6b718d9b8a1a164184c4fae4331eed5a",
+      "sha256": "fd4aca8c095836327fb30b7a4795e0dbfbfcc770b50f0e2ae27b18b24454202f",
+      "bytes": 3577355,
+      "durationSeconds": 149.028571
+    },
+    {
+      "title": "Smoke Black Sky",
+      "artist": "Ash and Timber",
+      "filename": "smoke-black-sky.mp3",
+      "placement": "coffee-meetup",
+      "sourceSha256": "252d366d368c3abc086cc37c512efa1ffee835ff9b1be305e44edb5402525ea3",
+      "sha256": "1b86507bea4112028074973d00fb72359d72fba442bd334cab19e9d6c201c332",
+      "bytes": 4266988,
+      "durationSeconds": 177.763265
+    }
+  ],
+  "playback": {
+    "entrance": "Know Our Name starts once after explicit Enter with sound gesture; no automatic repeat.",
+    "coffee-meetup": "Smoke Black Sky available in coffee/lounge/meetup zones.",
+    "controls": "One audio controller, mute/volume/replay, remember visitor preference; fade or pause on zone changes; pause music during spoken presentations.",
+    "loading": "Do not preload both full tracks before entrance; use metadata/none and stream selected track."
+  },
+  "verification": "Both MP3 exports probed successfully; runtime Hall playback not yet exercised."
+}
