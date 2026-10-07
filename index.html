@@ -819,7 +819,7 @@ function screenTick(s){const on=started&&s.zones.includes(curZone);
   if(on&&!s.v){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.crossOrigin='anonymous';v.src='media/'+s.list[0][0]+'.mp4';
     v.addEventListener('ended',()=>{s.i=(s.i+1)%s.list.length;v.src='media/'+s.list[s.i][0]+'.mp4';v.play().catch(()=>{});drawCap(s);});
     v.addEventListener('playing',()=>{if(!s.vt){s.vt=new T.VideoTexture(v);s.vt.colorSpace=T.SRGBColorSpace;}s.m.material.map=s.vt;s.m.material.needsUpdate=true;});s.v=v;}
-  if(!s.v)return;if(on&&s.v.paused)s.v.play().catch(()=>{});else if(!on&&!s.v.paused)s.v.pause();s.v.muted=!(soundOn&&on);
+  if(!s.v)return;if(on&&s.v.paused)s.v.play().catch(()=>{});else if(!on&&!s.v.paused)s.v.pause();s.v.muted=!(soundOn&&on&&!music.state().playing);
   if(on){const i=zoneEl.querySelector('i'),t='Now showing: '+s.list[s.i][1];if(i&&i.textContent!==t)i.textContent=t;}}
 
 /* seat rows: chair props, seated crowd, and a "Take a seat" spot on each empty chair */

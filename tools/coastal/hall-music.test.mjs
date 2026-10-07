@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
+import vm from 'node:vm';
 import {createHallMusic} from './hall-music.mjs';
 function fixture(){
  const handlers={};
@@ -36,4 +37,24 @@ test('rejected stale playback cannot overwrite a newer track state',async()=>{
 test('accepted web recordings match the pinned local assets',()=>{
  const manifest=JSON.parse(fs.readFileSync(new URL('../../media/ash-and-timber/manifest.json',import.meta.url)));
  for(const track of manifest.tracks){const bytes=fs.readFileSync(new URL('../../media/ash-and-timber/'+track.filename,import.meta.url));assert.equal(createHash('sha256').update(bytes).digest('hex'),track.sha256);assert.ok(bytes.length>1000000);}
+});
+test('main-viewer story screens stay silent under music and spoken rooms retain priority',()=>{
+ const html=fs.readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+ const start=html.indexOf('function screenTick(s)'),end=html.indexOf('\n\n/* seat rows:',start);
+ assert.ok(start>=0&&end>start,'exercise the actual main-viewer screen playback function');
+ const {music,audio,handlers}=fixture();
+ const context=vm.createContext({music,started:true,soundOn:true,curZone:'plaza',zoneEl:{querySelector:()=>null}});
+ vm.runInContext(html.slice(start,end),context);
+ const screen={zones:['plaza','foyer','party','break1'],i:0,list:[['story','Industry story']],v:{paused:true,muted:true,play(){this.paused=false;return Promise.resolve();},pause(){this.paused=true;}}};
+ music.enter(true);
+ for(const zone of ['plaza','foyer','party']){
+  context.curZone=zone;music.setZone(zone);context.screenTick(screen);
+  assert.equal(audio.paused,false,zone+' music plays');assert.equal(screen.v.paused,false,zone+' screen remains visible');assert.equal(screen.v.muted,true,zone+' screen cannot overlap the song');
+ }
+ context.curZone='break1';music.setZone('break1');context.screenTick(screen);
+ assert.equal(audio.paused,true);assert.equal(screen.v.muted,false,'spoken-room screen owns sound');
+ context.curZone='foyer';music.setZone('foyer');audio.paused=true;handlers.ended();context.screenTick(screen);
+ assert.equal(screen.v.muted,false,'story audio can play after the entrance song finishes');
+ context.soundOn=false;music.setEnabled(false);context.screenTick(screen);assert.equal(screen.v.muted,true,'quiet entry mutes the screen');
+ context.soundOn=true;context.curZone='blvd';music.setZone('blvd');context.screenTick(screen);assert.equal(screen.v.paused,true);assert.equal(screen.v.muted,true,'out-of-room screen stays silent');
 });
