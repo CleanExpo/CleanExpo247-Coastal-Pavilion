@@ -186,7 +186,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <p class="how">Twelve zones. Collect a stamp in each one.</p>
       <p class="keys"><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> walk</span><span>drag to look</span><span><kbd>E</kbd> talk</span></p>
       <p class="how" style="margin-top:10px;font-size:13px;color:#44505c">Or click any zone name to jump straight there.</p>
-      <button id="enter">Enter the hall</button>
+      <button id="enter">Enter with sound</button>
+      <button id="enter-quiet" type="button">Enter quietly</button>
       <div id="hall-unavailable" hidden>
         <p id="hall-startup-status" role="status">The 3D hall is unavailable in this browser. You can still use the free trade tools and read about the hall below.</p>
         <p><a id="hall-tools" href="/hall/view/tools/drying.html" aria-describedby="hall-startup-status">Open the free drying calculator</a></p>
@@ -286,11 +287,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <footer>CleanExpo247 Trade Hall · a National Restoration Professionals Group project.</footer>
 </div>
 
+<link rel="stylesheet" href="tools/coastal/hall-music.css">
 <script>
 /* Non-3D navigation stays native; renderer-only controls cannot enter a partial scene. */
 const hallStartup=(()=>{
   const stage=document.getElementById('stage'),canvas=document.getElementById('c');
-  const controls=[...document.querySelectorAll('#enter,.zlink,#snd,#rz,#b-preview,#b-save')];
+  const controls=[...document.querySelectorAll('#enter,#enter-quiet,.zlink,#snd,#rz,#b-preview,#b-save')];
   const original=controls.map(el=>({el,disabled:el.disabled}));
   stage.dataset.startup='pending';
   controls.forEach(el=>{el.disabled=true;el.addEventListener('click',e=>{if(stage.dataset.startup!=='ready'){e.preventDefault();e.stopImmediatePropagation();}},true);});
@@ -322,6 +324,7 @@ window.startHall=async function(){
 const stage=document.getElementById('stage'), cv=document.getElementById('c');
 if(!window.THREE){hallStartup.unavailable(new Error('The 3D engine did not load'));return;}
 const T=THREE;
+const {mountHallMusic}=await import('./tools/coastal/hall-music.mjs');
 try{await Promise.race([Promise.all([document.fonts.load('900 40px "Archivo"'),document.fonts.load('500 20px "IBM Plex Sans"')]),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
 let R;
 try{R=new T.WebGLRenderer({canvas:cv,antialias:true});}
@@ -557,9 +560,9 @@ const SPAWN={plaza:[0,22,Math.PI],foyer:[0,5,Math.PI],blvd:[0,-6,Math.PI],theatr
   if(hot){passEl.scrollTo({left:Math.max(0,hot.offsetLeft-passEl.clientWidth/2),behavior:'smooth'});toast(n===ORDER.length?'Passport complete':'Stamp collected: '+ZN[fresh][0],n===ORDER.length?'All twelve zones visited. Thanks for walking the hall.':n+' of '+ORDER.length+' zones',n);}}
 let toastEl=null,toastT=0;function toast(t,sub,n){if(toastEl)toastEl.remove();clearTimeout(toastT);const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');const b=document.createElement('b');b.textContent=n;const w=document.createElement('div');w.textContent=t;const sm=document.createElement('small');sm.textContent=sub;w.append(sm);d.append(b,w);document.getElementById('stage').append(d);toastEl=d;
   toastT=setTimeout(()=>{d.classList.add('bye');setTimeout(()=>d.remove(),400);},2600);}
-function startHall(){if(started)return;const g=document.getElementById('gate');g.classList.add('out');setTimeout(()=>{g.hidden=true;},360);document.getElementById('help').hidden=true;document.getElementById('stage').classList.add('live');started=true;seen.add('plaza');drawPass();}
+function startHall(withSound=false){if(started)return;music.enter(withSound);const g=document.getElementById('gate');g.classList.add('out');setTimeout(()=>{g.hidden=true;},360);document.getElementById('help').hidden=true;document.getElementById('stage').classList.add('live');started=true;seen.add('plaza');drawPass();}
 document.querySelectorAll('.zlink').forEach(b=>b.addEventListener('click',()=>{startHall();document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'start'});jumpTo(b.dataset.z);}));
-let curZone='';function setZone(z){if(z===curZone)return;curZone=z;zoneEl.replaceChildren();const b=document.createElement('b');b.textContent=ZN[z][0];const i=document.createElement('i');i.textContent=ZN[z][1];zoneEl.append(b,i);if(started&&!seen.has(z)){seen.add(z);drawPass(z);}}
+let curZone='';function setZone(z){if(z===curZone)return;curZone=z;music.setZone(z);zoneEl.replaceChildren();const b=document.createElement('b');b.textContent=ZN[z][0];const i=document.createElement('i');i.textContent=ZN[z][1];zoneEl.append(b,i);if(started&&!seen.has(z)){seen.add(z);drawPass(z);}}
 function card(title,ex,body,lead){cardEl.replaceChildren();const e=document.createElement('div');e.className='ex';e.textContent=ex;const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.style.margin='4px 0 0';p.textContent=body;cardEl.append(e,h,p);
   const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap';if(lead){const b=document.createElement('button');b.textContent='Request a callback';b.onclick=()=>{b.textContent='Noted in your passport';b.disabled=true;};row.append(b);}
   const x=document.createElement('button');x.className='ghost';x.style.color='#0F1626';x.style.borderColor='#9AA8B6';x.textContent='Close';x.onclick=()=>{cardEl.hidden=true;cv.focus();};row.append(x);cardEl.append(row);cardEl.hidden=false;}
@@ -583,7 +586,8 @@ joy.addEventListener('pointermove',e=>{if(e.pointerId!==jid)return;const r=joy.g
 const jend=()=>{jid=null;jv={x:0,y:0};knob.style.transform='';};joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend);
 hintEl.style.pointerEvents='auto';hintEl.style.cursor='pointer';hintEl.addEventListener('click',()=>act());
 let near=null;function act(){if(P.sit){P.sit=null;me.sit=false;P.x-=1;return;}if(near)near.act();}
-document.getElementById('enter').addEventListener('click',()=>{startHall();cv.focus();});
+document.getElementById('enter').addEventListener('click',()=>{startHall(true);cv.focus();});
+document.getElementById('enter-quiet').addEventListener('click',()=>{startHall(false);cv.focus();});
 
 /* ---------- minimap (X7: every zone labelled) ---------- */
 const mc=document.getElementById('map').getContext('2d');/* map fits the hall's footprint (x -33..33, z -94..32) at one scale */
@@ -642,7 +646,10 @@ function setPlaylist(list){playlist=(list||[]).filter(x=>x&&(/^[0-9a-f]{32}$/.te
   if(!tVid){tVid=makeVideo(playlist[0].id,false);tVid.src=vsrc(playlist[0]);tVid.addEventListener('ended',()=>{pIdx=(pIdx+1)%playlist.length;tVid.src=vsrc(playlist[pIdx]);tVid.play().catch(()=>{});});tTex=new T.VideoTexture(tVid);tTex.colorSpace=T.SRGBColorSpace;}
   pIdx=Math.min(pIdx,playlist.length-1);theatreScreen.material.map=tTex;theatreScreen.material.needsUpdate=true;theatreScreen.material.color.setScalar(.95);}
 setPlaylist(LOCAL_TALKS);
-const sndBtn=document.getElementById('snd');sndBtn.addEventListener('click',()=>{soundOn=!soundOn;sndBtn.textContent=soundOn?'Room sound: on':'Room sound: off';sndBtn.setAttribute('aria-pressed',soundOn);if(tVid&&curZone==='theatre'){tVid.muted=!soundOn;tVid.play().catch(()=>{});}cv.focus();});
+const sndBtn=document.getElementById('snd');
+const music=mountHallMusic({host:document.querySelector('.wrap'),onEnabledChange:enabled=>{soundOn=enabled;sndBtn.textContent=soundOn?'Room sound: on':'Room sound: off';sndBtn.setAttribute('aria-pressed',String(soundOn));if(tVid)tVid.muted=!(soundOn&&curZone==='theatre');}});
+document.querySelector('.wrap').prepend(document.querySelector('.hall-music'));
+sndBtn.addEventListener('click',()=>{if(!music.state().entered)music.enter(true);else music.setEnabled(!soundOn);if(tVid&&curZone==='theatre')tVid.play().catch(()=>{});cv.focus();});
 
 function liveTick(){
   B3.forEach((b,i)=>{const d=Math.hypot(P.x-b.px,P.z-b.zc);if(started&&d<3&&!sessionBooth.has(i)){sessionBooth.add(i);const k='slot'+i;LIVE.me.booths[k]=(LIVE.me.booths[k]||0)+1;scheduleMe();}
@@ -812,7 +819,7 @@ function screenTick(s){const on=started&&s.zones.includes(curZone);
   if(on&&!s.v){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.crossOrigin='anonymous';v.src='media/'+s.list[0][0]+'.mp4';
     v.addEventListener('ended',()=>{s.i=(s.i+1)%s.list.length;v.src='media/'+s.list[s.i][0]+'.mp4';v.play().catch(()=>{});drawCap(s);});
     v.addEventListener('playing',()=>{if(!s.vt){s.vt=new T.VideoTexture(v);s.vt.colorSpace=T.SRGBColorSpace;}s.m.material.map=s.vt;s.m.material.needsUpdate=true;});s.v=v;}
-  if(!s.v)return;if(on&&s.v.paused)s.v.play().catch(()=>{});else if(!on&&!s.v.paused)s.v.pause();s.v.muted=!(soundOn&&on);
+  if(!s.v)return;if(on&&s.v.paused)s.v.play().catch(()=>{});else if(!on&&!s.v.paused)s.v.pause();s.v.muted=!(soundOn&&on&&!music.state().playing);
   if(on){const i=zoneEl.querySelector('i'),t='Now showing: '+s.list[s.i][1];if(i&&i.textContent!==t)i.textContent=t;}}
 
 /* seat rows: chair props, seated crowd, and a "Take a seat" spot on each empty chair */
