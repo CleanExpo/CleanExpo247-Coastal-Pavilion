@@ -1,6 +1,6 @@
 export const SONGS=Object.freeze({
- welcome:{title:'Know Our Name',file:'know-our-name.mp3'},
- lounge:{title:'Smoke Black Sky',file:'smoke-black-sky.mp3'}
+ welcome:{title:'Know Our Name',file:'know-our-name.webm'},
+ lounge:{title:'Smoke Black Sky',file:'smoke-black-sky.webm'}
 });
 const gathering=new Set(['lounge','meet1','meet2','l2coffee','l2lunch','party']);
 const presentations=new Set(['theatre','carsi','break1','break2','demo','l2demo']);

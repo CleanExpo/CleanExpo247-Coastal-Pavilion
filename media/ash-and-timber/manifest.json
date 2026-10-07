@@ -6,29 +6,31 @@
     {
       "title": "Know Our Name",
       "artist": "Ash and Timber",
-      "filename": "know-our-name.mp3",
+      "filename": "know-our-name.webm",
       "placement": "entrance",
       "sourceSha256": "5408b82834b713eee2ed7d5e5bb8a17b6b718d9b8a1a164184c4fae4331eed5a",
-      "sha256": "fd4aca8c095836327fb30b7a4795e0dbfbfcc770b50f0e2ae27b18b24454202f",
-      "bytes": 3577355,
-      "durationSeconds": 149.028571
+      "sha256": "73520441098d64f4bedc2e4db127c772a4f9f5ef9ec4b7336df0efebe3bb3c9c",
+      "bytes": 3611561,
+      "durationSeconds": 148.985,
+      "codec": "opus"
     },
     {
       "title": "Smoke Black Sky",
       "artist": "Ash and Timber",
-      "filename": "smoke-black-sky.mp3",
+      "filename": "smoke-black-sky.webm",
       "placement": "coffee-meetup",
       "sourceSha256": "252d366d368c3abc086cc37c512efa1ffee835ff9b1be305e44edb5402525ea3",
-      "sha256": "1b86507bea4112028074973d00fb72359d72fba442bd334cab19e9d6c201c332",
-      "bytes": 4266988,
-      "durationSeconds": 177.763265
+      "sha256": "9167b1bbd42df147bc996140c09ac962e48adda8b9aa88fdfeb2dfe7968290dc",
+      "bytes": 4370114,
+      "durationSeconds": 177.745,
+      "codec": "opus"
     }
   ],
   "playback": {
     "entrance": "Know Our Name starts once after explicit Enter with sound gesture; no automatic repeat.",
     "coffee-meetup": "Smoke Black Sky available in coffee/lounge/meetup zones.",
-    "controls": "One audio controller, mute/volume/replay, remember visitor preference; fade or pause on zone changes; pause music during spoken presentations.",
+    "controls": "One audio controller, mute/volume/replay, quiet entry; pause on zone changes and during spoken presentations.",
     "loading": "Do not preload both full tracks before entrance; use metadata/none and stream selected track."
   },
-  "verification": "Both MP3 exports probed successfully; runtime Hall playback not yet exercised."
+  "verification": "WebM/Opus exports from accepted WAVs; unchanged timing. WebM extension and video/webm MIME are supported by the existing protected NRPG Hall proxy. Runtime evidence is recorded separately."
 }

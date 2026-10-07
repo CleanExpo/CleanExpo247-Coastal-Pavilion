@@ -11,7 +11,7 @@ function fixture(){
 }
 test('no load or playback until explicit sound gesture; quiet arrival remains quiet',()=>{
  const {music,audio}=fixture();music.setZone('lounge');assert.equal(audio.src,'');assert.equal(audio.playCalls,0);music.enter(false);assert.equal(audio.playCalls,0);
- music.setEnabled(true);assert.equal(audio.src,'https://nrpg.business/hall/view/media/ash-and-timber/smoke-black-sky.mp3');assert.equal(audio.paused,false);
+ music.setEnabled(true);assert.equal(audio.src,'https://nrpg.business/hall/view/media/ash-and-timber/smoke-black-sky.webm');assert.equal(audio.paused,false);
 });
 test('welcome, gathering areas and spoken rooms share one music element without repeat',()=>{
  const {music,audio,handlers}=fixture();music.enter(true);assert.match(audio.src,/know-our-name/);music.setZone('l2coffee');assert.match(audio.src,/smoke-black-sky/);
