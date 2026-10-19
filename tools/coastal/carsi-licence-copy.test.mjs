@@ -7,19 +7,22 @@ import fs from 'node:fs';
 // can cost CARSI its licence to sell courses (CARSI CLAUDE.md, IICRC CEC terminology).
 const html = fs.readFileSync(process.env.HALL_HTML || new URL('../../index.html', import.meta.url), 'utf8');
 
-test('no banned CARSI / IICRC phrasing in the hall copy', () => {
-  for (const [re, label] of [
-    [/exam[\s-]*prep/i, 'IICRC exam prep'],
-    [/iicrc[\s-]+(certification[\s-]+|certified[\s-]+)?courses?\b/i, 'IICRC course(s)'],
-    [/(get|become)[\s-]+iicrc[\s-]+certified/i, 'get IICRC certified'],
-    [/certified[\s-]+with[\s-]+carsi/i, 'certified with CARSI'],
-    [/\b\d+(\.\d+)?\s*cecs?\b/i, 'a CEC-hour claim'],
-  ]) assert.doesNotMatch(html, re, `found ${label}`);
-});
+const RULES = [
+  [/iicrc[\s-]+exam|exam[\s-]*prep/i, 'IICRC exam prep'],
+  [/iicrc[\s-]+(certification[\s-]+|certified[\s-]+)?courses?\b/i, 'IICRC course(s)'],
+  [/iicrc[\s-]+certif(y|ied|ication|ications)\b/i, 'IICRC certification'],
+  [/certified[\s-]+with[\s-]+carsi/i, 'certified with CARSI'],
+  [/\b\d+(\.\d+)?\s*cecs?\b/i, 'a CEC-hour claim'],
+  [/(?<!IICRC CEC )accredit/i, 'Accredited without IICRC CEC'],
+];
+const violations = (text) => RULES.filter(([re]) => re.test(text)).map(([, label]) => label);
 
-test('"accredited" is always paired with "IICRC CEC"', () => {
-  const bare = [...html.matchAll(/(?<!IICRC CEC )accredit/gi)].map((m) => html.slice(m.index - 30, m.index + 30));
-  assert.deepEqual(bare, []);
+test('no banned CARSI / IICRC phrasing in the hall copy', () => {
+  const found = RULES.flatMap(([re, label]) => {
+    const g = new RegExp(re.source, 'gi');
+    return [...html.matchAll(g)].map((m) => `${label}: ${html.slice(m.index - 30, m.index + 40)}`);
+  });
+  assert.deepEqual(found, []);
 });
 
 test('the approved CARSI replacements are on the calendar and the theatre sign', () => {
@@ -29,4 +32,28 @@ test('the approved CARSI replacements are on the calendar and the theatre sign',
 
 test('no CARSI course link is branded with an IICRC discipline acronym', () => {
   assert.deepEqual(html.match(/carsi\.com\.au\/courses\/(wrt|asd|amrt|fsrt|cct|tcst)-[\w-]*/gi), null);
+});
+
+test('planted controls: each banned sample is caught by its own rule', () => {
+  for (const [sample, label] of [
+    ['CARSI provides IICRC certification.', 'IICRC certification'],
+    ['Get IICRC-certified today', 'IICRC certification'],
+    ['CARSI · IICRC exam prep', 'IICRC exam prep'],
+    ['Book the IICRC exam with us', 'IICRC exam prep'],
+    ['Our IICRC courses start Monday', 'IICRC course(s)'],
+    ['an IICRC certification course', 'IICRC course(s)'],
+    ['get certified with CARSI', 'certified with CARSI'],
+    ['Earn 8 CEC hours', 'a CEC-hour claim'],
+    ['ACCREDITED TRAINING', 'Accredited without IICRC CEC'],
+    ['IICRC Accredited courses', 'Accredited without IICRC CEC'],
+  ]) assert.ok(violations(sample).includes(label), `${label} missed: ${sample}`);
+});
+
+test('planted controls: approved CARSI copy raises nothing', () => {
+  for (const sample of [
+    'CARSI · Restoration training',
+    'IICRC CEC ACCREDITED TRAINING',
+    'IICRC CEC accredited provider',
+    'Availability and IICRC CEC eligibility are listed on each course.',
+  ]) assert.deepEqual(violations(sample), [], sample);
 });
