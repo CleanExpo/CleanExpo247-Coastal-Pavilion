@@ -12,7 +12,7 @@ const RULES = [
   [/iicrc[\s-]+(certification[\s-]+|certified[\s-]+)?courses?\b/i, 'IICRC course(s)'],
   [/iicrc[\s-]+certif(y|ied|ication|ications)\b/i, 'IICRC certification'],
   [/certified[\s-]+with[\s-]+carsi/i, 'certified with CARSI'],
-  [/\b\d+(\.\d+)?\s*cecs?\b/i, 'a CEC-hour claim'],
+  [/\bcecs?[\s-]+(hours?|credits?|points?)\b|\bearn(s|ed|ing)?\s+(\S+\s+){0,3}?cecs?\b|\b(\d+(\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|several|multiple)\s*(iicrc\s+)?cecs?\b/i, 'a CEC-hour claim'],
   [/(?<!IICRC CEC )accredit/i, 'Accredited without IICRC CEC'],
 ];
 const violations = (text) => RULES.filter(([re]) => re.test(text)).map(([, label]) => label);
@@ -44,6 +44,12 @@ test('planted controls: each banned sample is caught by its own rule', () => {
     ['an IICRC certification course', 'IICRC course(s)'],
     ['get certified with CARSI', 'certified with CARSI'],
     ['Earn 8 CEC hours', 'a CEC-hour claim'],
+    ['Earn CEC hours with CARSI', 'a CEC-hour claim'],
+    ['CARSI courses include eight CEC hours', 'a CEC-hour claim'],
+    ['Earn 2 CECs', 'a CEC-hour claim'],
+    ['Get CEC credits on every course', 'a CEC-hour claim'],
+    ['Each module earns CECs', 'a CEC-hour claim'],
+    ['worth twelve IICRC CECs', 'a CEC-hour claim'],
     ['ACCREDITED TRAINING', 'Accredited without IICRC CEC'],
     ['IICRC Accredited courses', 'Accredited without IICRC CEC'],
   ]) assert.ok(violations(sample).includes(label), `${label} missed: ${sample}`);
@@ -55,5 +61,7 @@ test('planted controls: approved CARSI copy raises nothing', () => {
     'IICRC CEC ACCREDITED TRAINING',
     'IICRC CEC accredited provider',
     'Availability and IICRC CEC eligibility are listed on each course.',
+    'Restoration courses · check course CEC eligibility',
+    'CEC eligibility on approved courses',
   ]) assert.deepEqual(violations(sample), [], sample);
 });

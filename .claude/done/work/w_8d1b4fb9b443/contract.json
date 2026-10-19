@@ -1,0 +1,70 @@
+{
+  "schema": "done/1",
+  "work_id": "w_8d1b4fb9b443",
+  "version": 3,
+  "supersedes": "w_62aff9b01be7",
+  "goal": "TradeHall CARSI licence copy, revision 3 after independent review r2 (FAIL: the CEC-hour rule needed a digit, so \"Earn CEC hours with CARSI\" and \"CARSI courses include eight CEC hours\" passed). The CEC rule now rejects any CEC hour(s) / credit(s) / point(s) claim, any earn ... CECs claim, and a digit or number word before CEC. Planted controls cover both reviewer sentences and more; the approved samples stay clean. index.html unchanged from 7a1684c. Contract revised before the test edit.",
+  "created_at_utc": "2026-10-19T03:24:33Z",
+  "identity_key": "fix/carsi-licence-copy-20261019@/Users/phillmcgurk/.codex/.chatgpt-projects/g-p-6ac05f07487c8191bcaeba5f5c815a06/work/tradehall-audio/.git/worktrees/carsi-licence-copy",
+  "baseline_observed": {
+    "head": "736d41660dc16bc26dbcf8592e112a536c037004",
+    "branch": "fix/carsi-licence-copy-20261019",
+    "dirty_count": 2
+  },
+  "criteria": [
+    {
+      "id": "T1",
+      "statement": "The guard passes on the shipped index.html and its planted controls pass: every banned sample, including \"Earn CEC hours with CARSI\", \"CARSI courses include eight CEC hours\", \"Earn 2 CECs\", \"Get CEC credits\" and \"earns CECs\", is caught by its own rule, while the approved copy (incl. \"IICRC CEC eligibility\") raises nothing.",
+      "recipe": "node --test tools/coastal/carsi-licence-copy.test.mjs",
+      "timeout": 120
+    },
+    {
+      "id": "T2",
+      "statement": "Positive control: against the original index.html (base 2e1ffab) the guard fails its three copy tests while the planted-control tests pass.",
+      "recipe": "git show 2e1ffab0de32b48b080b6dc15368018e03dc74eb:index.html > /tmp/carsi-discover/th-orig-index.html && HALL_HTML=/tmp/carsi-discover/th-orig-index.html node --test tools/coastal/carsi-licence-copy.test.mjs 2>&1 | grep -qx '# fail 3'",
+      "timeout": 120
+    },
+    {
+      "id": "T3",
+      "statement": "Mutation: adding \"Earn CEC hours with CARSI\" to the shipped calendar panel makes the guard fail, naming a CEC-hour claim.",
+      "recipe": "git show HEAD:index.html | sed \"s/'Wed  CARSI \u00b7 Restoration training'/'Wed  CARSI \u00b7 Restoration training','Earn CEC hours with CARSI'/\" > /tmp/carsi-discover/th-plant-earn.html && grep -q 'Earn CEC hours with CARSI' /tmp/carsi-discover/th-plant-earn.html && HALL_HTML=/tmp/carsi-discover/th-plant-earn.html node --test tools/coastal/carsi-licence-copy.test.mjs 2>&1 | tee /tmp/carsi-discover/th-plant-earn.log | grep -qx '# fail 1' && grep -q 'a CEC-hour claim' /tmp/carsi-discover/th-plant-earn.log",
+      "timeout": 120
+    },
+    {
+      "id": "T4",
+      "statement": "Mutation: adding \"CARSI courses include eight CEC hours\" to the shipped calendar panel makes the guard fail, naming a CEC-hour claim.",
+      "recipe": "git show HEAD:index.html | sed \"s/'Wed  CARSI \u00b7 Restoration training'/'Wed  CARSI \u00b7 Restoration training','CARSI courses include eight CEC hours'/\" > /tmp/carsi-discover/th-plant-eight.html && grep -q 'CARSI courses include eight CEC hours' /tmp/carsi-discover/th-plant-eight.html && HALL_HTML=/tmp/carsi-discover/th-plant-eight.html node --test tools/coastal/carsi-licence-copy.test.mjs 2>&1 | tee /tmp/carsi-discover/th-plant-eight.log | grep -qx '# fail 1' && grep -q 'a CEC-hour claim' /tmp/carsi-discover/th-plant-eight.log",
+      "timeout": 120
+    },
+    {
+      "id": "T5",
+      "statement": "Mutation of the guard: with the CEC rule reverted to the digit-only form the planted-control test fails, so the planted controls can fail.",
+      "recipe": "python3 /tmp/carsi-discover/th_mutate_cec.py",
+      "timeout": 120
+    },
+    {
+      "id": "T6",
+      "statement": "The repository test suite (npm test) passes.",
+      "recipe": "npm test",
+      "timeout": 900
+    },
+    {
+      "id": "T7",
+      "statement": "Other CI checks pass: automation runner validate, launch views current, guard parses.",
+      "recipe": "node tools/automation/runner.mjs validate && node tools/launch/generate-views.mjs --check && node --check tools/coastal/carsi-licence-copy.test.mjs",
+      "timeout": 300
+    },
+    {
+      "id": "T8",
+      "statement": "Copy only: outside .claude/done the branch changes exactly index.html (3 lines) and the guard test.",
+      "recipe": "test \"$(git diff --name-only 2e1ffab0de32b48b080b6dc15368018e03dc74eb HEAD -- . ':!.claude/done' | tr '\\n' ' ')\" = 'index.html tools/coastal/carsi-licence-copy.test.mjs ' && test \"$(git diff --numstat 2e1ffab0de32b48b080b6dc15368018e03dc74eb HEAD -- index.html | cut -f1,2 | tr '\\t' ' ')\" = '3 3'",
+      "timeout": 60
+    },
+    {
+      "id": "T9",
+      "statement": "Every carsi.com.au URL in index.html returns HTTP 200 live with no redirect.",
+      "recipe": "grep -oE \"https://carsi\\.com\\.au/[^'\\\" ]*\" index.html | sort -u | while read -r u; do r=$(curl -s -o /dev/null -w '%{http_code}:%{num_redirects}' --max-time 25 \"$u\"); [ \"$r\" = \"200:0\" ] || { echo \"FAIL $u $r\"; exit 1; }; echo \"OK $u\"; done",
+      "timeout": 300
+    }
+  ]
+}
