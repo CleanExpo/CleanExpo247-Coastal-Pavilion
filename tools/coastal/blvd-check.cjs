@@ -53,6 +53,10 @@ function loadPlaywright(){
   }
   const end=await page.evaluate(()=>window.coastalExpo.camera.position.z);
   line(start-end>4,'walk',`camera moved ${(start-end).toFixed(1)} m down the aisle (z ${start.toFixed(1)} to ${end.toFixed(1)})`);
+  // Film zone screens: each plays its own film, muted, once the viewer stands in that zone.
+  const previews=[];for(const id of ['theatre','carsi','break1','break2']){await page.evaluate(id=>window.coastalExpo.view(id),id);await page.waitForTimeout(3500);
+   previews.push(await page.evaluate(id=>{const m=window.coastalExpo.scene.getObjectByName('Zone screen · '+id),v=m?.userData.preview;return !!(m&&m.material.map?.isVideoTexture&&v&&!v.paused&&v.currentTime>.5)},id))}
+  line(previews.every(Boolean),'previews',`${previews.filter(Boolean).length} of 4 film screens playing (theatre, CARSI, Breakout 1, Breakout 2)`);
   line(errors.length===0,'page errors',errors.length?errors.slice(0,2).join(' | ').slice(0,160):'none');
   if(framesDir)line(shots.length===4&&shots.every(f=>fs.statSync(f).size>20000),'frames',`${shots.length} written to ${framesDir}`);
  }catch(e){line(false,'check',String(e&&e.message||e).slice(0,160))}

@@ -68,7 +68,7 @@ function screen(b,logo,width){
  group.userData.screen={video,face};return group;
 }
 // Layer 1: seen by the walk camera, skipped by the floor reflector, so strips do not streak the stone.
-function ledStrip(length){const m=new T.Mesh(new T.BoxGeometry(length,.03,.04),new T.MeshBasicMaterial({color:new T.Color(4.5,4.2,3.7)}));m.name='Boulevard LED strip';m.layers.set(1);return m}
+function ledStrip(length){const m=new T.Mesh(new T.BoxGeometry(length,.03,.04),new T.MeshBasicMaterial({color:new T.Color(2.6,2.45,2.15)}));m.name='Boulevard LED strip';m.layers.set(1);return m}
 function spot(x,y,z,tx,ty,tz){const s=new T.SpotLight(0xffe6c4,24,10,.72,.85,2);s.position.set(x,y,z);s.target.position.set(tx,ty,tz);s.name='Boulevard booth spot';return [s,s.target]}
 function header(b,logo,width){
  const g=new T.Group(),front=new T.MeshStandardMaterial({map:headerGraphic(b,logo),roughness:.55}),edge=new T.MeshStandardMaterial({color:b.base,roughness:.6});
