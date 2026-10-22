@@ -6,6 +6,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {FXAAShader} from 'three/addons/shaders/FXAAShader.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
@@ -27,7 +28,7 @@ function floorReflection(scene){
  scene.add(mirror);
 }
 let composer,depthPass,edgePass;
-export function initVisualDepth(renderer,scene,camera){composer=new EffectComposer(renderer);renderer.shadowMap.autoUpdate=false;renderer.info.autoReset=false;composer.addPass(new RenderPass(scene,camera));depthPass=new GTAOPass(scene,camera,512,512,undefined,{radius:.8,distanceExponent:1.5,thickness:.6,scale:1,samples:8});depthPass.blendIntensity=.6;composer.addPass(depthPass);composer.addPass(new OutputPass());edgePass=new ShaderPass(FXAAShader);composer.addPass(edgePass)}
+export function initVisualDepth(renderer,scene,camera){composer=new EffectComposer(renderer);renderer.shadowMap.autoUpdate=false;renderer.info.autoReset=false;composer.addPass(new RenderPass(scene,camera));depthPass=new GTAOPass(scene,camera,512,512,undefined,{radius:.8,distanceExponent:1.5,thickness:.6,scale:1,samples:8});depthPass.blendIntensity=.6;composer.addPass(depthPass);composer.addPass(new UnrealBloomPass(new T.Vector2(512,512),.22,.25,2));composer.addPass(new OutputPass());edgePass=new ShaderPass(FXAAShader);composer.addPass(edgePass)}
 export function resizeVisualDepth(w,h){if(!composer)return;composer.setSize(w,h);depthPass.setSize(Math.max(1,Math.round(w*.5)),Math.max(1,Math.round(h*.5)));const ratio=composer.renderer.getPixelRatio();edgePass.material.uniforms.resolution.value.set(1/(w*ratio),1/(h*ratio))}
 // Architecture and visible planting/equipment are static; invalidate shadows after asset loading.
 // Enable updates again when moving visible actors are introduced.

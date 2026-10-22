@@ -1,0 +1,50 @@
+#!/usr/bin/env node
+// Supplier Boulevard check: starts the local Hall, then proves the Boulevard is built, lit and walkable.
+// Exit 0 only when every line is green. Usage: node tools/coastal/blvd-check.cjs [--frames <dir>]
+const {spawn,execFileSync}=require('child_process'),fs=require('fs'),net=require('net'),os=require('os'),path=require('path');
+const root=path.resolve(__dirname,'../..'),args=process.argv.slice(2),framesDir=args.includes('--frames')?args[args.indexOf('--frames')+1]:null;
+const failures=[];const line=(ok,name,detail)=>{console.log(`${(ok?'green':'red').padEnd(8)}${name.padEnd(18)}${detail}`);if(!ok)failures.push(name)};
+const freePort=()=>new Promise((ok,fail)=>{const s=net.createServer();s.on('error',fail);s.listen(0,'127.0.0.1',()=>{const {port}=s.address();s.close(()=>ok(port))})});
+function loadPlaywright(){
+ const tries=[root];try{tries.push(execFileSync('npm',['root','-g'],{encoding:'utf8'}).trim())}catch{}
+ tries.push(path.join(os.homedir(),'.local/lib/node_modules'),'/opt/homebrew/lib/node_modules','/usr/local/lib/node_modules');
+ for(const dir of tries){try{return require(require.resolve('playwright',{paths:[dir]}))}catch{}}
+ return null;
+}
+(async()=>{
+ const playwright=loadPlaywright();if(!playwright){line(false,'playwright','not installed (local or global)');process.exit(1)}
+ const port=await freePort(),origin=`http://127.0.0.1:${port}`;
+ const server=spawn(process.execPath,['tools/coastal/expo-server.mjs'],{cwd:root,env:{...process.env,COASTAL_PORT:String(port)},stdio:['ignore','pipe','pipe']});
+ let log='';server.stdout.on('data',d=>log+=d);server.stderr.on('data',d=>log+=d);
+ let browser;
+ try{
+  for(let i=0;i<40&&!log.includes('Coastal Expo');i++)await new Promise(r=>setTimeout(r,500));
+  if(!log.includes('Coastal Expo'))throw new Error('server did not start: '+log.trim().split('\n').pop());
+  try{browser=await playwright.chromium.launch({headless:true})}catch(e){if(!/Executable doesn't exist/.test(String(e.message)))throw e;browser=await playwright.chromium.launch({headless:true,channel:'chrome'})}
+  const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(origin+'/trade-hall/',{waitUntil:'load',timeout:60000});
+  await page.waitForFunction(()=>window.coastalExpo&&window.coastalExpo.populated,null,{timeout:120000});
+  const state=await page.evaluate(()=>{const e=window.coastalExpo,b=e.scene.userData.boulevard||{booths:[],errors:['boulevard not built']};
+   const walk=[];for(let z=16.5;z>=-10;z-=.25)if(e.blocked(-3.5,z))walk.push(+z.toFixed(2));
+   return {booths:b.booths,errors:[...(b.errors||[]),...((e.population&&e.population.errors)||[])],screens:b.screens||0,lights:b.lights||0,walk}});
+  const dressed=state.booths.filter(b=>b.header&&b.screen&&b.light);
+  line(dressed.length>=6,'booths',`${dressed.length} dressed of ${state.booths.length} (${state.booths.map(b=>b.name).join(', ')||'none'})`);
+  line(state.booths.filter(b=>b.side==='west').length===3&&state.booths.filter(b=>b.side==='east').length===3,'layout','3 existing pods west, 3 new booths east');
+  line(state.walk.length===0,'aisle',state.walk.length?`blocked at z=${state.walk.slice(0,5).join(', ')}`:'centreline x=-3.5 clear from z=16.5 to z=-10');
+  line(state.errors.length===0,'assets',state.errors.length?state.errors.join(', '):'all Boulevard and population assets loaded');
+  // Walk the aisle with the real controls and keep the frames for review.
+  await page.evaluate(()=>window.coastalExpo.view('blvd'));await page.waitForTimeout(2500);
+  const shots=[],start=await page.evaluate(()=>window.coastalExpo.camera.position.z);
+  if(framesDir)fs.mkdirSync(framesDir,{recursive:true});
+  for(let i=0;i<4;i++){
+   if(framesDir){const file=path.join(framesDir,`blvd-walk-${i}.jpg`);await page.screenshot({path:file,type:'jpeg',quality:82});shots.push(file)}
+   await page.keyboard.down('w');await page.waitForTimeout(1400);await page.keyboard.up('w');await page.waitForTimeout(900);
+  }
+  const end=await page.evaluate(()=>window.coastalExpo.camera.position.z);
+  line(start-end>4,'walk',`camera moved ${(start-end).toFixed(1)} m down the aisle (z ${start.toFixed(1)} to ${end.toFixed(1)})`);
+  line(errors.length===0,'page errors',errors.length?errors.slice(0,2).join(' | ').slice(0,160):'none');
+  if(framesDir)line(shots.length===4&&shots.every(f=>fs.statSync(f).size>20000),'frames',`${shots.length} written to ${framesDir}`);
+ }catch(e){line(false,'check',String(e&&e.message||e).slice(0,160))}
+ finally{if(browser)await browser.close();server.kill('SIGTERM')}
+ console.log(failures.length?`RED: ${failures.join(', ')}`:'GREEN');process.exit(failures.length?1:0);
+})();
