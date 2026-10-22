@@ -70,6 +70,15 @@ function loadPlaywright(){
    &&imperial.units==='imperial'&&imperial.litres===metric.litres&&/pints\/day$/.test(imperial.water)&&Math.abs(pints-want/0.473176473)<.06&&/GPP/.test(imperial.text)&&/°F/.test(imperial.text)&&back.water===metric.water
    &&metric.movers['ccw-xpower-x400']==='2,718 m³/h'&&imperial.movers['ccw-xpower-x400']==='1,600 CFM'&&metric.movers['ccw-razorback-maxxair-aam']==='not published'&&imperial.movers['ccw-razorback-maxxair-aam']==='not published';
   line(labOk,'drying lab',`metric ${metric.water} (Node ${want.toFixed(2)}), imperial ${imperial.water}, back to ${back.water}; X-400 ${metric.movers['ccw-xpower-x400']} / ${imperial.movers['ccw-xpower-x400']}, Razorback ${metric.movers['ccw-razorback-maxxair-aam']}`);
+  // Full CCW range: every product listed, search narrows it, and every link stays on CCW's own store.
+  const range=JSON.parse(fs.readFileSync(path.join(root,'tools/coastal/ccw-range.json'),'utf8'));
+  await page.evaluate(()=>document.querySelector('#suppliers').click());
+  await page.getByRole('button',{name:'Browse the full CCW range'}).click();await page.waitForSelector('.range-list li a',{timeout:15000});
+  const all=await page.evaluate(()=>+document.querySelector('[aria-live][data-total]').dataset.total);
+  await page.getByRole('searchbox',{name:'Search the CCW range'}).fill('LGR 7000');
+  const found=await page.evaluate(()=>({total:+document.querySelector('[aria-live][data-total]').dataset.total,hrefs:[...document.querySelectorAll('.range-list li a')].map(a=>a.href)}));
+  const store='https://ccwonline.com.au/products/',rangeOk=all===range.count&&found.total>0&&found.total<all&&found.hrefs.includes(store+'dri-eaz-dehumidifier-lgr-7000xl-230volt')&&found.hrefs.every(h=>h.startsWith(store));
+  line(rangeOk,'ccw range',`${all} of ${range.count} products listed; "LGR 7000" finds ${found.total}, links on ${found.hrefs.every(h=>h.startsWith(store))?'ccwonline.com.au only':'another host'}`);
   line(errors.length===0,'page errors',errors.length?errors.slice(0,2).join(' | ').slice(0,160):'none');
   if(framesDir)line(shots.length===4&&shots.every(f=>fs.statSync(f).size>20000),'frames',`${shots.length} written to ${framesDir}`);
  }catch(e){line(false,'check',String(e&&e.message||e).slice(0,160))}
