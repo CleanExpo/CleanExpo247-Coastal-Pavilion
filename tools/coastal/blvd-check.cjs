@@ -25,12 +25,18 @@ function loadPlaywright(){
   await page.goto(origin+'/trade-hall/',{waitUntil:'load',timeout:60000});
   await page.waitForFunction(()=>window.coastalExpo&&window.coastalExpo.populated,null,{timeout:120000});
   const state=await page.evaluate(()=>{const e=window.coastalExpo,b=e.scene.userData.boulevard||{booths:[],errors:['boulevard not built']};
-   const walk=[];for(let z=16.5;z>=-10;z-=.25)if(e.blocked(-3.5,z))walk.push(+z.toFixed(2));
+   const walk=[];for(let z=16.5;z>=-20;z-=.25)if(e.blocked(-3.5,z))walk.push(+z.toFixed(2));
    return {booths:b.booths,errors:[...(b.errors||[]),...((e.population&&e.population.errors)||[])],screens:b.screens||0,lights:b.lights||0,walk}});
   const dressed=state.booths.filter(b=>b.header&&b.screen&&b.light);
-  line(dressed.length>=6,'booths',`${dressed.length} dressed of ${state.booths.length} (${state.booths.map(b=>b.name).join(', ')||'none'})`);
-  line(state.booths.filter(b=>b.side==='west').length===3&&state.booths.filter(b=>b.side==='east').length===3,'layout','3 existing pods west, 3 new booths east');
-  line(state.walk.length===0,'aisle',state.walk.length?`blocked at z=${state.walk.slice(0,5).join(', ')}`:'centreline x=-3.5 clear from z=16.5 to z=-10');
+  line(dressed.length>=8,'booths',`${dressed.length} dressed of ${state.booths.length} (${state.booths.map(b=>b.name).join(', ')||'none'})`);
+  const pods=state.booths.filter(b=>b.side==='west').length,fresh=state.booths.length-pods;
+  line(pods===3&&fresh>=5,'layout',`${pods} existing pods, ${fresh} new booths`);
+  line(state.walk.length===0,'aisle',state.walk.length?`blocked at z=${state.walk.slice(0,5).join(', ')}`:'centreline x=-3.5 clear from z=16.5 to z=-20');
+  // Walking visitors: positions sampled 3 s apart; each must cover more than 1 m.
+  const where=()=>page.evaluate(()=>((window.coastalExpo.scene.userData.boulevard||{}).walkers||[]).map(g=>[g.position.x,g.position.z]));
+  const before=await where();await page.waitForTimeout(3000);const after=await where();
+  const moved=before.filter((p,i)=>after[i]&&Math.hypot(after[i][0]-p[0],after[i][1]-p[1])>1).length;
+  line(moved>=4,'walkers',`${moved} of ${before.length} visitors walked more than 1 m in 3 s`);
   line(state.errors.length===0,'assets',state.errors.length?state.errors.join(', '):'all Boulevard and population assets loaded');
   // Walk the aisle with the real controls and keep the frames for review.
   await page.evaluate(()=>window.coastalExpo.view('blvd'));await page.waitForTimeout(2500);

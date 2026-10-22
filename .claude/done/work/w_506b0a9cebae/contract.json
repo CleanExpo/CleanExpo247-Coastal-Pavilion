@@ -1,0 +1,44 @@
+{
+  "schema": "done/1",
+  "work_id": "w_506b0a9cebae",
+  "version": 3,
+  "supersedes": "w_ba409a91ea0e",
+  "goal": "Supplier Boulevard round 2: extend to 8 booths (3 pods + 5 new), walking visitors on the aisle, talking pair, no regression elsewhere in the Hall",
+  "created_at_utc": "2026-10-22T12:07:45Z",
+  "identity_key": "feat/blvd-polish-20261022@/Volumes/Mini Mini 2T Storage/code/TradeHall/repo/.git/worktrees/blvd-polish-20261022",
+  "baseline_observed": {
+    "head": "1ec50c23b381453d8857817b8dcad80ca48bcd0c",
+    "branch": "feat/blvd-polish-20261022",
+    "dirty_count": 1
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "text": "Packages install from the lockfile and the full unit suite passes (CI parity).",
+      "recipe": "npm ci --ignore-scripts --no-audit --no-fund >/dev/null 2>&1 && npm test >/dev/null 2>&1",
+      "timeout": 600,
+      "statement": "Packages install from the lockfile and the full unit suite passes (CI parity)."
+    },
+    {
+      "id": "C2",
+      "text": "th-check runs all 8 local capabilities and every one is green; exit 0 (no regression elsewhere in the Hall).",
+      "recipe": "node tools/launch/th-check.mjs > /tmp/blvd-c2.txt 2>&1; rc=$?; cat /tmp/blvd-c2.txt; test $rc -eq 0 && test $(grep -cE '^green +' /tmp/blvd-c2.txt) -eq 8",
+      "timeout": 900,
+      "statement": "th-check runs all 8 local capabilities and every one is green; exit 0 (no regression elsewhere in the Hall)."
+    },
+    {
+      "id": "C3",
+      "text": "blvd-check: the Hall loads with 0 page errors; Supplier Boulevard has at least 8 dressed booths (3 existing pods + 5 new), each with a lit brand header and a screen; the aisle centreline is walkable from z=16.5 to z=-20; at least 4 walking visitors each move more than 1 m in 3 s; walk frames are written. Exit 0.",
+      "recipe": "node tools/coastal/blvd-check.cjs --frames /tmp/blvd-c3-frames",
+      "timeout": 600,
+      "statement": "blvd-check: the Hall loads with 0 page errors; Supplier Boulevard has at least 8 dressed booths (3 existing pods + 5 new), each with a lit brand header and a screen; the aisle centreline is walkable from z=16.5 to z=-20; at least 4 walking visitors each move more than 1 m in 3 s; walk frames are written. Exit 0."
+    },
+    {
+      "id": "C4",
+      "text": "Positive control: in a throwaway copy where the Boulevard build returns nothing, blvd-check exits 1 and names the missing booths.",
+      "recipe": "bash .claude/done/work/w_506b0a9cebae/sabotage.sh",
+      "timeout": 600,
+      "statement": "Positive control: in a throwaway copy where the Boulevard build returns nothing, blvd-check exits 1 and names the missing booths."
+    }
+  ]
+}

@@ -1,17 +1,22 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {clone} from 'three/addons/utils/SkeletonUtils.js';
 // Supplier Boulevard: a walkable aisle of dressed booths. The three existing owned pods (west side) get lit headers,
-// screens and floor insets; three new booths (east side) mirror them. Identities follow docs/owned-brands/names-manifest.md.
-const POD_Z=[11,2.1,-6.9],POD_FRONT=-7.45,EAST_BACK=2.9,W=5.6,D=3.4,H=3.2;
+// screens and floor insets; new booths face them and extend the aisle south. Identities follow docs/owned-brands/names-manifest.md.
+const POD_FRONT=-7.45,EAST_BACK=2.9,WEST_BACK=-10.9,W=5.6,D=3.4,H=3.2;
 const BRANDS=[
  {id:'ccw',side:'west',z:11,wallS:13.79,name:'Carpet Cleaners Warehouse',tag:'Restoration and cleaning equipment',logo:'logos/ccw.png',base:'#0d4f84',accent:'#4aa8e8',film:'story-see-it-work'},
  {id:'carsi',side:'west',z:2.1,wallS:4.79,name:'CARSI',tag:'Restoration courses and learning',logo:'logos/carsi.png',base:'#13294b',accent:'#8bc34a',film:'carsi-trailer'},
  {id:'restoreassist',side:'west',z:-6.9,wallS:-4.21,name:'RestoreAssist',tag:'Job and claim reporting software',logo:null,base:'#1b3954',accent:'#4fc3c9',film:'story-built-by-trade'},
  {id:'disaster-recovery',side:'east',z:11,name:'Disaster Recovery',tag:'Property restoration services',logo:'logos/disaster-recovery.png',base:'#12504f',accent:'#f26b21',film:'fire',kit:['dehu','mover']},
  {id:'synthex',side:'east',z:2.1,name:'Synthex',tag:'Marketing for the restoration trade',logo:'logos/synthex.png',base:'#141a4a',accent:'#2bb3b1',film:'story-open-247',kit:[]},
- {id:'booth-available',side:'east',z:-6.9,name:'Booth Available',tag:'Exhibit on Supplier Boulevard',logo:null,base:'#183f32',accent:'#c9a46a',film:null,kit:[]}
+ {id:'booth-available',side:'east',z:-6.9,name:'Booth Available',tag:'Exhibit on Supplier Boulevard',logo:null,base:'#183f32',accent:'#c9a46a',film:null,kit:[]},
+ {id:'podcast',side:'westNew',z:-15.8,name:'The Science of Property Restoration Podcast',short:'Restoration Podcast',tag:'The restoration podcast on Spotify',logo:null,base:'#2a2140',accent:'#e0a84f',film:null,kit:[]},
+ {id:'nrpg',side:'east',z:-15.8,name:'NRPG',tag:'Industry network and online enquiries',logo:null,base:'#183f32',accent:'#9cc8a8',film:'story-learn',kit:[]}
 ];
+// Walkers pace the aisle; x stays inside the clear lane between the planters (x -6.05) and the east booths (x -0.5).
+const WALKS=[['tech',-2.8,14.5,-19,1.25,0],['pm',-3.4,-19,14.5,1.05,.35],['pm',-4.0,13,-18,1.0,.62],['tech',-4.5,-18,13.5,1.3,.18]];
 const image=src=>new Promise(resolve=>{if(!src)return resolve(null);const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=src});
 function canvasTexture(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
 function fit(ctx,text,max,size,font){let s=size;do{ctx.font=font.replace('#',s)}while(ctx.measureText(text).width>max&&--s>12);return s}
@@ -21,19 +26,25 @@ function wallGraphic(b,logo){
   ctx.globalAlpha=.16;ctx.fillStyle=b.accent;ctx.beginPath();ctx.moveTo(w*.48,0);ctx.lineTo(w*.78,0);ctx.lineTo(w*.58,h);ctx.lineTo(w*.28,h);ctx.fill();ctx.globalAlpha=1;
   ctx.fillStyle=b.accent;ctx.fillRect(0,h-26,w,26);
   const x=w*.56;
+  let y=560;
   if(logo){const card=[x,150,w*.4,300];ctx.fillStyle='#ffffff';ctx.beginPath();ctx.roundRect(...card,26);ctx.fill();const s=Math.min((card[2]-80)/logo.width,(card[3]-70)/logo.height);ctx.drawImage(logo,card[0]+card[2]/2-logo.width*s/2,card[1]+card[3]/2-logo.height*s/2,logo.width*s,logo.height*s)}
-  else{ctx.fillStyle='#ffffff';fit(ctx,b.name,w*.4,150,'600 #px Georgia, serif');ctx.fillText(b.name,x,360)}
-  ctx.fillStyle='#ffffff';fit(ctx,b.tag,w*.4,64,'500 #px system-ui, sans-serif');ctx.fillText(b.tag,x,560);
-  ctx.fillStyle=b.accent;ctx.fillRect(x,600,120,8);
+  else{
+   // Wrap long names (the podcast) onto up to three lines instead of shrinking them to an unreadable size.
+   ctx.fillStyle='#ffffff';const size=b.name.length>24?84:130;ctx.font='600 '+size+'px Georgia, serif';const lines=[''];
+   for(const word of b.name.split(' ')){const next=(lines.at(-1)+' '+word).trim();if(ctx.measureText(next).width>w*.4&&lines.at(-1))lines.push(word);else lines[lines.length-1]=next}
+   lines.slice(0,4).forEach((l,k)=>ctx.fillText(l,x,240+k*size*1.12));y=Math.max(y,240+(Math.min(lines.length,4)-1)*size*1.12+140);
+  }
+  ctx.fillStyle='#ffffff';fit(ctx,b.tag,w*.4,64,'500 #px system-ui, sans-serif');ctx.fillText(b.tag,x,y);
+  ctx.fillStyle=b.accent;ctx.fillRect(x,y+40,120,8);
   ctx.fillStyle='rgba(255,255,255,.82)';ctx.font='400 40px system-ui, sans-serif';
-  ctx.fillText(b.id==='booth-available'?'Booking opens soon · prepare an enquiry':'Explore this booth for official links',x,690);
+  ctx.fillText(b.id==='booth-available'?'Booking opens soon · prepare an enquiry':'Explore this booth for official links',x,y+130);
  });
 }
 function headerGraphic(b,logo){
  return canvasTexture(2048,184,(ctx,w,h)=>{
   ctx.fillStyle=b.base;ctx.fillRect(0,0,w,h);ctx.fillStyle=b.accent;ctx.fillRect(0,h-12,w,12);
-  ctx.fillStyle='#ffffff';const s=fit(ctx,b.name.toUpperCase(),w-200,96,'600 #px system-ui, sans-serif');ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.save();ctx.font='600 '+s+'px system-ui, sans-serif';ctx.letterSpacing='10px';ctx.fillText(b.name.toUpperCase(),w/2,h/2-4);ctx.restore();
+  const label=(b.short||b.name).toUpperCase();ctx.fillStyle='#ffffff';ctx.letterSpacing='10px';const s=fit(ctx,label,w-200,96,'600 #px system-ui, sans-serif');ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='600 '+s+'px system-ui, sans-serif';ctx.fillText(label,w/2,h/2-4);
  });
 }
 function idleScreen(b,logo){
@@ -60,7 +71,7 @@ function header(b,logo,width){
  const box=new T.Mesh(new T.BoxGeometry(width,.46,.2),[edge,edge,edge,edge,front,edge]);box.castShadow=true;g.add(box);
  const led=ledStrip(width-.3);led.position.set(0,-.25,.06);g.add(led);g.userData.header=true;return g;
 }
-export async function buildBoulevard(scene,camera){
+export async function buildBoulevard(scene,camera,people={}){
  const loader=new GLTFLoader(),errors=[],booths=[],footprints=[],screens=[],lights=[];
  const [logos,models]=await Promise.all([
   Promise.all(BRANDS.map(b=>image(b.logo))),
@@ -84,8 +95,8 @@ export async function buildBoulevard(scene,camera){
    const inset=new T.Mesh(new T.PlaneGeometry(5.0,4.8),new T.MeshStandardMaterial({color:b.base,roughness:.95}));inset.rotation.x=-Math.PI/2;inset.position.set(-10.4,.134,b.z);inset.receiveShadow=true;root.add(inset);
    root.add(...spot(-8,2.9,b.z,-13,1.4,b.z));booth.light=true;lights.push(root.children.at(-2));
   }else{
-   // New booth, back wall on the east, open to the aisle (local +z faces west).
-   root.position.set(EAST_BACK,0,b.z);root.rotation.y=-Math.PI/2;root.updateMatrixWorld(true);
+   // New booth, open to the aisle: local +z faces west on the east side and east on the west side.
+   const east=b.side==='east';root.position.set(east?EAST_BACK:WEST_BACK,0,b.z);root.rotation.y=east?-Math.PI/2:Math.PI/2;root.updateMatrixWorld(true);
    const wallMat=new T.MeshStandardMaterial({map:wallGraphic(b,logo),roughness:.6});
    const floor=new T.Mesh(new RoundedBoxGeometry(W,.08,D,2,.02),new T.MeshStandardMaterial({color:b.base,roughness:.95}));floor.position.set(0,.04,D/2);floor.receiveShadow=true;root.add(floor);
    solid(add(root,new T.Mesh(new T.BoxGeometry(W,H,.16),[white,white,white,white,wallMat,white]),0,H/2,.08));
@@ -103,9 +114,21 @@ export async function buildBoulevard(scene,camera){
   }
   booths.push(booth);
  });
+ // Walking visitors: own walk clip, rotation tracks only so they walk in place while the route moves them.
+ // They cast no shadow because the shadow map is baked once after loading.
+ const walkers=[];
+ for(const [name,x,z0,z1,speed,phase]of WALKS){
+  const asset=people[name];if(!asset?.animations?.[0]){errors.push(name+' walk clip');continue}
+  const g=clone(asset.scene);g.scale.setScalar(1.75/1.78);g.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;for(const m of [].concat(o.material)){m.metalness=0;m.roughness=.82}}});scene.add(g);
+  const clip=asset.animations[0].clone();clip.tracks=clip.tracks.filter(t=>t.name.endsWith('.quaternion'));const mixer=new T.AnimationMixer(g);mixer.clipAction(clip).play();mixer.update(phase*clip.duration);
+  const length=Math.abs(z1-z0);walkers.push({g,mixer,x,z0,dir:Math.sign(z1-z0),length,speed,s:phase*length*2});
+ }
+ if(walkers.length)scene.userData.dynamicReflections=true;
+ function walk(dt){for(const w of walkers){w.s=(w.s+w.speed*dt)%(w.length*2);const back=w.s>w.length,d=back?w.length*2-w.s:w.s,dir=back?-w.dir:w.dir;w.g.position.set(w.x,0,w.z0+w.dir*d);w.g.rotation.y=dir>0?0:Math.PI;w.mixer.update(dt)}}
  // Booth videos only decode near the viewer.
  const tmp=new T.Vector3();
- function update(){for(const sc of screens){const v=sc.userData.screen.video;if(!v)continue;sc.getWorldPosition(tmp);const near=camera&&tmp.distanceTo(camera.position)<16;if(near&&v.paused)v.play().catch(()=>{});else if(!near&&!v.paused)v.pause()}}
- scene.userData.boulevard={booths,screens:screens.length,lights:lights.length,errors};
+ function update(dt=0){walk(dt);for(const sc of screens){const v=sc.userData.screen.video;if(!v)continue;sc.getWorldPosition(tmp);const near=camera&&tmp.distanceTo(camera.position)<16;if(near&&v.paused)v.play().catch(()=>{});else if(!near&&!v.paused)v.pause()}}
+ walk(0);
+ scene.userData.boulevard={booths,screens:screens.length,lights:lights.length,errors,walkers:walkers.map(w=>w.g)};
  return {booths,footprints,update,errors};
 }

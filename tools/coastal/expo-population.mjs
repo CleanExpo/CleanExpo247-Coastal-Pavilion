@@ -8,7 +8,7 @@ import {buildBoulevard} from './boulevard.mjs';
 export async function populate(scene,camera){
  const fitoutCandidate=new URLSearchParams(location.search).get('candidate')==='fitout';
  const loader=new GLTFLoader(),mixers=[],assets={},errors=[];
- await Promise.all(['tech','rep','pm','idle_m','idle_f','dehu','mover','plant'].map(async name=>{
+ await Promise.all(['tech','rep','pm','idle_m','idle_f','talk','dehu','mover','plant'].map(async name=>{
   try{assets[name]=await loader.loadAsync('models/'+name+'.json')}catch(e){errors.push(name)}
  }));
  function place(name,height,x,z,yaw,show=false){
@@ -18,8 +18,8 @@ export async function populate(scene,camera){
   g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(human){const materials=Array.isArray(o.material)?o.material:[o.material];for(const m of materials){m.metalness=0;m.roughness=.82}}}});return g;
  }
  function rest(g){const m={};g.traverse(o=>{if(o.name)m[o.name]={q:o.quaternion.clone(),p:o.position.clone()}});return m}
- function idle(name,g){
-  const source=assets[name==='pm'?'idle_f':'idle_m'];if(!source?.animations[0])return;
+ function idle(name,g,clipAsset){
+  const source=assets[clipAsset||(name==='pm'?'idle_f':'idle_m')];if(!source?.animations[0])return;
   const A=rest(source.scene),B=rest(assets[name].scene),clip=source.animations[0].clone(),q=new T.Quaternion();
   clip.tracks=clip.tracks.filter(t=>t.name.endsWith('.quaternion')).map(t=>{const i=t.name.lastIndexOf('.'),n=t.name.slice(0,i),a=A[n],b=B[n];if(!a||!b)return t;const v=t.values.slice();for(let j=0;j<v.length;j+=4){q.fromArray(v,j).premultiply(b.q.clone().multiply(a.q.clone().invert())).toArray(v,j)}t.values=v;return t});
   const mixer=new T.AnimationMixer(g);mixer.clipAction(clip).play();mixers.push(mixer);
@@ -28,8 +28,8 @@ export async function populate(scene,camera){
   const g=place(name,1.75,x,z,yaw);if(g)idle(name,g);
  }
  // Supplier Boulevard visitors: browsing the east booths, one staffing the Disaster Recovery counter, a pair talking, one at the CARSI pod.
- for(const [name,x,z,yaw]of [['rep',-1.3,12.2,Math.PI/2],['pm',-1.4,10.4,Math.PI/2+.5],['rep',1.1,12.5,-Math.PI/2],['rep',-2.0,6.6,.9],['pm',-1.2,7.2,-2.3],['rep',-6.0,2.6,-Math.PI/2],['rep',-1.2,1.0,Math.PI/2],['tech',-1.0,-6.0,Math.PI/2+.3]]){
-  const g=place(name,1.75,x,z,yaw,true);if(g)idle(name,g);
+ for(const [name,x,z,yaw,clip]of [['rep',-1.3,12.2,Math.PI/2],['pm',-1.4,10.4,Math.PI/2+.5],['rep',1.1,12.5,-Math.PI/2],['rep',-2.0,6.6,.9,'talk'],['pm',-1.2,7.2,-2.3],['rep',-6.0,2.6,-Math.PI/2],['rep',-1.2,1.0,Math.PI/2],['tech',-1.0,-6.0,Math.PI/2+.3]]){
+  const g=place(name,1.75,x,z,yaw,true);if(g)idle(name,g,clip);
  }
  place('dehu',.95,-8.4,10.1,Math.PI/2);place('mover',.55,-8.1,12,Math.PI/2);
  place('dehu',.95,-8.4,-44,Math.PI/2);place('mover',.55,-8.1,-46,Math.PI/2);
@@ -39,7 +39,7 @@ export async function populate(scene,camera){
  await plantCanopies(scene,loader,errors);
  await ownedPosters(scene,errors);
  const fitout=fitoutCandidate?addBoothFitout(scene):null;
- const boulevard=await buildBoulevard(scene,camera);errors.push(...boulevard.errors);mixers.push({update:boulevard.update}); // per-frame hook: booth videos play only near the viewer
+ const boulevard=await buildBoulevard(scene,camera,assets);errors.push(...boulevard.errors);mixers.push({update:boulevard.update}); // per-frame hook: booth videos play only near the viewer
  return {mixers,errors,loaded:Object.keys(assets),fitout,boulevard};
 }
 async function decorateOwnedBooths(scene,errors){

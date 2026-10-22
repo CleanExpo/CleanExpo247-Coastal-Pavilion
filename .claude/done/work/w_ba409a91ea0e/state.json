@@ -1,8 +1,63 @@
 {
   "schema": "done/1",
-  "criterion_evidence": "UNPROVEN",
-  "verification_status": "NOT_RUN",
+  "criterion_evidence": "PROVEN",
+  "verification_status": "PASS",
   "delivery_status": "NOT_STARTED",
-  "verified_head": null,
-  "updated_at_utc": "2026-10-22T11:50:59Z"
+  "verified_head": "1ec50c23b381453d8857817b8dcad80ca48bcd0c",
+  "updated_at_utc": "2026-10-22T11:52:18Z",
+  "last_verify": {
+    "head": "1ec50c23b381453d8857817b8dcad80ca48bcd0c",
+    "at_utc": "2026-10-22T11:52:18Z",
+    "matrix": [
+      {
+        "id": "C1",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "npm ci --ignore-scripts --no-audit --no-fund >/dev/null 2>&1 && npm test >/dev/null 2>&1",
+        "exit_code": 0,
+        "timeout_s": 600,
+        "duration_s": 9.3,
+        "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_ba409a91ea0e/1ec50c23b381/C1-ab861dc170dc-e3b0c44298fc1c14.log",
+        "output_tail": ""
+      },
+      {
+        "id": "C2",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "node tools/launch/th-check.mjs > /tmp/blvd-c2.txt 2>&1; rc=$?; cat /tmp/blvd-c2.txt; test $rc -eq 0 && test $(grep -cE '^green +' /tmp/blvd-c2.txt) -eq 8",
+        "exit_code": 0,
+        "timeout_s": 900,
+        "duration_s": 20.0,
+        "output_digest": "c6685e5fe1cd2475c3b0dd78a4595effaef32c19c6d214ef163c6f89270c416c",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_ba409a91ea0e/1ec50c23b381/C2-9685eb765661-c6685e5fe1cd2475.log",
+        "output_tail": "green    deps                 packages installed (0.0s)\ngreen    unit                 210 passed, 0 failed (7.3s)\ngreen    syntax               77 files pass node --check (6.8s)\ngreen    runner               automation plan validates (0.1s)\ngreen    views                3 views current; 81 launch tasks; 30 historical keys (0.1s)\ngreen    receiving-postgres   PASS: actual local PostgreSQL; 8 concurrent retries=1 NRPG contact+1 held background job, payload conflict, two-user/two-tenant scoped denial and local RLS deni (2.7s)\ngreen    server               / 200, /trade-hall/ 200 (0.5s)\ngreen    browser              Hall loaded and populated, no page errors (2.4s)\nGREEN: 8 green, 0 red, 0 unknown"
+      },
+      {
+        "id": "C3",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "node tools/coastal/blvd-check.cjs --frames /tmp/blvd-c3-frames",
+        "exit_code": 0,
+        "timeout_s": 600,
+        "duration_s": 14.5,
+        "output_digest": "7c22b252c132b9a6ad36d5417d84fdca47faf876af2ab43aa0d1154342eca13e",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_ba409a91ea0e/1ec50c23b381/C3-8a214cef6d47-7c22b252c132b9a6.log",
+        "output_tail": "green   booths            6 dressed of 6 (Carpet Cleaners Warehouse, CARSI, RestoreAssist, Disaster Recovery, Synthex, Booth Available)\ngreen   layout            3 existing pods west, 3 new booths east\ngreen   aisle             centreline x=-3.5 clear from z=16.5 to z=-10\ngreen   assets            all Boulevard and population assets loaded\ngreen   walk              camera moved 16.9 m down the aisle (z 16.8 to -0.1)\ngreen   page errors       none\ngreen   frames            4 written to /tmp/blvd-c3-frames\nGREEN"
+      },
+      {
+        "id": "C4",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "bash .claude/done/work/w_ba409a91ea0e/sabotage.sh",
+        "exit_code": 0,
+        "timeout_s": 600,
+        "duration_s": 16.5,
+        "output_digest": "4f26b4176c0b2b3b0abf01bf13975af2ef55d29cb579af1c1301098ac90ddaee",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_ba409a91ea0e/1ec50c23b381/C4-08d1623c441b-4f26b4176c0b2b3b.log",
+        "output_tail": "red     booths            0 dressed of 0 (none)\nred     layout            3 existing pods west, 3 new booths east\ngreen   aisle             centreline x=-3.5 clear from z=16.5 to z=-10\nred     assets            boulevard not built\ngreen   walk              camera moved 16.8 m down the aisle (z 16.8 to -0.0)\ngreen   page errors       none\nRED: booths, layout, assets\nsabotaged blvd-check exit=1"
+      }
+    ],
+    "blockers": []
+  }
 }
