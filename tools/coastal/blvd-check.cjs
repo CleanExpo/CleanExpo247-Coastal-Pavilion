@@ -38,12 +38,13 @@ function loadPlaywright(){
   const moved=before.filter((p,i)=>after[i]&&Math.hypot(after[i][0]-p[0],after[i][1]-p[1])>1).length;
   line(moved>=4,'walkers',`${moved} of ${before.length} visitors walked more than 1 m in 3 s`);
   line(state.errors.length===0,'assets',state.errors.length?state.errors.join(', '):'all Boulevard and population assets loaded');
-  // Walk the aisle with the real controls and keep the frames for review.
+  // Walk the aisle with the real controls and keep scene-only frames (overlays hidden) for review and the lighting check.
+  await page.addStyleTag({content:'.scene-caption,#status,[data-move],.location,#walk-tip,#explore{visibility:hidden!important}'});
   await page.evaluate(()=>window.coastalExpo.view('blvd'));await page.waitForTimeout(2500);
   const shots=[],start=await page.evaluate(()=>window.coastalExpo.camera.position.z);
   if(framesDir)fs.mkdirSync(framesDir,{recursive:true});
   for(let i=0;i<4;i++){
-   if(framesDir){const file=path.join(framesDir,`blvd-walk-${i}.jpg`);await page.screenshot({path:file,type:'jpeg',quality:82});shots.push(file)}
+   if(framesDir){const file=path.join(framesDir,`blvd-walk-${i}.jpg`);await page.locator('#scene').screenshot({path:file,type:'jpeg',quality:82});shots.push(file)}
    await page.keyboard.down('w');await page.waitForTimeout(1400);await page.keyboard.up('w');await page.waitForTimeout(900);
   }
   const end=await page.evaluate(()=>window.coastalExpo.camera.position.z);

@@ -116,10 +116,15 @@ export async function buildBoulevard(scene,camera,people={}){
  });
  // Walking visitors: own walk clip, rotation tracks only so they walk in place while the route moves them.
  // They cast no shadow because the shadow map is baked once after loading.
+ // A soft contact shadow follows each walker instead; layer 1 keeps it out of the floor reflection.
+ const blobCanvas=document.createElement('canvas');blobCanvas.width=blobCanvas.height=64;const bc=blobCanvas.getContext('2d'),bg=bc.createRadialGradient(32,32,0,32,32,32);
+ bg.addColorStop(0,'rgba(22,16,8,.55)');bg.addColorStop(.45,'rgba(22,16,8,.25)');bg.addColorStop(1,'rgba(22,16,8,0)');bc.fillStyle=bg;bc.fillRect(0,0,64,64);
+ const blobMat=new T.MeshBasicMaterial({map:new T.CanvasTexture(blobCanvas),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
  const walkers=[];
  for(const [name,x,z0,z1,speed,phase]of WALKS){
   const asset=people[name];if(!asset?.animations?.[0]){errors.push(name+' walk clip');continue}
   const g=clone(asset.scene);g.scale.setScalar(1.75/1.78);g.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;for(const m of [].concat(o.material)){m.metalness=0;m.roughness=.82}}});scene.add(g);
+  const blob=new T.Mesh(new T.PlaneGeometry(.95,.75),blobMat);blob.rotation.x=-Math.PI/2;blob.position.y=.012;blob.layers.set(1);blob.name='Walker contact shadow';g.add(blob);
   const clip=asset.animations[0].clone();clip.tracks=clip.tracks.filter(t=>t.name.endsWith('.quaternion'));const mixer=new T.AnimationMixer(g);mixer.clipAction(clip).play();mixer.update(phase*clip.duration);
   const length=Math.abs(z1-z0);walkers.push({g,mixer,x,z0,dir:Math.sign(z1-z0),length,speed,s:phase*length*2});
  }
