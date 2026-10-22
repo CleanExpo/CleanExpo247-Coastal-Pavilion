@@ -1,0 +1,20 @@
+{
+  "schema": "done/1",
+  "work_id": "w_456323846229",
+  "contract_digest": "8abd1f34ac1c406cb63bdfd6be1514de8030f2a0e63a37e0c1c50a072690f56e",
+  "baseline_head": "5ec3e3fc574c5ab07efcb166a0921068e7fa24e5",
+  "identity_key": "feat/blvd-polish-20261022@/Volumes/Mini Mini 2T Storage/code/TradeHall/repo/.git/worktrees/blvd-polish-20261022",
+  "locked_at_utc": "2026-10-22T14:21:36Z",
+  "criteria_count": 12,
+  "recipe_pins": {
+    "work/w_456323846229/light-stats.sh": "3c584b1bb381c708650ac454fe2496ba20b57032bdc182f8921c6c2975c98ea9",
+    "work/w_456323846229/sabotage-glow.sh": "e576ac67c33b73758556e303b2e6d2a2fec4ff866f6fe47c63ab4cf8f894920a",
+    "work/w_456323846229/sabotage-previews.sh": "98a7538e167c8ee53c8a951506cbeee3dd239a9457c75f567c75b5e90043fd3f",
+    "work/w_456323846229/sabotage-psychro.sh": "a95053b9c2fa2bbd93b4bfa644b60b586fa49226cc33e85abd869889d0b46163",
+    "work/w_456323846229/sabotage.sh": "7876dd0416c961f47371ebffbf599598b04eeed4e735e3541082976b300ae52b",
+    "work/w_456323846229/baseline/blvd-walk-0.jpg": "3c8760f26dd023284caeed6ef09c9aee0d5580876de85c2b42e295b975d876b6",
+    "work/w_456323846229/baseline/blvd-walk-1.jpg": "a0adbbd4e63ce1852848d4932618707d4f439f697ac59831af70d3d51e715441",
+    "work/w_456323846229/baseline/blvd-walk-2.jpg": "825490c3a43235943e542eeb5e14503a01d5e48de756c9681d61f210c556c5a8",
+    "work/w_456323846229/baseline/blvd-walk-3.jpg": "54f278816535e194e55bfb60cf4e0de7ddacaea1829510bcfb03857bb6facc99"
+  }
+}
