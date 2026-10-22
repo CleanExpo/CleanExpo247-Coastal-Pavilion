@@ -31,9 +31,9 @@ function loadPlaywright(){
    let glow=0;for(const g of figs)g.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))glow=Math.max(glow,(m.emissiveIntensity??0)*Math.max(m.emissive?.r||0,m.emissive?.g||0,m.emissive?.b||0))});
    return {figures:figs.length,glow,booths:b.booths,errors:[...(b.errors||[]),...((e.population&&e.population.errors)||[])],screens:b.screens||0,lights:b.lights||0,walk}});
   const dressed=state.booths.filter(b=>b.header&&b.screen&&b.light);
-  line(dressed.length>=8,'booths',`${dressed.length} dressed of ${state.booths.length} (${state.booths.map(b=>b.name).join(', ')||'none'})`);
+  line(dressed.length>=11,'booths',`${dressed.length} dressed of ${state.booths.length} (${state.booths.map(b=>b.name).join(', ')||'none'})`);
   const pods=state.booths.filter(b=>b.side==='west').length,fresh=state.booths.length-pods;
-  line(pods===3&&fresh>=5,'layout',`${pods} existing pods, ${fresh} new booths`);
+  line(pods===6&&fresh>=5,'layout',`${pods} existing pods, ${fresh} new booths`);
   line(state.walk.length===0,'aisle',state.walk.length?`blocked at z=${state.walk.slice(0,5).join(', ')}`:'centreline x=-3.5 clear from z=16.5 to z=-20');
   // Walking visitors: positions sampled 3 s apart; each must cover more than 1 m.
   const where=()=>page.evaluate(()=>((window.coastalExpo.scene.userData.boulevard||{}).walkers||[]).map(g=>[g.position.x,g.position.z]));

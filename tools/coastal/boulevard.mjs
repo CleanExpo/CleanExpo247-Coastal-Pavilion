@@ -2,13 +2,17 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-// Supplier Boulevard: a walkable aisle of dressed booths. The three existing owned pods (west side) get lit headers,
+// Supplier Boulevard: a walkable aisle of dressed booths. The six existing owned pods (west side) get lit headers,
 // screens and floor insets; new booths face them and extend the aisle south. Identities follow docs/owned-brands/names-manifest.md.
 const POD_FRONT=-7.45,EAST_BACK=2.9,WEST_BACK=-10.9,W=5.6,D=3.4,H=3.2;
 const BRANDS=[
  {id:'ccw',side:'west',z:11,wallS:13.79,name:'Carpet Cleaners Warehouse',tag:'Restoration and cleaning equipment',logo:'logos/ccw.png',base:'#0d4f84',accent:'#4aa8e8',film:'story-see-it-work'},
  {id:'carsi',side:'west',z:2.1,wallS:4.79,name:'CARSI',tag:'Restoration courses and learning',logo:'logos/carsi.png',base:'#13294b',accent:'#8bc34a',film:'carsi-trailer'},
  {id:'restoreassist',side:'west',z:-6.9,wallS:-4.21,name:'RestoreAssist',tag:'Job and claim reporting software',logo:null,base:'#1b3954',accent:'#4fc3c9',film:'story-built-by-trade'},
+ // Southern pods stand on the hall floor (y -0.01) rather than a raised pod base.
+ {id:'brii',side:'west',z:-25,wallS:-22.21,floor:-.01,name:'BRII',tag:'Building Restoration Inspection Institute · training resources',logo:null,base:'#1d3b36',accent:'#b8d4c4',film:null},
+ {id:'iaq',side:'west',z:-34,wallS:-31.21,floor:-.01,name:'IAQ Magazine',tag:'Indoor air quality reading',logo:null,base:'#24344a',accent:'#9fc3e0',film:null},
+ {id:'ccw-demo',side:'west',z:-45,wallS:-42.21,floor:-.01,name:'Carpet Cleaners Warehouse',tag:'Equipment demonstrations',logo:'logos/ccw.png',base:'#0d4f84',accent:'#4aa8e8',film:'story-see-it-work'},
  {id:'disaster-recovery',side:'east',z:11,name:'Disaster Recovery',tag:'Property restoration services',logo:'logos/disaster-recovery.png',base:'#12504f',accent:'#f26b21',film:'fire',kit:['dehu','mover']},
  {id:'synthex',side:'east',z:2.1,name:'Synthex',tag:'Marketing for the restoration trade',logo:'logos/synthex.png',base:'#141a4a',accent:'#2bb3b1',film:'story-open-247',kit:[]},
  {id:'booth-available',side:'east',z:-6.9,name:'Booth Available',tag:'Exhibit on Supplier Boulevard',logo:null,base:'#183f32',accent:'#c9a46a',film:null,kit:[]},
@@ -82,6 +86,9 @@ export async function buildBoulevard(scene,camera,people={}){
  let hallTimber=null;scene.traverse(o=>{if(!hallTimber&&o.isMesh&&o.material?.name==='CoastalKit pale warm timber')hallTimber=o.material});
  const timber=hallTimber||new T.MeshStandardMaterial({color:'#d8bf98',roughness:.6}),white=new T.MeshStandardMaterial({color:'#f3efe7',roughness:.5}),
   stone=new T.MeshPhysicalMaterial({color:'#f6f3ee',roughness:.22,clearcoat:.6,clearcoatRoughness:.25}),dark=new T.MeshStandardMaterial({color:'#20262c',roughness:.4,metalness:.5});
+ // Pod ceilings glow at 2.0 in the source; at 1.0 they read as warm recessed light, not a flat lit panel.
+ scene.traverse(o=>{if(o.isMesh&&o.material?.name==='Warm recessed illumination')o.material.emissiveIntensity=1});
+ const slats=[],caps=[]; // [x,y,z,width x,height,depth z] boxes, drawn as two instanced meshes after the booths.
  // Call after the mesh is attached: the footprint is its world box, used by walk collision.
  const solid=mesh=>{mesh.castShadow=true;mesh.receiveShadow=true;mesh.updateWorldMatrix(true,false);const bb=new T.Box3().setFromObject(mesh);footprints.push([+bb.min.x.toFixed(3),+bb.max.x.toFixed(3),+bb.min.z.toFixed(3),+bb.max.z.toFixed(3)]);return mesh};
  const add=(parent,mesh,x,y,z)=>{mesh.position.set(x,y,z);parent.add(mesh);return mesh};
@@ -92,8 +99,14 @@ export async function buildBoulevard(scene,camera,people={}){
    // Existing pod keeps its own name fascia; it gains an LED strip under that fascia, a side-wall screen, a carpet inset and a spot on the back wall.
    const led=ledStrip(W-.2);led.position.set(POD_FRONT,2.94,b.z);led.rotation.y=Math.PI/2;root.add(led);booth.header=true;
    const sc=screen(b,logo,1.7);sc.position.set(-10.2,1.7,b.wallS-.04);sc.rotation.y=Math.PI;root.add(sc);screens.push(sc);booth.screen=true;
-   const inset=new T.Mesh(new T.PlaneGeometry(5.0,4.8),new T.MeshStandardMaterial({color:b.base,roughness:.95}));inset.rotation.x=-Math.PI/2;inset.position.set(-10.4,.134,b.z);inset.receiveShadow=true;root.add(inset);
+   const inset=new T.Mesh(new T.PlaneGeometry(5.0,4.8),new T.MeshStandardMaterial({color:b.base,roughness:.95}));inset.rotation.x=-Math.PI/2;inset.position.set(-10.4,(b.floor??.13)+.004,b.z);inset.receiveShadow=true;root.add(inset);
    root.add(...spot(-8,2.9,b.z,-13,1.4,b.z));booth.light=true;lights.push(root.children.at(-2));
+   // Every owned pod shares one counter (front x -7.65, back x -8.75, top y 1.15, z +-1.65): timber slats on its front, a stone cap on top,
+   // and a slatted feature panel on the south side wall (z-2.79).
+   const fy=b.floor??.13,cb=fy+.05,ct=1.12,wt=2.8;
+   for(let k=0;k<36;k++)slats.push([-7.63,(cb+ct)/2,b.z-1.6+k*.0914,.03,ct-cb,.05]);
+   caps.push([-8.2,1.17,b.z,1.2,.04,3.4]);
+   for(let k=0;k<44;k++)slats.push([-12.9+k*.0914,(cb+wt)/2,b.z-2.77,.05,wt-cb,.03]);
   }else{
    // New booth, open to the aisle: local +z faces west on the east side and east on the west side.
    const east=b.side==='east';root.position.set(east?EAST_BACK:WEST_BACK,0,b.z);root.rotation.y=east?-Math.PI/2:Math.PI/2;root.updateMatrixWorld(true);
@@ -116,6 +129,9 @@ export async function buildBoulevard(scene,camera,people={}){
  });
  // Walking visitors: own walk clip, rotation tracks only so they walk in place while the route moves them.
  // They cast no shadow because the shadow map is baked once after loading.
+ const unit=new T.BoxGeometry(1,1,1),m4=new T.Matrix4(),q=new T.Quaternion();
+ const instanced=(list,mat,name)=>{if(!list.length)return;const mesh=new T.InstancedMesh(unit,mat,list.length);list.forEach(([x,y,z,sx,sy,sz],i)=>mesh.setMatrixAt(i,m4.compose(new T.Vector3(x,y,z),q,new T.Vector3(sx,sy,sz))));mesh.castShadow=mesh.receiveShadow=true;mesh.name=name;scene.add(mesh)};
+ instanced(slats,timber,'Owned pod timber slats');instanced(caps,stone,'Owned pod counter stone caps');
  // A soft contact shadow follows each walker instead; layer 1 keeps it out of the floor reflection.
  const blobCanvas=document.createElement('canvas');blobCanvas.width=blobCanvas.height=64;const bc=blobCanvas.getContext('2d'),bg=bc.createRadialGradient(32,32,0,32,32,32);
  bg.addColorStop(0,'rgba(22,16,8,.55)');bg.addColorStop(.45,'rgba(22,16,8,.25)');bg.addColorStop(1,'rgba(22,16,8,0)');bc.fillStyle=bg;bc.fillRect(0,0,64,64);

@@ -11,7 +11,7 @@ const $=s=>document.querySelector(s),cv=$('#scene'),status=$('#status'),panel=$(
 const music=mountHallMusic({host:document.querySelector('#hall-music-host')});
 const zones=[
  {id:'plaza',name:'Arrival Plaza',sub:'Start your Coastal walk',p:[0,1.7,22],yaw:0},
- {id:'foyer',name:'Foyer',sub:'NRPG, RestoreAssist and hall resources',p:[0,1.7,16],yaw:0},
+ {id:'foyer',name:'Foyer',sub:'NRPG, RestoreAssist and hall resources',p:[-1.4,1.7,17.5],yaw:0},
  {id:'blvd',name:'Supplier Boulevard',sub:'Carpet Cleaners Warehouse equipment',p:[-2.5,1.7,16.8],yaw:-.05},
  {id:'theatre',name:'Demo Theatre',sub:'Recorded restoration session',p:[3.6,1.7,-8],yaw:-Math.PI/2,film:'first-60-minutes',filmTitle:'The First 60 Minutes · sample session · may include AI-generated imagery'},
  {id:'standards',name:'Standards Chamber',sub:'BRII training and inspection resources',p:[-3,1.7,-25],yaw:Math.PI/2},
