@@ -43,7 +43,7 @@ export async function populate(scene,camera){
  return {mixers,errors,loaded:Object.keys(assets),fitout,boulevard};
 }
 async function decorateOwnedBooths(scene,errors){
- const names=['Dri-Eaz LGR 7000XLi Dehumidifier 230V','XPOWER X-400 Air Mover 1600 CFM','Razorback MaxxAir AAM Axial Air Mover'];
+ const names=['Dri-Eaz LGR 7000XLi Dehumidifier 230V','XPOWER X-400 Air Mover · 2,720 m³/h (1600 CFM)','Razorback MaxxAir AAM Axial Air Mover'];
  const files=['ccw-lgr-7000xli-photo.jpg','ccw-xpower-x400-photo.jpg','ccw-razorback-maxxair-photo.png'];
  const photos=await Promise.all(files.map(file=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>{errors.push(file);resolve(null)};im.src='models/coastal/'+file})));
  const canvas=document.createElement('canvas');canvas.width=1536;canvas.height=864;const ctx=canvas.getContext('2d');ctx.fillStyle='#f5f1e8';ctx.fillRect(0,0,1536,864);
