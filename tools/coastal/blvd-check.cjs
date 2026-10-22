@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Supplier Boulevard check: starts the local Hall, then proves the Boulevard is built, lit and walkable.
 // Exit 0 only when every line is green. Usage: node tools/coastal/blvd-check.cjs [--frames <dir>]
-const {spawn,execFileSync}=require('child_process'),fs=require('fs'),net=require('net'),os=require('os'),path=require('path');
+const {spawn,execFileSync}=require('child_process'),fs=require('fs'),net=require('net'),os=require('os'),path=require('path'),http=require('http');
 const root=path.resolve(__dirname,'../..'),args=process.argv.slice(2),framesDir=args.includes('--frames')?args[args.indexOf('--frames')+1]:null;
 const failures=[];const line=(ok,name,detail)=>{console.log(`${(ok?'green':'red').padEnd(8)}${name.padEnd(18)}${detail}`);if(!ok)failures.push(name)};
 const freePort=()=>new Promise((ok,fail)=>{const s=net.createServer();s.on('error',fail);s.listen(0,'127.0.0.1',()=>{const {port}=s.address();s.close(()=>ok(port))})});
@@ -14,7 +14,10 @@ function loadPlaywright(){
 (async()=>{
  const playwright=loadPlaywright();if(!playwright){line(false,'playwright','not installed (local or global)');process.exit(1)}
  const port=await freePort(),origin=`http://127.0.0.1:${port}`;
- const server=spawn(process.execPath,['tools/coastal/expo-server.mjs'],{cwd:root,env:{...process.env,COASTAL_PORT:String(port)},stdio:['ignore','pipe','pipe']});
+ // Stand-in store: AUD confirmed, one priced product, so the live-price line is repeatable.
+ const store=http.createServer((q,r)=>{const u=new URL(q.url,'http://store');r.setHeader('Content-Type','application/json');if(u.pathname==='/meta.json')return r.end(JSON.stringify({currency:'AUD'}));if(u.pathname==='/products.json')return r.end(JSON.stringify({products:u.searchParams.get('page')==='1'?[{handle:'dri-eaz-dehumidifier-lgr-7000xl-230volt',variants:[{price:'7438.95',available:true}]}]:[]}));r.statusCode=404;r.end('{}')});
+ const storePort=await freePort();await new Promise(ok=>store.listen(storePort,'127.0.0.1',ok));store.unref();
+ const server=spawn(process.execPath,['tools/coastal/expo-server.mjs'],{cwd:root,env:{...process.env,COASTAL_PORT:String(port),COASTAL_CCW_ORIGIN:`http://127.0.0.1:${storePort}`},stdio:['ignore','pipe','pipe']});
  let log='';server.stdout.on('data',d=>log+=d);server.stderr.on('data',d=>log+=d);
  let browser;
  try{
@@ -79,6 +82,19 @@ function loadPlaywright(){
   const found=await page.evaluate(()=>({total:+document.querySelector('[aria-live][data-total]').dataset.total,hrefs:[...document.querySelectorAll('.range-list li a')].map(a=>a.href),boxW:Math.round(document.querySelector('.search-row input[type=search]').getBoundingClientRect().width)}));
   const store='https://ccwonline.com.au/products/',rangeOk=all===range.count&&found.total>0&&found.total<all&&found.hrefs.includes(store+'dri-eaz-dehumidifier-lgr-7000xl-230volt')&&found.hrefs.every(h=>h.startsWith(store))&&found.boxW>=200;
   line(rangeOk,'ccw range',`${all} of ${range.count} products listed; "LGR 7000" finds ${found.total}, links on ${found.hrefs.every(h=>h.startsWith(store))?'ccwonline.com.au only':'another host'}, search box ${found.boxW}px`);
+  // Live price: the Hall server's price for the LGR 7000XLi appears on its row in Australian dollars; rows without a store price say so.
+  await page.waitForFunction(()=>document.querySelector('.range-prices')?.dataset.state,null,{timeout:15000}).catch(()=>{});
+  const live=await page.evaluate(()=>{const h='dri-eaz-dehumidifier-lgr-7000xl-230volt';return {state:document.querySelector('.range-prices')?.dataset.state,lgr:document.querySelector(`li[data-handle="${h}"] .range-price`)?.textContent||'',other:[...document.querySelectorAll('.range-list li')].filter(li=>li.dataset.handle!==h).map(li=>li.querySelector('.range-price')?.textContent)}});
+  line(live.state==='live'&&live.lgr==='$7,438.95 · available'&&live.other.every(t=>t==="Price on CCW's site"),'ccw live',`LGR 7000XLi shows "${live.lgr}" (${live.state||'no state'}); ${live.other.length} other rows`);
+  // Industry calendar: only countries with confirmed events, official links only, a pointer to tax guidance but no tax claim, no excluded business.
+  await page.evaluate(()=>{try{localStorage.removeItem('tradehall-country-v1')}catch{}});
+  await page.evaluate(()=>document.querySelector('#suppliers').click());
+  await page.getByRole('button',{name:'Industry calendar'}).click();await page.waitForSelector('.cal-list li a, #panel .notice',{timeout:15000});
+  const calAU=await page.evaluate(()=>({country:document.querySelector('select[aria-label="Choose your country"]')?.value,n:document.querySelectorAll('.cal-list li').length,all:[...document.querySelectorAll('.cal-list li')].every(li=>li.dataset.country==='AU'),tax:[...document.querySelectorAll('.cal-tax a')].map(a=>a.href),text:document.querySelector('#panel').innerText}));
+  let calNZ={n:0,all:false,hrefs:[]};
+  if(calAU.country){await page.getByRole('combobox',{name:'Choose your country'}).selectOption('NZ');calNZ=await page.evaluate(()=>({n:document.querySelectorAll('.cal-list li').length,all:[...document.querySelectorAll('.cal-list li')].every(li=>li.dataset.country==='NZ'),hrefs:[...document.querySelectorAll('.cal-list li a')].map(a=>a.href)}))}
+  const ato=calAU.tax.some(h=>h.startsWith('https://www.ato.gov.au/')),banned=/coach ?8|deductible/i.test(calAU.text);
+  line(calAU.country==='AU'&&calAU.n>0&&calAU.all&&ato&&calNZ.n>0&&calNZ.all&&calNZ.hrefs.every(h=>h.startsWith('https://'))&&!banned,'calendar',`AU ${calAU.n} events, NZ ${calNZ.n}; ATO guidance ${ato?'linked':'missing'}; ${banned?'BANNED TEXT SHOWN':'no banned text'}`);
   line(errors.length===0,'page errors',errors.length?errors.slice(0,2).join(' | ').slice(0,160):'none');
   if(framesDir)line(shots.length===4&&shots.every(f=>fs.statSync(f).size>20000),'frames',`${shots.length} written to ${framesDir}`);
  }catch(e){line(false,'check',String(e&&e.message||e).slice(0,160))}

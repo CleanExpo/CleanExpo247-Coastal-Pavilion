@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {searchRange, productUrl, STORE} from './ccw-range.mjs';
+import {searchRange, productUrl, priceText, STORE} from './ccw-range.mjs';
 
 const range = JSON.parse(readFileSync(new URL('./ccw-range.json', import.meta.url), 'utf8'));
 
@@ -12,6 +12,13 @@ test('the snapshot holds the whole storefront, dated, with no prices or stock', 
   assert.deepEqual(range.fields, ['name', 'brand', 'family', 'handle']);
   for (const p of range.products) assert.equal(p.length, 4);
   assert.doesNotMatch(JSON.stringify(range), /price|available|\$\d/i);
+  assert.ok(!('source' in range), 'the served snapshot does not say where it came from');
+});
+
+test('live prices read in Australian dollars, and a missing price never shows as $0', () => {
+  assert.equal(priceText({cents: 743895, from: false, available: true}), '$7,438.95 · available');
+  assert.equal(priceText({cents: 1000, from: true, available: false}), 'from $10.00 · not available online');
+  assert.equal(priceText(null), "Price on CCW's site");
 });
 
 test('every link stays on the CCW store', () => {

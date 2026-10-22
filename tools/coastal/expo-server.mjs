@@ -6,8 +6,10 @@ import {snapshot,refreshCatalogue} from '../purchases/catalogue-feed.mjs';
 import {projectCatalogue} from '../purchases/catalogue-policy.mjs';
 import {createFloorBakeInspector} from './floor-bake-status.mjs';
 import {createExecutor,tools} from '../purchases/purchase-cli.mjs';
+import {createCcwLive} from './ccw-live.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const floorStatus=createFloorBakeInspector(root);
+const ccwLive=createCcwLive(process.env.COASTAL_CCW_ORIGIN?{origin:process.env.COASTAL_CCW_ORIGIN}:{});
 const port=Number(process.env.COASTAL_PORT||8896),origin='http://127.0.0.1:'+port;
 let catalogue=snapshot,refreshing=null;
 const refresh=()=>refreshing??=(refreshCatalogue().then(c=>{
@@ -24,6 +26,7 @@ const server=http.createServer(async(q,r)=>{
  let pathname=url.pathname.replace(/^\/(trade-hall|hall\/view)(?=\/)/,'');
  if(pathname==='/api/visual-status'&&q.method==='GET')return json(r,200,{floorBake:floorStatus()});
  if(pathname==='/api/catalogue'&&q.method==='GET')return json(r,200,{...projectCatalogue(catalogue),refreshing:!!refreshing});
+ if(pathname==='/api/ccw-live'&&q.method==='GET')return json(r,200,await ccwLive((url.searchParams.get('handles')||'').split(',').filter(Boolean)));
  if(pathname==='/api/tool-definitions'&&q.method==='GET')return json(r,200,{tools});
  if(pathname==='/api/tools'&&q.method==='POST'){
   if(q.headers.origin!==origin||!/^application\/json/.test(q.headers['content-type']||''))return json(r,403,{ok:false,error:{code:'ORIGIN_REJECTED'}});
@@ -33,7 +36,7 @@ const server=http.createServer(async(q,r)=>{
  }
  if(!['GET','HEAD'].includes(q.method)){r.writeHead(405);return r.end();}
  if(pathname==='/')pathname='/coastal-expo.html';
- if(!/^\/(coastal-expo\.html|index\.html|tools\/purchases\/source-format\.mjs|tools\/coastal\/(expo\.mjs|expo\.css|hall-music\.mjs|hall-music\.css|expo-population\.mjs|boulevard\.mjs|booth-fitout\.candidate\.mjs|expo-lighting\.mjs|expo-commercial\.mjs|expo-commercial\.css|expo-advice\.mjs|expo-advice\.css|psychro\.mjs|units\.mjs|drying-lab\.mjs|equipment-specs\.json|ccw-range\.mjs|ccw-range\.json)|models\/coastal\/[a-z0-9.-]+|models\/(tech|rep|pm|idle_m|idle_f|talk|dehu|mover|plant|tree)(_[0-2])?\.(json|jpg)|media\/[a-z0-9-]+\.mp4|media\/ash-and-timber\/(know-our-name|smoke-black-sky)\.(mp4|webm)|logos\/[a-z0-9-]+\.png)$/.test(pathname)){r.writeHead(404);return r.end();}
+ if(!/^\/(coastal-expo\.html|index\.html|tools\/purchases\/source-format\.mjs|tools\/coastal\/(expo\.mjs|expo\.css|hall-music\.mjs|hall-music\.css|expo-population\.mjs|boulevard\.mjs|booth-fitout\.candidate\.mjs|expo-lighting\.mjs|expo-commercial\.mjs|expo-commercial\.css|expo-advice\.mjs|expo-advice\.css|psychro\.mjs|units\.mjs|drying-lab\.mjs|equipment-specs\.json|ccw-range\.mjs|ccw-range\.json|industry-calendar\.mjs|industry-calendar\.json)|models\/coastal\/[a-z0-9.-]+|models\/(tech|rep|pm|idle_m|idle_f|talk|dehu|mover|plant|tree)(_[0-2])?\.(json|jpg)|media\/[a-z0-9-]+\.mp4|media\/ash-and-timber\/(know-our-name|smoke-black-sky)\.(mp4|webm)|logos\/[a-z0-9-]+\.png)$/.test(pathname)){r.writeHead(404);return r.end();}
  const file=path.join(root,pathname);let stat;try{stat=fs.statSync(file);}catch{r.writeHead(404);return r.end();}
  const headers={'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Accept-Ranges':'bytes'};
  let start=0,end=stat.size-1,status=200;
