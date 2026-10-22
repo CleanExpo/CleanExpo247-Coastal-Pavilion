@@ -5,6 +5,7 @@
 import {spawn, spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import net from 'node:net';
+import os from 'node:os';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
@@ -52,7 +53,7 @@ async function main() {
 
   await check('unit', async () => {
     const r = run('npm', ['test']);
-    const pass = (r.out.match(/^# pass (\d+)/m) || [])[1], fail = (r.out.match(/^# fail (\d+)/m) || [])[1];
+    const pass = (r.out.match(/^(?:#|ℹ) pass (\d+)/m) || [])[1], fail = (r.out.match(/^(?:#|ℹ) fail (\d+)/m) || [])[1];
     const summary = pass !== undefined ? `${pass} passed, ${fail} failed` : lastLine(r.out);
     return [r.code === 0 ? 'green' : 'red', summary];
   });
@@ -112,8 +113,10 @@ async function main() {
     if (!origin) return ['unknown', 'local server not running'];
     let playwright = null;
     try { playwright = createRequire(path.join(root, 'package.json'))('playwright'); } catch {}
-    if (!playwright) {
-      const g = run('npm', ['root', '-g'], {timeout: 30000}).out.trim();
+    // Global installs: npm's own answer first, then the usual prefixes (checks may run with a stripped environment).
+    const globalRoots = [run('npm', ['root', '-g'], {timeout: 30000}).out.trim(), path.join(os.homedir(), '.local/lib/node_modules'), '/opt/homebrew/lib/node_modules', '/usr/local/lib/node_modules'];
+    for (const g of globalRoots) {
+      if (playwright || !g || !fs.existsSync(path.join(g, 'playwright', 'package.json'))) continue;
       try { playwright = createRequire(path.join(g, 'noop.js'))('playwright'); } catch {}
     }
     if (!playwright) return ['unknown', 'Playwright is not installed (local or global)'];
