@@ -1,0 +1,19 @@
+{
+  "schema": "done/1",
+  "work_id": "w_8f45f8e61f4e",
+  "contract_digest": "2a85746fb913c603611880168b84a0bc71d295298e3d50eaae23f70fa71bd586",
+  "baseline_head": "a66251b21a40b3b4f875a9d140ea9d681f521ff6",
+  "identity_key": "feat/blvd-polish-20261022@/Volumes/Mini Mini 2T Storage/code/TradeHall/repo/.git/worktrees/blvd-polish-20261022",
+  "locked_at_utc": "2026-10-22T14:08:34Z",
+  "criteria_count": 10,
+  "recipe_pins": {
+    "work/w_8f45f8e61f4e/light-stats.sh": "3c584b1bb381c708650ac454fe2496ba20b57032bdc182f8921c6c2975c98ea9",
+    "work/w_8f45f8e61f4e/sabotage-glow.sh": "e576ac67c33b73758556e303b2e6d2a2fec4ff866f6fe47c63ab4cf8f894920a",
+    "work/w_8f45f8e61f4e/sabotage-previews.sh": "98a7538e167c8ee53c8a951506cbeee3dd239a9457c75f567c75b5e90043fd3f",
+    "work/w_8f45f8e61f4e/sabotage.sh": "7876dd0416c961f47371ebffbf599598b04eeed4e735e3541082976b300ae52b",
+    "work/w_8f45f8e61f4e/baseline/blvd-walk-0.jpg": "3c8760f26dd023284caeed6ef09c9aee0d5580876de85c2b42e295b975d876b6",
+    "work/w_8f45f8e61f4e/baseline/blvd-walk-1.jpg": "a0adbbd4e63ce1852848d4932618707d4f439f697ac59831af70d3d51e715441",
+    "work/w_8f45f8e61f4e/baseline/blvd-walk-2.jpg": "825490c3a43235943e542eeb5e14503a01d5e48de756c9681d61f210c556c5a8",
+    "work/w_8f45f8e61f4e/baseline/blvd-walk-3.jpg": "54f278816535e194e55bfb60cf4e0de7ddacaea1829510bcfb03857bb6facc99"
+  }
+}
