@@ -15,7 +15,8 @@ test('the shipped calendar is valid, dated, carries no provenance and names no e
   assert.doesNotMatch(text, /coach ?8/i);
   assert.doesNotMatch(text, /"source"|aggregat|search result|clocate|10times/i);
   assert.ok(!('source' in cal));
-  for (const e of cal.events) assert.doesNotMatch(e.note, /\b[a-z0-9-]+\.(com|org|net|au|nz|uk)\b|page|listed|taken from|calendar|infer/i, e.title);
+  for (const t of cal.notYetAnnounced) assert.ok(!cal.events.some(e => e.country === t.country && e.title.startsWith(t.title)), `${t.title} is both dated and "not yet announced"`);
+  for (const e of cal.events) assert.doesNotMatch(e.note,/\b[a-z0-9-]+\.(com|org|net|au|nz|uk)\b|page|listed|taken from|calendar|infer/i, e.title);
 });
 
 test('validation refuses an excluded business, a missing official link and backwards dates', () => {
