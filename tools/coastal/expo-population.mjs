@@ -15,7 +15,7 @@ export async function populate(scene,camera){
   if(!assets[name])return null;x+=x>13?3:x>4?2:x< -4?-2:0;const g=clone(assets[name].scene),box=new T.Box3().setFromObject(g),size=box.getSize(new T.Vector3());
   const human=['tech','rep','pm'].includes(name);g.scale.setScalar(human?height/1.78:height/size.y);g.position.set(x,0,z);g.rotation.y=yaw;scene.add(g);g.updateMatrixWorld(true);
   const bounds=new T.Box3().setFromObject(g);if(!human){g.position.y-=bounds.min.y;if(fitoutCandidate&&['dehu','mover'].includes(name)&&z>0)g.position.y+=.275;}g.userData.population={name,human};if(human)g.visible=show; // Figures stay held out of architectural review except the Boulevard visitors below.
-  g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(human){const materials=Array.isArray(o.material)?o.material:[o.material];for(const m of materials){m.metalness=0;m.roughness=.82}}}});return g;
+  g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(human){const materials=Array.isArray(o.material)?o.material:[o.material];for(const m of materials){m.metalness=0;m.roughness=.82;m.emissiveIntensity=0.25}}}});return g;
  }
  function rest(g){const m={};g.traverse(o=>{if(o.name)m[o.name]={q:o.quaternion.clone(),p:o.position.clone()}});return m}
  function idle(name,g,clipAsset){

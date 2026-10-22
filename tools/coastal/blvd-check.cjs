@@ -26,7 +26,10 @@ function loadPlaywright(){
   await page.waitForFunction(()=>window.coastalExpo&&window.coastalExpo.populated,null,{timeout:120000});
   const state=await page.evaluate(()=>{const e=window.coastalExpo,b=e.scene.userData.boulevard||{booths:[],errors:['boulevard not built']};
    const walk=[];for(let z=16.5;z>=-20;z-=.25)if(e.blocked(-3.5,z))walk.push(+z.toFixed(2));
-   return {booths:b.booths,errors:[...(b.errors||[]),...((e.population&&e.population.errors)||[])],screens:b.screens||0,lights:b.lights||0,walk}});
+   // Visible visitors (standing and walking) and the strongest self-glow on any of their materials.
+   const figs=[];e.scene.traverse(o=>{if(o.userData.population?.human&&o.visible)figs.push(o)});figs.push(...(b.walkers||[]));
+   let glow=0;for(const g of figs)g.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))glow=Math.max(glow,(m.emissiveIntensity??0)*Math.max(m.emissive?.r||0,m.emissive?.g||0,m.emissive?.b||0))});
+   return {figures:figs.length,glow,booths:b.booths,errors:[...(b.errors||[]),...((e.population&&e.population.errors)||[])],screens:b.screens||0,lights:b.lights||0,walk}});
   const dressed=state.booths.filter(b=>b.header&&b.screen&&b.light);
   line(dressed.length>=8,'booths',`${dressed.length} dressed of ${state.booths.length} (${state.booths.map(b=>b.name).join(', ')||'none'})`);
   const pods=state.booths.filter(b=>b.side==='west').length,fresh=state.booths.length-pods;
@@ -37,6 +40,7 @@ function loadPlaywright(){
   const before=await where();await page.waitForTimeout(3000);const after=await where();
   const moved=before.filter((p,i)=>after[i]&&Math.hypot(after[i][0]-p[0],after[i][1]-p[1])>1).length;
   line(moved>=4,'walkers',`${moved} of ${before.length} visitors walked more than 1 m in 3 s`);
+  line(state.figures>=12&&state.glow<=.3,'figures',`${state.figures} visible visitors, strongest self-glow ${state.glow.toFixed(2)} (needs <= 0.30)`);
   line(state.errors.length===0,'assets',state.errors.length?state.errors.join(', '):'all Boulevard and population assets loaded');
   // Walk the aisle with the real controls and keep scene-only frames (overlays hidden) for review and the lighting check.
   await page.addStyleTag({content:'.scene-caption,#status,[data-move],.location,#walk-tip,#explore{visibility:hidden!important}'});
