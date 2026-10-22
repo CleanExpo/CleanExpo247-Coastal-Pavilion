@@ -76,9 +76,9 @@ function loadPlaywright(){
   await page.getByRole('button',{name:'Browse the full CCW range'}).click();await page.waitForSelector('.range-list li a',{timeout:15000});
   const all=await page.evaluate(()=>+document.querySelector('[aria-live][data-total]').dataset.total);
   await page.getByRole('searchbox',{name:'Search the CCW range'}).fill('LGR 7000');
-  const found=await page.evaluate(()=>({total:+document.querySelector('[aria-live][data-total]').dataset.total,hrefs:[...document.querySelectorAll('.range-list li a')].map(a=>a.href)}));
-  const store='https://ccwonline.com.au/products/',rangeOk=all===range.count&&found.total>0&&found.total<all&&found.hrefs.includes(store+'dri-eaz-dehumidifier-lgr-7000xl-230volt')&&found.hrefs.every(h=>h.startsWith(store));
-  line(rangeOk,'ccw range',`${all} of ${range.count} products listed; "LGR 7000" finds ${found.total}, links on ${found.hrefs.every(h=>h.startsWith(store))?'ccwonline.com.au only':'another host'}`);
+  const found=await page.evaluate(()=>({total:+document.querySelector('[aria-live][data-total]').dataset.total,hrefs:[...document.querySelectorAll('.range-list li a')].map(a=>a.href),boxW:Math.round(document.querySelector('.search-row input[type=search]').getBoundingClientRect().width)}));
+  const store='https://ccwonline.com.au/products/',rangeOk=all===range.count&&found.total>0&&found.total<all&&found.hrefs.includes(store+'dri-eaz-dehumidifier-lgr-7000xl-230volt')&&found.hrefs.every(h=>h.startsWith(store))&&found.boxW>=200;
+  line(rangeOk,'ccw range',`${all} of ${range.count} products listed; "LGR 7000" finds ${found.total}, links on ${found.hrefs.every(h=>h.startsWith(store))?'ccwonline.com.au only':'another host'}, search box ${found.boxW}px`);
   line(errors.length===0,'page errors',errors.length?errors.slice(0,2).join(' | ').slice(0,160):'none');
   if(framesDir)line(shots.length===4&&shots.every(f=>fs.statSync(f).size>20000),'frames',`${shots.length} written to ${framesDir}`);
  }catch(e){line(false,'check',String(e&&e.message||e).slice(0,160))}
