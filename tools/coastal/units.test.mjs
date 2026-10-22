@@ -17,6 +17,7 @@ test('imperial factors match published definitions', () => {
   near(imperial.water.from(58), 122.58, 0.01, '58 L/day in US pints');
   near(imperial.pressure.from(101.325), 29.921, 1e-3, 'standard atmosphere in inHg');
   near(imperial.length.from(1000), 3280.84, 0.01, '1000 m in ft');
+  near(imperial.mass.from(15.4), 33.95, 0.01, '15.4 kg in lb'); // listing: 15.4 kg (34 lb)
 });
 
 test('to() inverts from() for the editable quantities', () => {

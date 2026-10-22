@@ -37,3 +37,12 @@ test('no depression means no removal', () => {
   const room = airState(24, 0.65);
   assert.equal(removalLitresPerDay(513, room, room), 0);
 });
+
+test('air movers: published airflow converts exactly; a missing figure stays missing', () => {
+  const x400 = specs.airMovers.find(m => m.id === 'ccw-xpower-x400'), razor = specs.airMovers.find(m => m.id === 'ccw-razorback-maxxair-aam');
+  assert.equal(x400.airflowPublished.unit, 'CFM');
+  assert.ok(Math.abs(x400.airflowM3h - x400.airflowPublished.value * 1.69901079552) < 0.001, `${x400.airflowM3h} m3/h`);
+  assert.equal(razor.airflowM3h, null);
+  assert.equal(razor.airflowPublished, null);
+  for (const m of specs.airMovers) assert.match(m.source.url, /^https:\/\/ccwonline\.com\.au\/products\//);
+});

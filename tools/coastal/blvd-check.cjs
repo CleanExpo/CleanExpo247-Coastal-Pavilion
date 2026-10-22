@@ -62,13 +62,14 @@ function loadPlaywright(){
   const want=removalLitresPerDay(513,airState(24,.65),airState(33,.28));
   await page.evaluate(()=>{try{localStorage.removeItem('tradehall-units-v1')}catch{}document.querySelector('#suppliers').click()});
   await page.getByRole('button',{name:'Drying Lab'}).click();await page.waitForSelector('.lab-results[data-litres]',{timeout:15000});
-  const read=()=>page.evaluate(()=>{const t=document.querySelector('.lab-results');return {units:t.dataset.units,litres:+t.dataset.litres,text:t.innerText,water:[...t.rows].find(r=>r.cells[0].textContent==='Water removed').cells[1].textContent}});
+  const read=()=>page.evaluate(()=>{const t=document.querySelector('.lab-results');return {units:t.dataset.units,litres:+t.dataset.litres,text:t.innerText,water:[...t.rows].find(r=>r.cells[0].textContent==='Water removed').cells[1].textContent,movers:Object.fromEntries([...document.querySelectorAll('.lab-movers tr[data-mover]')].map(r=>[r.dataset.mover,r.cells[1].textContent]))}});
   const metric=await read();if(framesDir)await page.locator('#panel').screenshot({path:path.join(framesDir,'lab-metric.jpg')});
   await page.getByRole('button',{name:'US (imperial)'}).click();const imperial=await read();if(framesDir)await page.locator('#panel').screenshot({path:path.join(framesDir,'lab-imperial.jpg')});
   await page.getByRole('button',{name:'Australian (metric)'}).click();const back=await read();
   const pints=parseFloat(imperial.water.replace(/,/g,'')),labOk=metric.units==='metric'&&Math.abs(metric.litres-want)<1e-9&&metric.water===want.toFixed(1)+' L/day'&&!/GPP|°F|CFM|pints|inHg/.test(metric.text)
-   &&imperial.units==='imperial'&&imperial.litres===metric.litres&&/pints\/day$/.test(imperial.water)&&Math.abs(pints-want/0.473176473)<.06&&/GPP/.test(imperial.text)&&/°F/.test(imperial.text)&&back.water===metric.water;
-  line(labOk,'drying lab',`metric ${metric.water} (Node ${want.toFixed(2)}), imperial ${imperial.water}, back to ${back.water}`);
+   &&imperial.units==='imperial'&&imperial.litres===metric.litres&&/pints\/day$/.test(imperial.water)&&Math.abs(pints-want/0.473176473)<.06&&/GPP/.test(imperial.text)&&/°F/.test(imperial.text)&&back.water===metric.water
+   &&metric.movers['ccw-xpower-x400']==='2,718 m³/h'&&imperial.movers['ccw-xpower-x400']==='1,600 CFM'&&metric.movers['ccw-razorback-maxxair-aam']==='not published'&&imperial.movers['ccw-razorback-maxxair-aam']==='not published';
+  line(labOk,'drying lab',`metric ${metric.water} (Node ${want.toFixed(2)}), imperial ${imperial.water}, back to ${back.water}; X-400 ${metric.movers['ccw-xpower-x400']} / ${imperial.movers['ccw-xpower-x400']}, Razorback ${metric.movers['ccw-razorback-maxxair-aam']}`);
   line(errors.length===0,'page errors',errors.length?errors.slice(0,2).join(' | ').slice(0,160):'none');
   if(framesDir)line(shots.length===4&&shots.every(f=>fs.statSync(f).size>20000),'frames',`${shots.length} written to ${framesDir}`);
  }catch(e){line(false,'check',String(e&&e.message||e).slice(0,160))}

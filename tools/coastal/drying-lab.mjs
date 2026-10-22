@@ -39,8 +39,10 @@ export function renderLab(container, specs, storage = null) {
   const labels = {roomT: 'Room temperature', roomRH: 'Room relative humidity (%)', outT: 'Outlet temperature', outRH: 'Outlet relative humidity (%)', elev: 'Site elevation'};
   const grid = el('div', null, 'lab-grid'); grid.append(...Object.values(f).map(x => x.wrap));
   const out = el('table', null, 'lab-results'), note = el('p', null, 'muted'), source = el('p', null, 'muted');
+  const movers = el('table', null, 'lab-results lab-movers');
   out.setAttribute('aria-live', 'polite');
   container.append(toggle, select, grid, out, note, source);
+  if (specs.airMovers?.length) container.append(el('h3', 'Air movers on the CCW stand'), movers);
   const row = (k, ...cells) => {const tr = el('tr'); tr.append(el('th', k), ...cells.map(c => el('td', c))); return tr};
   const si = x => x.qty ? u[x.qty].to(+x.input.value) : +x.input.value;
   function paintFields() {
@@ -51,6 +53,13 @@ export function renderLab(container, specs, storage = null) {
     }
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.units === system));
     out.dataset.units = system;
+    paintMovers();
+  }
+  // Published figures only: a missing airflow reads 'not published', never an estimate.
+  function paintMovers() {
+    movers.replaceChildren(row('', 'Airflow', 'Electrical', 'Mass'), ...(specs.airMovers || []).map(m => {
+      const tr = row(m.name, m.airflowM3h == null ? 'not published' : show('airflow', m.airflowM3h), m.watts ? `${m.watts} W (${m.amps} A at ${m.volts} V)` : `${m.amps} A at ${m.volts} V`, show('mass', m.massKg));
+      tr.dataset.mover = m.id; tr.title = `${m.note} Source: ${m.source.url} (retrieved ${m.source.retrievedAt}).`; return tr}));
   }
   function setSystem(key) {system = key; u = SYSTEMS[key]; saveSystem(storage, key); paintFields(); update()}
   function update() {
