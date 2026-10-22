@@ -1,0 +1,135 @@
+{
+  "schema": "done/1",
+  "work_id": "w_976c3048d1a4",
+  "version": 13,
+  "supersedes": "w_99758fafc7e4",
+  "goal": "Trade Hall round 10: browse the full CCW range (1,739 products, names and brands only, links to ccwonline.com.au) from the supplier panel; no regression",
+  "created_at_utc": "2026-10-22T15:19:13Z",
+  "identity_key": "feat/blvd-polish-20261022@/Volumes/Mini Mini 2T Storage/code/TradeHall/repo/.git/worktrees/blvd-polish-20261022",
+  "baseline_observed": {
+    "head": "4811243a3c7344ccbb665e7e58b2a7dbc7dd8b3e",
+    "branch": "feat/blvd-polish-20261022",
+    "dirty_count": 1
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "text": "Packages install from the lockfile and the full unit suite passes (CI parity).",
+      "recipe": "npm ci --ignore-scripts --no-audit --no-fund >/dev/null 2>&1 && npm test >/dev/null 2>&1",
+      "timeout": 600,
+      "statement": "Packages install from the lockfile and the full unit suite passes (CI parity)."
+    },
+    {
+      "id": "C2",
+      "text": "th-check runs all 8 local capabilities and every one is green; exit 0 (no regression elsewhere in the Hall).",
+      "recipe": "node tools/launch/th-check.mjs > /tmp/blvd-c2.txt 2>&1; rc=$?; cat /tmp/blvd-c2.txt; test $rc -eq 0 && test $(grep -cE '^green +' /tmp/blvd-c2.txt) -eq 8",
+      "timeout": 900,
+      "statement": "th-check runs all 8 local capabilities and every one is green; exit 0 (no regression elsewhere in the Hall)."
+    },
+    {
+      "id": "C3",
+      "text": "blvd-check: the Hall loads with 0 page errors; at least 11 dressed booths (all 6 owned pods, including BRII, IAQ Magazine and the Carpet Cleaners Warehouse demo pod, + 5 new), each with a lit header and a screen; the aisle centreline is walkable from z=16.5 to z=-20; at least 4 walking visitors each move more than 1 m in 3 s; walk frames are written. Exit 0.",
+      "recipe": "node tools/coastal/blvd-check.cjs --frames /tmp/blvd-c3-frames",
+      "timeout": 600,
+      "statement": "blvd-check: the Hall loads with 0 page errors; at least 11 dressed booths (all 6 owned pods, including BRII, IAQ Magazine and the Carpet Cleaners Warehouse demo pod, + 5 new), each with a lit header and a screen; the aisle centreline is walkable from z=16.5 to z=-20; at least 4 walking visitors each move more than 1 m in 3 s; walk frames are written. Exit 0."
+    },
+    {
+      "id": "C4",
+      "text": "Positive control: in a throwaway copy where the Boulevard build returns nothing, blvd-check exits 1 and names the missing booths.",
+      "recipe": "bash .claude/done/work/w_976c3048d1a4/sabotage.sh",
+      "timeout": 600,
+      "statement": "Positive control: in a throwaway copy where the Boulevard build returns nothing, blvd-check exits 1 and names the missing booths."
+    },
+    {
+      "id": "C5",
+      "text": "Lighting has depth: on the 4 scene-only walk frames from blvd-check, every frame has a 10th-to-90th percentile brightness spread of at least 170 (baseline 139-163), and the mean brightness is between 95 and 132 (baseline 143.3).",
+      "statement": "Lighting has depth: on the 4 scene-only walk frames from blvd-check, every frame has a 10th-to-90th percentile brightness spread of at least 170 (baseline 139-163), and the mean brightness is between 95 and 132 (baseline 143.3).",
+      "timeout": 600,
+      "recipe": "rm -rf /tmp/blvd-c5-frames; node tools/coastal/blvd-check.cjs --frames /tmp/blvd-c5-frames >/dev/null 2>&1; bash .claude/done/work/w_976c3048d1a4/light-stats.sh /tmp/blvd-c5-frames"
+    },
+    {
+      "id": "C6",
+      "text": "Positive control for C5: the lighting check run on the stored baseline frames (today's lighting) exits 1 and names the depth failure.",
+      "statement": "Positive control for C5: the lighting check run on the stored baseline frames (today's lighting) exits 1 and names the depth failure.",
+      "timeout": 120,
+      "recipe": "out=\"$(bash .claude/done/work/w_976c3048d1a4/light-stats.sh .claude/done/work/w_976c3048d1a4/baseline 2>&1)\"; rc=$?; echo \"$out\"; test $rc -eq 1 && echo \"$out\" | grep -qE '^red +depth'"
+    },
+    {
+      "id": "C7",
+      "text": "Visitors are shaped by the scene light: blvd-check reports a green figures line, meaning at least 12 visible visitors (8 standing + 4 walking) and no visitor material glows above 0.30 (the source models glow at 1.0).",
+      "statement": "Visitors are shaped by the scene light: blvd-check reports a green figures line, meaning at least 12 visible visitors (8 standing + 4 walking) and no visitor material glows above 0.30 (the source models glow at 1.0).",
+      "timeout": 600,
+      "recipe": "node tools/coastal/blvd-check.cjs > /tmp/blvd-c7.txt 2>&1; cat /tmp/blvd-c7.txt; grep -qE '^green +figures' /tmp/blvd-c7.txt"
+    },
+    {
+      "id": "C8",
+      "text": "Positive control for C7: in a throwaway copy with the glow fix removed, blvd-check exits 1 and names the figures failure.",
+      "statement": "Positive control for C7: in a throwaway copy with the glow fix removed, blvd-check exits 1 and names the figures failure.",
+      "timeout": 600,
+      "recipe": "bash .claude/done/work/w_976c3048d1a4/sabotage-glow.sh"
+    },
+    {
+      "id": "C9",
+      "text": "Film zone screens are alive: blvd-check reports a green previews line, meaning the Demo Theatre, CARSI Theatre, Breakout 1 and Breakout 2 screens each show a video texture of their own film, playing past 0.5 s, once the viewer is in that zone.",
+      "statement": "Film zone screens are alive: blvd-check reports a green previews line, meaning the Demo Theatre, CARSI Theatre, Breakout 1 and Breakout 2 screens each show a video texture of their own film, playing past 0.5 s, once the viewer is in that zone.",
+      "timeout": 600,
+      "recipe": "node tools/coastal/blvd-check.cjs > /tmp/blvd-c9.txt 2>&1; cat /tmp/blvd-c9.txt; grep -qE '^green +previews' /tmp/blvd-c9.txt"
+    },
+    {
+      "id": "C10",
+      "text": "Positive control for C9: in a throwaway copy with the screen previews removed, blvd-check exits 1 and names the previews failure.",
+      "statement": "Positive control for C9: in a throwaway copy with the screen previews removed, blvd-check exits 1 and names the previews failure.",
+      "timeout": 600,
+      "recipe": "bash .claude/done/work/w_976c3048d1a4/sabotage-previews.sh"
+    },
+    {
+      "id": "C11",
+      "text": "Physics, units and Drying Lab maths: psychro.mjs, units.mjs and drying-lab.mjs pass 16 tests, and ccw-range.mjs 3 more (19) (TAP reporter forced): ASHRAE 2017 tables, Example 1 and PsychroLib 2.5.0 agreement (vendored byte for byte, sha256 c1622038...7b59); exact metric/imperial factors; removal and implied depression from published LGR 7000XLi figures; air mover airflow converted exactly from published CFM, missing figures left missing; the CCW range snapshot has every product, no prices or stock, and every link stays on ccwonline.com.au/products/.",
+      "statement": "Physics, units and Drying Lab maths: psychro.mjs, units.mjs and drying-lab.mjs pass 16 tests, and ccw-range.mjs 3 more (19) (TAP reporter forced): ASHRAE 2017 tables, Example 1 and PsychroLib 2.5.0 agreement (vendored byte for byte, sha256 c1622038...7b59); exact metric/imperial factors; removal and implied depression from published LGR 7000XLi figures; air mover airflow converted exactly from published CFM, missing figures left missing; the CCW range snapshot has every product, no prices or stock, and every link stays on ccwonline.com.au/products/.",
+      "timeout": 120,
+      "recipe": "out=\"$(node --test --test-reporter=tap tools/coastal/psychro.test.mjs tools/coastal/units.test.mjs tools/coastal/drying-lab.test.mjs tools/coastal/ccw-range.test.mjs 2>&1)\"; rc=$?; echo \"$out\" | grep -E '^# (tests|pass|fail)|^not ok'; test $rc -eq 0 && echo \"$out\" | grep -qE '^# pass 19$' && echo \"$out\" | grep -qE '^# fail 0$'"
+    },
+    {
+      "id": "C12",
+      "text": "Positive control for C11: a 0.4 ppm change to one Hyland-Wexler coefficient makes the physics tests fail.",
+      "statement": "Positive control for C11: a 0.4 ppm change to one Hyland-Wexler coefficient makes the physics tests fail.",
+      "timeout": 120,
+      "recipe": "bash .claude/done/work/w_976c3048d1a4/sabotage-psychro.sh"
+    },
+    {
+      "id": "C13",
+      "text": "Drying Lab in the Hall: opened from the supplier panel it starts in Australian metric with no US units shown, its L/day equals the Node calculation for the example readings, the US (imperial) toggle shows pints/day, GPP and degrees F with the same underlying litres, and switching back restores the metric figure; the air mover table shows the XPOWER X-400 as 2,718 m\u00b3/h / 1,600 CFM and the Razorback MaxxAir as 'not published' in both systems (blvd-check green drying lab line).",
+      "statement": "Drying Lab in the Hall: opened from the supplier panel it starts in Australian metric with no US units shown, its L/day equals the Node calculation for the example readings, the US (imperial) toggle shows pints/day, GPP and degrees F with the same underlying litres, and switching back restores the metric figure; the air mover table shows the XPOWER X-400 as 2,718 m\u00b3/h / 1,600 CFM and the Razorback MaxxAir as 'not published' in both systems (blvd-check green drying lab line).",
+      "timeout": 300,
+      "recipe": "node tools/coastal/blvd-check.cjs --frames /tmp/blvd-c13-frames > /tmp/blvd-c13.txt 2>&1; cat /tmp/blvd-c13.txt; grep -qE '^green +drying lab' /tmp/blvd-c13.txt"
+    },
+    {
+      "id": "C14",
+      "text": "Positive control for C13: in a throwaway copy with the US pint factor set to 0.5 L, blvd-check exits 1 and names the drying lab failure.",
+      "statement": "Positive control for C13: in a throwaway copy with the US pint factor set to 0.5 L, blvd-check exits 1 and names the drying lab failure.",
+      "timeout": 300,
+      "recipe": "bash .claude/done/work/w_976c3048d1a4/sabotage-lab.sh"
+    },
+    {
+      "id": "C15",
+      "text": "Positive control for C13 air movers: in a throwaway copy where the Razorback is given an invented 3000 m\u00b3/h airflow, blvd-check exits 1 and names the drying lab failure.",
+      "statement": "Positive control for C13 air movers: in a throwaway copy where the Razorback is given an invented 3000 m\u00b3/h airflow, blvd-check exits 1 and names the drying lab failure.",
+      "timeout": 300,
+      "recipe": "bash .claude/done/work/w_976c3048d1a4/sabotage-movers.sh"
+    },
+    {
+      "id": "C16",
+      "text": "Full CCW range in the Hall: 'Browse the full CCW range' in the supplier panel lists every product in the snapshot, a search for 'LGR 7000' narrows it and finds the LGR 7000XLi, and every link points at ccwonline.com.au/products/ (blvd-check green ccw range line).",
+      "statement": "Full CCW range in the Hall: 'Browse the full CCW range' in the supplier panel lists every product in the snapshot, a search for 'LGR 7000' narrows it and finds the LGR 7000XLi, and every link points at ccwonline.com.au/products/ (blvd-check green ccw range line).",
+      "timeout": 300,
+      "recipe": "node tools/coastal/blvd-check.cjs > /tmp/blvd-c16.txt 2>&1; cat /tmp/blvd-c16.txt; grep -qE '^green +ccw range' /tmp/blvd-c16.txt"
+    },
+    {
+      "id": "C17",
+      "text": "Positive control for C16: in a throwaway copy whose product links point at example.com, blvd-check exits 1 and names the ccw range failure.",
+      "statement": "Positive control for C16: in a throwaway copy whose product links point at example.com, blvd-check exits 1 and names the ccw range failure.",
+      "timeout": 300,
+      "recipe": "bash .claude/done/work/w_976c3048d1a4/sabotage-range.sh"
+    }
+  ]
+}
