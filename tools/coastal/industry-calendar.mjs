@@ -71,6 +71,10 @@ export function renderCalendar(container, cal, storage, today) {
   const doc = container.ownerDocument, el = (tag, text, cls) => {const e = doc.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e};
   const checked = new Date(cal.checkedAt + 'T00:00:00').toLocaleDateString('en-AU', {day: 'numeric', month: 'long', year: 'numeric'});
   container.append(el('p', `Trade shows, conferences and training for cleaning and the trades around it. Dates checked ${checked}; confirm on the official page before you book.`, 'muted'));
+  if (!liveCountries(cal, today).length) {
+    container.append(el('p', 'No upcoming events are listed right now.', 'status'));
+    return {update() {}};
+  }
   const row = el('div', null, 'search-row'), country = el('select'), city = el('select'), industry = el('select');
   country.setAttribute('aria-label', 'Choose your country'); city.setAttribute('aria-label', 'City'); industry.setAttribute('aria-label', 'Industry');
   country.append(...liveCountries(cal, today).map(c => Object.assign(el('option', COUNTRIES[c].name), {value: c})));

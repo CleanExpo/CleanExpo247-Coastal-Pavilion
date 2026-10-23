@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {validateCalendar, liveCountries, upcoming, cities, dateRange, savedCountry, chooseCountry, COUNTRY_KEY} from './industry-calendar.mjs';
+import {validateCalendar, liveCountries, upcoming, cities, dateRange, savedCountry, chooseCountry, renderCalendar, COUNTRY_KEY} from './industry-calendar.mjs';
 import {UNIT_KEY} from './units.mjs';
 
 const cal = JSON.parse(readFileSync(new URL('./industry-calendar.json', import.meta.url), 'utf8'));
@@ -58,4 +58,13 @@ test('country choice is remembered, and sets units only for a first-time visitor
   assert.equal(t.getItem(UNIT_KEY), 'metric');
   const u = store(); u.setItem(COUNTRY_KEY, 'ZZ');
   assert.equal(savedCountry(u, cal, today), 'AU');
+});
+
+test('with no upcoming event anywhere the panel shows an empty state instead of crashing', () => {
+  const node = () => ({children: [], dataset: {}, textContent: '', value: '', append(...c) {this.children.push(...c)},
+    replaceChildren(...c) {this.children = c}, setAttribute() {}, addEventListener() {}});
+  const doc = {createElement: node, createTextNode: text => ({textContent: text})};
+  const container = Object.assign(node(), {ownerDocument: doc});
+  assert.doesNotThrow(() => renderCalendar(container, cal, store(), '2099-01-01'));
+  assert.ok(container.children.some(c => /No upcoming events/.test(c.textContent)));
 });
