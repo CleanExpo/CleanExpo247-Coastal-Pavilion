@@ -33,3 +33,7 @@ test('the saved choice defaults to metric and survives a broken store', () => {
   assert.equal(savedSystem(broken), 'metric');
   assert.doesNotThrow(() => saveSystem(broken, 'imperial'));
 });
+
+test('a missing reading stays missing in every unit, so the page shows - rather than a converted zero', () => {
+  for (const sys of [metric, imperial]) for (const [q, d] of Object.entries(sys)) if (d.from) assert.equal(d.from(null), null, q);
+});
