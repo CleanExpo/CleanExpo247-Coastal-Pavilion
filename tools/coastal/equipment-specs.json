@@ -1,0 +1,49 @@
+{
+  "version": "2026-10-23",
+  "note": "Rated figures exactly as published. Each record names its source page and retrieval date; published figures change, so revalidate before quoting.",
+  "dehumidifiers": [
+    {
+      "id": "ccw-lgr-7000xli",
+      "name": "Dri-Eaz LGR 7000XLi Dehumidifier 230V",
+      "sku": "F412-230V",
+      "vendor": "Carpet Cleaners Warehouse",
+      "airflowM3h": 513,
+      "airflowNote": "Maximum airflow as published; real airflow falls with filter loading and ducting.",
+      "ratings": [
+        {"label": "AHAM", "tempC": 26.667, "rh": 0.60, "litresPerDay": 58, "note": "The AHAM test condition is defined as 80 F / 60 % RH; the listing rounds it to 26.7 C."},
+        {"label": "Maximum", "tempC": 32.222, "rh": 0.90, "litresPerDay": 91, "note": "The same page's feature list states 95 L/day; the specification list states 91 L/day."}
+      ],
+      "volts": 230,
+      "amps": 4.0,
+      "operatingRangeC": [1, 32],
+      "source": {"url": "https://ccwonline.com.au/products/dri-eaz-dehumidifier-lgr-7000xl-230volt", "retrievedAt": "2026-10-23"},
+      "manufacturer": {"name": "Legend Brands (Dri-Eaz)", "url": "https://www.legendbrands.com/products/lgr-7000xli-dehumidifier", "retrievedAt": "2026-10-23", "note": "Manufacturer page lists the 115 V model only (108110): 61.5 L/day AHAM, 111.2 L/day at 32.2 C / 90 % RH, 476 m3/h."}
+    }
+  ],
+  "airMovers": [
+    {
+      "id": "ccw-xpower-x400",
+      "name": "XPOWER X-400 Air Mover 1600 CFM, 230V",
+      "sku": "F65-X400",
+      "vendor": "Carpet Cleaners Warehouse",
+      "airflowPublished": {"value": 1600, "unit": "CFM"},
+      "airflowM3h": 2718.417,
+      "volts": 230, "amps": 1.5, "watts": 345, "speeds": 3, "massKg": 7.3,
+      "sizeCm": [36, 37, 38],
+      "note": "Horsepower is published three ways (1/4 hp in the specification table, 0.46 hp as the 345 W input converted, 1/2 hp in the page address), so input watts are quoted instead.",
+      "source": {"url": "https://ccwonline.com.au/products/xpower-airmover-x400-1-2hp", "retrievedAt": "2026-10-23"}
+    },
+    {
+      "id": "ccw-razorback-maxxair-aam",
+      "name": "Razorback MaxxAir AAM Axial Air Mover",
+      "sku": "DAT-AF-01T-E1B20339",
+      "vendor": "Carpet Cleaners Warehouse",
+      "airflowPublished": null,
+      "airflowM3h": null,
+      "volts": 220, "amps": 2.5, "watts": null, "speeds": 2, "massKg": 15.4,
+      "diameterMm": 406,
+      "note": "Airflow is not published. The listing's claims of more airflow than competing units carry no test data, so they are not repeated here.",
+      "source": {"url": "https://ccwonline.com.au/products/razorback-maxxair-aam-axial-air-mover", "retrievedAt": "2026-10-23"}
+    }
+  ]
+}
