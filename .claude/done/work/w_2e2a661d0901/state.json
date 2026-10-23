@@ -1,0 +1,183 @@
+{
+  "schema": "done/1",
+  "criterion_evidence": "PROVEN",
+  "verification_status": "PASS",
+  "delivery_status": "NOT_STARTED",
+  "verified_head": "b775528a3de7309ff139dadfe9f6d8c260547a1a",
+  "updated_at_utc": "2026-10-22T14:38:59Z",
+  "last_verify": {
+    "head": "b775528a3de7309ff139dadfe9f6d8c260547a1a",
+    "at_utc": "2026-10-22T14:38:59Z",
+    "matrix": [
+      {
+        "id": "C1",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "npm ci --ignore-scripts --no-audit --no-fund >/dev/null 2>&1 && npm test >/dev/null 2>&1",
+        "exit_code": 0,
+        "timeout_s": 600,
+        "duration_s": 9.6,
+        "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_2e2a661d0901/b775528a3de7/C1-ab861dc170dc-e3b0c44298fc1c14.log",
+        "output_tail": ""
+      },
+      {
+        "id": "C2",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "node tools/launch/th-check.mjs > /tmp/blvd-c2.txt 2>&1; rc=$?; cat /tmp/blvd-c2.txt; test $rc -eq 0 && test $(grep -cE '^green +' /tmp/blvd-c2.txt) -eq 8",
+        "exit_code": 0,
+        "timeout_s": 900,
+        "duration_s": 27.8,
+        "output_digest": "5cc0d59c0bab12ee45a50ce2653600c1892a2ca96898e5ac65381b2bf1c6ca17",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_2e2a661d0901/b775528a3de7/C2-9685eb765661-5cc0d59c0bab12ee.log",
+        "output_tail": "green    deps                 packages installed (0.0s)\ngreen    unit                 225 passed, 0 failed (8.2s)\ngreen    syntax               83 files pass node --check (9.7s)\ngreen    runner               automation plan validates (0.1s)\ngreen    views                3 views current; 81 launch tasks; 30 historical keys (0.1s)\ngreen    receiving-postgres   PASS: actual local PostgreSQL; 8 concurrent retries=1 NRPG contact+1 held background job, payload conflict, two-user/two-tenant scoped denial and local RLS deni (5.1s)\ngreen    server               / 200, /trade-hall/ 200 (1.1s)\ngreen    browser              Hall loaded and populated, no page errors (3.1s)\nGREEN: 8 green, 0 red, 0 unknown"
+      },
+      {
+        "id": "C3",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "node tools/coastal/blvd-check.cjs --frames /tmp/blvd-c3-frames",
+        "exit_code": 0,
+        "timeout_s": 600,
+        "duration_s": 33.2,
+        "output_digest": "b0232d3b304708cbed9ead8188099e0a8b2b5f7fddb5a617aae72e3ca8b52498",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_2e2a661d0901/b775528a3de7/C3-8a214cef6d47-b0232d3b304708cb.log",
+        "output_tail": "green   booths            11 dressed of 11 (Carpet Cleaners Warehouse, CARSI, RestoreAssist, BRII, IAQ Magazine, Carpet Cleaners Warehouse, Disaster Recovery, Synthex, Booth Available, The Science of Property Restoration Podcast, NRPG)\ngreen   layout            6 existing pods, 5 new booths\ngreen   aisle             centreline x=-3.5 clear from z=16.5 to z=-20\ngreen   walkers           4 of 4 visitors walked more than 1 m in 3 s\ngreen   figures           12 visible visitors, strongest self-glow 0.25 (needs <= 0.30)\ngreen   assets            all Boulevard and population assets loaded\ngreen   walk              camera moved 16.8 m down the aisle (z 16.8 to 0.0)\ngreen   previews          4 of 4 film screens playing (theatre, CARSI, Breakout 1, Breakout 2)\ngreen   drying lab        metric 48.3 L/day (Node 48.32), imperial 102.1 pints/day, back to 48.3 L/day\ngreen   page errors       none\ngreen   frames            4 written to /tmp/blvd-c3-frames\nGREEN"
+      },
+      {
+        "id": "C4",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "bash .claude/done/work/w_2e2a661d0901/sabotage.sh",
+        "exit_code": 0,
+        "timeout_s": 600,
+        "duration_s": 34.3,
+        "output_digest": "46645b66217c932af1953d31863320728b94f51df94d45082522645f8f8ac679",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_2e2a661d0901/b775528a3de7/C4-08d1623c441b-46645b66217c932a.log",
+        "output_tail": "red     booths            0 dressed of 0 (none)\nred     layout            0 existing pods, 0 new booths\ngreen   aisle             centreline x=-3.5 clear from z=16.5 to z=-20\nred     walkers           0 of 0 visitors walked more than 1 m in 3 s\nred     figures           8 visible visitors, strongest self-glow 0.25 (needs <= 0.30)\nred     assets            boulevard not built\ngreen   walk              camera moved 16.8 m down the aisle (z 16.8 to 0.0)\ngreen   previews          4 of 4 film screens playing (theatre, CARSI, Breakout 1, Breakout 2)\ngreen   drying lab        metric 48.3 L/day (Node 48.32), imperial 102.1 pints/day, back to 48.3 L/day\ngreen   page errors       none\nRED: booths, layout, walkers, figures, assets\nsabotaged blvd-check exit=1"
+      },
+      {
+        "id": "C5",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "rm -rf /tmp/blvd-c5-frames; node tools/coastal/blvd-check.cjs --frames /tmp/blvd-c5-frames >/dev/null 2>&1; bash .claude/done/work/w_2e2a661d0901/light-stats.sh /tmp/blvd-c5-frames",
+        "exit_code": 0,
+        "timeout_s": 600,
+        "duration_s": 33.5,
+        "output_digest": "ac8bd21aed7af609ee5bc03f3e2115ddcc7faaebd82d470200d8c98220273289",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_2e2a661d0901/b775528a3de7/C5-1d96682bdb05-ac8bd21aed7af609.log",
+        "output_tail": "blvd-walk-0        YAVG  130.4  YLOW  28  YHIGH 204  SPREAD 176\n        blvd-walk-1        YAVG  132.0  YLOW  25  YHIGH 202  SPREAD 177\n        blvd-walk-2        YAVG  111.0  YLOW  23  YHIGH 202  SPREAD 179\n        blvd-walk-3        YAVG  110.3  YLOW  23  YHIGH 199  SPREAD 176\ngreen   depth   smallest spread 176 (needs >= 170)\ngreen   exposure mean YAVG 120.9 (needs 95-132)\nGREEN"
+      },
+      {
+        "id": "C6",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "out=\"$(bash .claude/done/work/w_2e2a661d0901/light-stats.sh .claude/done/work/w_2e2a661d0901/baseline 2>&1)\"; rc=$?; echo \"$out\"; test $rc -eq 1 && echo \"$out\" | grep -qE '^red +depth'",
+        "exit_code": 0,
+        "timeout_s": 120,
+        "duration_s": 0.4,
+        "output_digest": "89d274ae569025fb8701783767d370a4e8f8f4f9423765a3d1d00e939da40fb4",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_2e2a661d0901/b775528a3de7/C6-90fce73cb7c1-89d274ae569025fb.log",
+        "output_tail": "blvd-walk-0        YAVG  147.4  YLOW  64  YHIGH 221  SPREAD 157\n        blvd-walk-1        YAVG  148.3  YLOW  62  YHIGH 216  SPREAD 154\n        blvd-walk-2        YAVG  139.9  YLOW  55  YHIGH 218  SPREAD 163\n        blvd-walk-3        YAVG  137.8  YLOW  62  YHIGH 201  SPREAD 139\nred     depth   smallest spread 139 (needs >= 170)\nred     exposure mean YAVG 143.3 (needs 95-132)\nRED"
+      },
+      {
+        "id": "C7",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "node tools/coastal/blvd-check.cjs > /tmp/blvd-c7.txt 2>&1; cat /tmp/blvd-c7.txt; grep -qE '^green +figures' /tmp/blvd-c7.txt",
+        "exit_code": 0,
+        "timeout_s": 600,
+        "duration_s": 34.1,
+        "output_digest": "84429f3158092af763f6f3a7330ad5dbe6997ede7526a85f063e2e4449632e0b",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_2e2a661d0901/b775528a3de7/C7-f167717fb2ed-84429f3158092af7.log",
+        "output_tail": "green   booths            11 dressed of 11 (Carpet Cleaners Warehouse, CARSI, RestoreAssist, BRII, IAQ Magazine, Carpet Cleaners Warehouse, Disaster Recovery, Synthex, Booth Available, The Science of Property Restoration Podcast, NRPG)\ngreen   layout            6 existing pods, 5 new booths\ngreen   aisle             centreline x=-3.5 clear from z=16.5 to z=-20\ngreen   walkers           4 of 4 visitors walked more than 1 m in 3 s\ngreen   figures           12 visible visitors, strongest self-glow 0.25 (needs <= 0.30)\ngreen   assets            all Boulevard and population assets loaded\ngreen   walk              camera moved 16.8 m down the aisle (z 16.8 to -0.0)\ngreen   previews          4 of 4 film screens playing (theatre, CARSI, Breakout 1, Breakout 2)\ngreen   drying lab        metric 48.3 L/day (Node 48.32), imperial 102.1 pints/day, back to 48.3 L/day\ngreen   page errors       none\nGREEN"
+      },
+      {
+        "id": "C8",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "bash .claude/done/work/w_2e2a661d0901/sabotage-glow.sh",
+        "exit_code": 0,
+        "timeout_s": 600,
+        "duration_s": 36.3,
+        "output_digest": "6bbc678c327984f5758c80fcf150d15ce6334522f780e5f26e66f7a3ae8633cc",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_2e2a661d0901/b775528a3de7/C8-f09d8479566a-6bbc678c327984f5.log",
+        "output_tail": "green   booths            11 dressed of 11 (Carpet Cleaners Warehouse, CARSI, RestoreAssist, BRII, IAQ Magazine, Carpet Cleaners Warehouse, Disaster Recovery, Synthex, Booth Available, The Science of Property Restoration Podcast, NRPG)\ngreen   layout            6 existing pods, 5 new booths\ngreen   aisle             centreline x=-3.5 clear from z=16.5 to z=-20\ngreen   walkers           4 of 4 visitors walked more than 1 m in 3 s\nred     figures           12 visible visitors, strongest self-glow 1.00 (needs <= 0.30)\ngreen   assets            all Boulevard and population assets loaded\ngreen   walk              camera moved 16.8 m down the aisle (z 16.8 to -0.0)\ngreen   previews          4 of 4 film screens playing (theatre, CARSI, Breakout 1, Breakout 2)\ngreen   drying lab        metric 48.3 L/day (Node 48.32), imperial 102.1 pints/day, back to 48.3 L/day\ngreen   page errors       none\nRED: figures\nsabotaged blvd-check exit=1"
+      },
+      {
+        "id": "C9",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "node tools/coastal/blvd-check.cjs > /tmp/blvd-c9.txt 2>&1; cat /tmp/blvd-c9.txt; grep -qE '^green +previews' /tmp/blvd-c9.txt",
+        "exit_code": 0,
+        "timeout_s": 600,
+        "duration_s": 32.3,
+        "output_digest": "39f3e7b577c95db1b8ecd242319c9bd1a4d0bb023c1f6cafdb79383bef438ad8",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_2e2a661d0901/b775528a3de7/C9-2a36848a8064-39f3e7b577c95db1.log",
+        "output_tail": "green   booths            11 dressed of 11 (Carpet Cleaners Warehouse, CARSI, RestoreAssist, BRII, IAQ Magazine, Carpet Cleaners Warehouse, Disaster Recovery, Synthex, Booth Available, The Science of Property Restoration Podcast, NRPG)\ngreen   layout            6 existing pods, 5 new booths\ngreen   aisle             centreline x=-3.5 clear from z=16.5 to z=-20\ngreen   walkers           4 of 4 visitors walked more than 1 m in 3 s\ngreen   figures           12 visible visitors, strongest self-glow 0.25 (needs <= 0.30)\ngreen   assets            all Boulevard and population assets loaded\ngreen   walk              camera moved 16.8 m down the aisle (z 16.8 to 0.0)\ngreen   previews          4 of 4 film screens playing (theatre, CARSI, Breakout 1, Breakout 2)\ngreen   drying lab        metric 48.3 L/day (Node 48.32), imperial 102.1 pints/day, back to 48.3 L/day\ngreen   page errors       none\nGREEN"
+      },
+      {
+        "id": "C10",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "bash .claude/done/work/w_2e2a661d0901/sabotage-previews.sh",
+        "exit_code": 0,
+        "timeout_s": 600,
+        "duration_s": 36.2,
+        "output_digest": "6f663b23125291d0ced2f2a18fa167d9e27334571fc990df599762182842e474",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_2e2a661d0901/b775528a3de7/C10-908d72900e24-6f663b23125291d0.log",
+        "output_tail": "green   booths            11 dressed of 11 (Carpet Cleaners Warehouse, CARSI, RestoreAssist, BRII, IAQ Magazine, Carpet Cleaners Warehouse, Disaster Recovery, Synthex, Booth Available, The Science of Property Restoration Podcast, NRPG)\ngreen   layout            6 existing pods, 5 new booths\ngreen   aisle             centreline x=-3.5 clear from z=16.5 to z=-20\ngreen   walkers           4 of 4 visitors walked more than 1 m in 3 s\ngreen   figures           12 visible visitors, strongest self-glow 0.25 (needs <= 0.30)\ngreen   assets            all Boulevard and population assets loaded\ngreen   walk              camera moved 16.8 m down the aisle (z 16.8 to -0.0)\nred     previews          0 of 4 film screens playing (theatre, CARSI, Breakout 1, Breakout 2)\ngreen   drying lab        metric 48.3 L/day (Node 48.32), imperial 102.1 pints/day, back to 48.3 L/day\ngreen   page errors       none\nRED: previews\nsabotaged blvd-check exit=1"
+      },
+      {
+        "id": "C11",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "out=\"$(node --test --test-reporter=tap tools/coastal/psychro.test.mjs tools/coastal/units.test.mjs tools/coastal/drying-lab.test.mjs 2>&1)\"; rc=$?; echo \"$out\" | grep -E '^# (tests|pass|fail)|^not ok'; test $rc -eq 0 && echo \"$out\" | grep -qE '^# pass 15$' && echo \"$out\" | grep -qE '^# fail 0$'",
+        "exit_code": 0,
+        "timeout_s": 120,
+        "duration_s": 0.4,
+        "output_digest": "8a36598a8fb5b1e40d924c80fd1ce1d900a1c2aae937ba3149e446191f8ed57e",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_2e2a661d0901/b775528a3de7/C11-22b5894e02a7-8a36598a8fb5b1e4.log",
+        "output_tail": "# tests 15\n# pass 15\n# fail 0"
+      },
+      {
+        "id": "C12",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "bash .claude/done/work/w_2e2a661d0901/sabotage-psychro.sh",
+        "exit_code": 0,
+        "timeout_s": 120,
+        "duration_s": 0.5,
+        "output_digest": "c1830cff3b4225ec18226cc2b129bfba879b7d6be1b700a080f3d49811996f04",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_2e2a661d0901/b775528a3de7/C12-fa70213c8aaf-c1830cff3b4225ec.log",
+        "output_tail": "not ok 5 - matches PsychroLib across -10..60 C, 5-100 % RH and 0-2000 m\n# tests 6\n# pass 5\n# fail 1\nsabotaged physics tests exit=1"
+      },
+      {
+        "id": "C13",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "node tools/coastal/blvd-check.cjs --frames /tmp/blvd-c13-frames > /tmp/blvd-c13.txt 2>&1; cat /tmp/blvd-c13.txt; grep -qE '^green +drying lab' /tmp/blvd-c13.txt",
+        "exit_code": 0,
+        "timeout_s": 300,
+        "duration_s": 35.6,
+        "output_digest": "30bec2e412c830585f161443ded85aab823f5ae7ea434a9cff5fae09d525f608",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_2e2a661d0901/b775528a3de7/C13-6645ca87da63-30bec2e412c83058.log",
+        "output_tail": "green   booths            11 dressed of 11 (Carpet Cleaners Warehouse, CARSI, RestoreAssist, BRII, IAQ Magazine, Carpet Cleaners Warehouse, Disaster Recovery, Synthex, Booth Available, The Science of Property Restoration Podcast, NRPG)\ngreen   layout            6 existing pods, 5 new booths\ngreen   aisle             centreline x=-3.5 clear from z=16.5 to z=-20\ngreen   walkers           4 of 4 visitors walked more than 1 m in 3 s\ngreen   figures           12 visible visitors, strongest self-glow 0.25 (needs <= 0.30)\ngreen   assets            all Boulevard and population assets loaded\ngreen   walk              camera moved 16.8 m down the aisle (z 16.8 to -0.0)\ngreen   previews          4 of 4 film screens playing (theatre, CARSI, Breakout 1, Breakout 2)\ngreen   drying lab        metric 48.3 L/day (Node 48.32), imperial 102.1 pints/day, back to 48.3 L/day\ngreen   page errors       none\ngreen   frames            4 written to /tmp/blvd-c13-frames\nGREEN"
+      },
+      {
+        "id": "C14",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "bash .claude/done/work/w_2e2a661d0901/sabotage-lab.sh",
+        "exit_code": 0,
+        "timeout_s": 300,
+        "duration_s": 38.3,
+        "output_digest": "7dc0ef1660999a70f9e82d1c5f50da824809c280cbdbccf10a67d034ce49f3ef",
+        "output_log": "/Users/phill-mac/.cache/donectl/w_2e2a661d0901/b775528a3de7/C14-fafc221218d3-7dc0ef1660999a70.log",
+        "output_tail": "green   booths            11 dressed of 11 (Carpet Cleaners Warehouse, CARSI, RestoreAssist, BRII, IAQ Magazine, Carpet Cleaners Warehouse, Disaster Recovery, Synthex, Booth Available, The Science of Property Restoration Podcast, NRPG)\ngreen   layout            6 existing pods, 5 new booths\ngreen   aisle             centreline x=-3.5 clear from z=16.5 to z=-20\ngreen   walkers           4 of 4 visitors walked more than 1 m in 3 s\ngreen   figures           12 visible visitors, strongest self-glow 0.25 (needs <= 0.30)\ngreen   assets            all Boulevard and population assets loaded\ngreen   walk              camera moved 16.9 m down the aisle (z 16.8 to -0.1)\ngreen   previews          4 of 4 film screens playing (theatre, CARSI, Breakout 1, Breakout 2)\nred     drying lab        metric 48.3 L/day (Node 48.32), imperial 96.6 pints/day, back to 48.3 L/day\ngreen   page errors       none\nRED: drying lab\nsabotaged blvd-check exit=1"
+      }
+    ],
+    "blockers": []
+  }
+}

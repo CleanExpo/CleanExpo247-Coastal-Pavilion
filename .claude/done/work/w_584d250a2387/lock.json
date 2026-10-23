@@ -1,0 +1,25 @@
+{
+  "schema": "done/1",
+  "work_id": "w_584d250a2387",
+  "contract_digest": "bb7b21081da0be9f002e6ec6112c410cf1ea8c8a1352bbeedad5ba963277115e",
+  "baseline_head": "3cc2f54cd1d025c80e563af04f009668ec936d5d",
+  "identity_key": "feat/blvd-polish-20261022@/Volumes/Mini Mini 2T Storage/code/TradeHall/repo/.git/worktrees/blvd-polish-20261022",
+  "locked_at_utc": "2026-10-22T16:15:27Z",
+  "criteria_count": 21,
+  "recipe_pins": {
+    "work/w_584d250a2387/light-stats.sh": "3c584b1bb381c708650ac454fe2496ba20b57032bdc182f8921c6c2975c98ea9",
+    "work/w_584d250a2387/sabotage-calendar.sh": "5b97b5e71a8787f55cd0b84bef6a3d37aafc7da4accf12199b0726fd5b48b74d",
+    "work/w_584d250a2387/sabotage-glow.sh": "e576ac67c33b73758556e303b2e6d2a2fec4ff866f6fe47c63ab4cf8f894920a",
+    "work/w_584d250a2387/sabotage-lab.sh": "e5c8e254081880e3999c91bede8742896aed3575acec58ee1309a2a9286a385e",
+    "work/w_584d250a2387/sabotage-live.sh": "d710bb54e21ca1d43cbb25834501f138659ef16a8339086dd92d2ac9d47a6f71",
+    "work/w_584d250a2387/sabotage-movers.sh": "fa412e0bae234f93f0878f3203bf0d2892d53b9359ffba9b4cf35054f8af4ec7",
+    "work/w_584d250a2387/sabotage-previews.sh": "98a7538e167c8ee53c8a951506cbeee3dd239a9457c75f567c75b5e90043fd3f",
+    "work/w_584d250a2387/sabotage-psychro.sh": "f16d3030fc37c9f02cbe0ea501937a5f6f1b0c8618d3f67a059ac38b274768fb",
+    "work/w_584d250a2387/sabotage-range.sh": "f783c1dd0a5e733c8541b31bb7c84e33d3aed26d97bcdf401113cdc016a7a37d",
+    "work/w_584d250a2387/sabotage.sh": "7876dd0416c961f47371ebffbf599598b04eeed4e735e3541082976b300ae52b",
+    "work/w_584d250a2387/baseline/blvd-walk-0.jpg": "3c8760f26dd023284caeed6ef09c9aee0d5580876de85c2b42e295b975d876b6",
+    "work/w_584d250a2387/baseline/blvd-walk-1.jpg": "a0adbbd4e63ce1852848d4932618707d4f439f697ac59831af70d3d51e715441",
+    "work/w_584d250a2387/baseline/blvd-walk-2.jpg": "825490c3a43235943e542eeb5e14503a01d5e48de756c9681d61f210c556c5a8",
+    "work/w_584d250a2387/baseline/blvd-walk-3.jpg": "54f278816535e194e55bfb60cf4e0de7ddacaea1829510bcfb03857bb6facc99"
+  }
+}

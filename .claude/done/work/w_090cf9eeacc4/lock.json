@@ -1,0 +1,10 @@
+{
+  "schema": "done/1",
+  "work_id": "w_090cf9eeacc4",
+  "contract_digest": "d2ff802b029def5302e5864cf3374b7b2f4ffba0a59ebf77d27a5bdad25ef25b",
+  "baseline_head": "d314c241610cf6a961ef9eaa80825e08a9da5f90",
+  "identity_key": "feat/blvd-polish-20261022@/Volumes/Mini Mini 2T Storage/code/TradeHall/repo/.git/worktrees/blvd-polish-20261022",
+  "locked_at_utc": "2026-10-22T11:32:33Z",
+  "criteria_count": 4,
+  "recipe_pins": {}
+}

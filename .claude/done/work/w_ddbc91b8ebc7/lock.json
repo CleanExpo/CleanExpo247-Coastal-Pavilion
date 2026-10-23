@@ -1,0 +1,12 @@
+{
+  "schema": "done/1",
+  "work_id": "w_ddbc91b8ebc7",
+  "contract_digest": "b5829ca0eb97644c023349fa68e9afee4e3e7e34993bd8786d1996aa221b6756",
+  "baseline_head": "e0b0778f719ac21bed70de9afe35d91d9269fd2f",
+  "identity_key": "feat/blvd-polish-20261022@/Volumes/Mini Mini 2T Storage/code/TradeHall/repo/.git/worktrees/blvd-polish-20261022",
+  "locked_at_utc": "2026-10-22T12:19:36Z",
+  "criteria_count": 4,
+  "recipe_pins": {
+    "work/w_ddbc91b8ebc7/sabotage.sh": "7876dd0416c961f47371ebffbf599598b04eeed4e735e3541082976b300ae52b"
+  }
+}

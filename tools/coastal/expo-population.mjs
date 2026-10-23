@@ -3,28 +3,33 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {addBoothFitout} from './booth-fitout.candidate.mjs';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
+import {buildBoulevard} from './boulevard.mjs';
 // Reuse the existing Expo models. Equipment geometry is illustrative, not a verified SKU replica.
-export async function populate(scene){
+export async function populate(scene,camera){
  const fitoutCandidate=new URLSearchParams(location.search).get('candidate')==='fitout';
  const loader=new GLTFLoader(),mixers=[],assets={},errors=[];
- await Promise.all(['tech','rep','pm','idle_m','idle_f','dehu','mover','plant'].map(async name=>{
+ await Promise.all(['tech','rep','pm','idle_m','idle_f','talk','dehu','mover','plant'].map(async name=>{
   try{assets[name]=await loader.loadAsync('models/'+name+'.json')}catch(e){errors.push(name)}
  }));
- function place(name,height,x,z,yaw){
+ function place(name,height,x,z,yaw,show=false){
   if(!assets[name])return null;x+=x>13?3:x>4?2:x< -4?-2:0;const g=clone(assets[name].scene),box=new T.Box3().setFromObject(g),size=box.getSize(new T.Vector3());
   const human=['tech','rep','pm'].includes(name);g.scale.setScalar(human?height/1.78:height/size.y);g.position.set(x,0,z);g.rotation.y=yaw;scene.add(g);g.updateMatrixWorld(true);
-  const bounds=new T.Box3().setFromObject(g);if(!human){g.position.y-=bounds.min.y;if(fitoutCandidate&&['dehu','mover'].includes(name)&&z>0)g.position.y+=.275;}g.userData.population={name,human};if(human)g.visible=false; // Low-fidelity figures held out of architectural visual review.
-  g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(human){const materials=Array.isArray(o.material)?o.material:[o.material];for(const m of materials){m.metalness=0;m.roughness=.82}}}});return g;
+  const bounds=new T.Box3().setFromObject(g);if(!human){g.position.y-=bounds.min.y;if(fitoutCandidate&&['dehu','mover'].includes(name)&&z>0)g.position.y+=.275;}g.userData.population={name,human};if(human)g.visible=show; // Figures stay held out of architectural review except the Boulevard visitors below.
+  g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(human){const materials=Array.isArray(o.material)?o.material:[o.material];for(const m of materials){m.metalness=0;m.roughness=.82;m.emissiveIntensity=0.25}}}});return g;
  }
  function rest(g){const m={};g.traverse(o=>{if(o.name)m[o.name]={q:o.quaternion.clone(),p:o.position.clone()}});return m}
- function idle(name,g){
-  const source=assets[name==='pm'?'idle_f':'idle_m'];if(!source?.animations[0])return;
+ function idle(name,g,clipAsset){
+  const source=assets[clipAsset||(name==='pm'?'idle_f':'idle_m')];if(!source?.animations[0])return;
   const A=rest(source.scene),B=rest(assets[name].scene),clip=source.animations[0].clone(),q=new T.Quaternion();
   clip.tracks=clip.tracks.filter(t=>t.name.endsWith('.quaternion')).map(t=>{const i=t.name.lastIndexOf('.'),n=t.name.slice(0,i),a=A[n],b=B[n];if(!a||!b)return t;const v=t.values.slice();for(let j=0;j<v.length;j+=4){q.fromArray(v,j).premultiply(b.q.clone().multiply(a.q.clone().invert())).toArray(v,j)}t.values=v;return t});
   const mixer=new T.AnimationMixer(g);mixer.clipAction(clip).play();mixers.push(mixer);
  }
  for(const [name,x,z,yaw]of [['rep',-4.7,11,Math.PI/2],['tech',-2,9,-Math.PI/2],['pm',2.7,5,Math.PI],['rep',-4.7,2,Math.PI/2],['tech',1.5,-13,0],['pm',3,-24,-Math.PI/2]]){
   const g=place(name,1.75,x,z,yaw);if(g)idle(name,g);
+ }
+ // Supplier Boulevard visitors: browsing the east booths, one staffing the Disaster Recovery counter, a pair talking, one at the CARSI pod.
+ for(const [name,x,z,yaw,clip]of [['rep',-1.3,12.2,Math.PI/2],['pm',-1.4,10.4,Math.PI/2+.5],['rep',1.1,12.5,-Math.PI/2],['rep',-2.0,6.6,.9,'talk'],['pm',-1.2,7.2,-2.3],['rep',-6.0,2.6,-Math.PI/2],['rep',-1.2,1.0,Math.PI/2],['tech',-1.0,-6.0,Math.PI/2+.3]]){
+  const g=place(name,1.75,x,z,yaw,true);if(g)idle(name,g,clip);
  }
  place('dehu',.95,-8.4,10.1,Math.PI/2);place('mover',.55,-8.1,12,Math.PI/2);
  place('dehu',.95,-8.4,-44,Math.PI/2);place('mover',.55,-8.1,-46,Math.PI/2);
@@ -34,10 +39,11 @@ export async function populate(scene){
  await plantCanopies(scene,loader,errors);
  await ownedPosters(scene,errors);
  const fitout=fitoutCandidate?addBoothFitout(scene):null;
- return {mixers,errors,loaded:Object.keys(assets),fitout};
+ const boulevard=await buildBoulevard(scene,camera,assets);errors.push(...boulevard.errors);mixers.push({update:boulevard.update}); // per-frame hook: booth videos play only near the viewer
+ return {mixers,errors,loaded:Object.keys(assets),fitout,boulevard};
 }
 async function decorateOwnedBooths(scene,errors){
- const names=['Dri-Eaz LGR 7000XLi Dehumidifier 230V','XPOWER X-400 Air Mover 1600 CFM','Razorback MaxxAir AAM Axial Air Mover'];
+ const names=['Dri-Eaz LGR 7000XLi Dehumidifier 230V','XPOWER X-400 Air Mover · 2,720 m³/h (1600 CFM)','Razorback MaxxAir AAM Axial Air Mover'];
  const files=['ccw-lgr-7000xli-photo.jpg','ccw-xpower-x400-photo.jpg','ccw-razorback-maxxair-photo.png'];
  const photos=await Promise.all(files.map(file=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>{errors.push(file);resolve(null)};im.src='models/coastal/'+file})));
  const canvas=document.createElement('canvas');canvas.width=1536;canvas.height=864;const ctx=canvas.getContext('2d');ctx.fillStyle='#f5f1e8';ctx.fillRect(0,0,1536,864);

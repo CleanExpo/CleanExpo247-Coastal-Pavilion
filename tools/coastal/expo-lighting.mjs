@@ -6,6 +6,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {FXAAShader} from 'three/addons/shaders/FXAAShader.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
@@ -27,7 +28,7 @@ function floorReflection(scene){
  scene.add(mirror);
 }
 let composer,depthPass,edgePass;
-export function initVisualDepth(renderer,scene,camera){composer=new EffectComposer(renderer);renderer.shadowMap.autoUpdate=false;renderer.info.autoReset=false;composer.addPass(new RenderPass(scene,camera));depthPass=new GTAOPass(scene,camera,512,512,undefined,{radius:.8,distanceExponent:1.5,thickness:.6,scale:1,samples:8});depthPass.blendIntensity=.6;composer.addPass(depthPass);composer.addPass(new OutputPass());edgePass=new ShaderPass(FXAAShader);composer.addPass(edgePass)}
+export function initVisualDepth(renderer,scene,camera){composer=new EffectComposer(renderer);renderer.shadowMap.autoUpdate=false;renderer.info.autoReset=false;composer.addPass(new RenderPass(scene,camera));depthPass=new GTAOPass(scene,camera,512,512,undefined,{radius:.8,distanceExponent:1.5,thickness:.6,scale:1,samples:8});depthPass.blendIntensity=.6;composer.addPass(depthPass);composer.addPass(new UnrealBloomPass(new T.Vector2(512,512),.22,.25,2));composer.addPass(new OutputPass());edgePass=new ShaderPass(FXAAShader);composer.addPass(edgePass)}
 export function resizeVisualDepth(w,h){if(!composer)return;composer.setSize(w,h);depthPass.setSize(Math.max(1,Math.round(w*.5)),Math.max(1,Math.round(h*.5)));const ratio=composer.renderer.getPixelRatio();edgePass.material.uniforms.resolution.value.set(1/(w*ratio),1/(h*ratio))}
 // Architecture and visible planting/equipment are static; invalidate shadows after asset loading.
 // Enable updates again when moving visible actors are introduced.
@@ -65,9 +66,9 @@ export function lightEnvironment(renderer,scene){
  const mat=new T.ShaderMaterial({uniforms:{map:{value:ao}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'uniform sampler2D map;varying vec2 vUv;void main(){float shade=mix(1.0,texture2D(map,vUv).r,0.35);gl_FragColor=vec4(vec3(shade),1.0);}',transparent:true,blending:T.MultiplyBlending,depthWrite:false,toneMapped:false});
  const floor=new T.Mesh(new T.PlaneGeometry(26,90),mat);floor.rotation.x=-Math.PI/2;floor.position.set(0,-.0075,-20);floor.name='Metal GPU baked floor contact shading';floor.renderOrder=1;floor.visible=false;scene.add(floor); // Prior narrow-hall AO is not valid for revised architecture.
  RectAreaLightUniformsLib.init();
- const daylight=new T.RectAreaLight(0xd9e8ee,1.8,80,8);daylight.position.set(15.7,4.6,-20);daylight.lookAt(0,2,-20);daylight.name='Coastal window diffuse daylight';scene.add(daylight);
+ const daylight=new T.RectAreaLight(0xd9e8ee,0.6,80,8);daylight.position.set(15.7,4.6,-20);daylight.lookAt(0,2,-20);daylight.name='Coastal window diffuse daylight';scene.add(daylight);
  for(const z of [11,2,-7,-25,-34,-45]){const light=new T.RectAreaLight(0xffecd0,3.2,4.5,4);light.position.set(-10.7,3,z);light.lookAt(-10.7,0,z);light.name='Supplier interior soft light';light.visible=false;localLights.push(light);scene.add(light)}
- for(const z of [10,-20,-50]){const light=new T.RectAreaLight(0xfff2dd,.8,9,22);light.position.set(0,8.7,z);light.lookAt(0,0,z);light.name='Promenade ceiling bounce';light.visible=false;localLights.push(light);scene.add(light)}
+ for(const z of [10,-20,-50]){const light=new T.RectAreaLight(0xfff2dd,0.5,9,22);light.position.set(0,8.7,z);light.lookAt(0,0,z);light.name='Promenade ceiling bounce';light.visible=false;localLights.push(light);scene.add(light)}
  const room=new T.Scene(),wall=new T.MeshBasicMaterial({color:'#dcd8c9',side:T.BackSide});
  room.add(new T.Mesh(new T.BoxGeometry(26,12,40),wall));
  for(const [x,y,z,w,h,d,k]of [[0,5.8,0,24,.1,34,1.1],[12.9,1,0,.1,10,36,2],[-12.9,1,0,.1,6,32,.6],[0,1,-19.9,24,10,.1,1.6]]){
@@ -75,7 +76,7 @@ export function lightEnvironment(renderer,scene){
  }
  const pm=new T.PMREMGenerator(renderer),target=pm.fromScene(room,.08);scene.environment=target.texture;scene.environmentIntensity=.2;pm.dispose();
  room.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});
- new RGBELoader().load('./models/coastal/coastal-daylight.hdr',hdr=>{hdr.mapping=T.EquirectangularReflectionMapping;const generator=new T.PMREMGenerator(renderer),sky=generator.fromEquirectangular(hdr);scene.environment=sky.texture;scene.environmentIntensity=.38;scene.background=hdr;scene.backgroundIntensity=.55;scene.backgroundRotation.y=.8;scene.environmentRotation.y=.8;generator.dispose();target.dispose();scene.userData.daylight='verified-polyhaven-cc0'},undefined,e=>console.error('Daylight environment failed',e));
+ new RGBELoader().load('./models/coastal/coastal-daylight.hdr',hdr=>{hdr.mapping=T.EquirectangularReflectionMapping;const generator=new T.PMREMGenerator(renderer),sky=generator.fromEquirectangular(hdr);scene.environment=sky.texture;scene.environmentIntensity=0.12;scene.background=hdr;scene.backgroundIntensity=0.8;scene.backgroundRotation.y=.8;scene.environmentRotation.y=.8;generator.dispose();target.dispose();scene.userData.daylight='verified-polyhaven-cc0'},undefined,e=>console.error('Daylight environment failed',e));
  return target;
 }
 
