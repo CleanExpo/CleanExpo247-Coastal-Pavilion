@@ -1,8 +1,123 @@
 {
   "schema": "done/1",
-  "criterion_evidence": "UNPROVEN",
-  "verification_status": "NOT_RUN",
+  "criterion_evidence": "FAILED",
+  "verification_status": "FAIL",
   "delivery_status": "NOT_STARTED",
-  "verified_head": null,
-  "updated_at_utc": "2026-10-25T03:42:51Z"
+  "verified_head": "6ec9a1a88ce64495d4df7bdc836151fc845bd56a",
+  "updated_at_utc": "2026-10-25T03:48:09Z",
+  "last_verify": {
+    "head": "6ec9a1a88ce64495d4df7bdc836151fc845bd56a",
+    "at_utc": "2026-10-25T03:48:09Z",
+    "matrix": [
+      {
+        "id": "C1",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh assets",
+        "exit_code": 0,
+        "timeout_s": 60,
+        "duration_s": 0.0,
+        "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_log": "/home/cloudroom-agent/.cache/donectl/w_ba55ba46eef8/6ec9a1a88ce6/C1-ab861dc170dc-e3b0c44298fc1c14.log",
+        "output_tail": ""
+      },
+      {
+        "id": "C2",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh manifest",
+        "exit_code": 0,
+        "timeout_s": 60,
+        "duration_s": 0.0,
+        "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_log": "/home/cloudroom-agent/.cache/donectl/w_ba55ba46eef8/6ec9a1a88ce6/C2-9685eb765661-e3b0c44298fc1c14.log",
+        "output_tail": ""
+      },
+      {
+        "id": "C3",
+        "required": true,
+        "evidence": "FAILED",
+        "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh player",
+        "exit_code": 1,
+        "timeout_s": 60,
+        "duration_s": 0.0,
+        "output_digest": "266df3fdbb5fb2946b82d969da241fa9fd1568d09cc194a6f4f1075dae47be4e",
+        "output_log": "/home/cloudroom-agent/.cache/donectl/w_ba55ba46eef8/6ec9a1a88ce6/C3-8a214cef6d47-266df3fdbb5fb294.log",
+        "output_tail": "file:///home/cloudroom-agent/wt-pav-tc/[eval1]:3\nconst ok=(c,m)=>{if(!c)throw Error(m)};\n                             ^\n\nError: no auto-repeat in party\n    at ok (file:///home/cloudroom-agent/wt-pav-tc/[eval1]:3:30)\n    at file:///home/cloudroom-agent/wt-pav-tc/[eval1]:12:82\n\nNode.js v24.22.1"
+      },
+      {
+        "id": "C4",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh server",
+        "exit_code": 0,
+        "timeout_s": 60,
+        "duration_s": 0.0,
+        "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_log": "/home/cloudroom-agent/.cache/donectl/w_ba55ba46eef8/6ec9a1a88ce6/C4-08d1623c441b-e3b0c44298fc1c14.log",
+        "output_tail": ""
+      },
+      {
+        "id": "C5",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh catalogue",
+        "exit_code": 0,
+        "timeout_s": 60,
+        "duration_s": 0.0,
+        "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_log": "/home/cloudroom-agent/.cache/donectl/w_ba55ba46eef8/6ec9a1a88ce6/C5-1d96682bdb05-e3b0c44298fc1c14.log",
+        "output_tail": ""
+      },
+      {
+        "id": "C6",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh scope",
+        "exit_code": 0,
+        "timeout_s": 60,
+        "duration_s": 0.0,
+        "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_log": "/home/cloudroom-agent/.cache/donectl/w_ba55ba46eef8/6ec9a1a88ce6/C6-90fce73cb7c1-e3b0c44298fc1c14.log",
+        "output_tail": ""
+      },
+      {
+        "id": "C7",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh testsfirst",
+        "exit_code": 0,
+        "timeout_s": 300,
+        "duration_s": 1.4,
+        "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_log": "/home/cloudroom-agent/.cache/donectl/w_ba55ba46eef8/6ec9a1a88ce6/C7-f167717fb2ed-e3b0c44298fc1c14.log",
+        "output_tail": ""
+      },
+      {
+        "id": "C8",
+        "required": true,
+        "evidence": "PROVEN",
+        "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh suite",
+        "exit_code": 0,
+        "timeout_s": 900,
+        "duration_s": 11.1,
+        "output_digest": "d2b0767d320411f8608f6d97352c5bb984f28e62d2d26890a7d296b3dcf09217",
+        "output_log": "/home/cloudroom-agent/.cache/donectl/w_ba55ba46eef8/6ec9a1a88ce6/C8-f09d8479566a-d2b0767d320411f8.log",
+        "output_tail": "ces on exact Three 0.180 (146.158264ms)\n✔ startup refuses metadata changes while hashing the same descriptor even when bytes match (20.460076ms)\n✔ same-size byte edits with an exactly restored mtime remain refused by descriptor ctime (16.779519ms)\n✔ an atomically replaced file with identical bytes and mtime is refused by inode identity (21.111556ms)\n✔ descriptor nanosecond ctime changes are rejected without converting through Number milliseconds (16.459598ms)\n✔ synthetic Number timestamp rounding alone cannot reject unchanged exact descriptor stamps (18.083592ms)\n✔ paid-expiry/cancellation cannot remove the free baseline or user export (2.979882ms)\n✔ unsupported regions, mismatched merchant/price and untrusted client flags grant no VIP (0.491086ms)\n✔ unreviewed content prevents sale; existing member receives available benefits with remedy required (0.774941ms)\n✔ exclusive base and verified gross invoice must agree; owner-stated linkage alone is insufficient (0.418023ms)\n✔ immutable canonical package versions are required on both reviewed package and billing record (0.380082ms)\n✔ reviewed package contains unique phase-one inclusions and all core benefits; phase two never delivers (0.38538ms)\n✔ reviewed pack count must be a safe integer without string or boolean coercion (0.329284ms)\n✔ grace uses an explicit trusted policy period; overdue alone cannot extend access (0.230366ms)\n✔ VIP status and payment do not alter reviewed merit; equal scores share recognition (0.783449ms)\n✔ conflicted, duplicate, incomplete and invalid review records cannot propose merit awards (1.394027ms)\n✔ reviewers need canonical distinct identities and cannot review their own submissions (0.490946ms)\n✔ submission IDs are required and unique even when different payloads claim one ID (0.583227ms)\n✔ host returns real tool responses from trusted catalogue, never model prices (2.70486ms)\n✔ host rejects ambiguous or oversized batches and snapshots trusted data (2.525051ms)\n✔ feed reads only official product JSON, preserves source failures and omits currency guesses (6.396301ms)\n✔ feed rejects malformed product identity (1.651583ms)\n✔ host accepts only the nine pinned source identities and copies immutable observations (1.084381ms)\n✔ unknown flags remain unknown while verified false and true availability are preserved (2.606351ms)\n✔ a partial refresh exposes only successful dated observations and keeps all official references (0.889045ms)\n✔ malformed variant identifiers, duplicate variants and fabricated titles cannot become verified data (3.974194ms)\n✔ redirects, response URL substitution and HTML feeds fail closed without losing official links (1.790103ms)\n✔ UTF-8 and streamed response limits apply before data can become trusted (11.694676ms)\n✔ early rejected response headers abort requests and cancel unread streaming bodies (7.621311ms)\n✔ fetch and body deadlines release refresh slots, and raw upstream errors are redacted (31.800915ms)\n✔ executor and catalogue API projections expire data at read time, including variant flags (1.194874ms)\n✔ supplier cards distinguish unknown availability from an observed unavailable variant (10.894383ms)\n✔ loopback host serves the exact browser helper and preserves unknown stock without rewriting reviewed receipts (126.771779ms)\n✔ basket remains unpriced and cannot purchase, reserve or create remote cart (1.343369ms)\n✔ reject unknown products, model-injected price and arbitrary URL (0.567902ms)\n✔ reject malformed quantities, duplicates and unsupported transaction tools (1.152351ms)\n✔ compare does not imply dehumidifier and air mover are substitutes (0.997063ms)\n✔ source failure stays explicit and does not acquire price or stock (0.221519ms)\n✔ schemas exclude transactions and responses contain no network or credentials (0.241926ms)\n✔ JSON Lines supports multiple LLM tool calls and recovers after malformed input (36.508586ms)\nℹ tests 241\nℹ suites 0\nℹ pass 241\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 10364.866093"
+      },
+      {
+        "id": "C9",
+        "required": true,
+        "evidence": "FAILED",
+        "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh thcheck",
+        "exit_code": 1,
+        "timeout_s": 900,
+        "duration_s": 12.4,
+        "output_digest": "f053602f7b1314f1f8135a9732ff95c6a280495203cca9ad337b110714f3d449",
+        "output_log": "/home/cloudroom-agent/.cache/donectl/w_ba55ba46eef8/6ec9a1a88ce6/C9-2a36848a8064-f053602f7b1314f1.log",
+        "output_tail": "green    deps                 packages installed (0.0s)\nred      unit                 240 passed, 1 failed (12.0s)\ngreen    syntax               89 files pass node --check (1.8s)\ngreen    runner               automation plan validates (0.0s)\ngreen    views                3 views current; 81 launch tasks; 30 historical keys (0.0s)\ngreen    server               / 200, /trade-hall/ 200 (0.5s)\nRED: 5 green, 1 red, 0 unknown"
+      }
+    ],
+    "blockers": []
+  }
 }
