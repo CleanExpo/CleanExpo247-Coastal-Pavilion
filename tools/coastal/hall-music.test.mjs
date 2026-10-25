@@ -34,6 +34,24 @@ test('rejected stale playback cannot overwrite a newer track state',async()=>{
  music.enter(true);const oldReject=reject;music.setZone('lounge');oldReject(Error());await Promise.resolve();await Promise.resolve();assert.equal(music.state().error,'');
  reject(Error());await Promise.resolve();await Promise.resolve();assert.match(music.state().error,/Select Play/);
 });
+test('party zone plays Terms & Conditions quietly, replays it and never auto-repeats',()=>{
+ const {music,audio,handlers}=fixture();music.enter(true);music.setZone('party');
+ assert.equal(audio.src,'https://nrpg.business/hall/view/media/ash-and-timber/terms-and-conditions.mp4');assert.equal(audio.paused,false);assert.equal(audio.volume,.55*.65);assert.equal(music.state().selected,'party');
+ audio.paused=true;handlers.ended();const count=audio.playCalls;music.setZone('party');assert.equal(audio.playCalls,count);assert.equal(audio.paused,true);
+ music.replay();assert.equal(audio.playCalls,count+1);assert.match(audio.src,/terms-and-conditions/);
+});
+test('other zones keep their songs; party pauses for presentations',()=>{
+ const {music,audio}=fixture();music.enter(true);assert.match(audio.src,/know-our-name\.mp4$/);
+ for(const z of ['lounge','l2coffee','meet1'])music.setZone(z),assert.match(audio.src,/smoke-black-sky\.mp4$/);
+ music.setZone('party');assert.match(audio.src,/terms-and-conditions\.mp4$/);
+ music.setPresenting(true);assert.equal(audio.paused,true);assert.match(music.state().pauseReason,/presentations/);music.setPresenting(false);assert.equal(audio.paused,false);
+ music.setZone('theatre');assert.equal(audio.paused,true);
+});
+test('manifest pins the Terms & Conditions party track to the file on disk',()=>{
+ const manifest=JSON.parse(fs.readFileSync(new URL('../../media/ash-and-timber/manifest.json',import.meta.url))),track=manifest.tracks.find(t=>t.title==='Terms & Conditions');
+ assert.ok(track);assert.equal(track.placement,'party');assert.equal(track.filename,'terms-and-conditions.mp4');
+ const bytes=fs.readFileSync(new URL('../../media/ash-and-timber/'+track.filename,import.meta.url));assert.equal(createHash('sha256').update(bytes).digest('hex'),track.sha256);assert.equal(bytes.length,track.bytes);
+});
 test('accepted web recordings match the pinned local assets',()=>{
  const manifest=JSON.parse(fs.readFileSync(new URL('../../media/ash-and-timber/manifest.json',import.meta.url)));
  for(const track of manifest.tracks){const bytes=fs.readFileSync(new URL('../../media/ash-and-timber/'+track.filename,import.meta.url));assert.equal(createHash('sha256').update(bytes).digest('hex'),track.sha256);assert.ok(bytes.length>1000000);}
