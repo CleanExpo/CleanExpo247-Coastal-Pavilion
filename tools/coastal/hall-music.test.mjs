@@ -37,7 +37,7 @@ test('rejected stale playback cannot overwrite a newer track state',async()=>{
 test('party zone plays Terms & Conditions quietly, replays it and never auto-repeats',()=>{
  const {music,audio,handlers}=fixture();music.enter(true);music.setZone('party');
  assert.equal(audio.src,'https://nrpg.business/hall/view/media/ash-and-timber/terms-and-conditions.mp4');assert.equal(audio.paused,false);assert.equal(audio.volume,.55*.65);assert.equal(music.state().selected,'party');
- audio.paused=true;handlers.ended();const count=audio.playCalls;music.setZone('party');assert.equal(audio.playCalls,count);assert.equal(audio.paused,true);
+ audio.paused=true;handlers.ended();const count=audio.playCalls;music.setHidden(true);music.setHidden(false);assert.equal(audio.playCalls,count);assert.equal(audio.paused,true);
  music.replay();assert.equal(audio.playCalls,count+1);assert.match(audio.src,/terms-and-conditions/);
 });
 test('other zones keep their songs; party pauses for presentations',()=>{
