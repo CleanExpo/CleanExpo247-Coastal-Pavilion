@@ -92,7 +92,7 @@ async function plantCanopies(scene,loader,errors){
 
 async function ownedPosters(scene,errors){
  const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=2048;const ctx=canvas.getContext('2d');
- const cards=[['CARSI','LEARN WITH THE TRADE','Course introductions and learning resources','carsi.au',2],['RestoreAssist','EXPLORE RESTORATION RESOURCES','Open the owned resource booth for official links','restoreassist.com.au',-7],['BRII','BUILDING RESTORATION INSPECTION','Training and inspection resources','brii.au',-25],['IAQ Magazine','INDOOR AIR QUALITY','Explore the official publication','iaqmagazine.com.au',-34]];
+ const cards=[['CARSI','LEARN WITH THE TRADE','Course introductions and learning resources','carsi.au',2],['RestoreAssist','EXPLORE RESTORATION RESOURCES','Open the owned resource booth for official links','restoreassist.app',-7],['BRII','BUILDING RESTORATION INSPECTION','Training and inspection resources','brii.au',-25],['IAQ Magazine','INDOOR AIR QUALITY','Explore the official publication','iaqmagazine.com.au',-34]];
  const geometries=[];
  cards.forEach(([name,kicker,line,url,z],i)=>{
   const y=i*512;ctx.fillStyle=i%2?'#eae3d5':'#183f32';ctx.fillRect(0,y,1024,512);ctx.fillStyle=i%2?'#183f32':'#f4eee0';ctx.font='26px system-ui';ctx.fillText(kicker,64,y+78);ctx.font='68px system-ui';ctx.fillText(name,64,y+190);ctx.font='30px system-ui';ctx.fillText(line,64,y+306);ctx.font='25px system-ui';ctx.fillText('Explore this booth for the official website',64,y+415);
