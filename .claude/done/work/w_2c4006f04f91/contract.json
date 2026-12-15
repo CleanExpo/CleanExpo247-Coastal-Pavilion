@@ -1,0 +1,28 @@
+{
+  "schema": "done/1",
+  "work_id": "w_2c4006f04f91",
+  "version": 1,
+  "supersedes": null,
+  "goal": "Coastal Atrium arrival: a round atrium joined to the Coastal Pavilion entry, with lit centrepiece, curved supplier fronts, brass floor paths and sea glazing; preview only, owner visual acceptance stays open --authorised-by Phill in chat 15/12/2026: Yes, build it in",
+  "created_at_utc": "2026-12-15T07:33:58Z",
+  "identity_key": "claude/coastal-atrium@/Users/phillmcgurk/.codex/.chatgpt-projects/g-p-6ac05f07487c8191bcaeba5f5c815a06/work/tradehall-audio/.git/worktrees/tradehall-atrium",
+  "baseline_observed": {
+    "head": "01c8d497e9c808a16a73163fe51b8536cabf865b",
+    "branch": "claude/coastal-atrium",
+    "dirty_count": 0
+  },
+  "criteria": [
+    {
+      "id": "A1",
+      "text": "The atrium unit tests pass: a walkable link from the hall entry into the atrium, the centrepiece and outer wall block walking, and the server serves the atrium module",
+      "recipe": "node --test tools/coastal/expo-atrium.test.mjs",
+      "timeout": 120
+    },
+    {
+      "id": "A2",
+      "text": "The full project test suite passes",
+      "recipe": "npm test --silent",
+      "timeout": 600
+    }
+  ]
+}

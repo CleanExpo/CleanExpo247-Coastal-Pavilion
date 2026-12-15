@@ -1,0 +1,10 @@
+{
+  "schema": "done/1",
+  "work_id": "w_2c4006f04f91",
+  "contract_digest": "a6c1b20670867744bf6f15aef723a7a216b8d375a210dca7ca30cfc039bcd06e",
+  "baseline_head": "01c8d497e9c808a16a73163fe51b8536cabf865b",
+  "identity_key": "claude/coastal-atrium@/Users/phillmcgurk/.codex/.chatgpt-projects/g-p-6ac05f07487c8191bcaeba5f5c815a06/work/tradehall-audio/.git/worktrees/tradehall-atrium",
+  "locked_at_utc": "2026-12-15T07:34:07Z",
+  "criteria_count": 2,
+  "recipe_pins": {}
+}
