@@ -7,7 +7,7 @@ const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,
 (async()=>{
  const out=path.join(root,'work/fitout-review');fs.mkdirSync(out,{recursive:true});
  const errors=[],failures=[];
- const sources=['tools/coastal/booth-fitout.candidate.mjs','tools/coastal/expo-population.mjs','tools/coastal/expo.mjs','models/coastal/coastal-pavilion.glb'];
+ const sources=['tools/coastal/booth-fitout.candidate.mjs','tools/coastal/expo-population.mjs','tools/coastal/expo.mjs','tools/coastal/expo-atrium.mjs','tools/coastal/expo-atrium-plan.mjs','models/coastal/coastal-pavilion.glb'];
  const beforeHashes=Object.fromEntries(sources.map(p=>[p,hash(p)]));
  const browser=await chromium.launch({executablePath:process.env.COASTAL_CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
  try{
@@ -20,7 +20,7 @@ const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,
   await page.goto('http://127.0.0.1:8896/trade-hall/'+(candidate?'?candidate=fitout':''));
   await page.waitForFunction(()=>window.coastalExpo?.populated,null,{timeout:180000});
   console.log('Loaded',candidate?'candidate':'baseline');
-  for(const [id,label]of [['foyer','arrival'],['blvd','ccw'],['carsi-booth','carsi'],['ccw-interior','ccw-interior'],['carsi-interior','carsi-interior']]){
+  for(const [id,label]of [['plaza','arrival'],['foyer','foyer'],['blvd','ccw'],['carsi-booth','carsi'],['ccw-interior','ccw-interior'],['carsi-interior','carsi-interior']]){
    await page.evaluate(id=>{coastalExpo.view(id.includes('interior')||id==='carsi-booth'?'blvd':id);if(id==='carsi-booth')coastalExpo.camera.position.z=2;if(id==='ccw-interior')coastalExpo.camera.position.set(-9.1,1.7,11);if(id==='carsi-interior')coastalExpo.camera.position.set(-9.0,1.7,2)},id);
    await page.waitForTimeout(1500);await page.screenshot({path:path.join(out,(candidate?'candidate-':'baseline-')+label+'.png'),timeout:120000});
    console.log('Captured',candidate,label);

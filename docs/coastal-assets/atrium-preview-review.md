@@ -16,8 +16,8 @@ The hall read as boxy because its plan is a 32 x 90 m corridor: repeated booth s
 
 ## Checked
 
-- `node --test tools/coastal/expo-atrium.test.mjs`: 6 of 6 pass. The sea-view test checks that the beach meets the sea with no gap, and that at least two headlands sit inside the fog range and can be seen through the glazing from the arrival point. It failed on the earlier plan. Covers the walkable link from the hall, the blocked centrepiece, wall and furniture, the open floor, the fallback to the hall rules, and the server serving both modules.
-- `npm test`: 246 of 246 pass.
+- `node --test tools/coastal/expo-atrium.test.mjs`: 11 of 11 pass (link walls, planters, brass paths, invalid positions, scene wiring and the host receipt folder were added after the discovery review). The sea-view test checks that the beach meets the sea with no gap, and that at least two headlands sit inside the fog range and can be seen through the glazing from the arrival point. It failed on the earlier plan. Covers the walkable link from the hall, the blocked centrepiece, wall and furniture, the open floor, the fallback to the hall rules, and the server serving both modules.
+- `npm test`: 251 of 251 pass.
 - In a browser at 1440 x 900 and 375 x 812: the hall loads into the atrium with no console errors, and the view through the link shows the existing Supplier Boulevard.
 
 ## Open gaps

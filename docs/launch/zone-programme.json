@@ -6,7 +6,7 @@
   "zones": [
     {
       "id": "plaza",
-      "name": "Arrival Plaza",
+      "name": "Coastal Atrium",
       "purpose": "Entry, orientation and first-market signup",
       "accountableRole": "visitor operations",
       "namedOwnerStatus": "role assigned; person/acceptance pending operations task",

@@ -10,12 +10,14 @@ import {createCcwLive} from './ccw-live.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const floorStatus=createFloorBakeInspector(root);
 const ccwLive=createCcwLive(process.env.COASTAL_CCW_ORIGIN?{origin:process.env.COASTAL_CCW_ORIGIN}:{});
-const port=Number(process.env.COASTAL_PORT||8896),origin='http://127.0.0.1:'+port;
+// COASTAL_PORT=0 asks the system for a free port; the real port is known once listening.
+let port=Number(process.env.COASTAL_PORT??8896),origin='http://127.0.0.1:'+port;
+const receiptDirectory=process.env.COASTAL_CATALOGUE_RECEIPT_DIR||path.join(root,'work/catalogue');
 let catalogue=snapshot,refreshing=null;
 const refresh=()=>refreshing??=(refreshCatalogue().then(c=>{
  catalogue=c;
  // Runtime observations do not silently overwrite a reviewed source receipt.
- try{const directory=path.join(root,'work/catalogue');fs.mkdirSync(directory,{recursive:true});fs.writeFileSync(path.join(directory,'latest.json'),JSON.stringify(c,null,2));}catch{console.warn('Catalogue receipt could not be saved; read-only responses remain available.');}
+ try{fs.mkdirSync(receiptDirectory,{recursive:true});fs.writeFileSync(path.join(receiptDirectory,'latest.json'),JSON.stringify(c,null,2));}catch{console.warn('Catalogue receipt could not be saved; read-only responses remain available.');}
  console.log('Catalogue checked:',c.freshness.checked+'/'+c.products.length);
 }).catch(()=>{catalogue=projectCatalogue(snapshot);console.warn('Catalogue refresh unavailable; official references remain unverified.');}).finally(()=>refreshing=null));
 const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.glb':'model/gltf-binary','.mp4':'video/mp4','.webm':'video/webm'};
@@ -43,6 +45,6 @@ const server=http.createServer(async(q,r)=>{
  if(q.headers.range){const m=/^bytes=(\d+)-(\d*)$/.exec(q.headers.range);if(!m){r.writeHead(416);return r.end();}start=Number(m[1]);end=m[2]?Math.min(Number(m[2]),end):end;if(start>end){r.writeHead(416,{'Content-Range':'bytes */'+stat.size});return r.end();}status=206;headers['Content-Range']='bytes '+start+'-'+end+'/'+stat.size;}
  headers['Content-Length']=end-start+1;r.writeHead(status,headers);if(q.method==='HEAD')return r.end();const stream=fs.createReadStream(file,{start,end});r.once('close',()=>stream.destroy());stream.on('error',e=>r.destroy(e));stream.pipe(r);
 });
-server.listen(port,'127.0.0.1',()=>{console.log('Coastal Expo '+origin+'/trade-hall/');refresh();});
+server.listen(port,'127.0.0.1',()=>{port=server.address().port;origin='http://127.0.0.1:'+port;console.log('Coastal Expo '+origin+'/trade-hall/');refresh();});
 const timer=setInterval(refresh,15*60*1000);timer.unref();
 process.on('SIGINT',()=>server.close(()=>process.exit(0)));

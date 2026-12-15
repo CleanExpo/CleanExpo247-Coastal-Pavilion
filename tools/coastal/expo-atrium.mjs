@@ -56,9 +56,9 @@ export function buildAtrium(scene){
   rock:new T.MeshStandardMaterial({color:0xa79c8a,roughness:.95,flatShading:true}),
   bark:new T.MeshStandardMaterial({color:0x8d8170,roughness:.95})
  };
- // A curved band seen from inside the room (inner face).
+ // A curved band, solid from inside the room and from the forecourt outside.
  function arcBand(radius,a0,a1,y0,y1,mat){
-  const m=add(new T.CylinderGeometry(radius,radius,y1-y0,64,1,true,Math.PI/2-a1,a1-a0),mat.clone(),cx,(y0+y1)/2,cz);m.material.side=T.BackSide;
+  const m=add(new T.CylinderGeometry(radius,radius,y1-y0,64,1,true,Math.PI/2-a1,a1-a0),mat.clone(),cx,(y0+y1)/2,cz);m.material.side=T.DoubleSide;
   if(mat.map){m.material.map=mat.map.clone();m.material.map.needsUpdate=true;m.material.map.repeat.set(Math.max(1,Math.round(radius*(a1-a0)/4)),1)}return m;
  }
  function ring(r0,r1,a0,a1,y,mat,depth=.02){
@@ -70,7 +70,7 @@ export function buildAtrium(scene){
  // Floor, brass rings, paths and medallions.
  add(new T.CircleGeometry(r+.3,128).rotateX(-Math.PI/2),M.floor,cx,.015,cz,false);
  for(const rr of [3.2,5.6,5.75])ring(rr,rr+.06,0,TAU,.015,M.brass,.004);
- const entry=P(r-1.4,1.5*Math.PI,.02),routes=[{to:P(6.6,1.09*Math.PI,.02),bend:P(4.4,1.3*Math.PI,.02),icon:'tool'},{to:P(6.6,1.91*Math.PI,.02),bend:P(4.4,1.7*Math.PI,.02),icon:'chat'},{to:P(6.2,.5*Math.PI,.02),bend:P(4.2,1.05*Math.PI,.02),icon:'view'}];
+ const entry=P(...ATRIUM.routeEntry,.02),routes=ATRIUM.routes.map(rt=>({bend:P(...rt.bend,.02),to:P(...rt.to,.02),icon:rt.icon}));
  for(const route of routes){
   const curve=new T.QuadraticBezierCurve3(entry,route.bend,route.to);
   add(new T.TubeGeometry(curve,96,.018,4,false),M.brass,0,0,0,false);
@@ -111,9 +111,9 @@ export function buildAtrium(scene){
  arcBand(r+.05,g1,o0,0,h,M.stone);arcBand(r+.05,o1,g0+TAU,0,h,M.stone);
  arcBand(r+.05,o0,o1,3.6,h,M.stone);
  // Covered link from the Pavilion glazing to the opening.
- const link=P(r,o0),linkW=Math.abs(cx-link.x)*2,linkZ0=18.6,linkZ1=link.z+.6;
+ const linkW=ATRIUM.link.halfWidth*2,linkZ0=ATRIUM.link.z0,linkZ1=ATRIUM.link.z1;
  add(new T.BoxGeometry(linkW,.25,linkZ1-linkZ0),M.oak,cx,3.72,(linkZ0+linkZ1)/2,false);
- for(const sx of [-1,1])add(new T.BoxGeometry(.3,3.6,linkZ1-linkZ0),M.stone,cx+sx*linkW/2,1.8,(linkZ0+linkZ1)/2);
+ for(const sx of [-1,1])add(new T.BoxGeometry(ATRIUM.link.wall,3.6,linkZ1-linkZ0),M.stone,cx+sx*linkW/2,1.8,(linkZ0+linkZ1)/2);
  add(new T.BoxGeometry(linkW,.04,linkZ1-linkZ0),M.floor,cx,.012,(linkZ0+linkZ1)/2,false);
 
  // Supplier fronts: slatted oak, stocked shelves with light under each shelf, navy fascia and icon badge.

@@ -157,7 +157,7 @@ test('loopback host serves the exact browser helper and preserves unknown stock 
  const directory=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'coastal-catalogue-test-'));
  const fixture=path.join(directory,'offline-feed-fixture.mjs');
  fs.writeFileSync(fixture,"globalThis.fetch=async url=>{if(!url.startsWith('https://ccwonline.com.au/products/')||!url.endsWith('.js'))throw Error('Unapproved fixture endpoint');return new Response(JSON.stringify({handle:new URL(url).pathname.split('/').pop().slice(0,-3),title:'Offline fixture reference',variants:[{id:47,title:'EACH',price:12300}]}),{headers:{'Content-Type':'application/json'}})};\n");
- const child=spawn(process.execPath,['--import',fixture,'tools/coastal/expo-server.mjs'],{cwd:root,env:{...process.env,COASTAL_PORT:String(port)},stdio:['ignore','pipe','pipe']});
+ const child=spawn(process.execPath,['--import',fixture,'tools/coastal/expo-server.mjs'],{cwd:root,env:{...process.env,COASTAL_PORT:String(port),COASTAL_CATALOGUE_RECEIPT_DIR:path.join(directory,'receipts')},stdio:['ignore','pipe','pipe']});
  let errors='';child.stderr.on('data',data=>{errors+=data.toString().slice(0,1000)});
  t.after(async()=>{
   if(child.exitCode===null){const exited=once(child,'exit');child.kill('SIGKILL');await exited;}

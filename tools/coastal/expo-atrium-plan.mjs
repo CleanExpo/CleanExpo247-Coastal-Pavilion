@@ -14,20 +14,31 @@ const plan={
  lounge:[1.68*PI,2.14*PI],
  planters:[{r0:7.4,r1:8.6,a0:.26*PI,a1:.38*PI},{r0:7.4,r1:8.6,a0:.62*PI,a1:.74*PI}],
  arrival:[.6,1.7,23.2],
+ // Brass floor paths from the entry: radius/angle of the bend and the medallion at the end.
+ routes:[{bend:[4.4,1.3*PI],to:[6.6,1.09*PI],icon:'tool'},{bend:[4.4,1.7*PI],to:[6.6,1.91*PI],icon:'chat'},{bend:[7.2,1.0*PI],to:[6.2,.5*PI],icon:'view'}],
+ routeEntry:[10.6,1.5*PI],
  // The model's own coast runs along x>16; this extends it around the north of the atrium.
- coast:{beach:{x0:-160,x1:40,z0:19,z1:64},surfZ:63,sea:{x0:-700,x1:700,z0:60,z1:760},seaY:-.3,fogFar:230,
+ coast:{beach:{x0:-160,x1:40,z0:19,z1:64},surfZ:63,sea:{x0:-700,x1:700,z0:44,z1:760},seaY:-.32,fogFar:230,
+  // The model's own Coral sea (x 37 to 178, up to z 45, y -0.3); the new sea must overlap it, just below it.
+  modelSea:{x0:37,x1:177.8,z1:45,y:-.3},
   headlands:[{x:-80,z:185,w:150,d:60,h:13},{x:105,z:195,w:190,d:70,h:18},{x:-160,z:130,w:90,d:50,h:8}]},
  arrivalYaw:PI
 };
 export function atriumPolar(radius,angle){return {x:plan.cx+Math.cos(angle)*radius,z:plan.cz+Math.sin(angle)*radius}}
 const norm=a=>((a%TAU)+TAU)%TAU;
 export function angleWithin(a,a0,a1){a=norm(a);const s=norm(a0),span=a1-a0;return norm(a-s)<=span}
+// Covered link from the Pavilion glazing (z 18.6) to the opening edge, with a solid wall each side.
+{const edge=atriumPolar(plan.r,plan.opening[0]);plan.link=Object.freeze({halfWidth:Math.abs(plan.cx-edge.x),z0:18.6,z1:edge.z+.6,wall:.3})}
 plan.loungeTables=Object.freeze([1.78,1.94,.06].map(f=>Object.freeze(atriumPolar(plan.r-3.4,f*PI))));
 export const ATRIUM=Object.freeze(plan);
 const loungeTables=ATRIUM.loungeTables;
 
 // true = blocked, false = open atrium floor, null = not inside the atrium (use the hall rules).
 export function atriumBlocked(x,z){
+ if(!Number.isFinite(x)||!Number.isFinite(z))return true;
+ const {halfWidth,z0,z1,wall}=ATRIUM.link,side=Math.abs(Math.abs(x-ATRIUM.cx)-halfWidth);
+ // Each link wall plus the walker's own clearance (0.35 m) is solid, inside or outside the circle.
+ if(z>=z0&&z<=z1&&side<wall/2+.35)return true;
  const {cx,cz,r}=ATRIUM,dx=x-cx,dz=z-cz,d=Math.hypot(dx,dz);
  if(d>=r)return null;
  const a=Math.atan2(dz,dx);

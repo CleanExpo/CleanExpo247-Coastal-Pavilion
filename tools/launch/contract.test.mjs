@@ -41,8 +41,8 @@ test('all thirty historical keys map to real launch work without carrying protot
 });
 test('programme register preserves the actual twelve runtime IDs and labels unbuilt programmes',()=>{
  const source=read('tools/coastal/expo.mjs');const section=source.slice(source.indexOf('const zones='),source.indexOf('const resources='));
- const ids=[...section.matchAll(/\{id:'([^']+)',name:'([^']+)'/g)].map(m=>m[1]);const program=JSON.parse(read('docs/launch/zone-programme.json'));
- assert.equal(ids.length,12);assert.deepEqual(program.zones.map(z=>z.id),ids);
+ const zones=[...section.matchAll(/\{id:'([^']+)',name:'([^']+)'/g)],ids=zones.map(m=>m[1]);const program=JSON.parse(read('docs/launch/zone-programme.json'));
+ assert.equal(ids.length,12);assert.deepEqual(program.zones.map(z=>z.id),ids);assert.deepEqual(program.zones.map(z=>z.name),zones.map(m=>m[2]));
  assert(program.zones.every(z=>!z.accessibleRoute.productionAccepted&&z.releaseApproval.includes('pending')));
  assert(program.subspaces.find(s=>s.id==='games').status.includes('not integrated'));
 });
