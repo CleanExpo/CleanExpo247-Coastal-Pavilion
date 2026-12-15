@@ -14,6 +14,9 @@ const plan={
  lounge:[1.68*PI,2.14*PI],
  planters:[{r0:7.4,r1:8.6,a0:.26*PI,a1:.38*PI},{r0:7.4,r1:8.6,a0:.62*PI,a1:.74*PI}],
  arrival:[.6,1.7,23.2],
+ // The model's own coast runs along x>16; this extends it around the north of the atrium.
+ coast:{beach:{x0:-160,x1:40,z0:19,z1:64},surfZ:63,sea:{x0:-700,x1:700,z0:60,z1:760},seaY:-.3,fogFar:230,
+  headlands:[{x:-80,z:185,w:150,d:60,h:13},{x:105,z:195,w:190,d:70,h:18},{x:-160,z:130,w:90,d:50,h:8}]},
  arrivalYaw:PI
 };
 export function atriumPolar(radius,angle){return {x:plan.cx+Math.cos(angle)*radius,z:plan.cz+Math.sin(angle)*radius}}

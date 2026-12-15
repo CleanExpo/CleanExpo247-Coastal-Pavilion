@@ -7,7 +7,7 @@ import path from 'node:path';
 import {once} from 'node:events';
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {ATRIUM,atriumBlocked,atriumPolar} from './expo-atrium-plan.mjs';
+import {ATRIUM,atriumBlocked,atriumPolar,angleWithin} from './expo-atrium-plan.mjs';
 
 const {cx,cz,r}=ATRIUM;
 const walkable=(x,z)=>atriumBlocked(x,z)!==true;
@@ -53,4 +53,21 @@ test('the hall server serves the atrium modules',{timeout:10000},async t=>{
   const response=await fetch('http://127.0.0.1:'+port+'/hall/view/tools/coastal/'+file,{signal:AbortSignal.timeout(2000)});
   assert.equal(response.status,200,file);assert.match(response.headers.get('content-type'),/javascript/);
  }
+});
+
+test('the sea view: beach meets sea with no gap, and the headlands show through the glazing from arrival',()=>{
+ const {beach,sea,headlands,fogFar,seaY}=ATRIUM.coast;
+ assert.ok(sea.z0<beach.z1,'sea must start before the beach ends');
+ assert.ok(beach.z0<=19&&beach.z1>cz+r,'beach must run from the hall glazing past the atrium');
+ assert.ok(seaY<0,'sea sits below the floor');
+ const [ax,,az]=ATRIUM.arrival;let throughGlass=0;
+ for(const h of headlands){
+  const dx=h.x-ax,dz=h.z-az,len=Math.hypot(dx,dz),ux=dx/len,uz=dz/len;
+  assert.ok(len<fogFar-20,'headland lost in fog at '+len.toFixed(0)+' m');
+  // Where the line of sight leaves the atrium circle.
+  const fx=ax-cx,fz=az-cz,b=fx*ux+fz*uz,c=fx*fx+fz*fz-r*r,t=-b+Math.sqrt(b*b-c);
+  const a=Math.atan2(az+uz*t-cz,ax+ux*t-cx);
+  if(angleWithin(a,...ATRIUM.glazing))throughGlass++;
+ }
+ assert.ok(throughGlass>=2,'at least two headlands must be visible through the glazing, got '+throughGlass);
 });

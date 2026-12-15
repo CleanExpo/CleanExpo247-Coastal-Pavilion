@@ -171,6 +171,33 @@ export function buildAtrium(scene){
   leaves.castShadow=true;group.add(leaves);
  }
 
+ // North coast seen through the glazing: beach, surf, sea and headlands, using the model's own
+ // sea and sand materials where they exist so the new coast matches the east coast.
+ const named={};scene.traverse(o=>{if(o.isMesh&&o.material?.name)named[o.material.name]??=o.material});
+ const {beach,sea,seaY,surfZ,headlands}=ATRIUM.coast;
+ const sandTex=canvasTex(512,512,(g,w,hh)=>{g.fillStyle='#d9c7a2';g.fillRect(0,0,w,hh);speckle(g,w,hh,40000,.45,v=>v>.55?'#c4ad85':'#eadbbd');for(let i=0;i<60;i++){g.strokeStyle='rgba(150,128,90,.18)';g.lineWidth=2+rand()*4;const y=rand()*hh;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(w*.3,y+rand()*30-15,w*.7,y+rand()*30-15,w,y+rand()*20-10);g.stroke()}},{repeat:[24,6]});
+ const sandMat=new T.MeshStandardMaterial({map:sandTex,roughness:.95,color:named['Coastal sand']?.color?.clone()??new T.Color(0xffffff)});
+ const beachGeo=new T.PlaneGeometry(beach.x1-beach.x0,beach.z1-beach.z0,80,24).rotateX(-Math.PI/2),bp=beachGeo.attributes.position;
+ for(let i=0;i<bp.count;i++){const z=bp.getZ(i)+(beach.z0+beach.z1)/2,x=bp.getX(i);bp.setY(i,z>surfZ-6?-.15-(z-(surfZ-6))*.04:Math.sin(x*.21)*.06+Math.cos(z*.37+x*.05)*.05-.15)}
+ beachGeo.computeVertexNormals();
+ const beachMesh=add(beachGeo,sandMat,(beach.x0+beach.x1)/2,0,(beach.z0+beach.z1)/2,false);beachMesh.castShadow=false;
+ // Dune grass along the back of the beach, clear of the atrium and the hall.
+ const tuft=new T.ConeGeometry(.04,.7,3);tuft.translate(0,.32,0);
+ const dune=new T.InstancedMesh(tuft,M.grass,2600),dm=new T.Matrix4(),dq=new T.Quaternion(),de=new T.Euler(),ds=new T.Vector3();let placed=0;
+ for(let i=0;i<2600;i++){const x=beach.x0+10+rand()*(beach.x1-beach.x0-20),z=beach.z0+rand()*(surfZ-12-beach.z0);if(Math.hypot(x-cx,z-cz)<r+2||(z<26&&x>-18&&x<18))continue;de.set((rand()-.5)*.6,rand()*TAU,(rand()-.5)*.6);dq.setFromEuler(de);ds.setScalar(.6+rand()*1.2);dm.compose(new T.Vector3(x,-.05,z),dq,ds);dune.setMatrixAt(placed++,dm)}
+ dune.count=placed;group.add(dune);
+ const seaMat=named['Coral sea']??new T.MeshStandardMaterial({color:0x2f7d8f,roughness:.12,metalness:.05});
+ add(new T.PlaneGeometry(sea.x1-sea.x0,sea.z1-sea.z0).rotateX(-Math.PI/2),seaMat,(sea.x0+sea.x1)/2,seaY,(sea.z0+sea.z1)/2,false).castShadow=false;
+ const surf=new T.MeshStandardMaterial({color:0xf4f1e8,roughness:.6,transparent:true,opacity:.75});
+ for(const [dz,wid] of [[0,.9],[2.6,.5],[5.4,.3]]){const g=new T.PlaneGeometry(beach.x1-beach.x0,wid,160,1).rotateX(-Math.PI/2),pp=g.attributes.position;for(let i=0;i<pp.count;i++)pp.setZ(i,pp.getZ(i)+Math.sin(pp.getX(i)*.13+dz)*.6);add(g,surf,(beach.x0+beach.x1)/2,seaY+.02,surfZ+dz,false).castShadow=false}
+ const land=new T.MeshStandardMaterial({color:0x7d8a68,roughness:1}),cliff=new T.MeshStandardMaterial({color:0xb3a68c,roughness:1});
+ for(const hd of headlands){
+  const g=new T.SphereGeometry(1,48,16,0,TAU,0,Math.PI/2),pos=g.attributes.position;
+  for(let i=0;i<pos.count;i++){const y=pos.getY(i),ang=Math.atan2(pos.getZ(i),pos.getX(i)),k=1+Math.sin(ang*3+hd.x)*.06;pos.setXYZ(i,pos.getX(i)*k,y*(.9+Math.sin(ang*5)*.08),pos.getZ(i)*k)}
+  g.computeVertexNormals();g.scale(hd.w/2,hd.h,hd.d/2);add(g,land,hd.x,seaY,hd.z,false).castShadow=false;
+  const face=new T.CylinderGeometry(hd.w/2*.98,hd.w/2,hd.h*.35,28,1,true,Math.PI*.7,Math.PI*.6);face.scale(1,1,hd.d/hd.w);add(face,cliff,hd.x,seaY+hd.h*.17,hd.z,false).castShadow=false;
+ }
+
  scene.add(group);
  return group;
 }
