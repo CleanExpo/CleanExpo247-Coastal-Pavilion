@@ -1,7 +1,7 @@
 {
   "date": "07/10/2026",
   "organisation": "National Restoration Professionals Group",
-  "status": "Accepted recordings bundled for reviewed Hall integration; live deployment separate.",
+  "status": "Two accepted Hall recordings and one new soundtrack-library track pending listening review; live deployment separate.",
   "tracks": [
     {
       "title": "Know Our Name",
@@ -35,6 +35,19 @@
       "bytes": 4417681,
       "durationSeconds": 178.155,
       "codec": "aac"
+    },
+    {
+      "title": "Dust & Thunder",
+      "artist": "Ash and Timber",
+      "filename": "dust-and-thunder.mp3",
+      "placement": "soundtrack-library",
+      "reviewStatus": "pending-listening-review",
+      "generationSource": "Artlist Lyria 3 Pro (original recording)",
+      "generationId": "01a1cb12-c61f-76fe-8b51-b495f53715d1",
+      "sha256": "84993163a3aa629ea4b504a393abf381105d81224356dcd5b13970f7d71bafe4",
+      "bytes": 4115419,
+      "durationSeconds": 171.154,
+      "codec": "mp3"
     }
   ],
   "playback": {
@@ -42,7 +55,8 @@
     "coffee-meetup": "Smoke Black Sky available in the lounge, meetup and Level 2 coffee/lunch zones.",
     "party": "Terms & Conditions plays in the evening/party zone at reduced background volume; Replay replays it; pauses for presentations; no automatic repeat.",
     "controls": "One audio controller, mute/volume/replay, quiet entry; pause on zone changes and during spoken presentations.",
-    "loading": "Do not preload any of the three full tracks before entrance; use metadata/none and stream only the selected track."
+    "loading": "Do not preload any of the three Hall tracks before entrance; use metadata/none and stream only the selected track.",
+    "soundtrack-library": "Dust & Thunder is saved to the band catalogue but is not automatically played in Hall zones."
   },
-  "verification": "AAC audio in fast-start MP4, exported directly from accepted WAVs without retiming. Terms & Conditions: source is an MP3-in-.wav master; encoded as AAC 192k fast-start MP4 plus an Opus WebM sibling, no retiming. Existing NRPG path and MIME policies support .mp4/video-mp4. In-app browser playback still requires confirmation."
+  "verification": "Accepted Hall tracks: AAC audio in fast-start MP4, exported directly from accepted WAVs without retiming. Terms & Conditions: source is an MP3-in-.wav master; encoded as AAC 192k fast-start MP4 plus an Opus WebM sibling, no retiming. Dust & Thunder: original generated MP3, checksum pinned; independent listening and actual-lyrics verification pending. Existing NRPG path and MIME policies support .mp4/video-mp4. In-app browser playback still requires confirmation."
 }
