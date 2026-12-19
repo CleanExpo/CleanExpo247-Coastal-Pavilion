@@ -1,0 +1,79 @@
+{
+  "schema": "done/1",
+  "work_id": "w_ba55ba46eef8",
+  "version": 1,
+  "supersedes": null,
+  "goal": "Terms & Conditions packaged as the Coastal Pavilion party-zone song: assets+manifest+player+server allowlist+catalogue, tests-first, full suite green, no visuals touched",
+  "created_at_utc": "2026-10-25T03:42:51Z",
+  "identity_key": "feat/ash-timber-terms-and-conditions@/home/cloudroom-agent/pav-main/.git/worktrees/wt-pav-tc",
+  "baseline_observed": {
+    "head": "170dbceb2d93ddb4457de0ba10b3e6364c607ada",
+    "branch": "feat/ash-timber-terms-and-conditions",
+    "dirty_count": 0
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "text": "Prepared mp4 and webm are committed under media/ash-and-timber with the brief's exact sha256 and byte counts.",
+      "statement": "Prepared mp4 and webm are committed under media/ash-and-timber with the brief's exact sha256 and byte counts.",
+      "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh assets",
+      "timeout": 60
+    },
+    {
+      "id": "C2",
+      "text": "manifest.json has exactly one Terms & Conditions track (party, sourceSha256, sha256, bytes, 178.155 s, aac) matching the file on disk, plus a party playback note; other playback notes kept.",
+      "statement": "manifest.json has exactly one Terms & Conditions track (party, sourceSha256, sha256, bytes, 178.155 s, aac) matching the file on disk, plus a party playback note; other playback notes kept.",
+      "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh manifest",
+      "timeout": 60
+    },
+    {
+      "id": "C3",
+      "text": "Player: party zone plays terms-and-conditions.mp4 at the lounge's reduced volume; lounge/meet/coffee/lunch keep Smoke Black Sky; entrance keeps Know Our Name; no load before gesture, preload none; presentation/theatre/hidden pause; no auto-repeat; Replay in party replays T&C.",
+      "statement": "Player: party zone plays terms-and-conditions.mp4 at the lounge's reduced volume; lounge/meet/coffee/lunch keep Smoke Black Sky; entrance keeps Know Our Name; no load before gesture, preload none; presentation/theatre/hidden pause; no auto-repeat; Replay in party replays T&C.",
+      "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh player",
+      "timeout": 60
+    },
+    {
+      "id": "C4",
+      "text": "expo-server path allowlist serves terms-and-conditions .mp4/.webm and still refuses manifest, catalogue and the master wav.",
+      "statement": "expo-server path allowlist serves terms-and-conditions .mp4/.webm and still refuses manifest, catalogue and the master wav.",
+      "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh server",
+      "timeout": 60
+    },
+    {
+      "id": "C5",
+      "text": "SONG-CATALOGUE row for Terms & Conditions says packaged for the party zone (no longer 'not packaged') and the catalogue keeps the note that live deployment is separate.",
+      "statement": "SONG-CATALOGUE row for Terms & Conditions says packaged for the party zone (no longer 'not packaged') and the catalogue keeps the note that live deployment is separate.",
+      "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh catalogue",
+      "timeout": 60
+    },
+    {
+      "id": "C6",
+      "text": "Diff versus the base branch touches only the media folder files, hall-music.mjs/.test.mjs, expo-server.mjs and .claude/done; work tree clean (no visuals or scene geometry).",
+      "statement": "Diff versus the base branch touches only the media folder files, hall-music.mjs/.test.mjs, expo-server.mjs and .claude/done; work tree clean (no visuals or scene geometry).",
+      "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh scope",
+      "timeout": 60
+    },
+    {
+      "id": "C7",
+      "text": "Tests first: the committed hall-music.test.mjs FAILS when run against the base branch's hall-music.mjs.",
+      "statement": "Tests first: the committed hall-music.test.mjs FAILS when run against the base branch's hall-music.mjs.",
+      "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh testsfirst",
+      "timeout": 300
+    },
+    {
+      "id": "C8",
+      "text": "Lockfile install and the full repo suite (npm test) pass.",
+      "statement": "Lockfile install and the full repo suite (npm test) pass.",
+      "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh suite",
+      "timeout": 900
+    },
+    {
+      "id": "C9",
+      "text": "th-check deps, unit, syntax, runner, views and server are all green (Docker postgres and Playwright browser are unavailable here and excluded).",
+      "statement": "th-check deps, unit, syntax, runner, views and server are all green (Docker postgres and Playwright browser are unavailable here and excluded).",
+      "recipe": "bash .claude/done/work/w_ba55ba46eef8/checks.sh thcheck",
+      "timeout": 900
+    }
+  ]
+}
