@@ -252,7 +252,7 @@ test('J2 visitor unexpected: a late answer about one cart never touches the cart
   await expect(page.locator('#card .store .st')).not.toContainText('has closed');
   // An add that is overtaken while the page is still looking is never sent.
   await movedOn(() => add.first().click(), 'cart-10');
-  await expect(page.locator('#card .store .st')).toContainText('nothing was added');
+  await expect(page.locator('#card .store .st')).toContainText('your cart changed on another page of the hall, so nothing was added');
   expect(shop.count('https://ccwonline.com.au/cart/c/cart-9')).toBe(4);
   // An add that was already sent when the tab moved on: once in the old cart, never in the new one.
   await movedOn(async () => {
@@ -264,6 +264,27 @@ test('J2 visitor unexpected: a late answer about one cart never touches the cart
   }, 'cart-11');
   await expect.poll(() => shop.count('https://ccwonline.com.au/cart/c/cart-10')).toBe(5);
   expect(shop.count('https://ccwonline.com.au/cart/c/cart-11')).toBe(4);
+});
+
+test('J2 visitor unexpected: a page the browser refused to store for leaves the tab\u2019s record alone', async ({page}) => {
+  await openShopCard(page);
+  await page.evaluate(() => {
+    const plain = Storage.prototype.setItem;
+    Storage.prototype.setItem = function () {
+      Storage.prototype.setItem = plain;
+      throw new DOMException('full', 'QuotaExceededError');
+    };
+  });
+  await page.locator('#card [data-add]').first().click();
+  await expect(page.locator('#card .store .st')).toContainText('This browser will not remember the cart');
+  // The browser stores again, and a later page has kept its own cart. This page comes back and adds one more to its own.
+  await page.evaluate(() => {
+    sessionStorage.setItem('nrpg-hall-cart-v1', 'cart-9');
+    window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}));
+  });
+  await page.locator('#card [data-add]').first().click();
+  await expect(page.locator('#card [data-checkout]')).toContainText('2 items');
+  expect(await page.evaluate(() => sessionStorage.getItem('nrpg-hall-cart-v1'))).toBe('cart-9');
 });
 
 test('J2 visitor invalid: a price that is not a price is not shown, and nothing can be added at it', async ({page, shop}) => {
