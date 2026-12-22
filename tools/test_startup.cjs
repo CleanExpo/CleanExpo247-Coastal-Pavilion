@@ -23,7 +23,7 @@ const url=process.argv[2],out=process.argv[3],controls='#enter,.zlink,#snd,#rz,#
  await page.locator(controls).evaluateAll(es=>es.forEach(e=>e.click()));assert.deepEqual(errors,[]);
  await page.locator('#hall-reload').focus();await page.keyboard.press('Shift+Tab');await page.keyboard.press('Shift+Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),'hall-tools');
  if(out){fs.mkdirSync(out,{recursive:true});await page.screenshot({path:path.join(out,'startup-unavailable.png'),fullPage:true});}
- await page.locator('a[href="#inside"]').click();assert.equal(new URL(page.url()).hash,'#inside');assert.notEqual(await page.evaluate(()=>document.activeElement.id),'c');
+ await page.locator('a[href$="#inside"]').click();assert.equal(new URL(page.url()).hash,'#inside');assert.equal(await page.locator('#inside').count(),1,'still on the hall page');assert.notEqual(await page.evaluate(()=>document.activeElement.id),'c');
  await page.locator('#hall-tools').focus();await page.keyboard.press('Enter');await page.waitForURL(/tools\/drying.html/);
  await page.fill('#temp','25');await page.fill('#rh','60');await page.dispatchEvent('#rh','input');
  const results=await page.evaluate(()=>Object.fromEntries([...document.querySelectorAll('[data-out]')].map(e=>[e.dataset.out,parseFloat(e.dataset.value)])));

@@ -39,6 +39,23 @@ jobs:
           JS
       - run: node tools/automation/runner.mjs validate
       - run: node tools/launch/generate-views.mjs --check
+  journeys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [desktop, tablet, phone]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Whole visitor journeys, ${{ matrix.size }}
+        run: npm run test:journeys -- --project=${{ matrix.size }} --workers=2
   receiving-fixture:
     runs-on: ubuntu-latest
     timeout-minutes: 10

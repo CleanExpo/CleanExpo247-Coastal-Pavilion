@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test:journeys": "playwright test -c e2e/journeys/playwright.config.ts",
     "test": "node --test tools/purchases/*.test.mjs tools/coastal/*.test.mjs tools/automation/*.test.mjs tools/automation/host/*.test.mjs tools/automation/feature-pipeline/*.test.mjs tools/launch/*.test.mjs",
     "test:receiving": "node --test tools/coastal/enquiry-api.test.mjs",
     "test:receiving:postgres": "node tools/coastal/enquiry-postgres.integration.mjs"
@@ -13,5 +14,10 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "three": "0.186.0"
   }
 }

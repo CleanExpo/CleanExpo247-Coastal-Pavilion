@@ -1,0 +1,343 @@
+import {deflateSync} from 'node:zlib';
+
+import {type Page} from '@playwright/test';
+
+import {HALL, SERVER_WORDS, enterHall, evidence, expect, goTo, openHall, placeOnMap, pressTwiceAtOnce, seenWithoutScrolling, test, walkUntil} from './helpers';
+
+const ITEM = 'Dri-Eaz LGR 7000XLi Dehumidifier';
+const SUPPLIER = 'Visit the Carpet Cleaners Warehouse booth';
+
+/** The supplier's booth, reached on foot from the middle of the boulevard. Its card sells three products. */
+async function openShopCard(page: Page) {
+  await enterHall(page);
+  await goTo(page, 'Supplier Boulevard');
+  await page.locator('#c').focus();
+  await page.keyboard.down('w');
+  await expect.poll(async () => (await placeOnMap(page)).along, {intervals: [50]}).toBeLessThan(-8.6);
+  await page.keyboard.up('w');
+  await walkUntil(page, 'a', SUPPLIER);
+  await page.keyboard.press('e');
+  await expect(page.locator('#card .item')).toHaveCount(3);
+}
+
+test('J2 visitor happy: reads a booth card, adds an item, and the checkout link opens that cart', async ({page, shop}, info) => {
+  await openShopCard(page);
+  const card = page.locator('#card');
+  await expect(card.locator('.item').first()).toContainText('A$684.78 · In stock');
+  await card.locator('[data-add]').first().click();
+  await expect(card.locator('[data-add]').first()).toHaveText('In cart (1) · add one more');
+  const checkout = card.locator('[data-checkout]');
+  await expect(checkout).toContainText('1 item · A$684.78');
+  await expect(checkout).toHaveAttribute('href', /^https:\/\/ccwonline\.com\.au\//);
+  expect(shop.count(await checkout.getAttribute('href'))).toBe(1);
+  await page.locator('#stage').evaluate(el => el.scrollIntoView({block: 'start'}));
+  await seenWithoutScrolling(checkout);
+  await evidence(page, `J2-visitor-${info.project.name}-happy`);
+});
+
+test('J2 visitor invalid: a demo card offers nothing it cannot do', async ({page}, info) => {
+  await enterHall(page);
+  await goTo(page, 'Live Demo Area');
+  await page.keyboard.press('e');
+  const card = page.locator('#card');
+  await expect(card).toBeVisible();
+  // There is no enquiry service, so a callback cannot be promised. "Noted in your passport" kept nothing.
+  await expect(card.getByText(/callback|noted in your passport/i)).toHaveCount(0);
+  await expect(card).not.toContainText(/rep runs this demo/i);
+  const ask = card.getByRole('link', {name: 'Ask NRPG about this'});
+  await expect(ask).toHaveAttribute('href', 'https://nrpg.business/');
+  await seenWithoutScrolling(ask);
+  await evidence(page, `J2-visitor-${info.project.name}-invalid-demo`);
+});
+
+test('J2 visitor unexpected: two items added at the same moment are both in the one cart', async ({page, shop}, info) => {
+  shop.delay = 400;
+  await openShopCard(page);
+  const add = page.locator('#card [data-add]');
+  await expect(add).toHaveCount(3);
+  await add.evaluateAll(all => all.slice(1).forEach(el => (el as HTMLElement).click()));
+  await expect(add).toHaveText(['Add to cart', 'In cart (1) · add one more', 'In cart (1) · add one more']);
+  const checkout = page.locator('#card [data-checkout]');
+  await expect(checkout).toContainText('2 items');
+  expect(shop.count(await checkout.getAttribute('href')), 'what the shop holds').toBe(2);
+  await pressTwiceAtOnce(add.first());
+  await expect(checkout).toContainText('3 items');
+  expect(shop.count(await checkout.getAttribute('href')), 'one press of two counted').toBe(3);
+  await evidence(page, `J2-visitor-${info.project.name}-unexpected`);
+});
+
+test('J2 visitor unexpected: a refusal is not counted, and a lost reply is not called a failure', async ({page, shop}, info) => {
+  await openShopCard(page);
+  const add = page.locator('#card [data-add]').first();
+  const said = page.locator('#card .store .st');
+  const checkout = page.locator('#card [data-checkout]');
+  shop.adding = 'refuse';
+  await add.click();
+  await expect(said).toHaveText(`${ITEM}: Carpet Cleaners Warehouse could not add it. Use the product link instead.`);
+  await seenWithoutScrolling(said);
+  await expect(checkout).toBeHidden();
+  await page.locator('#stage').evaluate(el => el.scrollIntoView({block: 'start'}));
+  await evidence(page, `J2-visitor-${info.project.name}-invalid`);
+  shop.adding = 'ok';
+  await add.click();
+  await expect(checkout).toContainText('1 item');
+  await expect(said).toBeEmpty();
+  // The shop stores it, then the reply is lost: the page cannot know, and must not say that it failed.
+  shop.adding = 'lost';
+  await add.click();
+  await expect(said).toHaveText(`${ITEM}: we could not confirm that it was added. Check the quantity at checkout before you add it again.`);
+  // Once the shop can be asked, the page shows what the shop holds.
+  await expect(checkout).toContainText('2 items');
+  expect(shop.count(await checkout.getAttribute('href'))).toBe(2);
+  // While it cannot be asked, no count is shown, and the card opened again does not bring the old one back.
+  shop.prices = 'down';
+  await add.click();
+  await expect(checkout).toContainText('check the quantities there');
+  shop.prices = 'ok';
+  expect(await page.locator('#card').innerText()).not.toMatch(SERVER_WORDS);
+  // A cart that was paid for is gone from the shop. The next item starts a new one, with only that item in it.
+  shop.adding = 'ok';
+  shop.carts.clear();
+  await add.click();
+  await expect(checkout).toContainText('1 item ·');
+  await expect(said).toContainText('Your earlier cart at Carpet Cleaners Warehouse has closed');
+  expect(shop.count(await checkout.getAttribute('href'))).toBe(1);
+  // A message about the closed cart does not outlive it.
+  shop.adding = 'lost';
+  await add.click();
+  await expect(said).toContainText('we could not confirm');
+  await expect(checkout).toContainText('2 items');
+  shop.carts.clear();
+  shop.adding = 'ok';
+  await page.locator('#card [data-add]').nth(1).click();
+  await expect(checkout).toContainText('1 item ·');
+  await expect(said).not.toContainText('we could not confirm');
+  // The cart is lost between the look and the add: the old link, count and total all go.
+  shop.adding = 'expire';
+  await add.click();
+  await expect(said).toContainText('could not add it');
+  await expect(checkout).toBeHidden();
+  await expect(add).toHaveText('Add to cart');
+});
+
+test('J2 visitor unexpected: the old figures go the moment more is asked for, and stay away if the shop does not answer', async ({page, shop}) => {
+  await openShopCard(page);
+  const add = page.locator('#card [data-add]');
+  const checkout = page.locator('#card [data-checkout]');
+  await add.first().click();
+  await expect(checkout).toContainText('1 item ·');
+  shop.delay = 1500;
+  await add.first().evaluate((el: HTMLElement) => el.click());
+  expect(await checkout.textContent()).toContain('check the quantities there');
+  expect(await add.first().textContent()).toBe('Add to cart');
+  await expect(add.first()).toHaveText('In cart (2) · add one more');
+  // Removed on the shop's own page, and the page cannot find out: it must not say the item is in the cart.
+  shop.delay = 0;
+  shop.carts.get('cart-1')!.length = 0;
+  shop.prices = 'down';
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(checkout).toContainText('check the quantities there');
+  await expect(add.first()).toHaveText('Add to cart');
+});
+
+test('J2 visitor unexpected: a lost first add is still mentioned after another item is added and the card reopened', async ({page, shop}) => {
+  await openShopCard(page);
+  const add = page.locator('#card [data-add]');
+  await expect(add).toHaveCount(3);
+  shop.adding = 'lost';
+  await add.first().click();
+  const said = page.locator('#card .store .st');
+  await expect(said).toHaveText(`${ITEM}: we could not confirm that it was added. Try again, or use the product link.`);
+  shop.adding = 'ok';
+  await add.nth(1).click();
+  await expect(page.locator('#card [data-checkout]')).toContainText('1 item ·');
+  await page.locator('#card').getByRole('button', {name: 'Close'}).click();
+  await page.locator('#hint').click();
+  await expect(said).toContainText(`${ITEM}: we could not confirm`);
+  await expect(add).toHaveText(['Add to cart', 'In cart (1) · add one more', 'Add to cart']);
+});
+
+test('J2 visitor unexpected: with the shop down or silent, the product links still work', async ({page, shop}) => {
+  shop.prices = 'down';
+  await openShopCard(page);
+  const items = page.locator('#card .item');
+  await expect(items.first()).toContainText('Price unavailable here');
+  await expect(items.first().getByRole('link').first()).toHaveAttribute('href', /^https:\/\/ccwonline\.com\.au\/products\//);
+  await expect(page.locator('#card [data-add]')).toHaveCount(0);
+  shop.prices = 'hang';
+  await page.locator('#c').focus();
+  await page.keyboard.press('e');
+  await expect(items.first()).toContainText('Loading price…');
+  await expect(items.first()).toContainText('Price unavailable here', {timeout: 25_000});
+});
+
+test('J2 visitor persistence: the cart is still there after closing the card and opening it again', async ({page, shop}, info) => {
+  await openShopCard(page);
+  await page.locator('#card [data-add]').first().click();
+  await expect(page.locator('#card [data-checkout]')).toContainText('1 item');
+  await page.locator('#card').getByRole('button', {name: 'Close'}).click();
+  await expect(page.locator('#card')).toBeHidden();
+  // Meanwhile the visitor changed the quantity on the shop's own page. The old figure must not come back, even for a moment.
+  shop.carts.get('cart-1')![0].quantity = 2;
+  shop.delay = 700;
+  await page.locator('#hint').click();
+  const checkout = page.locator('#card [data-checkout]');
+  expect(await checkout.textContent()).toContain('check the quantities there');
+  await expect(checkout).toContainText('2 items · A$1,369.56');
+  expect(shop.count(await checkout.getAttribute('href'))).toBe(2);
+  await expect(page.locator('#card [data-add]').first()).toHaveText('In cart (2) · add one more');
+  // A reload keeps it too, and the next item goes into the same cart.
+  shop.delay = 0;
+  await openShopCard(page);
+  await expect(checkout).toContainText('2 items · A$1,369.56');
+  await page.locator('#card [data-add]').nth(1).click();
+  await expect(checkout).toContainText('3 items');
+  expect([...shop.carts.keys()]).toEqual(['cart-1']);
+  await evidence(page, `J2-visitor-${info.project.name}-persistence`);
+});
+
+/** From the Live Demo Area up the stairs along the north wall to the Level 2 coffee bar, on foot. */
+async function climb(page: Page) {
+  await goTo(page, 'Live Demo Area');
+  await page.locator('#c').focus();
+  const hold = async (key: string, there: () => Promise<boolean>) => {
+    await page.keyboard.down(key);
+    await expect.poll(there, {intervals: [50], timeout: 30_000}).toBe(true);
+    await page.keyboard.up(key);
+  };
+  await hold('d', async () => (await placeOnMap(page)).across > 28.9);
+  await hold('s', async () => (await placeOnMap(page)).along > -41.7);
+  await hold('a', async () => /Level 2/.test((await page.locator('#zone b').textContent()) ?? ''));
+}
+
+/** A real, small, single-colour PNG. */
+function png(width: number, height: number): Buffer {
+  const table = Array.from({length: 256}, (_, n) => {
+    let c = n;
+    for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    return c >>> 0;
+  });
+  const crc = (bytes: Buffer) => (bytes.reduce((c, b) => table[(c ^ b) & 255] ^ (c >>> 8), 0xffffffff) ^ 0xffffffff) >>> 0;
+  const chunk = (name: string, data: Buffer) => {
+    const body = Buffer.concat([Buffer.from(name), data]);
+    const [size, sum] = [Buffer.alloc(4), Buffer.alloc(4)];
+    size.writeUInt32BE(data.length);
+    sum.writeUInt32BE(crc(body));
+    return Buffer.concat([size, body, sum]);
+  };
+  const head = Buffer.alloc(13);
+  head.writeUInt32BE(width, 0);
+  head.writeUInt32BE(height, 4);
+  head.set([8, 2, 0, 0, 0], 8);
+  const row = Buffer.concat([Buffer.from([0]), Buffer.alloc(width * 3, Buffer.from([200, 30, 120]))]);
+  const pixels = deflateSync(Buffer.concat(Array(height).fill(row)));
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', pixels), chunk('IEND', Buffer.alloc(0))]);
+}
+
+async function fillBooth(page: Page) {
+  await page.locator('#b-slot').selectOption('0');
+  await page.getByLabel('Business name').fill('Bayside Drying Pty Ltd');
+  await page.getByLabel('One-line description').fill('Structural drying hire');
+  await page.getByLabel('What you offer the trade').fill('Dehumidifier hire across Brisbane.');
+  for (const [n, product] of ['LGR hire', 'Air movers', 'Site visits'].entries()) await page.getByLabel(`Product ${n + 1}`).fill(product);
+}
+
+test('J3 supplier happy: sees their own booth, with their logo and nobody else’s prices', async ({page}, info) => {
+  await openHall(page);
+  await expect(page.locator('#b-local-status')).toHaveText('Choose a local logo for this pod. Nothing is uploaded or saved.');
+  await fillBooth(page);
+  await page.getByLabel('Local logo preview').setInputFiles({name: 'logo.png', mimeType: 'image/png', buffer: png(120, 60)});
+  await expect(page.locator('#b-local-status')).toContainText('Logo ready');
+  await page.getByRole('button', {name: 'Preview in the hall'}).click();
+  const card = page.locator('#card');
+  await expect(card.locator('h3')).toHaveText('Bayside Drying Pty Ltd');
+  await expect(card).toContainText('Structural drying hire. Dehumidifier hire across Brisbane.');
+  await expect(card.locator('.prods li')).toHaveText(['LGR hire', 'Air movers', 'Site visits']);
+  // The pod's old tenant is gone from the card: its plans, prices and website.
+  await expect(card).not.toContainText(/RestoreAssist|A\$/);
+  await expect(card.getByRole('button', {name: 'Close'})).toBeInViewport();
+  await evidence(page, `J3-supplier-${info.project.name}-happy`);
+});
+
+test('J3 supplier invalid: a booth with no name and a file that is not a picture are refused', async ({page}, info) => {
+  await openHall(page);
+  await fillBooth(page);
+  const status = page.locator('#b-name-error');
+  await page.getByLabel('Business name').fill('    ');
+  await page.getByRole('button', {name: 'Preview in the hall'}).click();
+  await expect(status).toHaveText('Add a business name first.');
+  await expect(page.getByLabel('Business name')).toBeFocused();
+  await expect(page.locator('#card')).toBeHidden();
+  await seenWithoutScrolling(status);
+  const logo = page.getByLabel('Local logo preview');
+  await logo.setInputFiles({name: 'logo.png', mimeType: 'image/png', buffer: Buffer.from('this is not a picture')});
+  await expect(page.locator('#b-local-status')).toHaveText('Use a valid static PNG, JPEG or WebP image.');
+  await logo.setInputFiles({name: 'big.png', mimeType: 'image/png', buffer: Buffer.alloc(2 * 1024 * 1024 + 1)});
+  await expect(page.locator('#b-local-status')).toHaveText('Choose a logo no larger than 2 MB.');
+  await evidence(page, `J3-supplier-${info.project.name}-invalid`, true);
+});
+
+test('J3 supplier unexpected: the longest answers and markup stay inside the card as plain words', async ({page}, info) => {
+  await openHall(page);
+  await fillBooth(page);
+  await page.getByLabel('Business name').fill('<b>W</b>' + 'W'.repeat(32));
+  await page.getByLabel('What you offer the trade').fill('<img src=x onerror=alert(1)>' + 'long'.repeat(48));
+  await pressTwiceAtOnce(page.getByRole('button', {name: 'Preview in the hall'}));
+  const card = page.locator('#card');
+  await expect(card.locator('h3')).toHaveText('<b>W</b>' + 'W'.repeat(32));
+  await expect(card.locator('img, b')).toHaveCount(0);
+  expect(await card.evaluate(el => el.scrollWidth - el.clientWidth), 'the card scrolls sideways').toBeLessThanOrEqual(0);
+  await expect(card).toBeInViewport({ratio: 0.9});
+  await evidence(page, `J3-supplier-${info.project.name}-unexpected`);
+});
+
+test('J3 supplier unexpected: nothing typed is lost to a slow start, and a preview from upstairs stands at the booth', async ({page, context}) => {
+  let release = () => {};
+  const held = new Promise<void>(done => (release = done));
+  await context.route('**/three.module.js', async route => {
+    await held;
+    await route.fallback();
+  });
+  await page.goto(HALL, {waitUntil: 'commit'});
+  const name = page.getByLabel('Business name');
+  await expect(name).toBeDisabled();
+  await expect(page.locator('#b-status')).toHaveText('You can fill this in when the hall has loaded.');
+  release();
+  await expect(name).toBeEnabled({timeout: 60_000});
+  await expect(page.locator('#b-status')).toBeEmpty();
+  await page.getByRole('button', {name: 'Enter quietly'}).click();
+  // Up the stairs at the back of the lounge corridor, on foot.
+  await climb(page);
+  await fillBooth(page);
+  await page.getByRole('button', {name: 'Preview in the hall'}).click();
+  await expect(page.locator('#zone b')).toHaveText('Supplier Boulevard');
+  await expect(page.locator('#hint')).toContainText('Visit the Bayside Drying Pty Ltd booth');
+});
+
+test('J3 supplier unexpected: other products do not keep the first supplier’s shop', async ({page}) => {
+  await openHall(page);
+  await page.locator('#b-slot').selectOption('2');
+  await expect(page.getByLabel('Business name')).toHaveValue('Carpet Cleaners Warehouse');
+  await page.getByLabel('Product 1').fill('Another product');
+  await page.getByRole('button', {name: 'Preview in the hall'}).click();
+  await expect(page.locator('#card')).toContainText('Another product');
+  await expect(page.locator('#card .item')).toHaveCount(0);
+});
+
+test('J3 supplier persistence: the preview says it resets on reload, and it does', async ({page}, info) => {
+  await openHall(page);
+  await fillBooth(page);
+  await page.getByRole('button', {name: 'Preview in the hall'}).click();
+  await expect(page.locator('#b-status')).toHaveText('This is a preview. It resets when you reload.');
+  // Words typed since, a look at another pod, and back: nothing typed is lost until they reload.
+  await page.getByLabel('Product 3').fill('After-hours callout');
+  await page.locator('#b-slot').selectOption('1');
+  await expect(page.getByLabel('Business name')).toHaveValue('CARSI');
+  await page.locator('#b-slot').selectOption('0');
+  await expect(page.getByLabel('Business name')).toHaveValue('Bayside Drying Pty Ltd');
+  await expect(page.getByLabel('Product 3')).toHaveValue('After-hours callout');
+  await page.reload();
+  await expect(page.locator('#stage')).toHaveAttribute('data-startup', 'ready', {timeout: 60_000});
+  await expect(page.getByLabel('Business name')).toHaveValue('RestoreAssist');
+  await evidence(page, `J3-supplier-${info.project.name}-persistence`, true);
+});

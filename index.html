@@ -5,9 +5,9 @@
 <base href="/hall/view/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/svg+xml" href="/logos/trade-hall-icon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/logos/trade-hall-icon-32.png">
-<link rel="apple-touch-icon" href="/logos/trade-hall-apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="logos/trade-hall-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="logos/trade-hall-icon-32.png">
+<link rel="apple-touch-icon" href="logos/trade-hall-apple-touch-icon.png">
 </head>
 <body>
 <title>NRPG Trade Hall</title>
@@ -50,7 +50,7 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:21px;padding:0 
 .hud.zone b::before{content:"";flex:none;width:9px;height:9px;background:var(--emerald-hi);border-radius:1px}
 .hud.zone i{display:block;font-style:normal;color:#B7C2CC;margin:2px 0 0 18px;animation:wipe .42s .08s var(--out) both}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0);transform:translateX(-6px)}to{clip-path:inset(0 0 0 0);transform:none}}
-.hud.pass{left:50%;bottom:16px;transform:translateX(-50%);width:min(1080px,calc(100% - 32px));background:var(--hud);border:1px solid var(--hudline);border-radius:4px;padding:8px 10px 6px;display:flex;align-items:stretch;gap:4px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;box-shadow:var(--shade)}
+.hud.pass{left:50%;bottom:16px;transform:translateX(-50%);width:min(1080px,calc(100% - 32px));background:var(--hud);border:1px solid var(--hudline);border-radius:4px;padding:8px 10px 6px;display:flex;align-items:stretch;gap:4px;overflow-x:auto;scroll-padding-left:80px;scrollbar-width:none;pointer-events:auto;box-shadow:var(--shade)}
 .hud.pass .stamp{flex:1 0 76px;min-width:0;display:block;white-space:nowrap;border:0;border-radius:0;background:none;padding:0 2px 2px;color:var(--muted);font:500 12px var(--body);text-align:left;overflow:hidden;text-overflow:ellipsis}
 .hud.pass .stamp::before{display:block;margin-bottom:6px;width:auto;height:4px;border:0;border-radius:2px;background:rgb(238 242 240 / .16);opacity:1;transform-origin:0 50%;transition:background-color .2s}
 .hud.pass .stamp:hover,.hud.pass .stamp:focus-visible{color:var(--paper)}
@@ -61,7 +61,7 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:21px;padding:0 
 @keyframes fill{from{transform:scaleX(0)}to{transform:none}}
 .hud.pass::-webkit-scrollbar{display:none}
 .stage:not(.live) .hud.pass{visibility:hidden}
-.pcount{flex:none;align-self:center;font:800 17px var(--display);font-stretch:85%;color:var(--amber);padding:0 12px 2px 4px;margin-right:4px;border-right:1px solid var(--hudline);white-space:nowrap}
+.pcount{flex:none;align-self:center;font:800 17px var(--display);font-stretch:85%;color:var(--amber);padding:0 12px 2px 4px;margin-right:4px;border-right:1px solid var(--hudline);white-space:nowrap;position:sticky;left:-10px;z-index:1;background:#141c2b;align-self:stretch;display:flex;align-items:center}
 .stamp{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--hudline);color:#C9D2DA;padding:5px 9px;border-radius:999px;white-space:nowrap;background:transparent;font:500 12.5px var(--body);cursor:pointer;transition:border-color .15s,color .15s}
 .stamp::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;opacity:.7}
 .stamp:hover,.stamp:focus-visible{border-color:var(--emerald-hi);color:var(--paper)}
@@ -89,7 +89,7 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:21px;padding:0 
 .help{position:absolute;right:16px;bottom:88px;font-family:var(--body);font-size:12px;border-radius:4px;color:var(--muted);background:rgba(15,22,38,.82);padding:6px 8px;pointer-events:none}
 .gate{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,rgba(42,61,95,.55),rgba(15,22,38,.92));text-align:center;padding:16px;transition:opacity .35s ease-in}
 .gate.out{opacity:0;pointer-events:none}
-#hall-unavailable a{color:#006846}
+#hall-unavailable a{color:#006846}.stage[data-startup=unavailable] .badge .keys{display:none}
 .gate.out .badge{transform:translateY(24px) scale(.97);transition:transform .35s ease-in}
 .badge{background:var(--paper);color:var(--night);width:min(320px,86%);border-radius:10px;padding:0 0 18px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;transform-origin:50% -40px;animation:swing 1.1s var(--out) both}
 @keyframes swing{0%{transform:translateY(-70px) rotate(-7deg);opacity:0}40%{opacity:1}60%{transform:translateY(4px) rotate(2deg)}100%{transform:none}}
@@ -100,7 +100,7 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:21px;padding:0 
 .badge .lan{height:14px;background:repeating-linear-gradient(90deg,var(--emerald) 0 18px,var(--amber) 18px 26px)}
 .badge .org{font:700 13px var(--display);font-stretch:90%;letter-spacing:.02em;margin-top:16px;color:#44505c}
 .badge .nm{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:34px;line-height:1;margin:8px 0 2px;text-transform:uppercase}
-.badge .role{display:inline-block;background:var(--emerald);color:#fff;font:700 12px var(--display);font-stretch:95%;padding:4px 10px;border-radius:2px;letter-spacing:.06em}
+.badge .role{display:inline-block;background:#047857;color:#fff;font:700 12px var(--display);font-stretch:95%;padding:4px 10px;border-radius:2px;letter-spacing:.06em}
 button{font:600 14px var(--body);background:var(--amber);color:var(--night);border:0;border-radius:4px;padding:10px 16px;cursor:pointer;transition:background-color .15s,transform .15s}
 button:hover:not(:disabled){background:#F7C45F}
 button:active:not(:disabled){transform:translateY(1px)}
@@ -109,7 +109,8 @@ button.ghost{background:transparent;color:var(--paper);border:1px solid var(--li
 button.ghost:hover:not(:disabled){background:rgb(238 242 240 / .06);border-color:var(--muted)}
 .joy{position:absolute;left:18px;bottom:96px;width:96px;height:96px;border-radius:50%;border:1px solid rgba(238,242,240,.3);background:rgba(15,22,38,.4);display:none;touch-action:none}
 .joy i{position:absolute;left:34px;top:34px;width:28px;height:28px;border-radius:50%;background:rgba(242,179,61,.85)}
-@media (pointer:coarse){.joy{display:block}.help{display:none}}
+.badge .keys.touch{display:none}
+@media (pointer:coarse){.joy{display:block}.help,.badge .keys.typed,.hud.hint kbd{display:none}.badge .keys.touch{display:flex}.hud.hint{padding-left:14px}}
 
 /* ---- report ---- */
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
@@ -148,22 +149,22 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 .hud.snd:hover:not(:disabled),.hud.rz:hover:not(:disabled){background:var(--steel);border-color:var(--muted)}
 .hud.rz:disabled{opacity:.55;cursor:default}
 .hud.card .prods{margin:8px 0 4px;padding-left:18px}
-.hud.card{z-index:3}.store{margin:8px 0;max-height:min(38vh,300px);overflow:auto;border-top:1px solid #D5DCE3;padding-top:6px}.store .item{display:grid;gap:2px;padding:7px 0;border-bottom:1px solid #E6EAEE}.store .item>a:first-child,.store .item b{color:#0F1626;font-weight:600;text-decoration:none}.store .meta{font:500 12px var(--body);color:#44505c}.store .btnlink,.store button{justify-self:start;margin-top:4px}.btnlink{display:inline-block;color:#047857;font-weight:600}.hud.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hud.card{z-index:3}.store{margin:8px 0;max-height:min(38vh,300px);overflow:auto;border-top:1px solid #D5DCE3;padding-top:6px}.store .item{display:grid;gap:2px;padding:7px 0;border-bottom:1px solid #E6EAEE}.store .item>a:first-child,.store .item b{color:#0F1626;font-weight:600;text-decoration:none}.store .meta{font:500 12px var(--body);color:#44505c}.store .btnlink,.store button{justify-self:start;margin-top:4px}.till{position:sticky;bottom:0;background:var(--paper);padding:4px 0}.btnlink{display:inline-block;color:#047857;font-weight:600}.hud.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .hud.card form.lead{display:grid;gap:4px}.hud.card label{font:500 12px var(--mono);color:#44505c;margin-top:4px}
 .hud.card input,.hud.card textarea{font:14px var(--body);padding:7px 8px;border:1px solid #9AA8B6;border-radius:3px;background:#fff;color:#0F1626;width:100%;box-sizing:border-box}
 .hud.card .st{margin:4px 0 0;font-size:13px;color:#0F1626}
-.hud.card{max-height:calc(100% - 24px);overflow:auto}
+.hud.card{max-height:calc(100% - 24px);overflow:auto;overflow-wrap:anywhere}
 .build{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 22px;background:var(--steel);border:1px solid var(--line);padding:20px;border-radius:4px}
 .build label{display:grid;gap:6px;font:500 13px var(--body);color:#C9D2DA}
 .build input,.build select,.build textarea{font:15px var(--body);color:var(--paper);background:var(--night);border:1px solid var(--line);border-radius:3px;padding:9px 10px;width:100%;box-sizing:border-box;transition:border-color .15s}
 .build input:hover,.build select:hover,.build textarea:hover{border-color:var(--muted)}
 .build input[type=color]{padding:2px;height:40px}.build .full{grid-column:1/-1}.build .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .build input:focus-visible,.build select:focus-visible,.build textarea:focus-visible{outline:2px solid var(--emerald-hi);outline-offset:1px}
-#b-status{color:var(--amber);font-size:14px;margin:0}.note{color:var(--muted)}.kpi{font-family:var(--display);font-stretch:85%;font-weight:800;font-size:26px;margin:0 0 12px}
+#b-status,#b-name-error{color:var(--amber);font-size:14px;margin:0}#b-name-error:empty{display:none}.note{color:var(--muted)}.kpi{font-family:var(--display);font-stretch:85%;font-weight:800;font-size:26px;margin:0 0 12px}
 .zchips{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:12px;margin-bottom:8px}#dash h3{margin-top:22px}
 button:disabled{opacity:.55;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gate.out{opacity:0}}
-@media (max-width:640px){.hud.map{width:96px;height:131px}.hud.map canvas{width:96px;height:131px}.hud.snd,.hud.rz{width:124px;font-size:11.5px;padding:6px 8px;gap:6px;white-space:nowrap}.hud.snd{top:151px}.hud.rz{top:185px}.hud.pass{bottom:12px;width:calc(100% - 24px)}.hud.zone{max-width:calc(100% - 180px);padding:8px 10px}.hud.zone b{font-size:17px}.hud.zone i{font-size:12px;margin-left:0}.hud.hint{bottom:66px}}
+@media (max-width:640px){.hud.map{width:96px;height:131px}.hud.map canvas{width:96px;height:131px}.hud.snd,.hud.rz{width:124px;font-size:11.5px;padding:6px 8px;gap:6px;white-space:nowrap}.hud.snd{top:151px}.hud.rz{top:185px}.hud.pass{bottom:12px;width:calc(100% - 24px)}.hud.zone{max-width:calc(100% - 180px);padding:8px 10px}.hud.zone b{font-size:17px}.hud.zone i{font-size:12px;margin-left:0}.hud.hint{bottom:66px;width:max-content;max-width:calc(100% - 24px);white-space:normal}.joy{bottom:124px}}
 </style>
 
 <div class="wrap">
@@ -186,14 +187,16 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <div class="nm">Trade Visitor</div>
       <span class="role">NRPG MEMBER · DAY PASS</span>
       <p class="how">Twelve zones. Collect a stamp in each one.</p>
-      <p class="keys"><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> walk</span><span>drag to look</span><span><kbd>E</kbd> talk</span></p>
-      <p class="how" style="margin-top:10px;font-size:13px;color:#44505c">Or click any zone name to jump straight there.</p>
+      <p class="keys typed"><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> walk</span><span>drag to look</span><span><kbd>E</kbd> talk</span></p>
+      <p class="keys touch"><span>round stick to walk</span><span>drag to look</span><span>tap the yellow button to talk</span></p>
+      <p class="how" id="zone-tip" style="margin-top:10px;font-size:13px;color:#44505c">Or click any zone name to jump straight there. The Member Lounge needs a wristband from the info desk.</p>
+      <p class="how" id="hall-loading" role="status" style="font-weight:600">Loading the hall…</p>
       <button id="enter">Enter with sound</button>
       <button id="enter-quiet" type="button">Enter quietly</button>
       <div id="hall-unavailable" hidden>
         <p id="hall-startup-status" role="status">The 3D hall is unavailable in this browser. You can still use the free trade tools and read about the hall below.</p>
         <p><a id="hall-tools" href="/hall/view/tools/drying.html" aria-describedby="hall-startup-status">Open the free drying calculator</a></p>
-        <p><a href="#inside">Read about the hall</a> · <a id="hall-reload" href="">Reload the hall</a></p>
+        <p><a href="index.html#inside">Read about the hall</a> · <a id="hall-reload" href="index.html">Reload the hall</a></p>
       </div>
     </div>
   </div>
@@ -211,11 +214,11 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 <section id="build">
   <h2>Try your booth in the hall</h2>
-  <p class="sub">See how your business would look in the hall. Pick a pod, add your details and press Preview to walk straight to it. Booth bookings open at launch; register your interest with NRPG below.</p>
+  <p class="sub">See how your business would look in the hall. Pick a pod, add your details and press Preview to walk straight to it. Booth bookings open at launch.</p>
   <form class="build" id="builder" novalidate>
     <label>Pod<select id="b-slot"></select></label>
     <label>Booth colour<input id="b-col" type="color" value="#2A3D5F"></label>
-    <label class="full">Business name<input id="b-name" maxlength="40" autocomplete="organization"></label>
+    <label class="full">Business name<input id="b-name" maxlength="40" autocomplete="organization" aria-describedby="b-name-error"><span id="b-name-error" role="alert"></span></label>
     <label class="full">One-line description<input id="b-tag" maxlength="60"></label>
     <label class="full">What you offer the trade<textarea id="b-blurb" rows="3" maxlength="220"></textarea></label>
     <label>Product 1<input id="b-p1" maxlength="40"></label>
@@ -234,7 +237,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <label>Booth video (MP4, up to 20 MB)<input id="b-video" type="file" accept="video/mp4,video/webm"></label>
     </div>
     <p id="b-files-note" class="full note" style="margin:0">Logo and video uploads open for the hall owner and editors. Send your files to the hall owner to add them.</p>
-    <div class="full acts"><button id="b-save" type="submit">Save booth</button><button id="b-preview" type="button" class="ghost">Preview in the hall</button><p id="b-status" role="status"></p></div>
+    <div class="full acts"><button id="b-save" type="submit">Save booth</button><button id="b-preview" type="button" class="ghost">Preview in the hall</button><p id="b-status" role="status">You can fill this in when the hall has loaded.</p></div>
   </form>
 </section>
 
@@ -252,7 +255,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <tbody>
       <tr><td><button type="button" class="zlink" data-z="plaza">Arrival Plaza</button></td><td>The hall front and entry doors. Start here.</td></tr>
       <tr><td><button type="button" class="zlink" data-z="foyer">Foyer</button></td><td>Info desk, the Honour Board and the industry calendar.</td></tr>
-      <tr><td><button type="button" class="zlink" data-z="blvd">Supplier Boulevard</button></td><td>Six booth pods, each with a rep. Walk up and press E.</td></tr>
+      <tr><td><button type="button" class="zlink" data-z="blvd">Supplier Boulevard</button></td><td>Six booth pods, each with a rep. Walk up to talk.</td></tr>
       <tr><td><button type="button" class="zlink" data-z="theatre">Demo Theatre</button></td><td>Take a seat and watch a recorded session.</td></tr>
       <tr><td><button type="button" class="zlink" data-z="standards">Standards Chamber</button></td><td>Draft guidance and industry consultation.</td></tr>
       <tr><td><button type="button" class="zlink" data-z="awards">Awards Gallery</button></td><td>Nominations and winners.</td></tr>
@@ -294,19 +297,24 @@ button:disabled{opacity:.55;cursor:not-allowed}
 /* Non-3D navigation stays native; renderer-only controls cannot enter a partial scene. */
 const hallStartup=(()=>{
   const stage=document.getElementById('stage'),canvas=document.getElementById('c');
-  const controls=[...document.querySelectorAll('#enter,#enter-quiet,.zlink,#snd,#rz,#b-preview,#b-save')];
+  const controls=[...document.querySelectorAll('#enter,#enter-quiet,.zlink,#snd,#rz,#b-preview,#b-save,#builder label:not([for])>:is(input,select,textarea)')];
+  const form=document.getElementById('b-status');
   const original=controls.map(el=>({el,disabled:el.disabled}));
   stage.dataset.startup='pending';
   controls.forEach(el=>{el.disabled=true;el.addEventListener('click',e=>{if(stage.dataset.startup!=='ready'){e.preventDefault();e.stopImmediatePropagation();}},true);});
   canvas.tabIndex=-1;
+  const loading=document.getElementById('hall-loading');
+  const slow=setTimeout(()=>{loading.textContent='The hall is taking longer than usual to load. You can keep waiting, or use the free tools below.';},20000);
+  const settled=()=>{clearTimeout(slow);loading.hidden=true;};
   return {
-    ready(){stage.dataset.startup='ready';original.forEach(({el,disabled})=>{if(el.id!=='b-save')el.disabled=disabled;});canvas.tabIndex=0;},
+    ready(){settled();form.textContent='';stage.dataset.startup='ready';original.forEach(({el,disabled})=>{if(el.id!=='b-save')el.disabled=disabled;});canvas.tabIndex=0;},
     unavailable(error){
       if(stage.dataset.startup==='unavailable')return;
       const active=document.activeElement,moveFocus=controls.includes(active)||active===canvas;
-      stage.dataset.startup='unavailable';controls.forEach(el=>el.disabled=true);canvas.tabIndex=-1;
+      settled();stage.dataset.startup='unavailable';controls.forEach(el=>el.disabled=true);canvas.tabIndex=-1;
       document.getElementById('joy').hidden=true;
-      document.getElementById('hall-unavailable').hidden=false;
+      document.getElementById('hall-unavailable').hidden=false;document.getElementById('zone-tip').hidden=true;
+      form.textContent='Trying a booth needs the 3D hall, which is unavailable in this browser.';
       if(moveFocus)document.getElementById('hall-tools').focus({preventScroll:true});
       console.warn('[hall] renderer startup unavailable',error);
     }
@@ -319,14 +327,16 @@ const hallStartup=(()=>{
    Colour management off: the hall's colours were tuned as raw values under r128, so they keep that meaning. */
 Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/utils/SkeletonUtils.js')])
  .then(([T,G,SU])=>{T.ColorManagement.enabled=false;window.THREE=Object.assign({},T,{GLTFLoader:G.GLTFLoader,SkeletonUtils:SU});})
- .catch(e=>console.warn('[three] load failed',e)).finally(()=>window.startHall());
+ .catch(e=>console.warn('[three] load failed',e)).finally(()=>window.startHall().catch(e=>hallStartup.unavailable(e)));
 </script>
 <script>
+/* the same controls as hall-music.mjs, for a hall that opened without it */
+function noHallMusic({onEnabledChange}){const nothing=()=>{},setEnabled=on=>onEnabledChange(!!on),state=()=>({pauseReason:'',entered:true,playing:false,error:''});return{enter:setEnabled,setEnabled,setZone:nothing,setPresenting:nothing,setHidden:nothing,setVolume:nothing,state,destroy:nothing};}
 window.startHall=async function(){
 const stage=document.getElementById('stage'), cv=document.getElementById('c');
 if(!window.THREE){hallStartup.unavailable(new Error('The 3D engine did not load'));return;}
 const T=THREE;
-const {mountHallMusic}=await import('./tools/coastal/hall-music.mjs');
+const {mountHallMusic}=await Promise.race([import('./tools/coastal/hall-music.mjs'),new Promise(r=>setTimeout(r,12000,{mountHallMusic:noHallMusic}))]);
 try{await Promise.race([Promise.all([document.fonts.load('900 40px "Archivo"'),document.fonts.load('500 20px "IBM Plex Sans"')]),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
 let R;
 try{R=new T.WebGLRenderer({canvas:cv,antialias:true});}
@@ -446,7 +456,7 @@ addInt(0,4.3,1.8,'Collect member wristband',()=>member());
 panel(['HONOUR BOARD','20+ years in the industry','Example: 32 yrs · Water damage, QLD','Example: 27 yrs · Fire restoration, NSW','Example: 24 yrs · Carpet & textiles, VIC','Nominations open at the info desk'],8,4.4,-29.8,3,5,Math.PI/2,'#2A3D5F');
 addInt(-28.6,5,2.4,'Read the Honour Board',()=>card('Honour Board','Example names','Members with 20 or more years in the trade. In the live hall this lists real, verified members.'));
 panel(['INDUSTRY CALENDAR','Mon  Demo Theatre · Drying science','Tue  Standards Chamber · Consultation','Wed  CARSI · IICRC exam prep','Thu  Supplier Boulevard · Product launch','Fri  Member Lounge · Question Time'],8,4.4,29.8,3,5,-Math.PI/2);
-addInt(28.6,5,2.4,'Read the calendar',()=>card('Industry Calendar','Example week','Sessions run every weekday. Members get a reminder before each one starts.'));
+addInt(28.6,5,2.4,'Read the calendar',()=>card('Industry Calendar','Example week','An example of a week in the hall. Session times are set when the hall opens.'));
 sign('SUPPLIER BOULEVARD','BOOTHS · DEMOS · SPEC SHEETS',9,2,0,6,-.5,0);
 
 /* ---------- supplier boulevard: 6 data-driven booth pods (S3, K7, A1) ---------- */
@@ -553,20 +563,24 @@ roof.castShadow=false;sky.castShadow=false;
 /* ---------- player ---------- */
 const me=person('me');const P={x:0,y:0,lv:0,z:27,yaw:Math.PI,pitch:.32,sit:null,sp:0};me.g.position.set(P.x,0,P.z);me.g.rotation.y=Math.PI;
 const keys=new Set();let started=false,member_=false;
-const ZN={plaza:['Arrival Plaza','Outside the hall'],foyer:['Foyer','Info desk · Honour Board · calendar'],blvd:['Supplier Boulevard','Six booth pods'],theatre:['Demo Theatre','Take a seat, press E'],standards:['Standards Chamber','Draft guidance and consultation'],awards:['Awards Gallery','Nominations and winners'],lounge:['Member Lounge','Members only']};
+const ZN={plaza:['Arrival Plaza','Outside the hall'],foyer:['Foyer','Info desk · Honour Board · calendar'],blvd:['Supplier Boulevard','Six booth pods'],theatre:['Demo Theatre','Take a seat and watch'],standards:['Standards Chamber','Draft guidance and consultation'],awards:['Awards Gallery','Nominations and winners'],lounge:['Member Lounge','Members only']};
 const ORDER=['plaza','foyer','blvd','theatre','standards','awards','lounge'];const seen=new Set();
+/* stamps last as long as this tab; a browser that refuses storage just starts again */
+const STAMPS='nrpg-hall-stamps-v1';
+function readStamps(){try{const s=JSON.parse(sessionStorage.getItem(STAMPS)||'[]');return Array.isArray(s)?s.filter(k=>ORDER.includes(k)):[];}catch{return[];}}
+function stamp(k){seen.add(k);try{sessionStorage.setItem(STAMPS,JSON.stringify([...seen]));}catch{}}
 function zoneAt(x,z){if(z>10)return'plaza';if(z>0)return'foyer';if(z>-22)return x<-12?'standards':x>12?'theatre':'blvd';return x<0?'awards':'lounge';}
 const passEl=document.getElementById('pass'),zoneEl=document.getElementById('zone'),hintEl=document.getElementById('hint'),cardEl=document.getElementById('card');
-const SPAWN={plaza:[0,22,Math.PI],foyer:[0,5,Math.PI],blvd:[0,-6,Math.PI],theatre:[16,-10,Math.PI/2],standards:[-16,-10,-Math.PI/2],awards:[-8,-30,Math.PI],lounge:[8,-30,Math.PI],carsi:[-8,-44,-Math.PI/2],break1:[8,-47,Math.PI],break2:[2,-61,Math.PI/2],demo:[22,-44,Math.PI],party:[-10,-74,Math.PI]};function jumpTo(k){const t=SPAWN[k];if(!t||!started)return;P.sit=null;me.sit=false;P.lv=0;P.y=0;P.x=t[0];P.z=t[1];P.yaw=t[2];me.g.rotation.y=P.yaw;cv.focus({preventScroll:true});}function drawPass(fresh){const n=ORDER.filter(k=>seen.has(k)).length,c=document.createElement('span');c.className='pcount';c.textContent=n+' / '+ORDER.length;let hot=null;
+const SPAWN={plaza:[0,22,Math.PI],foyer:[0,5,Math.PI],blvd:[0,-6,Math.PI],theatre:[16,-10,Math.PI/2],standards:[-16,-10,-Math.PI/2],awards:[-8,-30,Math.PI],lounge:[8,-30,Math.PI],carsi:[-8,-44,-Math.PI/2],break1:[8,-47,Math.PI],break2:[2,-61,Math.PI/2],demo:[22,-44,Math.PI],party:[-10,-74,Math.PI]};function jumpTo(k){const t=SPAWN[k];if(!t||!started)return;if(k==='lounge'&&!member_){jumpTo('foyer');card('Member Lounge','Members only','The lounge opens with a member wristband. Collect yours here at the info desk, then come back.');return;}cardEl.hidden=true;P.sit=null;me.sit=false;P.lv=0;P.y=0;P.x=t[0];P.z=t[1];P.yaw=t[2];me.g.rotation.y=P.yaw;cv.focus({preventScroll:true});}function drawPass(fresh){const n=ORDER.filter(k=>seen.has(k)).length,c=document.createElement('span');c.className='pcount';c.textContent=n+' / '+ORDER.length;let hot=null;
   passEl.replaceChildren(c,...ORDER.map(k=>{const s=document.createElement('button');s.type='button';s.className='stamp'+(seen.has(k)?' on':'')+(k===fresh?' new':'');s.textContent=ZN[k][0];s.title='Jump to '+ZN[k][0];s.addEventListener('click',()=>jumpTo(k));if(k===fresh)hot=s;return s;}));
   if(hot){passEl.scrollTo({left:Math.max(0,hot.offsetLeft-passEl.clientWidth/2),behavior:'smooth'});toast(n===ORDER.length?'Passport complete':'Stamp collected: '+ZN[fresh][0],n===ORDER.length?'All twelve zones visited. Thanks for walking the hall.':n+' of '+ORDER.length+' zones',n);}}
 let toastEl=null,toastT=0;function toast(t,sub,n){if(toastEl)toastEl.remove();clearTimeout(toastT);const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');const b=document.createElement('b');b.textContent=n;const w=document.createElement('div');w.textContent=t;const sm=document.createElement('small');sm.textContent=sub;w.append(sm);d.append(b,w);document.getElementById('stage').append(d);toastEl=d;
   toastT=setTimeout(()=>{d.classList.add('bye');setTimeout(()=>d.remove(),400);},2600);}
-function startHall(withSound=false){if(started)return;music.enter(withSound);const g=document.getElementById('gate');g.classList.add('out');setTimeout(()=>{g.hidden=true;},360);document.getElementById('help').hidden=true;document.getElementById('stage').classList.add('live');started=true;seen.add('plaza');drawPass();}
+function startHall(withSound=false){if(started)return;music.enter(withSound);const g=document.getElementById('gate');g.classList.add('out');setTimeout(()=>{g.hidden=true;},360);document.getElementById('help').hidden=true;document.getElementById('stage').classList.add('live');started=true;readStamps().forEach(k=>seen.add(k));stamp('plaza');drawPass();}
 document.querySelectorAll('.zlink').forEach(b=>b.addEventListener('click',()=>{startHall();document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'start'});jumpTo(b.dataset.z);}));
-let curZone='';function setZone(z){if(z===curZone)return;curZone=z;music.setZone(z);zoneEl.replaceChildren();const b=document.createElement('b');b.textContent=ZN[z][0];const i=document.createElement('i');i.textContent=ZN[z][1];zoneEl.append(b,i);if(started&&!seen.has(z)){seen.add(z);drawPass(z);}}
+let curZone='';function setZone(z){if(z===curZone)return;curZone=z;music.setZone(z);zoneEl.replaceChildren();const b=document.createElement('b');b.textContent=ZN[z][0];const i=document.createElement('i');i.textContent=ZN[z][1];zoneEl.append(b,i);if(started&&ORDER.includes(z)&&!seen.has(z)){stamp(z);drawPass(z);}}
 function card(title,ex,body,lead){cardEl.replaceChildren();const e=document.createElement('div');e.className='ex';e.textContent=ex;const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.style.margin='4px 0 0';p.textContent=body;cardEl.append(e,h,p);
-  const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap';if(lead){const b=document.createElement('button');b.textContent='Request a callback';b.onclick=()=>{b.textContent='Noted in your passport';b.disabled=true;};row.append(b);}
+  const row=document.createElement('div');row.style.cssText='display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;margin-top:8px';if(lead)row.append(el('a',{cls:'btnlink',href:'https://nrpg.business/',target:'_blank',rel:'noopener noreferrer',text:'Ask NRPG about this ↗'}));
   const x=document.createElement('button');x.className='ghost';x.style.color='#0F1626';x.style.borderColor='#9AA8B6';x.textContent='Close';x.onclick=()=>{cardEl.hidden=true;cv.focus();};row.append(x);cardEl.append(row);cardEl.hidden=false;}
 function member(){if(member_){card('Member wristband','Already on your wrist','The Member Lounge is open to you. It is at the back right of the hall.');return;}
   member_=true;gates.forEach(g=>{g.visible=false;const i=solids.indexOf(g._solid);if(i>=0)solids.splice(i,1);});card('Member wristband','Collected','You can now enter the Member Lounge at the back right of the hall. In the live hall this checks your NRPG sign-in.');}
@@ -577,7 +591,7 @@ function collide(o,r){for(let k=0;k<2;k++)for(const s of (o.lv?SOL2:solids)){con
   if(doorOpen<.7&&o.z<10.4&&o.z>9.6&&Math.abs(o.x)<4)o.z=o.z>10?10.4:9.6;o.x=Math.max(-45,Math.min(45,o.x));o.z=Math.max(-91.5,Math.min(34,o.z));}
 
 /* ---------- input ---------- */
-addEventListener('keydown',e=>{if(!started||document.activeElement!==cv)return;const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='e'){act();return;}keys.add(k);});
+addEventListener('keydown',e=>{if(!started||document.activeElement!==cv)return;if(e.metaKey||e.ctrlKey||e.altKey){keys.clear();return;}const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='e'){act();return;}keys.add(k);});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
 let drag=null;cv.addEventListener('pointerdown',e=>{cv.focus();drag={x:e.clientX,y:e.clientY,id:e.pointerId};});
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;P.yaw-=(e.clientX-drag.x)*.006;P.pitch=Math.max(.05,Math.min(.9,P.pitch+(e.clientY-drag.y)*.004));drag.x=e.clientX;drag.y=e.clientY;});
@@ -633,7 +647,7 @@ function leadForm(i){const B=BOOTHS[i];const st=el('p',{cls:'st',role:'status'})
 function cleanBooth(d){const s=(v,n)=>typeof v==='string'?v.slice(0,n):'';return{name:s(d.name,40)||'Booth',tagline:s(d.tagline,60),blurb:s(d.blurb,220),colour:/^#[0-9a-f]{6}$/i.test(d.colour||'')?d.colour:'#2A3D5F',
   products:Array.isArray(d.products)?d.products.slice(0,3).map(p=>s(p,40)):[],label:s(d.label,60)||'Exhibitor booth',logo:/^[0-9a-f]{32}$/.test(d.logo||'')?d.logo:null,video:/^[0-9a-f]{32}$/.test(d.video||'')?d.video:null,owner:s(d.owner,200)||null};}
 function makeVideo(id,loop){const v=document.createElement('video');v.muted=true;v.loop=!!loop;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.src='/_blob/'+id;return v;}
-function applyBooth(i,d){const B=BOOTHS[i],b=B3[i],n=cleanBooth(d);const oldLogo=B.logo,oldVid=B.video;Object.assign(B,n);
+function applyBooth(i,d){const B=BOOTHS[i],b=B3[i],n=cleanBooth(d);const oldLogo=B.logo,oldVid=B.video;if(n.name!==B.name||n.products.join()!==B.products.join())for(const k of ['site','shop','store','soon'])delete B[k];Object.assign(B,n);
   if(n.logo!==oldLogo){b.logoImg=null;if(n.logo){const img=new Image();img.onload=()=>{b.logoImg=img;paintBooth(i);};img.src='/_blob/'+n.logo;}}
   if(n.video!==oldVid){if(b.vid){b.vid.pause();b.vid.removeAttribute('src');b.vid.load();}b.vid=null;b.vp.visible=false;
     if(n.video){const v=makeVideo(n.video,true);const t=new T.VideoTexture(v);t.colorSpace=T.SRGBColorSpace;b.vp.material.map=t;b.vp.material.needsUpdate=true;b.vp.visible=true;b.vid=v;}}
@@ -650,7 +664,7 @@ function setPlaylist(list){playlist=(list||[]).filter(x=>x&&(/^[0-9a-f]{32}$/.te
 setPlaylist(LOCAL_TALKS);
 const sndBtn=document.getElementById('snd');
 const music=mountHallMusic({host:document.querySelector('.wrap'),onEnabledChange:enabled=>{soundOn=enabled;sndBtn.textContent=soundOn?'Room sound: on':'Room sound: off';sndBtn.setAttribute('aria-pressed',String(soundOn));if(tVid)tVid.muted=!(soundOn&&curZone==='theatre');}});
-document.querySelector('.wrap').prepend(document.querySelector('.hall-music'));
+document.querySelector('.wrap').prepend(...document.querySelectorAll('.hall-music'));
 sndBtn.addEventListener('click',()=>{if(!music.state().entered)music.enter(true);else music.setEnabled(!soundOn);if(tVid&&curZone==='theatre')tVid.play().catch(()=>{});cv.focus();});
 
 function liveTick(){
@@ -673,20 +687,20 @@ function renderDash(){const box=document.getElementById('dash');if(!box)return;
   box.replaceChildren(el('p',{cls:'kpi',text:V.length+' visitors · '+all.length+' callback requests'}),el('div',{cls:'tbl'},[tb]),el('h3',{text:'Zones visited'}),zones,el('h3',{text:'Callback requests'}),el('div',{cls:'tbl'},[lt]));}
 
 /* booth builder (A1) */
-const bForm=document.getElementById('builder'),bSlot=document.getElementById('b-slot'),bStatus=document.getElementById('b-status');let builderDirty=false;
+const bForm=document.getElementById('builder'),bSlot=document.getElementById('b-slot'),bStatus=document.getElementById('b-status');let builderDirty=false,shownPod=0;const drafts=[];
 BOOTHS.forEach((B,i)=>bSlot.append(el('option',{value:String(i),text:'Pod '+(i+1)+' · '+(i%2?'right':'left')+' side'})));
 const FV=id=>document.getElementById(id);
 /* Public logos stay in this document; stored asset IDs and editor uploads are separate. */
 const localLogo=(()=>{
   const box=FV('b-local-controls'),input=FV('b-local-logo'),remove=FV('b-local-remove'),thumb=FV('b-local-thumb'),status=FV('b-local-status');
-  const entries=Array(BOOTHS.length).fill(null),versions=Array(BOOTHS.length).fill(0),urls=new Set();
-  let active=null,pending=null,selected=+bSlot.value,closed=false;
+  const entries=Array(BOOTHS.length).fill(null),versions=Array(BOOTHS.length).fill(0),wanted=[],urls=new Set();
+  let active=null,pending=null,selected=+bSlot.value,closed=false,opened=false;
   const isPublic=()=>!closed&&!LIVE.db&&!LIVE.assets;
   const ready=()=>isPublic()&&stage.dataset.startup==='ready';
   const revoke=url=>{if(url&&urls.delete(url))URL.revokeObjectURL(url);};
   const dispose=entry=>{if(entry){revoke(entry.url);entry.img.removeAttribute('src');entry.img.remove();}};
   const tell=(state,text)=>{status.dataset.state=state;status.dataset.selection=String(versions[selected]);status.textContent=text;};
-  function refresh(){const handoff=!isPublic()&&box.contains(document.activeElement),removed=document.activeElement===remove;box.hidden=!isPublic();input.disabled=!ready();remove.disabled=!ready()||!(entries[selected]||active?.slot===selected||pending?.slot===selected);thumb.replaceChildren();if(entries[selected])thumb.append(entries[selected].img);if(handoff)bSlot.focus({preventScroll:true});else if(removed&&remove.disabled&&!input.disabled)input.focus({preventScroll:true});}
+  function refresh(){if(!opened&&ready()){opened=true;tell('idle','Choose a local logo for this pod. Nothing is uploaded or saved.');}const handoff=!isPublic()&&box.contains(document.activeElement),removed=document.activeElement===remove;box.hidden=!isPublic();input.disabled=!ready();remove.disabled=!ready()||!(entries[selected]||active?.slot===selected||pending?.slot===selected);thumb.replaceChildren();if(entries[selected])thumb.append(entries[selected].img);if(handoff)bSlot.focus({preventScroll:true});else if(removed&&remove.disabled&&!input.disabled)input.focus({preventScroll:true});}
   const dimensions=(w,h)=>{if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>4096||h>4096||w*h>8000000)throw new Error('Use an image up to 4096 pixels per side and 8 million pixels total.');return[w,h];};
   function metadata(bytes,type){
     const a=new Uint8Array(bytes),d=new DataView(bytes),n=a.length,ascii=(p,k)=>String.fromCharCode(...a.subarray(p,p+k));
@@ -738,8 +752,8 @@ const localLogo=(()=>{
       dimensions(img.naturalWidth,img.naturalHeight);if(!((img.naturalWidth===size[0]&&img.naturalHeight===size[1])||(job.file.type==='image/jpeg'&&img.naturalWidth===size[1]&&img.naturalHeight===size[0])))throw new Error('The decoded image dimensions do not match its file metadata.');
       if(!current(job))return;img.alt='Local logo preview';img.style.maxWidth='180px';img.style.maxHeight='90px';
       result={img,url:job.url};const previous=entries[job.slot];entries[job.slot]=result;
-      if(B3[job.slot].localLogoImg){B3[job.slot].localLogoImg=img;paintBooth(job.slot);}dispose(previous);
-      tell('ready','Logo ready. Choose Preview in hall to see it on this pod. Nothing is uploaded or saved.');
+      if(B3[job.slot].localLogoImg||wanted[job.slot]===job.version){B3[job.slot].localLogoImg=img;paintBooth(job.slot);}dispose(previous);
+      tell('ready',(B3[job.slot].localLogoImg===img?'Logo ready, and on this pod now.':'Logo ready. Choose Preview in hall to see it on this pod.')+' Nothing is uploaded or saved.');
     }catch(error){if(current(job))tell('error',error.message||'This image could not be decoded. Try another static PNG, JPEG or WebP.');}
     finally{revoke(job.url);if(!result&&job.img)dispose(job);active=null;refresh();if(pending)drain();}
   }
@@ -751,23 +765,25 @@ const localLogo=(()=>{
   return{
     refresh(){if(!isPublic()&&(entries.some(Boolean)||pending||active)){invalidateAll();}refresh();},
     slotChanged(){if(selected!==+bSlot.value){versions[selected]++;pending=null;selected=+bSlot.value;input.value='';tell(entries[selected]?'ready':'idle',entries[selected]?'Local logo retained for this pod. Nothing is saved.':'Choose a local logo for this pod. Nothing is uploaded or saved.');}refresh();},
-    preview(i){if(!ready())return;B3[i].localLogoImg=entries[i]?.img||null;paintBooth(i);}
+    preview(i){if(!ready())return;wanted[i]=versions[i];B3[i].localLogoImg=entries[i]?.img||null;paintBooth(i);}
   };
 })();
 
 
-function fillBuilder(){const B=BOOTHS[+bSlot.value];FV('b-name').value=B.name||'';FV('b-tag').value=B.tagline||'';FV('b-blurb').value=B.blurb||'';FV('b-col').value=/^#[0-9a-f]{6}$/i.test(B.colour||'')?B.colour:'#2A3D5F';
-  [0,1,2].forEach(k=>FV('b-p'+(k+1)).value=(B.products||[])[k]||'');FV('b-logo').value='';FV('b-video').value='';builderDirty=false;localLogo.slotChanged();}
+function fillBuilder(){shownPod=+bSlot.value;const draft=drafts[shownPod],B=draft||BOOTHS[shownPod];nameError('');FV('b-name').value=B.name||'';FV('b-tag').value=B.tagline||'';FV('b-blurb').value=B.blurb||'';FV('b-col').value=/^#[0-9a-f]{6}$/i.test(B.colour||'')?B.colour:'#2A3D5F';
+  [0,1,2].forEach(k=>FV('b-p'+(k+1)).value=(B.products||[])[k]||'');FV('b-logo').value='';FV('b-video').value='';builderDirty=!!draft;localLogo.slotChanged();}
 function formBooth(){return{name:FV('b-name').value.trim(),tagline:FV('b-tag').value.trim(),blurb:FV('b-blurb').value.trim(),colour:FV('b-col').value,products:[1,2,3].map(k=>FV('b-p'+k).value.trim())};}
-bSlot.addEventListener('change',fillBuilder);bForm.addEventListener('input',()=>builderDirty=true);fillBuilder();
-FV('b-preview').addEventListener('click',()=>{const i=+bSlot.value;const keep={logo:BOOTHS[i].logo,video:BOOTHS[i].video,label:LIVE.db?BOOTHS[i].label:'Your booth · preview',site:LIVE.db?BOOTHS[i].site:null,owner:BOOTHS[i].owner};applyBooth(i,Object.assign({},keep,formBooth()));localLogo.preview(i);walkTo(i);boothCard(i);bStatus.textContent=LIVE.db?'Preview only. Save to keep it.':'This is a preview. It resets when you reload.';});
+function nameError(text){FV('b-name-error').textContent=text;FV('b-name').setAttribute('aria-invalid',String(!!text));}
+bSlot.addEventListener('change',()=>{if(builderDirty)drafts[shownPod]=formBooth();fillBuilder();});
+bForm.addEventListener('input',e=>{if(e.target===bSlot)return;builderDirty=true;if(formBooth().name)nameError('');});fillBuilder();
+FV('b-preview').addEventListener('click',()=>{const i=+bSlot.value;if(!formBooth().name){nameError('Add a business name first.');FV('b-name').focus();return;}const keep={logo:BOOTHS[i].logo,video:BOOTHS[i].video,label:LIVE.db?BOOTHS[i].label:'Your booth · preview',site:LIVE.db?BOOTHS[i].site:null,owner:BOOTHS[i].owner};applyBooth(i,Object.assign({},keep,formBooth()));localLogo.preview(i);walkTo(i);boothCard(i);bStatus.textContent=LIVE.db?'Preview only. Save to keep it.':'This is a preview. It resets when you reload.';});
 function walkTo(i){const b=B3[i];startHall();
-  P.sit=null;me.sit=false;P.x=b.s*5;P.z=b.zc;P.yaw=b.s>0?Math.PI/2:-Math.PI/2;me.g.rotation.y=P.yaw;stage.scrollIntoView({behavior:'smooth',block:'center'});cv.focus({preventScroll:true});}
+  P.sit=null;me.sit=false;P.lv=0;P.y=0;P.x=b.s*5;P.z=b.zc;P.yaw=b.s>0?Math.PI/2:-Math.PI/2;me.g.rotation.y=P.yaw;stage.scrollIntoView({behavior:'smooth',block:'center'});cv.focus({preventScroll:true});}
 function builderState(){localLogo.refresh();const off=!LIVE.db,ro=LIVE.db&&LIVE.canWrite===false;FV('b-save').disabled=!!(off||ro);FV('b-save').hidden=off;
   FV('b-files').hidden=!LIVE.assets;FV('b-files-note').hidden=!!LIVE.assets||off;
   bStatus.textContent=off?'':ro?'Your access is view-only. Ask the hall owner for Contributor access to save a booth.':'';}
 bForm.addEventListener('submit',async e=>{e.preventDefault();const i=+bSlot.value,B=BOOTHS[i],f=formBooth();
-  if(!f.name){bStatus.textContent='Add a business name first.';return;}
+  if(!f.name){nameError('Add a business name first.');FV('b-name').focus();return;}
   if(B.owner&&LIVE.uid&&B.owner!==LIVE.uid&&!LIVE.canEdit){bStatus.textContent='This pod belongs to another exhibitor. Pick a free pod.';return;}
   const save=FV('b-save');save.disabled=true;bStatus.textContent='Saving…';
   try{let logo=B.logo||null,video=B.video||null;
@@ -775,7 +791,7 @@ bForm.addEventListener('submit',async e=>{e.preventDefault();const i=+bSlot.valu
     if(LIVE.assets&&lf){if(lf.size>2*1024*1024)throw{msg:'The logo is over 2 MB. Use a smaller PNG or JPG.'};bStatus.textContent='Uploading logo…';logo=(await LIVE.assets.upload(lf)).id;}
     if(LIVE.assets&&vf){if(vf.size>20*1024*1024)throw{msg:'The video is over 20 MB. Export a shorter or smaller MP4.'};bStatus.textContent='Uploading video…';video=(await LIVE.assets.upload(vf)).id;}
     const doc=Object.assign(f,{logo,video,label:/Unite-Group/.test(B.label||'')?B.label:'Exhibitor booth',owner:B.owner||LIVE.uid||null,updatedAt:new Date().toISOString()});
-    await LIVE.db.doc('booths/slot'+i).set(doc);builderDirty=false;bStatus.textContent='Saved. Everyone in the hall now sees this booth.';walkTo(i);}
+    await LIVE.db.doc('booths/slot'+i).set(doc);builderDirty=false;delete drafts[i];bStatus.textContent='Saved. Everyone in the hall now sees this booth.';walkTo(i);}
   catch(err){bStatus.textContent=err&&err.msg?err.msg:err&&err.code==='invalid_argument'?'Your access is view-only, so the booth was not saved.':err&&err.code==='unsupported_type'?'That file type is not allowed. Use PNG, JPG or WebP for logos and MP4 for video.':'The booth did not save. Try again in a minute.';}
   finally{save.disabled=!!(!LIVE.db||LIVE.canWrite===false);}});
 
@@ -853,14 +869,14 @@ seatRows([-22.5,-20.5,-18.5,-16.5,-14.5],-62,-44,1.2,-Math.PI/2,-Math.PI/2,.42,z
 
 /* CCW Live Demo Area (x 15..30, z -92..-40): real equipment from ccwonline.com.au */
 sign('LIVE DEMO AREA','CARPET CLEANERS WAREHOUSE · CCWONLINE.COM.AU',9,1.6,22.5,7,-43.2,Math.PI);
-const DEMO=[[-47,[['tm',0,22.5,0,{w:2.4}]],'Sapphire Scientific 370EFI Truckmount','Truckmount package · live wand demo'],
+const DEMO=[[-47,[['tm',0,22.5,0,{w:2.4}]],'Sapphire Scientific 370EFI Truckmount','Truckmount package'],
  [-56,[['vpro',1.15,20.2,.4],['tractx',1,24.8,-.4]],'VPro Gemini + Razorback TractX','Portable extraction · side by side'],
  [-65,[['polystar',1.15,20.2,.5],['aam',.6,24.8,-.3]],'Polystar Orbital + Razorback AAM Pro','Encapsulation · axial drying'],
  [-74,[['velo',.32,21.4,.3],['velo',.32,23.6,-.3],['aam',.6,22.5,Math.PI]],'Dri-Eaz Velo low-profile drying','Wet carpet drying bay']];
 DEMO.forEach(([z,items,t,sub])=>{rug(18.3,26.7,z-3.3,z+3.3,0xb9a88a,.98);rug(20,25,z-2,z+1.2,0x7d6c52,.6);
   items.forEach(([n,h,x,ry,o])=>WPROPS.push([n,h,x,z-.4,ry,o||{}]));
-  panel([t,sub,'Live demo · Carpet Cleaners Warehouse rep on hand','Ask for a site trial'],3,1.6,15.3,1.7,z,Math.PI/2,'#059669');
-  addInt(22.5,z+2.2,2.2,'Watch the '+t+' demo',()=>card(t,'Live demo · Carpet Cleaners Warehouse',sub+'. A Carpet Cleaners Warehouse rep runs this demo on the hour. Products shown are real Carpet Cleaners Warehouse catalogue items.',true));
+  panel([t,sub,'Equipment from Carpet Cleaners Warehouse','Ask for a site trial'],3,1.6,15.3,1.7,z,Math.PI/2,'#059669');
+  addInt(22.5,z+2.2,2.2,'See the '+t,()=>card(t,'Demo stand · Carpet Cleaners Warehouse',sub+'. Products shown are real Carpet Cleaners Warehouse catalogue items.',true));
   speaker(22.5+(z%2?1.8:-1.8),z+2.4,Math.PI);});
 WPROPS.push(['ute',0,22.5,-86.5,Math.PI/2,{w:5.2}]);panel(['TRUCKMOUNT BAY','Van and ute fit-outs','Ask Carpet Cleaners Warehouse about packages'],3,1.4,29.7,1.7,-86.5,-Math.PI/2,'#059669');
 AREAS.demo=[16.5,29,-83,-43];AREAS.spine=[-3.5,-.5,-90,-42];
@@ -895,7 +911,8 @@ const _liveTick=liveTick;liveTick=function(){_liveTick();SCR.forEach(screenTick)
 
 /* ---------- real 3D people and props (V1, V2). Block people stay as the fallback if a model fails to load. ---------- */
 const MOD={},CL={};
-function glb(n,k=0){return new Promise(r=>{if(!T.GLTFLoader)return r(null);if(!k)setTimeout(()=>r(null),60000);new T.GLTFLoader().load('models/'+n+'.json',g=>r(g),undefined,()=>setTimeout(()=>r(k<3?glb(n,k+1):null),400*(k+1)));});}
+function glb(n){return Promise.race([glbTry(n,0),new Promise(r=>setTimeout(()=>r(null),60000))]);}
+function glbTry(n,k){return new Promise(r=>{if(!T.GLTFLoader)return r(null);new T.GLTFLoader().load('models/'+n+'.json',g=>r(g),undefined,()=>setTimeout(()=>r(k<3?glbTry(n,k+1):null),400*(k+1)));});}
 function rest(g){const m={};g.scene.traverse(o=>{if(o.name)m[o.name]={q:o.quaternion.clone(),p:o.position.clone()};});return m;}
 /* retarget: carry each bone's motion relative to its rest pose from one rig to another (all rigs share bone names) */
 function retarget(clip,A,B){const c=clip.clone(),x=new T.Quaternion();c.tracks=c.tracks.filter(t=>!/\.scale$/.test(t.name)).map(t=>{const i=t.name.lastIndexOf('.'),bn=t.name.slice(0,i),pr=t.name.slice(i+1),a=A[bn],b=B[bn];if(!a||!b||A===B)return t;const v=t.values.slice();
@@ -960,7 +977,7 @@ function place(n,h,x,z,ry,o={}){const src=MOD[n];if(!src)return null;const m=src
   m.rotation.y=(ry||0)+(YAW_FIX[n]||0);m.position.set(x,0,z);S.add(m);m.updateMatrixWorld(true);b=new T.Box3().setFromObject(m);m.position.y-=b.min.y;if(o.y)m.position.y+=o.y;
   if(o.solid!==false)(o.y?SOL2:solids).push({x0:b.min.x,x1:b.max.x,z0:b.min.z,z1:b.max.z,m});return m;}
 (async()=>{try{
-  const N=['tech','pm','rep','idle_m','idle_f','sit_m','dehu','mover','scrubber','counter','chair','plant','talk','dance','drink','tm','vpro','polystar','aam','velo','tractx','podium','bar','dj','mtable','hallchair','tree','ute','lamp','speaker','stool'],G=await Promise.all(N.map(glb));
+  const N=['tech','pm','rep','idle_m','idle_f','sit_m','dehu','mover','scrubber','counter','chair','plant','talk','dance','drink','tm','vpro','polystar','aam','velo','tractx','podium','bar','dj','mtable','hallchair','tree','ute','lamp','speaker','stool'],G=await Promise.all(N.map(n=>glb(n)));
   N.forEach((n,i)=>MOD[n]=G[i]);if(!MOD.pm)MOD.pm=MOD.tech;if(!MOD.rep)MOD.rep=MOD.tech;
   if(MOD.tech&&MOD.idle_m&&T.SkeletonUtils){
     const RS={};['tech','pm','rep','idle_m','idle_f','sit_m','talk','dance','drink'].forEach(n=>{if(MOD[n])RS[n]=rest(MOD[n]);});
@@ -1066,7 +1083,7 @@ const XD={g:new T.Group(),parts:[],tags:[],fan:null,drops:[],t0:performance.now(
  sign('INSIDE AN LGR DEHUMIDIFIER','HOW RESTORATION DRYING WORKS · PULL-APART VIEW',4.6,.95,X,5.05,Z-1.6,0,'#0F1626');
  XD.cap=tex(1024,150,()=>{});plane(3.2,.47,X,4.3,Z-1.62,0,XD.cap,.95);
  addInt(X,Z+1.6,2.2,'How an LGR dehumidifier works',()=>card('Inside an LGR dehumidifier','Pull-apart view · generic unit, no brand',
-   'A fan pulls wet air through the filter and across the cold evaporator coil. Water condenses on the coil and runs to the pump. The same air then crosses the hot condenser coil and leaves warm and dry. Warm dry air pulls more moisture out of wet materials. Real units from Carpet Cleaners Warehouse run on the demo stations in this area.',true));}
+   'A fan pulls wet air through the filter and across the cold evaporator coil. Water condenses on the coil and runs to the pump. The same air then crosses the hot condenser coil and leaves warm and dry. Warm dry air pulls more moisture out of wet materials. Units from the Carpet Cleaners Warehouse catalogue are shown on the demo stands in this area.',true));}
 const XSTEP=['Assembled unit','Casing opens','Air path: filter, then cold coil','Cold coil: water condenses and drains','Hot coil: air leaves warm and dry','Closing up'];
 let xLast=-1;function xCap(k){if(k===xLast)return;xLast=k;const c=XD.cap._x,W=1024,H=150;c.fillStyle='#0F1626';c.fillRect(0,0,W,H);c.fillStyle='#5fd3ff';c.fillRect(0,0,12,H);c.fillStyle='#F2B33D';c.font=F(800,40);c.textBaseline='middle';c.fillText('STEP '+(k+1)+' OF '+XSTEP.length,34,44);c.fillStyle='#EEF2F0';c.font=FB(600,40);c.fillText(XSTEP[k],34,104);XD.cap.needsUpdate=true;}
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
@@ -1272,8 +1289,8 @@ box2(12,.4,3.4,5.5,.2,-89.9,mDark);
 storyScreen(4.8,2.7,5.5,Y2+2.35,-91.75,0,[STORY[1]],['l2demo']);
 WPROPS.push(['dehu',1,2,-89.8,.3,{y:Y2+.4}],['mover',.5,3.3,-89,.6,{y:Y2+.4,solid:false}],['scrubber',.85,9,-89.8,-.3,{y:Y2+.4}],['mover',.5,7.8,-89,-.6,{y:Y2+.4,solid:false}]);
 npc2('rep',5.5,-88.8,null,0).presenter=true;
-sign('LIVE DEMO STAGE 2','CARPET CLEANERS WAREHOUSE EQUIPMENT · DEMOS ON THE HALF HOUR',5.6,.95,5.5,Y2+3.9,-91.7,0,'#059669');
-int2(5.5,-85.6,2.4,'Watch the Level 2 demo',()=>card('Live Demo Stage 2','Carpet Cleaners Warehouse equipment','Drying and air scrubbing demos on the half hour. Equipment on this stage comes from the Carpet Cleaners Warehouse catalogue.',true));
+sign('LIVE DEMO STAGE 2','CARPET CLEANERS WAREHOUSE EQUIPMENT',5.6,.95,5.5,Y2+3.9,-91.7,0,'#059669');
+int2(5.5,-85.6,2.4,'See the Level 2 equipment',()=>card('Live Demo Stage 2','Carpet Cleaners Warehouse equipment','Drying and air scrubbing equipment. Everything on this stage comes from the Carpet Cleaners Warehouse catalogue.',true));
 [-84,-82.6,-81.2,-79.8,-78.4].forEach(z=>[0,1.1,2.2,3.3,7.7,8.8,9.9,11].forEach(x=>{const cx=x+.3;WPROPS.push(['hallchair',.92,cx,z,Math.PI,{solid:false,y:Y2}]);
   if(rnd()<.4){const n=npc2('visitor',cx,z,null,Math.PI);n.p.sit=true;n.seat=true;}}));
 for(const n of npcs)if(n.lv&&n.p.drink&&!n.seat)n.p.drink=false;
@@ -1292,18 +1309,41 @@ function lvTick(){if(P.x>15&&P.x<30&&P.z>-42.6&&P.z<-40)P.y=Math.max(0,Math.min(
 /* live buy links: real product pages on the Carpet Cleaners Warehouse Shopify store (checked 28/09/2026) */
 const CCWP='https://ccwonline.com.au/products/';
 /* booth shops (contract booth-shops-2026-09-29): CCW live from its Shopify Storefront API (tokenless), CARSI + RestoreAssist listed */
-const CCWSF='https://ccwonline.myshopify.com/api/2025-07/graphql.json',QUOTE_OVER=5000,CART={id:null,url:null,lines:new Map(),views:new Set()};
+const CCWSF='https://ccwonline.myshopify.com/api/2025-07/graphql.json',QUOTE_OVER=5000,CART={id:null,url:null,n:0,total:0,known:true,waiting:0,closed:false,lines:new Map(),notes:new Map(),views:new Set(),queue:Promise.resolve()};
 const aud=n=>'A$'+n.toLocaleString('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
-function sfq(q,v){return fetch(CCWSF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:v})}).then(r=>r.json()).then(d=>{if(d.errors||!d.data)throw new Error('storefront');return d.data;});}
-function cartAdd(id,p){const lines=[{merchandiseId:id,quantity:1}];
-  const q=CART.id?sfq('mutation($c:ID!,$l:[CartLineInput!]!){cartLinesAdd(cartId:$c,lines:$l){cart{id checkoutUrl}userErrors{message}}}',{c:CART.id,l:lines}).then(d=>d.cartLinesAdd)
-    :sfq('mutation($l:[CartLineInput!]!){cartCreate(input:{lines:$l,attributes:[{key:"source",value:"cleanexpo247"}]}){cart{id checkoutUrl}userErrors{message}}}',{l:lines}).then(d=>d.cartCreate);
-  return q.then(r=>{if(!r.cart||!/^https:\/\/ccwonline\.com\.au\//.test(r.cart.checkoutUrl))throw new Error('cart');CART.id=r.cart.id;CART.url=r.cart.checkoutUrl;
-    const l=CART.lines.get(id)||{q:0,p};l.q++;CART.lines.set(id,l);CART.views.forEach(f=>f());return l.q;});}
+function sfq(q,v){return fetch(CCWSF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:v}),signal:AbortSignal.timeout(15000)}).then(r=>r.json()).then(d=>{if(d.errors||!d.data)throw new Error('storefront');return d.data;});}
+/* one cart, one request at a time: two adds at once used to open two carts and lose one.
+   A count or total on the page is only ever the shop's latest answer. It shows when cartSure(): nothing is waiting for the
+   shop, and the last request was answered. So the figures go the moment something is asked, and a refused, lost or late reply
+   cannot leave an old one showing. closed = the shop no longer has the cart (paid for, or expired). notes = what to tell the
+   visitor about each item, kept while the page is open. */
+const CARTF='id checkoutUrl totalQuantity cost{subtotalAmount{amount}}lines(first:100){nodes{quantity merchandise{...on ProductVariant{id}}}}';
+/* the shop keeps the cart; this tab keeps only its number, so a reload or a visit to the calculator does not lose it */
+const CART_KEY='nrpg-hall-cart-v1';try{CART.id=sessionStorage.getItem(CART_KEY);}catch{}
+const cartSure=()=>!CART.waiting&&CART.known,cartShow=()=>CART.views.forEach(f=>f());
+function cartIs(c){if(CART.id&&!c){CART.closed=true;CART.notes.forEach((n,id)=>{if(n.lost)CART.notes.delete(id);});}
+  CART.id=c?c.id:null;try{if(c)sessionStorage.setItem(CART_KEY,c.id);else sessionStorage.removeItem(CART_KEY);}catch{}
+  CART.url=c&&/^https:\/\/ccwonline\.com\.au\//.test(c.checkoutUrl)?c.checkoutUrl:null;CART.n=c?c.totalQuantity:0;CART.total=c?+c.cost.subtotalAmount.amount:0;CART.known=true;
+  CART.lines=new Map((c?c.lines.nodes:[]).map(l=>[l.merchandise.id,l.quantity]));}
+function cartAsk(job){CART.waiting++;cartShow();const asked=CART.queue.then(()=>{CART.known=false;return job();});
+  CART.queue=asked.catch(()=>{}).then(()=>{CART.waiting--;cartShow();});return asked;}
+async function cartRead(){cartIs(CART.id?(await sfq('query($c:ID!){cart(id:$c){'+CARTF+'}}',{c:CART.id})).cart:null);}
+function cartCheck(){if(CART.id)cartAsk(cartRead).catch(()=>{});}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)cartCheck();});/* back from the shop's own page */
+async function cartAdd(id){const lines=[{merchandiseId:id,quantity:1}],reply='cart{'+CARTF+'}userErrors{message}}}';
+  try{await cartAsk(async()=>{await cartRead();CART.known=false;
+    const r=CART.id?(await sfq('mutation($c:ID!,$l:[CartLineInput!]!){cartLinesAdd(cartId:$c,lines:$l){'+reply,{c:CART.id,l:lines})).cartLinesAdd
+      :(await sfq('mutation($l:[CartLineInput!]!){cartCreate(input:{lines:$l,attributes:[{key:"source",value:"cleanexpo247"}]}){'+reply,{l:lines})).cartCreate;
+    const ours=r.cart&&/^https:\/\/ccwonline\.com\.au\//.test(r.cart.checkoutUrl);if(ours)cartIs(r.cart);
+    if(!ours||r.userErrors.length)throw Object.assign(new Error('cart'),{refused:true});});
+  }catch(e){if(!CART.known)cartCheck();throw e;}}
 function shopEl(list){const d=el('div',{cls:'store'},[el('div',{cls:'ex',text:"Shop Carpet Cleaners Warehouse · you pay on Carpet Cleaners Warehouse’s own checkout"})]);
   const st=el('p',{cls:'st',role:'status'}),co=el('a',{'data-checkout':'',target:'_blank',rel:'noopener noreferrer',cls:'btnlink'});co.hidden=true;
-  const upd=()=>{let n=0,t=0;CART.lines.forEach(l=>{n+=l.q;t+=l.q*l.p;});co.hidden=!n||!CART.url;if(CART.url)co.href=CART.url;co.textContent=`Checkout at Carpet Cleaners Warehouse · ${n} item${n===1?'':'s'} · ${aud(t)} ↗`;};
-  CART.views.clear();CART.views.add(upd);
+  const adds=new Map(),upd=()=>{const n=CART.n,sure=cartSure();co.hidden=!CART.url||(sure&&!n);if(CART.url)co.href=CART.url;
+    co.textContent='Checkout at Carpet Cleaners Warehouse · '+(sure?`${n} item${n===1?'':'s'} · ${aud(CART.total)} ↗`:'check the quantities there ↗');
+    st.textContent=[...[...CART.notes.values()].map(n=>n.text),...(CART.closed?['Your earlier cart at Carpet Cleaners Warehouse has closed: it was paid for, or it expired. Its items are not in this cart.']:[])].join('\n');
+    adds.forEach((b,id)=>{const q=sure&&CART.lines.get(id);b.textContent=q?`In cart (${q}) · add one more`:'Add to cart';});};
+  CART.views.clear();CART.views.add(upd);cartCheck();
   list.forEach(([t,h])=>{if(!/^[a-z0-9-]+$/.test(h))return;const meta=el('span',{cls:'meta',text:'Loading price…'});
     const row=el('div',{cls:'item','data-item':'','data-handle':h},[el('a',{href:CCWP+h,target:'_blank',rel:'noopener noreferrer',text:t+' ↗'}),meta]);d.append(row);
     sfq('query($h:String!){product(handle:$h){variants(first:1){nodes{id availableForSale price{amount}}}}}',{h}).then(r=>{
@@ -1311,10 +1351,10 @@ function shopEl(list){const d=el('div',{cls:'store'},[el('div',{cls:'ex',text:"S
       const p=+v.price.amount;row.dataset.price=String(p);meta.textContent=`${aud(p)} · ${v.availableForSale?'In stock':'Out of stock'}`;
       if(p>QUOTE_OVER){row.append(el('span',{cls:'meta',text:`About ${aud(Math.round(p/156))} a week over 36 months, or ${aud(Math.round(p/260))} a week over 60 months, before interest and fees. Ask Carpet Cleaners Warehouse for finance terms.`}),
         el('a',{'data-quote':'',cls:'btnlink',href:CCWP+h,target:'_blank',rel:'noopener noreferrer',text:'Ask Carpet Cleaners Warehouse for a quote ↗'}));return;}
-      if(!v.availableForSale)return;const b=el('button',{'data-add':'',type:'button',text:'Add to cart'});
-      b.onclick=()=>{b.disabled=true;st.textContent='';cartAdd(v.id,p).then(q=>{b.textContent=`In cart (${q}) · add one more`;}).catch(()=>{st.textContent='Could not add to the Carpet Cleaners Warehouse cart. Use the product link instead.';}).finally(()=>{b.disabled=false;});};row.append(b);
+      if(!v.availableForSale)return;const b=el('button',{'data-add':'',type:'button'});adds.set(v.id,b);upd();
+      b.onclick=()=>{b.disabled=true;CART.notes.delete(v.id);cartAdd(v.id).catch(e=>{CART.notes.set(v.id,{lost:!e.refused,text:t+': '+(e.refused?'Carpet Cleaners Warehouse could not add it. Use the product link instead.':CART.url?'we could not confirm that it was added. Check the quantity at checkout before you add it again.':'we could not confirm that it was added. Try again, or use the product link.')});cartShow();}).finally(()=>{b.disabled=false;});};row.append(b);
     }).catch(()=>{meta.textContent='Price unavailable here · see Carpet Cleaners Warehouse';});});
-  d.append(co,st);upd();return d;}
+  d.append(el('div',{cls:'till'},[co,st]));upd();return d;}
 function storeList(S){const d=el('div',{cls:'store'},[el('div',{cls:'ex',text:S.title})]);
   S.items.forEach(([t,p,u,cta])=>{if(!/^https:\/\//.test(u))return;d.append(el('div',{cls:'item','data-item':''},[el('b',{text:t}),el('span',{cls:'meta',text:p}),el('a',{cls:'btnlink',href:u,target:'_blank',rel:'noopener noreferrer',text:cta+' ↗'})]));});return d;}
 const SHOP={'Sapphire Scientific 370EFI Truckmount':[['Sapphire Scientific 370EFI Truckmount package','sapphire-370efi-truckmount-package']],
@@ -1388,7 +1428,7 @@ new ResizeObserver(size).observe(stage);size();drawPass();setZone('plaza');
    cache.set(key,nm);}
   o.material=nm;});}
 hallStartup.ready();localLogo.refresh();
-(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{requestAnimationFrame(frame);});
+Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,2500))]).then(()=>{requestAnimationFrame(frame);});
 };
 </script>
 

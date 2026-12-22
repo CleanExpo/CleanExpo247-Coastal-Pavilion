@@ -60,7 +60,7 @@ export function mountHallMusic({host=document.body,baseURL=document.baseURI,onEn
  toggle.type=replay.type='button';toggle.textContent='Play music';replay.textContent='Replay';slider.type='range';slider.min='0';slider.max='1';slider.step='.05';slider.setAttribute('aria-label','Music volume');label.textContent='Volume ';label.append(slider);message.setAttribute('role','status');
  box.append(title,toggle,replay,label,message);host.append(box,audio);
  let storage;try{storage=localStorage;}catch{}
- const music=createHallMusic({audio,baseURL,storage,onChange:s=>{title.textContent=s.title+' · Ash and Timber';toggle.textContent=s.enabled&&!s.error?'Mute music':'Play music';toggle.setAttribute('aria-pressed',String(s.enabled));slider.value=String(s.volume);message.textContent=s.error||s.pauseReason;onEnabledChange(s.enabled);}});
+ const music=createHallMusic({audio,baseURL,storage,onChange:s=>{title.textContent=s.selected?s.title+' · Ash and Timber':s.title;toggle.textContent=s.enabled&&!s.error?'Mute music':'Play music';toggle.setAttribute('aria-pressed',String(s.enabled));slider.value=String(s.volume);message.textContent=s.error||s.pauseReason;onEnabledChange(s.enabled);}});
  toggle.onclick=()=>{const s=music.state();if(s.error)music.replay();else if(!s.entered)music.enter(true);else music.setEnabled(!s.enabled);};
  replay.onclick=()=>music.replay();slider.oninput=()=>music.setVolume(Number(slider.value));
  document.addEventListener('visibilitychange',()=>music.setHidden(document.hidden));music.setHidden(document.hidden);
