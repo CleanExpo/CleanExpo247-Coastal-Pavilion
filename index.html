@@ -772,9 +772,10 @@ const localLogo=(()=>{
 
 function fillBuilder(){shownPod=+bSlot.value;const draft=drafts[shownPod],B=draft||BOOTHS[shownPod];nameError('');FV('b-name').value=B.name||'';FV('b-tag').value=B.tagline||'';FV('b-blurb').value=B.blurb||'';FV('b-col').value=/^#[0-9a-f]{6}$/i.test(B.colour||'')?B.colour:'#2A3D5F';
   [0,1,2].forEach(k=>FV('b-p'+(k+1)).value=(B.products||[])[k]||'');FV('b-logo').value='';FV('b-video').value='';builderDirty=!!draft;localLogo.slotChanged();}
-function formBooth(){return{name:FV('b-name').value.trim(),tagline:FV('b-tag').value.trim(),blurb:FV('b-blurb').value.trim(),colour:FV('b-col').value,products:[1,2,3].map(k=>FV('b-p'+k).value.trim())};}
+function draftBooth(){return{name:FV('b-name').value,tagline:FV('b-tag').value,blurb:FV('b-blurb').value,colour:FV('b-col').value,products:[1,2,3].map(k=>FV('b-p'+k).value)};}
+function formBooth(){const d=draftBooth();return{name:d.name.trim(),tagline:d.tagline.trim(),blurb:d.blurb.trim(),colour:d.colour,products:d.products.map(p=>p.trim())};}
 function nameError(text){FV('b-name-error').textContent=text;FV('b-name').setAttribute('aria-invalid',String(!!text));}
-bSlot.addEventListener('change',()=>{if(builderDirty)drafts[shownPod]=formBooth();fillBuilder();});
+bSlot.addEventListener('change',()=>{if(builderDirty)drafts[shownPod]=draftBooth();fillBuilder();});
 bForm.addEventListener('input',e=>{if(e.target===bSlot)return;builderDirty=true;if(formBooth().name)nameError('');});fillBuilder();
 FV('b-preview').addEventListener('click',()=>{const i=+bSlot.value;if(!formBooth().name){nameError('Add a business name first.');FV('b-name').focus();return;}const keep={logo:BOOTHS[i].logo,video:BOOTHS[i].video,label:LIVE.db?BOOTHS[i].label:'Your booth · preview',site:LIVE.db?BOOTHS[i].site:null,owner:BOOTHS[i].owner};applyBooth(i,Object.assign({},keep,formBooth()));localLogo.preview(i);walkTo(i);boothCard(i);bStatus.textContent=LIVE.db?'Preview only. Save to keep it.':'This is a preview. It resets when you reload.';});
 function walkTo(i){const b=B3[i];startHall();
@@ -911,8 +912,8 @@ const _liveTick=liveTick;liveTick=function(){_liveTick();SCR.forEach(screenTick)
 
 /* ---------- real 3D people and props (V1, V2). Block people stay as the fallback if a model fails to load. ---------- */
 const MOD={},CL={};
-function glb(n){return Promise.race([glbTry(n,0),new Promise(r=>setTimeout(()=>r(null),60000))]);}
-function glbTry(n,k){return new Promise(r=>{if(!T.GLTFLoader)return r(null);new T.GLTFLoader().load('models/'+n+'.json',g=>r(g),undefined,()=>setTimeout(()=>r(k<3?glbTry(n,k+1):null),400*(k+1)));});}
+function glb(n){return new Promise(r=>{let over=!T.GLTFLoader;const end=g=>{over=true;r(g);};if(over)return end(null);setTimeout(end,60000,null);
+  (function go(k){if(!over)new T.GLTFLoader().load('models/'+n+'.json',end,undefined,()=>k<3?setTimeout(go,400*(k+1),k+1):end(null));})(0);});}
 function rest(g){const m={};g.scene.traverse(o=>{if(o.name)m[o.name]={q:o.quaternion.clone(),p:o.position.clone()};});return m;}
 /* retarget: carry each bone's motion relative to its rest pose from one rig to another (all rigs share bone names) */
 function retarget(clip,A,B){const c=clip.clone(),x=new T.Quaternion();c.tracks=c.tracks.filter(t=>!/\.scale$/.test(t.name)).map(t=>{const i=t.name.lastIndexOf('.'),bn=t.name.slice(0,i),pr=t.name.slice(i+1),a=A[bn],b=B[bn];if(!a||!b||A===B)return t;const v=t.values.slice();
@@ -1297,7 +1298,7 @@ for(const n of npcs)if(n.lv&&n.p.drink&&!n.seat)n.p.drink=false;
 
 /* zones */
 Object.assign(ZN,{l2coffee:['Level 2 · Coffee Bar','Barista coffee · café tables'],l2lunch:['Level 2 · Lunch Area','Tables for 48 · lunch and meetings'],l2demo:['Level 2 · Live Demo Stage','Carpet Cleaners Warehouse equipment demos']});
-const _zoneAt5=zoneAt;zoneAt=function(x,z){if(!P.lv)return _zoneAt5(x,z);if(x>15||z>-56)return'l2coffee';return z>-74?'l2lunch':'l2demo';};
+const _zoneAt5=zoneAt;zoneAt=function(x,z){if(Math.abs(x)>30||z<-92)return'plaza';if(!P.lv)return _zoneAt5(x,z);if(x>15||z>-56)return'l2coffee';return z>-74?'l2lunch':'l2demo';};
 function lvTick(){if(P.x>15&&P.x<30&&P.z>-42.6&&P.z<-40)P.y=Math.max(0,Math.min(1,(28.6-P.x)/11.4))*Y2;else P.y=P.lv?Y2:0;P.lv=P.y>Y2/2?1:0;}
 
 /* new doors between rooms: signs over each doorway */
@@ -1317,42 +1318,55 @@ function sfq(q,v){return fetch(CCWSF,{method:'POST',headers:{'Content-Type':'app
    shop, and the last request was answered. So the figures go the moment something is asked, and a refused, lost or late reply
    cannot leave an old one showing. closed = the shop no longer has the cart (paid for, or expired). notes = what to tell the
    visitor about each item, kept while the page is open. */
-const CARTF='id checkoutUrl totalQuantity cost{subtotalAmount{amount}}lines(first:100){nodes{quantity merchandise{...on ProductVariant{id}}}}';
-/* the shop keeps the cart; this tab keeps only its number, so a reload or a visit to the calculator does not lose it */
-const CART_KEY='nrpg-hall-cart-v1';try{CART.id=sessionStorage.getItem(CART_KEY);}catch{}
+const CARTF='id checkoutUrl totalQuantity cost{subtotalAmount{amount currencyCode}}lines(first:100){nodes{quantity merchandise{...on ProductVariant{id}}}}';
+/* Australian dollars, or null: a price that is missing, odd or in another currency is not shown as a price */
+const money=m=>m&&m.currencyCode==='AUD'&&/^\d+(\.\d+)?$/.test(m.amount)?+m.amount:null;
+/* The one door for a cart from the shop. It is read whole or it throws, and then nothing on the page has changed. */
+function cartOf(c){const lines=new Map(),whole=n=>Number.isSafeInteger(n)&&n>=0,id=x=>typeof x==='string'&&x!=='';let n=0;
+  for(const l of c.lines.nodes){const v=l.merchandise.id;if(!whole(l.quantity)||!id(v))throw new Error('cart line');lines.set(v,(lines.get(v)||0)+l.quantity);n+=l.quantity;}
+  const total=money(c.cost.subtotalAmount);
+  if(!id(c.id)||total===null||c.totalQuantity!==n||!/^https:\/\/ccwonline\.com\.au\//.test(c.checkoutUrl))throw new Error('cart');
+  return{id:c.id,url:c.checkoutUrl,n,total,lines};}
+/* The shop keeps the cart. This tab keeps its number, so a reload, or a visit to the calculator and back, does not lose it.
+   The tab's copy is the one that counts, because an earlier page of the hall can come back to life after a later one. */
+const CART_KEY='nrpg-hall-cart-v1',sameCart=(a,b)=>a.split('?')[0]===b.split('?')[0];
+function cartKept(){if(!CART.unkept)try{CART.id=sessionStorage.getItem(CART_KEY);}catch{CART.unkept=true;}return CART.id;}
+function cartIs(cart){Object.assign(CART,cart||{id:null,url:null,n:0,total:0,lines:new Map()},{known:true});
+  try{if(cart)sessionStorage.setItem(CART_KEY,cart.id);else sessionStorage.removeItem(CART_KEY);}catch{CART.unkept=true;}}
 const cartSure=()=>!CART.waiting&&CART.known,cartShow=()=>CART.views.forEach(f=>f());
-function cartIs(c){if(CART.id&&!c){CART.closed=true;CART.notes.forEach((n,id)=>{if(n.lost)CART.notes.delete(id);});}
-  CART.id=c?c.id:null;try{if(c)sessionStorage.setItem(CART_KEY,c.id);else sessionStorage.removeItem(CART_KEY);}catch{}
-  CART.url=c&&/^https:\/\/ccwonline\.com\.au\//.test(c.checkoutUrl)?c.checkoutUrl:null;CART.n=c?c.totalQuantity:0;CART.total=c?+c.cost.subtotalAmount.amount:0;CART.known=true;
-  CART.lines=new Map((c?c.lines.nodes:[]).map(l=>[l.merchandise.id,l.quantity]));}
 function cartAsk(job){CART.waiting++;cartShow();const asked=CART.queue.then(()=>{CART.known=false;return job();});
   CART.queue=asked.catch(()=>{}).then(()=>{CART.waiting--;cartShow();});return asked;}
-async function cartRead(){cartIs(CART.id?(await sfq('query($c:ID!){cart(id:$c){'+CARTF+'}}',{c:CART.id})).cart:null);}
-function cartCheck(){if(CART.id)cartAsk(cartRead).catch(()=>{});}
+async function cartRead(){const id=cartKept();if(!id)return cartIs(null);
+  const {cart}=await sfq('query($c:ID!){cart(id:$c){'+CARTF+'}}',{c:id});
+  if(cart===null){CART.closed=true;CART.notes.forEach((n,v)=>{if(n.lost)CART.notes.delete(v);});return cartIs(null);}
+  const read=cartOf(cart);if(!sameCart(read.id,id))throw new Error('another cart');cartIs(read);}
+function cartCheck(){if(cartKept())cartAsk(cartRead).catch(()=>{});}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)cartCheck();});/* back from the shop's own page */
-async function cartAdd(id){const lines=[{merchandiseId:id,quantity:1}],reply='cart{'+CARTF+'}userErrors{message}}}';
-  try{await cartAsk(async()=>{await cartRead();CART.known=false;
-    const r=CART.id?(await sfq('mutation($c:ID!,$l:[CartLineInput!]!){cartLinesAdd(cartId:$c,lines:$l){'+reply,{c:CART.id,l:lines})).cartLinesAdd
+addEventListener('pageshow',e=>{if(e.persisted)cartCheck();});
+/* why an add did not work: 'unsent' = the shop could not be asked, so nothing was sent; 'refused' = the shop said no; otherwise not known */
+async function cartAdd(id){const lines=[{merchandiseId:id,quantity:1}],reply='cart{'+CARTF+'}userErrors{message}}}';let why='unsent';
+  try{await cartAsk(async()=>{await cartRead();CART.known=false;const to=CART.id;why='';
+    const r=to?(await sfq('mutation($c:ID!,$l:[CartLineInput!]!){cartLinesAdd(cartId:$c,lines:$l){'+reply,{c:to,l:lines})).cartLinesAdd
       :(await sfq('mutation($l:[CartLineInput!]!){cartCreate(input:{lines:$l,attributes:[{key:"source",value:"cleanexpo247"}]}){'+reply,{l:lines})).cartCreate;
-    const ours=r.cart&&/^https:\/\/ccwonline\.com\.au\//.test(r.cart.checkoutUrl);if(ours)cartIs(r.cart);
-    if(!ours||r.userErrors.length)throw Object.assign(new Error('cart'),{refused:true});});
-  }catch(e){if(!CART.known)cartCheck();throw e;}}
+    if(r.userErrors.length){why='refused';throw new Error('refused');}
+    const cart=cartOf(r.cart);if(to&&!sameCart(cart.id,to))throw new Error('another cart');cartIs(cart);});
+  }catch(e){cartCheck();throw Object.assign(e,{why});}}
 function shopEl(list){const d=el('div',{cls:'store'},[el('div',{cls:'ex',text:"Shop Carpet Cleaners Warehouse · you pay on Carpet Cleaners Warehouse’s own checkout"})]);
   const st=el('p',{cls:'st',role:'status'}),co=el('a',{'data-checkout':'',target:'_blank',rel:'noopener noreferrer',cls:'btnlink'});co.hidden=true;
-  const adds=new Map(),upd=()=>{const n=CART.n,sure=cartSure();co.hidden=!CART.url||(sure&&!n);if(CART.url)co.href=CART.url;
+  const adds=[],upd=()=>{const n=CART.n,sure=cartSure();co.hidden=!CART.url||(sure&&!n);if(CART.url)co.href=CART.url;
     co.textContent='Checkout at Carpet Cleaners Warehouse · '+(sure?`${n} item${n===1?'':'s'} · ${aud(CART.total)} ↗`:'check the quantities there ↗');
-    st.textContent=[...[...CART.notes.values()].map(n=>n.text),...(CART.closed?['Your earlier cart at Carpet Cleaners Warehouse has closed: it was paid for, or it expired. Its items are not in this cart.']:[])].join('\n');
-    adds.forEach((b,id)=>{const q=sure&&CART.lines.get(id);b.textContent=q?`In cart (${q}) · add one more`:'Add to cart';});};
+    st.textContent=[...[...CART.notes.values()].map(n=>n.text),...(CART.closed?['Your earlier cart at Carpet Cleaners Warehouse has closed: it was paid for, or it expired. Its items are not in this cart.']:[]),...(CART.unkept&&CART.id?['This browser will not remember the cart. Open the checkout before you leave or reload this page.']:[])].join('\n');
+    adds.forEach(([id,b])=>{const q=sure&&CART.lines.get(id);b.textContent=q?`In cart (${q}) · add one more`:'Add to cart';});};
   CART.views.clear();CART.views.add(upd);cartCheck();
   list.forEach(([t,h])=>{if(!/^[a-z0-9-]+$/.test(h))return;const meta=el('span',{cls:'meta',text:'Loading price…'});
     const row=el('div',{cls:'item','data-item':'','data-handle':h},[el('a',{href:CCWP+h,target:'_blank',rel:'noopener noreferrer',text:t+' ↗'}),meta]);d.append(row);
-    sfq('query($h:String!){product(handle:$h){variants(first:1){nodes{id availableForSale price{amount}}}}}',{h}).then(r=>{
-      const v=r.product&&r.product.variants.nodes[0];if(!v){meta.textContent='See the price at Carpet Cleaners Warehouse';return;}
-      const p=+v.price.amount;row.dataset.price=String(p);meta.textContent=`${aud(p)} · ${v.availableForSale?'In stock':'Out of stock'}`;
+    sfq('query($h:String!){product(handle:$h){variants(first:1){nodes{id availableForSale price{amount currencyCode}}}}}',{h}).then(r=>{
+      const v=r.product&&r.product.variants.nodes[0],p=v?money(v.price):null;if(p===null||!v.id){meta.textContent='See the price at Carpet Cleaners Warehouse';return;}
+      row.dataset.price=String(p);meta.textContent=`${aud(p)} · ${v.availableForSale?'In stock':'Out of stock'}`;
       if(p>QUOTE_OVER){row.append(el('span',{cls:'meta',text:`About ${aud(Math.round(p/156))} a week over 36 months, or ${aud(Math.round(p/260))} a week over 60 months, before interest and fees. Ask Carpet Cleaners Warehouse for finance terms.`}),
         el('a',{'data-quote':'',cls:'btnlink',href:CCWP+h,target:'_blank',rel:'noopener noreferrer',text:'Ask Carpet Cleaners Warehouse for a quote ↗'}));return;}
-      if(!v.availableForSale)return;const b=el('button',{'data-add':'',type:'button'});adds.set(v.id,b);upd();
-      b.onclick=()=>{b.disabled=true;CART.notes.delete(v.id);cartAdd(v.id).catch(e=>{CART.notes.set(v.id,{lost:!e.refused,text:t+': '+(e.refused?'Carpet Cleaners Warehouse could not add it. Use the product link instead.':CART.url?'we could not confirm that it was added. Check the quantity at checkout before you add it again.':'we could not confirm that it was added. Try again, or use the product link.')});cartShow();}).finally(()=>{b.disabled=false;});};row.append(b);
+      if(v.availableForSale!==true)return;const b=el('button',{'data-add':'',type:'button'});adds.push([v.id,b]);upd();
+      b.onclick=()=>{b.disabled=true;CART.notes.delete(v.id);cartAdd(v.id).catch(e=>{CART.notes.set(v.id,{lost:!e.why,text:t+': '+(e.why==='refused'?'Carpet Cleaners Warehouse could not add it. Use the product link instead.':e.why==='unsent'?'the shop did not answer, so nothing was added. Try again, or use the product link.':CART.url?'we could not confirm that it was added. Check the quantity at checkout before you add it again.':'we could not confirm that it was added. Try again, or use the product link.')});cartShow();}).finally(()=>{b.disabled=false;});};row.append(b);
     }).catch(()=>{meta.textContent='Price unavailable here · see Carpet Cleaners Warehouse';});});
   d.append(el('div',{cls:'till'},[co,st]));upd();return d;}
 function storeList(S){const d=el('div',{cls:'store'},[el('div',{cls:'ex',text:S.title})]);

@@ -93,6 +93,7 @@ test('J2 visitor unexpected: a refusal is not counted, and a lost reply is not c
   shop.prices = 'down';
   await add.click();
   await expect(checkout).toContainText('check the quantities there');
+  await expect(said).toHaveText(`${ITEM}: the shop did not answer, so nothing was added. Try again, or use the product link.`);
   shop.prices = 'ok';
   expect(await page.locator('#card').innerText()).not.toMatch(SERVER_WORDS);
   // A cart that was paid for is gone from the shop. The next item starts a new one, with only that item in it.
@@ -138,6 +139,65 @@ test('J2 visitor unexpected: the old figures go the moment more is asked for, an
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await expect(checkout).toContainText('check the quantities there');
   await expect(add.first()).toHaveText('Add to cart');
+});
+
+test('J2 visitor unexpected: an answer that is not whole changes nothing, and never starts a second cart', async ({page, shop}) => {
+  await openShopCard(page);
+  const add = page.locator('#card [data-add]');
+  const checkout = page.locator('#card [data-checkout]');
+  await add.first().click();
+  await expect(checkout).toContainText('1 item ·');
+  const kept = () => page.evaluate(() => sessionStorage.getItem('nrpg-hall-cart-v1'));
+  for (const spoil of [() => (shop.prices = 'empty'), () => (shop.currency = 'USD'), () => (shop.price = 'NaN')]) {
+    spoil();
+    await add.nth(1).click();
+    await expect(page.locator('#card .store .st')).toContainText('nothing was added');
+    await expect(checkout).toContainText('check the quantities there');
+    expect(await kept()).toBe('cart-1');
+    expect([...shop.carts.keys()]).toEqual(['cart-1']);
+    [shop.prices, shop.currency, shop.price] = ['ok', 'AUD', '684.78'];
+  }
+  await add.nth(1).click();
+  await expect(checkout).toContainText('2 items');
+  await expect(page.locator('#card .store .st')).toBeEmpty();
+});
+
+test('J2 visitor unexpected: the tab has one cart, whichever page of the hall made it', async ({page, shop}) => {
+  await openShopCard(page);
+  // A later page of the hall, in this tab, has made a cart since this page was opened.
+  shop.carts.set('cart-1', [{id: 'variant-xpower-airmover-x400-1-2hp', quantity: 1}, {id: 'variant-xpower-airmover-x400-1-2hp', quantity: 1}]);
+  await page.evaluate(() => {
+    sessionStorage.setItem('nrpg-hall-cart-v1', 'cart-1');
+    window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}));
+  });
+  const checkout = page.locator('#card [data-checkout]');
+  await expect(checkout).toContainText('2 items');
+  // Two lines of the same product are counted together.
+  await expect(page.locator('#card [data-add]').nth(1)).toHaveText('In cart (2) · add one more');
+  await page.locator('#card [data-add]').first().click();
+  await expect(checkout).toContainText('3 items');
+  expect([...shop.carts.keys()]).toEqual(['cart-1']);
+});
+
+test('J2 visitor invalid: a price that is not a price is not shown, and nothing can be added at it', async ({page, shop}) => {
+  shop.currency = 'USD';
+  await openShopCard(page);
+  await expect(page.locator('#card .item').first()).toContainText('See the price at Carpet Cleaners Warehouse');
+  await expect(page.locator('#card [data-add]')).toHaveCount(0);
+});
+
+test('J2 visitor unexpected: a browser that refuses storage is told to check out before leaving', async ({page}) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException('Storage refused', 'QuotaExceededError');
+    };
+  });
+  await openShopCard(page);
+  const add = page.locator('#card [data-add]').first();
+  await add.click();
+  await expect(page.locator('#card .store .st')).toHaveText('This browser will not remember the cart. Open the checkout before you leave or reload this page.');
+  await add.click();
+  await expect(page.locator('#card [data-checkout]')).toContainText('2 items');
 });
 
 test('J2 visitor unexpected: a lost first add is still mentioned after another item is added and the card reopened', async ({page, shop}) => {
@@ -312,6 +372,18 @@ test('J3 supplier unexpected: nothing typed is lost to a slow start, and a previ
   await page.getByRole('button', {name: 'Preview in the hall'}).click();
   await expect(page.locator('#zone b')).toHaveText('Supplier Boulevard');
   await expect(page.locator('#hint')).toContainText('Visit the Bayside Drying Pty Ltd booth');
+});
+
+test('J3 supplier persistence: a draft is as it was typed after looking at another pod', async ({page}) => {
+  await openHall(page);
+  const offer = page.getByLabel('What you offer the trade');
+  const typed = '\n  first\n    second\n';
+  await page.locator('#b-slot').selectOption('0');
+  await offer.fill(typed);
+  await page.locator('#b-slot').selectOption('1');
+  await expect(offer).not.toHaveValue(typed);
+  await page.locator('#b-slot').selectOption('0');
+  await expect(offer).toHaveValue(typed);
 });
 
 test('J3 supplier unexpected: other products do not keep the first supplier’s shop', async ({page}) => {

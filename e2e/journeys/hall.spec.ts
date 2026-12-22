@@ -128,6 +128,25 @@ for (const [what, blocked] of [['the 3D library', '**/three.module.js'], ['a hal
   });
 }
 
+test('J1 visitor unexpected: walking round the outside of the hall collects no stamp from inside it', async ({page}) => {
+  await enterHall(page);
+  await page.locator('#c').focus();
+  const hold = async (key: string, there: () => Promise<boolean>) => {
+    await page.keyboard.down(key);
+    await expect.poll(there, {intervals: [100], timeout: 40_000}).toBe(true);
+    await page.keyboard.up(key);
+  };
+  await page.keyboard.down('Shift');
+  // Round the planters: along the front wall, then past its corner.
+  await hold('d', async () => (await placeOnMap(page)).across > 8);
+  await hold('w', async () => (await placeOnMap(page)).along < 12);
+  await hold('d', async () => (await placeOnMap(page)).across > 31);
+  await hold('w', async () => (await placeOnMap(page)).along < -14);
+  await page.keyboard.up('Shift');
+  await expect(page.locator('#zone b')).toHaveText('Arrival Plaza');
+  await expect(page.locator('#pass .stamp.on')).toHaveText(['Arrival Plaza']);
+});
+
 test('J5 visitor unexpected: a music file that never arrives does not keep the visitor out', async ({page, context}) => {
   await context.route('**/hall-music.mjs', () => {});
   await openHall(page);
@@ -156,12 +175,28 @@ test('J5 visitor persistence: after the fault clears, Reload the hall brings the
 });
 
 test('J5 visitor: every picture, icon and link on the page points at something that is there', async ({page, request}) => {
+  // The hall draws its signs from pictures that are nowhere in the page's markup, so watch what it asks for.
+  const pictures = new Set<string>();
+  const missing: string[] = [];
+  page.on('response', answer => {
+    if (!answer.url().startsWith('http://127.0.0.1')) return;
+    if (answer.status() >= 400) missing.push(answer.url());
+    else if (/\.(png|jpe?g|webp|svg)$/.test(answer.url())) pictures.add(answer.url());
+  });
+  const ready = page.waitForEvent('console', {predicate: line => line.text().startsWith('[models] loaded'), timeout: 60_000});
   await openHall(page);
+  await ready;
+  expect(missing).toEqual([]);
+  expect(pictures.size, 'pictures the hall asked for').toBeGreaterThan(3);
   const files = await page.locator('link[rel*="icon"]').evaluateAll(all => all.map(el => (el as HTMLLinkElement).href));
   expect(files).toHaveLength(3);
   for (const file of files) expect((await request.get(file)).status(), file).toBe(200);
   const links = await page.locator('a[href]').evaluateAll(all => all.map(el => (el as HTMLAnchorElement).href));
-  for (const link of links.filter(href => href.startsWith('http://127.0.0.1'))) expect((await request.get(link.split('#')[0])).status(), link).toBe(200);
+  for (const link of links.filter(href => href.startsWith('http://127.0.0.1'))) {
+    const [address, part] = link.split('#');
+    expect((await request.get(address)).status(), link).toBe(200);
+    if (part) await expect(page.locator(`#${part}`)).toHaveCount(1);
+  }
   await page.goto(CALCULATOR);
   await noSidewaysScroll(page);
 });

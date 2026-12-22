@@ -10,7 +10,7 @@ export {expect};
 export const SERVER_WORDS = /[a-z]_[a-z]|failed to|exception|undefined|\bnull\b|\bNaN\b|\b(http|status|error) [45]\d\d\b/i;
 
 type Line = {id: string; quantity: number};
-type Mode = 'ok' | 'down' | 'refuse' | 'lost' | 'hang' | 'expire';
+type Mode = 'ok' | 'down' | 'refuse' | 'lost' | 'hang' | 'expire' | 'empty';
 
 /**
  * A stand-in for the supplier's shop. It keeps carts as the real one does, so a test can compare what the page says with what
@@ -19,16 +19,17 @@ type Mode = 'ok' | 'down' | 'refuse' | 'lost' | 'hang' | 'expire';
 export class Shop {
   readonly carts = new Map<string, Line[]>();
   /** 'ok' answers; 'down' is a 503 web page; 'refuse' is the shop's own refusal; 'lost' stores, then drops the reply;
-   * 'expire' loses the cart just before the add. */
+   * 'expire' loses the cart just before the add; 'empty' answers about a cart without the cart. */
   prices: Mode = 'ok';
   adding: Mode = 'ok';
   delay = 0;
   price = '684.78';
+  currency = 'AUD';
   private made = 0;
 
   /** How many of everything is in the cart that this checkout link opens. */
   count(checkout: string | null): number {
-    const id = /cart-(\d+)$/.exec(checkout ?? '')?.[0];
+    const id = /^https:\/\/ccwonline\.com\.au\/cart\/c\/(cart-\d+)$/.exec(checkout ?? '')?.[1];
     return (this.carts.get(id ?? '') ?? []).reduce((sum, line) => sum + line.quantity, 0);
   }
 
@@ -47,12 +48,13 @@ export class Shop {
         id,
         checkoutUrl: `https://ccwonline.com.au/cart/c/${id}`,
         totalQuantity: held(id),
-        cost: {subtotalAmount: {amount: String(held(id) * Number(this.price))}},
+        cost: {subtotalAmount: {amount: String(held(id) * Number(this.price)), currencyCode: this.currency}},
         lines: {nodes: (this.carts.get(id) ?? []).map(line => ({quantity: line.quantity, merchandise: {id: line.id}}))},
       });
+      if (query.includes('cart(id:') && mode === 'empty') return json({});
       if (query.includes('cart(id:')) return json({cart: this.carts.has(variables.c) ? cart(variables.c) : null});
       if (/^query/.test(query)) {
-        const node = {id: `variant-${variables.h}`, availableForSale: true, price: {amount: this.price}};
+        const node = {id: `variant-${variables.h}`, availableForSale: true, price: {amount: this.price, currencyCode: this.currency}};
         return json({product: {variants: {nodes: [node]}}});
       }
       const field = query.includes('cartLinesAdd') ? 'cartLinesAdd' : 'cartCreate';
@@ -61,6 +63,8 @@ export class Shop {
       if (mode === 'expire') this.carts.delete(id);
       if (!lines || mode === 'expire') return json({[field]: {cart: null, userErrors: [{message: 'The specified cart does not exist.'}]}});
       if (mode === 'refuse') return json({[field]: {cart: this.carts.has(id) ? cart(id) : null, userErrors: [{message: 'The merchandise is sold out.'}]}});
+      const good = variables.l?.length && variables.l.every((l: {merchandiseId?: string; quantity?: number}) => /^variant-[a-z0-9-]+$/.test(l.merchandiseId ?? '') && Number.isSafeInteger(l.quantity) && l.quantity! > 0);
+      if (!good) return json({[field]: {cart: null, userErrors: [{message: 'The line is not valid.'}]}});
       for (const {merchandiseId, quantity} of variables.l) {
         const line = lines.find(l => l.id === merchandiseId);
         if (line) line.quantity += quantity;
@@ -162,7 +166,7 @@ export async function seenWithoutScrolling(target: Locator) {
       if (!lines.length) return ['no words on the screen'];
       return lines
         .flatMap(line =>
-          [line.left + 1, line.right - 1].flatMap(x =>
+          Array.from({length: Math.ceil(line.width / 24) + 1}, (_, n) => Math.min(line.left + 1 + n * 24, line.right - 1)).flatMap(x =>
             [line.top + 2, line.bottom - 2].map(y => {
               const top = document.elementFromPoint(x, y);
               if (!top) return `off the screen at ${Math.round(x)},${Math.round(y)}`;
