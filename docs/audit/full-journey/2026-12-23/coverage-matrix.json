@@ -5,7 +5,7 @@
     "url": "https://nrpg.business/hall/view/index.html",
     "sha_source": null
   },
-  "walked_commit": "bd60ffcfdda80ab0e797cf9fc524884a4f6f8720",
+  "walked_commit": "df5d226890e762b89ec6cc745021d7eccfc4a501",
   "environment": "local",
   "lane_b": "Codex, in place of Cursor",
   "journeys": [
@@ -32,7 +32,7 @@
       "verdicts": {
         "claude": {
           "result": "PASS",
-          "sha": "bd60ffcfdda80ab0e797cf9fc524884a4f6f8720",
+          "sha": "df5d226890e762b89ec6cc745021d7eccfc4a501",
           "url": "http://127.0.0.1:8941/hall/view/index.html",
           "environment": "local",
           "evidence": [
@@ -54,7 +54,7 @@
         },
         "cursor": {
           "result": "PASS",
-          "sha": "bd60ffcfdda80ab0e797cf9fc524884a4f6f8720",
+          "sha": "df5d226890e762b89ec6cc745021d7eccfc4a501",
           "url": "http://127.0.0.1:8941/hall/view/index.html",
           "environment": "local",
           "evidence": [
@@ -106,7 +106,7 @@
       "verdicts": {
         "claude": {
           "result": "PASS",
-          "sha": "bd60ffcfdda80ab0e797cf9fc524884a4f6f8720",
+          "sha": "df5d226890e762b89ec6cc745021d7eccfc4a501",
           "url": "http://127.0.0.1:8941/hall/view/index.html",
           "environment": "local",
           "evidence": [
@@ -128,7 +128,7 @@
         },
         "cursor": {
           "result": "PASS",
-          "sha": "bd60ffcfdda80ab0e797cf9fc524884a4f6f8720",
+          "sha": "df5d226890e762b89ec6cc745021d7eccfc4a501",
           "url": "http://127.0.0.1:8941/hall/view/index.html",
           "environment": "local",
           "evidence": [
@@ -174,7 +174,7 @@
       "verdicts": {
         "claude": {
           "result": "PASS",
-          "sha": "bd60ffcfdda80ab0e797cf9fc524884a4f6f8720",
+          "sha": "df5d226890e762b89ec6cc745021d7eccfc4a501",
           "url": "http://127.0.0.1:8941/hall/view/index.html",
           "environment": "local",
           "evidence": [
@@ -196,7 +196,7 @@
         },
         "cursor": {
           "result": "FAIL",
-          "sha": "bd60ffcfdda80ab0e797cf9fc524884a4f6f8720",
+          "sha": "df5d226890e762b89ec6cc745021d7eccfc4a501",
           "url": "http://127.0.0.1:8941/hall/view/index.html",
           "environment": "local",
           "evidence": [
@@ -242,7 +242,7 @@
       "verdicts": {
         "claude": {
           "result": "PASS",
-          "sha": "bd60ffcfdda80ab0e797cf9fc524884a4f6f8720",
+          "sha": "df5d226890e762b89ec6cc745021d7eccfc4a501",
           "url": "http://127.0.0.1:8941/hall/view/index.html",
           "environment": "local",
           "evidence": [
@@ -264,7 +264,7 @@
         },
         "cursor": {
           "result": "PASS",
-          "sha": "bd60ffcfdda80ab0e797cf9fc524884a4f6f8720",
+          "sha": "df5d226890e762b89ec6cc745021d7eccfc4a501",
           "url": "http://127.0.0.1:8941/hall/view/index.html",
           "environment": "local",
           "evidence": [
@@ -310,7 +310,7 @@
       "verdicts": {
         "claude": {
           "result": "PASS",
-          "sha": "bd60ffcfdda80ab0e797cf9fc524884a4f6f8720",
+          "sha": "df5d226890e762b89ec6cc745021d7eccfc4a501",
           "url": "http://127.0.0.1:8941/hall/view/index.html",
           "environment": "local",
           "evidence": [
@@ -332,7 +332,7 @@
         },
         "cursor": {
           "result": "PASS",
-          "sha": "bd60ffcfdda80ab0e797cf9fc524884a4f6f8720",
+          "sha": "df5d226890e762b89ec6cc745021d7eccfc4a501",
           "url": "http://127.0.0.1:8941/hall/view/index.html",
           "environment": "local",
           "evidence": [

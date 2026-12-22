@@ -5,7 +5,7 @@ Tickets: UNI-4268 (this app), UNI-4269 (what is left), UNI-4148 (all apps). Read
 ## Step 0: the bar
 
 1. **Metric:** journeys LIVE AND PROVEN, out of journeys found.
-2. **Baseline:** 0. On main at `1c5f1ed0`, 32 of the first 37 desktop checks fail. Two more were written after that count. Command: `npm run test:journeys -- --project=desktop`.
+2. **Baseline:** 0. On main at `1c5f1ed0`, 32 of the first 37 desktop checks fail. Four more were written after that count. Command: `npm run test:journeys -- --project=desktop`.
 3. **Target:** all five journeys LIVE AND PROVEN on three screen sizes.
 4. **Checks:** `npm run test:journeys`, `npm test`, and the two older browser checks in `tools/`.
 5. **Budget:** one run of three hours, subscription accounts only.

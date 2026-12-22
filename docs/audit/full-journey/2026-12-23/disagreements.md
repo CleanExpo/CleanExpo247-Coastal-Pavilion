@@ -14,9 +14,17 @@ Lane A (Claude) had passed each of these. Codex did not, and was right each time
 | J5 | A music file that never arrives kept everybody out | `hall.spec.ts`, "a music file that never arrives" |
 | J1 | An earlier page of the hall, brought back with the Back button, wiped stamps that a later page had collected | `hall.spec.ts`, "an earlier page that comes back" |
 | J2 | The same earlier page could show a cart that had closed, or link to one the tab had replaced | `booth.spec.ts`, "an earlier page that comes back" |
+| J2 | A slow answer about an old cart wrote over a newer one (the independent review blocked on this) | `booth.spec.ts`, "a late answer about one cart" |
+| J2 | After one refused save, a page went on writing the cart number that it no longer read | `booth.spec.ts`, "a page the browser refused to store for" |
 
-The last two were a second case of one fault, a page that trusted its own memory over the tab's record. The rule was changed, not the case:
-the tab's record is read before anything is shown, saved or sent.
+## One fault, five times
+
+| Kind | Where it showed |
+| --- | --- |
+| A page trusted its own memory, or a late answer, over the tab's record | reload, stamps, closed cart, late answer, refused save |
+
+Repairing each case brought the next one, so the design was changed. Every question to the shop carries the cart number it was asked about.
+One function applies answers, and only if the tab still has that cart. A page that cannot trust the record does not write it.
 
 ## Where lane A did not follow Codex
 

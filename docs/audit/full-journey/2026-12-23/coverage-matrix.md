@@ -1,13 +1,13 @@
 # Coverage: TradeHall, 23/12/2026
 
-Commit walked: `bd60ffcfdda80ab0e797cf9fc524884a4f6f8720`, on a MacBook, through the hall's own access check. **Nothing here has been proven on the live site.**
+Commit walked: `df5d226890e762b89ec6cc745021d7eccfc4a501`, on a MacBook, through the hall's own access check. **Nothing here has been proven on the live site.**
 
 Each number is checks passed out of checks run. Codex also judged four pictures for each journey and size.
 
 | Id | Journey | Claude: desktop | tablet | phone | Codex: desktop | tablet | phone | Local result | Live |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | J1 | visitor: walk the hall and collect stamps | 6 of 6 | 6 of 6 | 6 of 6 | 4 of 4, pictures 4 of 4 | 4 of 4, pictures 4 of 4 | 4 of 4, pictures 4 of 4 | both passed | UNPROVEN |
-| J2 | visitor: read a supplier's card and fill the shop's cart | 13 of 13 | 13 of 13 | 13 of 13 | 4 of 4, pictures 4 of 4 | 4 of 4, pictures 4 of 4 | 4 of 4, pictures 4 of 4 | both passed | UNPROVEN |
+| J2 | visitor: read a supplier's card and fill the shop's cart | 15 of 15 | 15 of 15 | 15 of 15 | 4 of 4, pictures 4 of 4 | 4 of 4, pictures 4 of 4 | 4 of 4, pictures 4 of 4 | both passed | UNPROVEN |
 | J3 | supplier: try your own booth | 7 of 7 | 7 of 7 | 7 of 7 | 4 of 4, pictures 4 of 4 | 4 of 4, pictures 3 of 4 | 4 of 4, pictures 3 of 4 | NOT PROVEN | UNPROVEN |
 | J4 | visitor: use the drying calculator | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4, pictures 4 of 4 | 4 of 4, pictures 4 of 4 | 4 of 4, pictures 4 of 4 | both passed | UNPROVEN |
 | J5 | visitor: meet a hall that does not load, or an entry that is refused | 7 of 7 | 7 of 7 | 7 of 7 | 4 of 4, pictures 4 of 4 | 4 of 4, pictures 4 of 4 | 4 of 4, pictures 4 of 4 | both passed | UNPROVEN |
