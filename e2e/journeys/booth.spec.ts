@@ -179,6 +179,46 @@ test('J2 visitor unexpected: the tab has one cart, whichever page of the hall ma
   expect([...shop.carts.keys()]).toEqual(['cart-1']);
 });
 
+test('J2 visitor persistence: an earlier page that comes back forgets a cart the tab no longer has', async ({page, shop}) => {
+  await openShopCard(page);
+  const add = page.locator('#card [data-add]');
+  const checkout = page.locator('#card [data-checkout]');
+  const said = page.locator('#card .store .st');
+  const comeBack = (cart: string | null) => page.evaluate(cart => {
+    if (cart) sessionStorage.setItem('nrpg-hall-cart-v1', cart);
+    else sessionStorage.removeItem('nrpg-hall-cart-v1');
+    window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}));
+  }, cart);
+  // A later page saw the cart close, and cleared it.
+  await add.first().click();
+  await expect(checkout).toContainText('1 item ·');
+  shop.carts.clear();
+  await comeBack(null);
+  await expect(checkout).toBeHidden();
+  await expect(add.first()).toHaveText('Add to cart');
+  // A later page has another cart, and the shop cannot be asked: no link to the old one, and no message about it.
+  shop.adding = 'lost';
+  await add.first().click();
+  await expect(said).toContainText('we could not confirm');
+  shop.adding = 'ok';
+  await add.first().click();
+  await expect(checkout).toBeVisible();
+  const old = await checkout.getAttribute('href');
+  shop.adding = 'lost';
+  await add.nth(1).click();
+  await expect(said).toContainText('we could not confirm');
+  await expect(checkout).toContainText('2 items');
+  shop.carts.set('cart-9', [{id: 'variant-xpower-airmover-x400-1-2hp', quantity: 1}]);
+  shop.prices = 'down';
+  await comeBack('cart-9');
+  await expect(checkout).toBeHidden();
+  await expect(said).not.toContainText('we could not confirm');
+  shop.prices = 'ok';
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(checkout).toContainText('1 item ·');
+  expect(await checkout.getAttribute('href')).not.toBe(old);
+});
+
 test('J2 visitor invalid: a price that is not a price is not shown, and nothing can be added at it', async ({page, shop}) => {
   shop.currency = 'USD';
   await openShopCard(page);

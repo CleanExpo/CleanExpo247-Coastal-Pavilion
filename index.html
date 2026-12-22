@@ -565,10 +565,11 @@ const me=person('me');const P={x:0,y:0,lv:0,z:27,yaw:Math.PI,pitch:.32,sit:null,
 const keys=new Set();let started=false,member_=false;
 const ZN={plaza:['Arrival Plaza','Outside the hall'],foyer:['Foyer','Info desk · Honour Board · calendar'],blvd:['Supplier Boulevard','Six booth pods'],theatre:['Demo Theatre','Take a seat and watch'],standards:['Standards Chamber','Draft guidance and consultation'],awards:['Awards Gallery','Nominations and winners'],lounge:['Member Lounge','Members only']};
 const ORDER=['plaza','foyer','blvd','theatre','standards','awards','lounge'];const seen=new Set();
-/* stamps last as long as this tab; a browser that refuses storage just starts again */
+/* Stamps last as long as this tab; a browser that refuses storage just starts again. The tab's list is only ever added to:
+   an earlier page of the hall can come back to life after a later one has collected more. */
 const STAMPS='nrpg-hall-stamps-v1';
 function readStamps(){try{const s=JSON.parse(sessionStorage.getItem(STAMPS)||'[]');return Array.isArray(s)?s.filter(k=>ORDER.includes(k)):[];}catch{return[];}}
-function stamp(k){seen.add(k);try{sessionStorage.setItem(STAMPS,JSON.stringify([...seen]));}catch{}}
+function stamp(k){readStamps().forEach(s=>seen.add(s));seen.add(k);try{sessionStorage.setItem(STAMPS,JSON.stringify([...seen]));}catch{}}
 function zoneAt(x,z){if(z>10)return'plaza';if(z>0)return'foyer';if(z>-22)return x<-12?'standards':x>12?'theatre':'blvd';return x<0?'awards':'lounge';}
 const passEl=document.getElementById('pass'),zoneEl=document.getElementById('zone'),hintEl=document.getElementById('hint'),cardEl=document.getElementById('card');
 const SPAWN={plaza:[0,22,Math.PI],foyer:[0,5,Math.PI],blvd:[0,-6,Math.PI],theatre:[16,-10,Math.PI/2],standards:[-16,-10,-Math.PI/2],awards:[-8,-30,Math.PI],lounge:[8,-30,Math.PI],carsi:[-8,-44,-Math.PI/2],break1:[8,-47,Math.PI],break2:[2,-61,Math.PI/2],demo:[22,-44,Math.PI],party:[-10,-74,Math.PI]};function jumpTo(k){const t=SPAWN[k];if(!t||!started)return;if(k==='lounge'&&!member_){jumpTo('foyer');card('Member Lounge','Members only','The lounge opens with a member wristband. Collect yours here at the info desk, then come back.');return;}cardEl.hidden=true;P.sit=null;me.sit=false;P.lv=0;P.y=0;P.x=t[0];P.z=t[1];P.yaw=t[2];me.g.rotation.y=P.yaw;cv.focus({preventScroll:true});}function drawPass(fresh){const n=ORDER.filter(k=>seen.has(k)).length,c=document.createElement('span');c.className='pcount';c.textContent=n+' / '+ORDER.length;let hot=null;
@@ -576,7 +577,8 @@ const SPAWN={plaza:[0,22,Math.PI],foyer:[0,5,Math.PI],blvd:[0,-6,Math.PI],theatr
   if(hot){passEl.scrollTo({left:Math.max(0,hot.offsetLeft-passEl.clientWidth/2),behavior:'smooth'});toast(n===ORDER.length?'Passport complete':'Stamp collected: '+ZN[fresh][0],n===ORDER.length?'All twelve zones visited. Thanks for walking the hall.':n+' of '+ORDER.length+' zones',n);}}
 let toastEl=null,toastT=0;function toast(t,sub,n){if(toastEl)toastEl.remove();clearTimeout(toastT);const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');const b=document.createElement('b');b.textContent=n;const w=document.createElement('div');w.textContent=t;const sm=document.createElement('small');sm.textContent=sub;w.append(sm);d.append(b,w);document.getElementById('stage').append(d);toastEl=d;
   toastT=setTimeout(()=>{d.classList.add('bye');setTimeout(()=>d.remove(),400);},2600);}
-function startHall(withSound=false){if(started)return;music.enter(withSound);const g=document.getElementById('gate');g.classList.add('out');setTimeout(()=>{g.hidden=true;},360);document.getElementById('help').hidden=true;document.getElementById('stage').classList.add('live');started=true;readStamps().forEach(k=>seen.add(k));stamp('plaza');drawPass();}
+addEventListener('pageshow',e=>{if(e.persisted&&started){readStamps().forEach(s=>seen.add(s));drawPass();}});
+function startHall(withSound=false){if(started)return;music.enter(withSound);const g=document.getElementById('gate');g.classList.add('out');setTimeout(()=>{g.hidden=true;},360);document.getElementById('help').hidden=true;document.getElementById('stage').classList.add('live');started=true;stamp('plaza');drawPass();}
 document.querySelectorAll('.zlink').forEach(b=>b.addEventListener('click',()=>{startHall();document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'start'});jumpTo(b.dataset.z);}));
 let curZone='';function setZone(z){if(z===curZone)return;curZone=z;music.setZone(z);zoneEl.replaceChildren();const b=document.createElement('b');b.textContent=ZN[z][0];const i=document.createElement('i');i.textContent=ZN[z][1];zoneEl.append(b,i);if(started&&ORDER.includes(z)&&!seen.has(z)){stamp(z);drawPass(z);}}
 function card(title,ex,body,lead){cardEl.replaceChildren();const e=document.createElement('div');e.className='ex';e.textContent=ex;const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.style.margin='4px 0 0';p.textContent=body;cardEl.append(e,h,p);
@@ -1330,7 +1332,8 @@ function cartOf(c){const lines=new Map(),whole=n=>Number.isSafeInteger(n)&&n>=0,
 /* The shop keeps the cart. This tab keeps its number, so a reload, or a visit to the calculator and back, does not lose it.
    The tab's copy is the one that counts, because an earlier page of the hall can come back to life after a later one. */
 const CART_KEY='nrpg-hall-cart-v1',sameCart=(a,b)=>a.split('?')[0]===b.split('?')[0];
-function cartKept(){if(!CART.unkept)try{CART.id=sessionStorage.getItem(CART_KEY);}catch{CART.unkept=true;}return CART.id;}
+function cartGone(){Object.assign(CART,{id:null,url:null,n:0,total:0,lines:new Map()});CART.notes.forEach((n,v)=>{if(n.lost)CART.notes.delete(v);});}
+function cartKept(){if(!CART.unkept)try{const id=sessionStorage.getItem(CART_KEY);if(CART.id&&!(id&&sameCart(id,CART.id)))cartGone();CART.id=id;}catch{CART.unkept=true;}return CART.id;}
 function cartIs(cart){Object.assign(CART,cart||{id:null,url:null,n:0,total:0,lines:new Map()},{known:true});
   try{if(cart)sessionStorage.setItem(CART_KEY,cart.id);else sessionStorage.removeItem(CART_KEY);}catch{CART.unkept=true;}}
 const cartSure=()=>!CART.waiting&&CART.known,cartShow=()=>CART.views.forEach(f=>f());
@@ -1338,9 +1341,9 @@ function cartAsk(job){CART.waiting++;cartShow();const asked=CART.queue.then(()=>
   CART.queue=asked.catch(()=>{}).then(()=>{CART.waiting--;cartShow();});return asked;}
 async function cartRead(){const id=cartKept();if(!id)return cartIs(null);
   const {cart}=await sfq('query($c:ID!){cart(id:$c){'+CARTF+'}}',{c:id});
-  if(cart===null){CART.closed=true;CART.notes.forEach((n,v)=>{if(n.lost)CART.notes.delete(v);});return cartIs(null);}
+  if(cart===null){CART.closed=true;cartGone();return cartIs(null);}
   const read=cartOf(cart);if(!sameCart(read.id,id))throw new Error('another cart');cartIs(read);}
-function cartCheck(){if(cartKept())cartAsk(cartRead).catch(()=>{});}
+function cartCheck(){if(cartKept())cartAsk(cartRead).catch(()=>{});else cartShow();}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)cartCheck();});/* back from the shop's own page */
 addEventListener('pageshow',e=>{if(e.persisted)cartCheck();});
 /* why an add did not work: 'unsent' = the shop could not be asked, so nothing was sent; 'refused' = the shop said no; otherwise not known */

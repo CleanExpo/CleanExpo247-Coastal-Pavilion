@@ -84,6 +84,23 @@ test('J1 visitor persistence: the stamps are still there after a refresh, in thi
   await evidence(page, `J1-visitor-${info.project.name}-persistence`);
 });
 
+test('J1 visitor persistence: an earlier page that comes back keeps the stamps a later page collected', async ({page}) => {
+  await enterHall(page);
+  await goTo(page, 'Foyer');
+  const elsewhere = (zone: string) => page.evaluate(zone => {
+    const kept = JSON.parse(sessionStorage.getItem('nrpg-hall-stamps-v1')!);
+    sessionStorage.setItem('nrpg-hall-stamps-v1', JSON.stringify([...kept, zone]));
+  }, zone);
+  await elsewhere('standards');
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true})));
+  await expect(page.locator('.pcount')).toHaveText('3 / 12');
+  // Even with no such signal, the next stamp adds to the tab's list and replaces nothing.
+  await elsewhere('awards');
+  await goTo(page, 'After Party');
+  await expect(page.locator('.pcount')).toHaveText('5 / 12');
+  expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem('nrpg-hall-stamps-v1')!).sort())).toEqual(['awards', 'foyer', 'party', 'plaza', 'standards']);
+});
+
 /* J5: no 3D. The hall must say so, and the parts that need no 3D must work. */
 const noWebGL = () => {
   const real = HTMLCanvasElement.prototype.getContext;
@@ -136,9 +153,10 @@ test('J1 visitor unexpected: walking round the outside of the hall collects no s
     await expect.poll(there, {intervals: [100], timeout: 40_000}).toBe(true);
     await page.keyboard.up(key);
   };
+  // Through the gap between the posts (9 across) and the planter (14 across), along the front wall, then past its corner.
+  // The first leg is walked, not run: a slow machine that notices late still stops inside the gap.
+  await hold('d', async () => (await placeOnMap(page)).across > 10);
   await page.keyboard.down('Shift');
-  // Round the planters: along the front wall, then past its corner.
-  await hold('d', async () => (await placeOnMap(page)).across > 8);
   await hold('w', async () => (await placeOnMap(page)).along < 12);
   await hold('d', async () => (await placeOnMap(page)).across > 31);
   await hold('w', async () => (await placeOnMap(page)).along < -14);
