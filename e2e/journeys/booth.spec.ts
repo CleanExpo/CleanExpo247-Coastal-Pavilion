@@ -219,6 +219,53 @@ test('J2 visitor persistence: an earlier page that comes back forgets a cart the
   expect(await checkout.getAttribute('href')).not.toBe(old);
 });
 
+test('J2 visitor unexpected: a late answer about one cart never touches the cart the tab has moved on to', async ({page, shop}) => {
+  await openShopCard(page);
+  const add = page.locator('#card [data-add]');
+  const checkout = page.locator('#card [data-checkout]');
+  const kept = () => page.evaluate(() => sessionStorage.getItem('nrpg-hall-cart-v1'));
+  /** Ask something slow; while the shop is answering, another page of this tab moves on to a new cart, then this page comes back. */
+  const movedOn = async (ask: () => Promise<unknown>, next: string, meanwhile = () => {}) => {
+    const asked = page.waitForRequest(/graphql/);
+    shop.delay = 1200;
+    await ask();
+    await asked;
+    shop.delay = 0;
+    meanwhile();
+    shop.carts.set(next, [{id: 'variant-xpower-airmover-x400-1-2hp', quantity: 4}]);
+    await page.evaluate(next => {
+      sessionStorage.setItem('nrpg-hall-cart-v1', next);
+      window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}));
+    }, next);
+    await expect(checkout).toContainText('4 items', {timeout: 10_000});
+    expect(await kept()).toBe(next);
+    expect(await checkout.getAttribute('href')).toBe(`https://ccwonline.com.au/cart/c/${next}`);
+  };
+  const look = () => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  // The first add makes a cart, too late. It was sent once, and is not sent again.
+  await movedOn(() => add.first().click(), 'cart-7');
+  await expect(page.locator('#card .store .st')).toContainText('we could not confirm that it was added');
+  expect(shop.count('https://ccwonline.com.au/cart/c/cart-1')).toBe(1);
+  // A look at a cart that is still there, then at one that has closed.
+  await movedOn(look, 'cart-8');
+  await movedOn(look, 'cart-9', () => shop.carts.delete('cart-8'));
+  await expect(page.locator('#card .store .st')).not.toContainText('has closed');
+  // An add that is overtaken while the page is still looking is never sent.
+  await movedOn(() => add.first().click(), 'cart-10');
+  await expect(page.locator('#card .store .st')).toContainText('nothing was added');
+  expect(shop.count('https://ccwonline.com.au/cart/c/cart-9')).toBe(4);
+  // An add that was already sent when the tab moved on: once in the old cart, never in the new one.
+  await movedOn(async () => {
+    const sent = page.waitForRequest(request => /cartLinesAdd/.test(request.postData() ?? ''));
+    shop.delay = 0;
+    shop.addDelay = 1200;
+    await add.first().click();
+    await sent;
+  }, 'cart-11');
+  await expect.poll(() => shop.count('https://ccwonline.com.au/cart/c/cart-10')).toBe(5);
+  expect(shop.count('https://ccwonline.com.au/cart/c/cart-11')).toBe(4);
+});
+
 test('J2 visitor invalid: a price that is not a price is not shown, and nothing can be added at it', async ({page, shop}) => {
   shop.currency = 'USD';
   await openShopCard(page);

@@ -1322,12 +1322,12 @@ function sfq(q,v){return fetch(CCWSF,{method:'POST',headers:{'Content-Type':'app
    visitor about each item, kept while the page is open. */
 const CARTF='id checkoutUrl totalQuantity cost{subtotalAmount{amount currencyCode}}lines(first:100){nodes{quantity merchandise{...on ProductVariant{id}}}}';
 /* Australian dollars, or null: a price that is missing, odd or in another currency is not shown as a price */
-const money=m=>m&&m.currencyCode==='AUD'&&/^\d+(\.\d+)?$/.test(m.amount)?+m.amount:null;
+const money=m=>m&&m.currencyCode==='AUD'&&typeof m.amount==='string'&&/^\d{1,9}(\.\d+)?$/.test(m.amount)?+m.amount:null;
 /* The one door for a cart from the shop. It is read whole or it throws, and then nothing on the page has changed. */
 function cartOf(c){const lines=new Map(),whole=n=>Number.isSafeInteger(n)&&n>=0,id=x=>typeof x==='string'&&x!=='';let n=0;
   for(const l of c.lines.nodes){const v=l.merchandise.id;if(!whole(l.quantity)||!id(v))throw new Error('cart line');lines.set(v,(lines.get(v)||0)+l.quantity);n+=l.quantity;}
   const total=money(c.cost.subtotalAmount);
-  if(!id(c.id)||total===null||c.totalQuantity!==n||!/^https:\/\/ccwonline\.com\.au\//.test(c.checkoutUrl))throw new Error('cart');
+  if(!id(c.id)||total===null||c.totalQuantity!==n||!id(c.checkoutUrl)||!/^https:\/\/ccwonline\.com\.au\//.test(c.checkoutUrl))throw new Error('cart');
   return{id:c.id,url:c.checkoutUrl,n,total,lines};}
 /* The shop keeps the cart. This tab keeps its number, so a reload, or a visit to the calculator and back, does not lose it.
    The tab's copy is the one that counts, because an earlier page of the hall can come back to life after a later one. */
@@ -1337,22 +1337,27 @@ function cartKept(){if(!CART.unkept)try{const id=sessionStorage.getItem(CART_KEY
 function cartIs(cart){Object.assign(CART,cart||{id:null,url:null,n:0,total:0,lines:new Map()},{known:true});
   try{if(cart)sessionStorage.setItem(CART_KEY,cart.id);else sessionStorage.removeItem(CART_KEY);}catch{CART.unkept=true;}}
 const cartSure=()=>!CART.waiting&&CART.known,cartShow=()=>CART.views.forEach(f=>f());
-function cartAsk(job){CART.waiting++;cartShow();const asked=CART.queue.then(()=>{CART.known=false;return job();});
+function cartAsk(job){CART.waiting++;cartShow();const asked=CART.queue.then(job);
   CART.queue=asked.catch(()=>{}).then(()=>{CART.waiting--;cartShow();});return asked;}
-async function cartRead(){const id=cartKept();if(!id)return cartIs(null);
-  const {cart}=await sfq('query($c:ID!){cart(id:$c){'+CARTF+'}}',{c:id});
-  if(cart===null){CART.closed=true;cartGone();return cartIs(null);}
-  const read=cartOf(cart);if(!sameCart(read.id,id))throw new Error('another cart');cartIs(read);}
-function cartCheck(){if(cartKept())cartAsk(cartRead).catch(()=>{});else cartShow();}
+/* The one way an answer reaches the page. A question is about the cart the tab has when it is asked, and the answer counts only
+   if the tab still has that cart: another page of the hall can have moved on while the shop was answering. Nothing else calls cartIs. */
+async function cartStep(ask){CART.known=false;const at=cartKept(),cart=await ask(at),now=cartKept();
+  if(now!==at&&!(now&&at&&sameCart(now,at)))throw Object.assign(new Error('the tab has moved on'),{moved:true});
+  if(at&&!cart){CART.closed=true;cartGone();}
+  if(at&&cart&&!sameCart(cart.id,at))throw new Error('another cart');
+  cartIs(cart);}
+async function cartRead(id){if(!id)return null;
+  const {cart}=await sfq('query($c:ID!){cart(id:$c){'+CARTF+'}}',{c:id});return cart===null?null:cartOf(cart);}
+function cartCheck(){if(cartKept())cartAsk(()=>cartStep(cartRead)).catch(e=>{if(e.moved)cartCheck();});else cartShow();}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)cartCheck();});/* back from the shop's own page */
 addEventListener('pageshow',e=>{if(e.persisted)cartCheck();});
 /* why an add did not work: 'unsent' = the shop could not be asked, so nothing was sent; 'refused' = the shop said no; otherwise not known */
 async function cartAdd(id){const lines=[{merchandiseId:id,quantity:1}],reply='cart{'+CARTF+'}userErrors{message}}}';let why='unsent';
-  try{await cartAsk(async()=>{await cartRead();CART.known=false;const to=CART.id;why='';
+  try{await cartAsk(async()=>{await cartStep(cartRead);await cartStep(async to=>{why='';
     const r=to?(await sfq('mutation($c:ID!,$l:[CartLineInput!]!){cartLinesAdd(cartId:$c,lines:$l){'+reply,{c:to,l:lines})).cartLinesAdd
       :(await sfq('mutation($l:[CartLineInput!]!){cartCreate(input:{lines:$l,attributes:[{key:"source",value:"cleanexpo247"}]}){'+reply,{l:lines})).cartCreate;
     if(r.userErrors.length){why='refused';throw new Error('refused');}
-    const cart=cartOf(r.cart);if(to&&!sameCart(cart.id,to))throw new Error('another cart');cartIs(cart);});
+    return cartOf(r.cart);});});
   }catch(e){cartCheck();throw Object.assign(e,{why});}}
 function shopEl(list){const d=el('div',{cls:'store'},[el('div',{cls:'ex',text:"Shop Carpet Cleaners Warehouse · you pay on Carpet Cleaners Warehouse’s own checkout"})]);
   const st=el('p',{cls:'st',role:'status'}),co=el('a',{'data-checkout':'',target:'_blank',rel:'noopener noreferrer',cls:'btnlink'});co.hidden=true;

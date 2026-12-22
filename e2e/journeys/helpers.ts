@@ -23,6 +23,8 @@ export class Shop {
   prices: Mode = 'ok';
   adding: Mode = 'ok';
   delay = 0;
+  /** As `delay`, for an add only. */
+  addDelay = 0;
   price = '684.78';
   currency = 'AUD';
   private made = 0;
@@ -41,7 +43,8 @@ export class Shop {
       const held = (id: string) => (this.carts.get(id) ?? []).reduce((sum, line) => sum + line.quantity, 0);
       const mode = /^mutation/.test(query) ? this.adding : this.prices;
       const json = (data: unknown) => route.fulfill({status: 200, headers, contentType: 'application/json', body: JSON.stringify({data})});
-      if (this.delay) await new Promise(done => setTimeout(done, this.delay));
+      const wait = Math.max(this.delay, /^mutation/.test(query) ? this.addDelay : 0);
+      if (wait) await new Promise(done => setTimeout(done, wait));
       if (mode === 'hang') return;
       if (mode === 'down') return route.fulfill({status: 503, headers, contentType: 'text/html', body: '<h1>Unavailable</h1>'});
       const cart = (id: string) => ({
