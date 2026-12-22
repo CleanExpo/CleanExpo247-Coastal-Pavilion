@@ -34,3 +34,15 @@ checked without making a real cart, and a wrong guess would hide every checkout.
 
 One of lane A's own tests passed on the old page, so it measured nothing: the visitor in it was standing against a wall. It was rewritten and
 now fails there.
+
+## Found after the last judgement
+
+The second auditor's picture and log judgement is of commit df5d2268. A last search of the code then found two more faults, repaired in the
+commit that adds this note. Both auditors' tests were run again on the repaired page; the pictures were not judged again.
+
+| Fault | Test that failed on the page before the repair |
+| --- | --- |
+| A cart number that differed only after its question mark counted as unchanged, so a late answer could write over the newer one | `booth.spec.ts`, "a late answer about one cart" |
+| A 503 that carried "no cart" was read as the shop closing the cart, and a second cart could be started | `booth.spec.ts`, "an answer that is not whole" |
+
+The number is now compared to its last letter, also when the question fails, and no reply counts unless the shop answered with success.

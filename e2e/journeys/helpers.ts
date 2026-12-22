@@ -10,7 +10,7 @@ export {expect};
 export const SERVER_WORDS = /[a-z]_[a-z]|failed to|exception|undefined|\bnull\b|\bNaN\b|\b(http|status|error) [45]\d\d\b/i;
 
 type Line = {id: string; quantity: number};
-type Mode = 'ok' | 'down' | 'refuse' | 'lost' | 'hang' | 'expire' | 'empty';
+type Mode = 'ok' | 'down' | 'fault' | 'refuse' | 'lost' | 'hang' | 'expire' | 'empty';
 
 /**
  * A stand-in for the supplier's shop. It keeps carts as the real one does, so a test can compare what the page says with what
@@ -18,13 +18,15 @@ type Mode = 'ok' | 'down' | 'refuse' | 'lost' | 'hang' | 'expire' | 'empty';
  */
 export class Shop {
   readonly carts = new Map<string, Line[]>();
-  /** 'ok' answers; 'down' is a 503 web page; 'refuse' is the shop's own refusal; 'lost' stores, then drops the reply;
+  /** 'ok' answers; 'down' is a 503 web page; 'fault' is a 503 whose words look like the shop's own "no such cart"; 'refuse' is the shop's own refusal; 'lost' stores, then drops the reply;
    * 'expire' loses the cart just before the add; 'empty' answers about a cart without the cart. */
   prices: Mode = 'ok';
   adding: Mode = 'ok';
   delay = 0;
   /** As `delay`, for an add only. */
   addDelay = 0;
+  /** How many requests are being held back now. The browser reports a request before the shop has it, so wait for this. */
+  holding = 0;
   price = '684.78';
   currency = 'AUD';
   private made = 0;
@@ -44,9 +46,17 @@ export class Shop {
       const mode = /^mutation/.test(query) ? this.adding : this.prices;
       const json = (data: unknown) => route.fulfill({status: 200, headers, contentType: 'application/json', body: JSON.stringify({data})});
       const wait = Math.max(this.delay, /^mutation/.test(query) ? this.addDelay : 0);
-      if (wait) await new Promise(done => setTimeout(done, wait));
+      if (wait) {
+        this.holding += 1;
+        await new Promise(done => setTimeout(done, wait));
+        this.holding -= 1;
+      }
       if (mode === 'hang') return;
       if (mode === 'down') return route.fulfill({status: 503, headers, contentType: 'text/html', body: '<h1>Unavailable</h1>'});
+      if (mode === 'fault') {
+        const none = {cart: null, userErrors: [{message: 'Service unavailable.'}]};
+        return route.fulfill({status: 503, headers, contentType: 'application/json', body: JSON.stringify({data: {cart: null, cartCreate: none, cartLinesAdd: none}})});
+      }
       const cart = (id: string) => ({
         id,
         checkoutUrl: `https://ccwonline.com.au/cart/c/${id}`,

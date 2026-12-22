@@ -1314,7 +1314,7 @@ const CCWP='https://ccwonline.com.au/products/';
 /* booth shops (contract booth-shops-2026-09-29): CCW live from its Shopify Storefront API (tokenless), CARSI + RestoreAssist listed */
 const CCWSF='https://ccwonline.myshopify.com/api/2025-07/graphql.json',QUOTE_OVER=5000,CART={id:null,url:null,n:0,total:0,known:true,waiting:0,closed:false,lines:new Map(),notes:new Map(),views:new Set(),queue:Promise.resolve()};
 const aud=n=>'A$'+n.toLocaleString('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
-function sfq(q,v){return fetch(CCWSF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:v}),signal:AbortSignal.timeout(15000)}).then(r=>r.json()).then(d=>{if(d.errors||!d.data)throw new Error('storefront');return d.data;});}
+function sfq(q,v){return fetch(CCWSF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:v}),signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw new Error('storefront');return r.json();}).then(d=>{if(d.errors||!d.data)throw new Error('storefront');return d.data;});}
 /* one cart, one request at a time: two adds at once used to open two carts and lose one.
    A count or total on the page is only ever the shop's latest answer. It shows when cartSure(): nothing is waiting for the
    shop, and the last request was answered. So the figures go the moment something is asked, and a refused, lost or late reply
@@ -1334,16 +1334,19 @@ function cartOf(c){const lines=new Map(),whole=n=>Number.isSafeInteger(n)&&n>=0,
    Once the browser has refused this page (CART.unkept), the page keeps its cart to itself: it neither reads the tab's copy nor writes it. */
 const CART_KEY='nrpg-hall-cart-v1',sameCart=(a,b)=>a.split('?')[0]===b.split('?')[0];
 function cartGone(){Object.assign(CART,{id:null,url:null,n:0,total:0,lines:new Map()});CART.notes.forEach((n,v)=>{if(n.lost)CART.notes.delete(v);});}
-function cartKept(){if(!CART.unkept)try{const id=sessionStorage.getItem(CART_KEY);if(CART.id&&!(id&&sameCart(id,CART.id)))cartGone();CART.id=id;}catch{CART.unkept=true;}return CART.id;}
+function cartKept(){if(!CART.unkept)try{const id=sessionStorage.getItem(CART_KEY);if(CART.id&&id!==CART.id)cartGone();CART.id=id;}catch{CART.unkept=true;}return CART.id;}
 function cartIs(cart){Object.assign(CART,cart||{id:null,url:null,n:0,total:0,lines:new Map()},{known:true});
   if(!CART.unkept)try{if(cart)sessionStorage.setItem(CART_KEY,cart.id);else sessionStorage.removeItem(CART_KEY);}catch{CART.unkept=true;}}
 const cartSure=()=>!CART.waiting&&CART.known,cartShow=()=>CART.views.forEach(f=>f());
 function cartAsk(job){CART.waiting++;cartShow();const asked=CART.queue.then(job);
   CART.queue=asked.catch(()=>{}).then(()=>{CART.waiting--;cartShow();});return asked;}
 /* The one way an answer reaches the page. A question is about the cart the tab has when it is asked, and the answer counts only
-   if the tab still has that cart: another page of the hall can have moved on while the shop was answering. Nothing else calls cartIs. */
-async function cartStep(ask){CART.known=false;const at=cartKept(),cart=await ask(at),now=cartKept();
-  if(now!==at&&!(now&&at&&sameCart(now,at)))throw Object.assign(new Error('the tab has moved on'),{moved:true});
+   if the tab still has that very number, to the last letter: another page of the hall can have moved on while the shop was answering.
+   A question that failed is checked the same way. sameCart is only for the shop's reply, which may change the part after the "?".
+   Nothing else calls cartIs. */
+async function cartStep(ask){CART.known=false;const at=cartKept();let cart,failed;try{cart=await ask(at);}catch(e){failed=e;}
+  if(cartKept()!==at)throw Object.assign(new Error('the tab has moved on'),{moved:true});
+  if(failed)throw failed;
   if(at&&!cart){CART.closed=true;cartGone();}
   if(at&&cart&&!sameCart(cart.id,at))throw new Error('another cart');
   cartIs(cart);}

@@ -148,7 +148,7 @@ test('J2 visitor unexpected: an answer that is not whole changes nothing, and ne
   await add.first().click();
   await expect(checkout).toContainText('1 item ·');
   const kept = () => page.evaluate(() => sessionStorage.getItem('nrpg-hall-cart-v1'));
-  for (const spoil of [() => (shop.prices = 'empty'), () => (shop.currency = 'USD'), () => (shop.price = 'NaN')]) {
+  for (const spoil of [() => (shop.prices = 'fault'), () => (shop.prices = 'empty'), () => (shop.currency = 'USD'), () => (shop.price = 'NaN')]) {
     spoil();
     await add.nth(1).click();
     await expect(page.locator('#card .store .st')).toContainText('nothing was added');
@@ -160,6 +160,17 @@ test('J2 visitor unexpected: an answer that is not whole changes nothing, and ne
   await add.nth(1).click();
   await expect(checkout).toContainText('2 items');
   await expect(page.locator('#card .store .st')).toBeEmpty();
+  // A fault is not the shop saying that the cart has closed, nor that it refused the item.
+  shop.prices = 'fault';
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(checkout).toContainText('check the quantities there');
+  await expect(page.locator('#card .store .st')).not.toContainText('has closed');
+  expect(await kept()).toBe('cart-1');
+  shop.prices = 'ok';
+  shop.adding = 'fault';
+  await add.first().click();
+  await expect(page.locator('#card .store .st')).toContainText('we could not confirm that it was added');
+  expect(await kept()).toBe('cart-1');
 });
 
 test('J2 visitor unexpected: the tab has one cart, whichever page of the hall made it', async ({page, shop}) => {
@@ -226,10 +237,9 @@ test('J2 visitor unexpected: a late answer about one cart never touches the cart
   const kept = () => page.evaluate(() => sessionStorage.getItem('nrpg-hall-cart-v1'));
   /** Ask something slow; while the shop is answering, another page of this tab moves on to a new cart, then this page comes back. */
   const movedOn = async (ask: () => Promise<unknown>, next: string, meanwhile = () => {}) => {
-    const asked = page.waitForRequest(/graphql/);
     shop.delay = 1200;
     await ask();
-    await asked;
+    await expect.poll(() => shop.holding, {intervals: [20]}).toBe(1);
     shop.delay = 0;
     meanwhile();
     shop.carts.set(next, [{id: 'variant-xpower-airmover-x400-1-2hp', quantity: 4}]);
@@ -256,14 +266,28 @@ test('J2 visitor unexpected: a late answer about one cart never touches the cart
   expect(shop.count('https://ccwonline.com.au/cart/c/cart-9')).toBe(4);
   // An add that was already sent when the tab moved on: once in the old cart, never in the new one.
   await movedOn(async () => {
-    const sent = page.waitForRequest(request => /cartLinesAdd/.test(request.postData() ?? ''));
     shop.delay = 0;
     shop.addDelay = 1200;
     await add.first().click();
-    await sent;
   }, 'cart-11');
   await expect.poll(() => shop.count('https://ccwonline.com.au/cart/c/cart-10')).toBe(5);
   expect(shop.count('https://ccwonline.com.au/cart/c/cart-11')).toBe(4);
+  // The number counts to its last letter: one that differs only after the question mark is a newer record too.
+  await movedOn(look, 'cart-12?rev=1');
+  await movedOn(look, 'cart-12?rev=2');
+  await movedOn(look, 'cart-12?rev=3', () => shop.carts.delete('cart-12?rev=2'));
+  await expect(page.locator('#card .store .st')).not.toContainText('has closed');
+  // The question fails instead, and nothing else tells this page that the tab has moved on.
+  shop.delay = 1200;
+  shop.prices = 'down';
+  await look();
+  await expect.poll(() => shop.holding, {intervals: [20]}).toBe(1);
+  shop.delay = 0;
+  shop.prices = 'ok';
+  shop.carts.set('cart-13', [{id: 'variant-xpower-airmover-x400-1-2hp', quantity: 2}]);
+  await page.evaluate(() => sessionStorage.setItem('nrpg-hall-cart-v1', 'cart-13'));
+  await expect(checkout).toContainText('2 items', {timeout: 10_000});
+  expect(await checkout.getAttribute('href')).toBe('https://ccwonline.com.au/cart/c/cart-13');
 });
 
 test('J2 visitor unexpected: a page the browser refused to store for leaves the tab\u2019s record alone', async ({page}) => {
