@@ -313,6 +313,85 @@ test('J2 visitor unexpected: a page the browser refused to store for leaves the 
   expect(await page.evaluate(() => sessionStorage.getItem('nrpg-hall-cart-v1'))).toBe('cart-9');
 });
 
+test('J2 visitor unexpected: a page that cannot read the tab\u2019s record adds nothing to an older cart', async ({page, shop}) => {
+  await openShopCard(page);
+  const add = page.locator('#card [data-add]');
+  const checkout = page.locator('#card [data-checkout]');
+  const said = page.locator('#card .store .st');
+  const kept = () => page.evaluate(() => sessionStorage.getItem('nrpg-hall-cart-v1'));
+  /** Another page of this tab moves on to a new cart, and the browser then refuses this page its next look at the record. */
+  const movedOnUnseen = async (next: string) => {
+    shop.carts.set(next, [{id: 'variant-xpower-airmover-x400-1-2hp', quantity: 4}]);
+    await page.evaluate(next => {
+      sessionStorage.setItem('nrpg-hall-cart-v1', next);
+      const plain = Storage.prototype.getItem;
+      Object.assign(window, {refusedReads: 0});
+      Storage.prototype.getItem = function () {
+        Storage.prototype.getItem = plain;
+        Object.assign(window, {refusedReads: 1});
+        throw new DOMException('denied', 'SecurityError');
+      };
+    }, next);
+  };
+  const refused = () => page.evaluate(() => (window as unknown as {refusedReads: number}).refusedReads);
+  const count = (cart: string) => shop.count(`https://ccwonline.com.au/cart/c/${cart}`);
+  await add.first().click();
+  await expect(checkout).toContainText('1 item ·');
+  expect(await kept()).toBe('cart-1');
+
+  // Refused before the shop is asked anything. Nothing is added, and the page then shows the cart the tab really has.
+  await movedOnUnseen('cart-7');
+  await add.first().click();
+  await expect(said).toContainText('this browser could not read your cart, so nothing was added');
+  expect(await refused()).toBe(1);
+  await expect(checkout).toContainText('4 items');
+  expect(await checkout.getAttribute('href')).toBe('https://ccwonline.com.au/cart/c/cart-7');
+  expect([count('cart-1'), count('cart-7'), await kept()]).toEqual([1, 4, 'cart-7']);
+
+  // Refused while the shop is answering the look that comes before an add. The add is never sent.
+  shop.delay = 1200;
+  await add.first().click();
+  await expect.poll(() => shop.holding, {intervals: [20]}).toBe(1);
+  shop.delay = 0;
+  await movedOnUnseen('cart-8');
+  await expect(said).toContainText('this browser could not read your cart, so nothing was added', {timeout: 10_000});
+  expect(await refused()).toBe(1);
+  await expect.poll(() => checkout.getAttribute('href')).toBe('https://ccwonline.com.au/cart/c/cart-8');
+  expect([count('cart-7'), count('cart-8'), await kept()]).toEqual([4, 4, 'cart-8']);
+
+  // Refused after the add was sent: once in the cart it was sent to, never in the newer one, and not called a failure.
+  shop.addDelay = 1200;
+  await add.first().click();
+  await expect.poll(() => shop.holding, {intervals: [20]}).toBe(1);
+  shop.addDelay = 0;
+  await movedOnUnseen('cart-9');
+  await expect(said).toContainText('we could not confirm that it was added', {timeout: 10_000});
+  expect(await refused()).toBe(1);
+  await expect.poll(() => checkout.getAttribute('href')).toBe('https://ccwonline.com.au/cart/c/cart-9');
+  expect([count('cart-8'), count('cart-9'), await kept()]).toEqual([5, 4, 'cart-9']);
+
+  // Refused every time: no checkout to an old cart, no total, and the way out is in words.
+  const adds = await page.evaluate(() => {
+    const plain = Storage.prototype.getItem;
+    Object.assign(window, {readAgain: () => { Storage.prototype.getItem = plain; }});
+    Storage.prototype.getItem = () => { throw new DOMException('denied', 'SecurityError'); };
+    document.dispatchEvent(new Event('visibilitychange'));
+    return document.querySelectorAll('#card [data-add]').length;
+  });
+  expect(adds).toBe(3);
+  await expect(checkout).toBeHidden();
+  await expect(said).toContainText('This browser could not read your cart just now. Reload this page to see it.');
+  await add.nth(1).click();
+  await expect(said).toContainText('so nothing was added');
+  expect([count('cart-8'), count('cart-9')]).toEqual([5, 4]);
+  await page.evaluate(() => {
+    (window as unknown as {readAgain: () => void}).readAgain();
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(checkout).toContainText('4 items');
+  await expect(said).not.toContainText('could not read your cart just now');
+});
+
 test('J2 visitor invalid: a price that is not a price is not shown, and nothing can be added at it', async ({page, shop}) => {
   shop.currency = 'USD';
   await openShopCard(page);

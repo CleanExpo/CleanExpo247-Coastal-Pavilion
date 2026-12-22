@@ -383,6 +383,11 @@
       "journey": "J4",
       "outcome": "Codex was right",
       "resolved_by": "e2e/journeys/drying.spec.ts"
+    },
+    {
+      "journey": "J5",
+      "outcome": "Codex was right",
+      "resolved_by": "e2e/journeys/hall.spec.ts"
     }
   ],
   "blocked_external": [

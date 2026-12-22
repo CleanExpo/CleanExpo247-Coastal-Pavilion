@@ -1316,7 +1316,7 @@ function lvTick(){if(P.x>15&&P.x<30&&P.z>-42.6&&P.z<-40)P.y=Math.max(0,Math.min(
 /* live buy links: real product pages on the Carpet Cleaners Warehouse Shopify store (checked 28/09/2026) */
 const CCWP='https://ccwonline.com.au/products/';
 /* booth shops (contract booth-shops-2026-09-29): CCW live from its Shopify Storefront API (tokenless), CARSI + RestoreAssist listed */
-const CCWSF='https://ccwonline.myshopify.com/api/2025-07/graphql.json',QUOTE_OVER=5000,CART={id:null,url:null,n:0,total:0,known:true,waiting:0,closed:false,lines:new Map(),notes:new Map(),views:new Set(),queue:Promise.resolve()};
+const CCWSF='https://ccwonline.myshopify.com/api/2025-07/graphql.json',QUOTE_OVER=5000,CART={id:null,url:null,n:0,total:0,known:true,waiting:0,closed:false,seen:false,unread:false,lines:new Map(),notes:new Map(),views:new Set(),queue:Promise.resolve()};
 const aud=n=>'A$'+n.toLocaleString('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 function sfq(q,v){return fetch(CCWSF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:v}),signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw new Error('storefront');return r.json();}).then(d=>{if(d.errors||!d.data)throw new Error('storefront');return d.data;});}
 /* one cart, one request at a time: two adds at once used to open two carts and lose one.
@@ -1335,10 +1335,15 @@ function cartOf(c){const lines=new Map(),whole=n=>Number.isSafeInteger(n)&&n>=0,
   return{id:c.id,url:c.checkoutUrl,n,total,lines};}
 /* The shop keeps the cart. This tab keeps its number, so a reload, or a visit to the calculator and back, does not lose it.
    The tab's copy is the one that counts, because an earlier page of the hall can come back to life after a later one.
-   Once the browser has refused this page (CART.unkept), the page keeps its cart to itself: it neither reads the tab's copy nor writes it. */
+   Once the browser has refused this page (CART.unkept), the page keeps its cart to itself: it neither reads the tab's copy nor writes it.
+   That is only for a page that never saw the tab's copy, or could not write to it. A page that has seen it (CART.seen) and is then
+   refused a look does not know which cart is the tab's: it shows none, adds nothing, keeps nothing, and looks again next time. */
 const CART_KEY='nrpg-hall-cart-v1',sameCart=(a,b)=>a.split('?')[0]===b.split('?')[0];
 function cartGone(){Object.assign(CART,{id:null,url:null,n:0,total:0,lines:new Map()});CART.notes.forEach((n,v)=>{if(n.lost)CART.notes.delete(v);});}
-function cartKept(){if(!CART.unkept)try{const id=sessionStorage.getItem(CART_KEY);if(CART.id&&id!==CART.id)cartGone();CART.id=id;}catch{CART.unkept=true;}return CART.id;}
+function cartKept(){if(CART.unkept)return CART.id;let id;
+  try{id=sessionStorage.getItem(CART_KEY);}catch{if(!CART.seen){CART.unkept=true;return CART.id;}
+    Object.assign(CART,{id:null,url:null,n:0,total:0,lines:new Map(),known:false,unread:true});throw Object.assign(new Error('the tab\'s cart could not be read'),{unread:true});}
+  CART.seen=true;CART.unread=false;if(CART.id&&id!==CART.id)cartGone();CART.id=id;return id;}
 function cartIs(cart){Object.assign(CART,cart||{id:null,url:null,n:0,total:0,lines:new Map()},{known:true});
   if(!CART.unkept)try{if(cart)sessionStorage.setItem(CART_KEY,cart.id);else sessionStorage.removeItem(CART_KEY);}catch{CART.unkept=true;}}
 const cartSure=()=>!CART.waiting&&CART.known,cartShow=()=>CART.views.forEach(f=>f());
@@ -1356,22 +1361,22 @@ async function cartStep(ask){CART.known=false;const at=cartKept();let cart,faile
   cartIs(cart);}
 async function cartRead(id){if(!id)return null;
   const {cart}=await sfq('query($c:ID!){cart(id:$c){'+CARTF+'}}',{c:id});return cart===null?null:cartOf(cart);}
-function cartCheck(){if(cartKept())cartAsk(()=>cartStep(cartRead)).catch(e=>{if(e.moved)cartCheck();});else cartShow();}
+function cartCheck(){let id;try{id=cartKept();}catch{}if(id)cartAsk(()=>cartStep(cartRead)).catch(e=>{if(e.moved)cartCheck();});else cartShow();}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)cartCheck();});/* back from the shop's own page */
 addEventListener('pageshow',e=>{if(e.persisted)cartCheck();});
-/* why an add did not work: 'unsent' = the shop could not be asked, so nothing was sent; 'moved' = the tab's cart changed first, so nothing was sent; 'refused' = the shop said no; otherwise not known */
+/* why an add did not work: 'unsent' = the shop could not be asked, so nothing was sent; 'moved' = the tab's cart changed first, so nothing was sent; 'unread' = the browser would not show this page the tab's cart, so nothing was sent; 'refused' = the shop said no; otherwise not known */
 async function cartAdd(id){const lines=[{merchandiseId:id,quantity:1}],reply='cart{'+CARTF+'}userErrors{message}}}';let why='unsent';
   try{await cartAsk(async()=>{await cartStep(cartRead);await cartStep(async to=>{why='';
     const r=to?(await sfq('mutation($c:ID!,$l:[CartLineInput!]!){cartLinesAdd(cartId:$c,lines:$l){'+reply,{c:to,l:lines})).cartLinesAdd
       :(await sfq('mutation($l:[CartLineInput!]!){cartCreate(input:{lines:$l,attributes:[{key:"source",value:"cleanexpo247"}]}){'+reply,{l:lines})).cartCreate;
     if(r.userErrors.length){why='refused';throw new Error('refused');}
     return cartOf(r.cart);});});
-  }catch(e){cartCheck();throw Object.assign(e,{why:why==='unsent'&&e.moved?'moved':why});}}
+  }catch(e){cartCheck();throw Object.assign(e,{why:why!=='unsent'?why:e.moved?'moved':e.unread?'unread':why});}}
 function shopEl(list){const d=el('div',{cls:'store'},[el('div',{cls:'ex',text:"Shop Carpet Cleaners Warehouse · you pay on Carpet Cleaners Warehouse’s own checkout"})]);
   const st=el('p',{cls:'st',role:'status'}),co=el('a',{'data-checkout':'',target:'_blank',rel:'noopener noreferrer',cls:'btnlink'});co.hidden=true;
   const adds=[],upd=()=>{const n=CART.n,sure=cartSure();co.hidden=!CART.url||(sure&&!n);if(CART.url)co.href=CART.url;
     co.textContent='Checkout at Carpet Cleaners Warehouse · '+(sure?`${n} item${n===1?'':'s'} · ${aud(CART.total)} ↗`:'check the quantities there ↗');
-    st.textContent=[...[...CART.notes.values()].map(n=>n.text),...(CART.closed?['Your earlier cart at Carpet Cleaners Warehouse has closed: it was paid for, or it expired. Its items are not in this cart.']:[]),...(CART.unkept&&CART.id?['This browser will not remember the cart. Open the checkout before you leave or reload this page.']:[])].join('\n');
+    st.textContent=[...[...CART.notes.values()].map(n=>n.text),...(CART.closed?['Your earlier cart at Carpet Cleaners Warehouse has closed: it was paid for, or it expired. Its items are not in this cart.']:[]),...(CART.unread?['This browser could not read your cart just now. Reload this page to see it.']:[]),...(CART.unkept&&CART.id?['This browser will not remember the cart. Open the checkout before you leave or reload this page.']:[])].join('\n');
     adds.forEach(([id,b])=>{const q=sure&&CART.lines.get(id);b.textContent=q?`In cart (${q}) · add one more`:'Add to cart';});};
   CART.views.clear();CART.views.add(upd);cartCheck();
   list.forEach(([t,h])=>{if(!/^[a-z0-9-]+$/.test(h))return;const meta=el('span',{cls:'meta',text:'Loading price…'});
@@ -1382,7 +1387,7 @@ function shopEl(list){const d=el('div',{cls:'store'},[el('div',{cls:'ex',text:"S
       if(p>QUOTE_OVER){row.append(el('span',{cls:'meta',text:`About ${aud(Math.round(p/156))} a week over 36 months, or ${aud(Math.round(p/260))} a week over 60 months, before interest and fees. Ask Carpet Cleaners Warehouse for finance terms.`}),
         el('a',{'data-quote':'',cls:'btnlink',href:CCWP+h,target:'_blank',rel:'noopener noreferrer',text:'Ask Carpet Cleaners Warehouse for a quote ↗'}));return;}
       if(v.availableForSale!==true)return;const b=el('button',{'data-add':'',type:'button'});adds.push([v.id,b]);upd();
-      b.onclick=()=>{b.disabled=true;CART.notes.delete(v.id);cartAdd(v.id).catch(e=>{CART.notes.set(v.id,{lost:!e.why,text:t+': '+(e.why==='refused'?'Carpet Cleaners Warehouse could not add it. Use the product link instead.':e.why==='moved'?'your cart changed on another page of the hall, so nothing was added. Check it, then try again.':e.why==='unsent'?'the shop did not answer, so nothing was added. Try again, or use the product link.':CART.url?'we could not confirm that it was added. Check the quantity at checkout before you add it again.':'we could not confirm that it was added. Try again, or use the product link.')});cartShow();}).finally(()=>{b.disabled=false;});};row.append(b);
+      b.onclick=()=>{b.disabled=true;CART.notes.delete(v.id);cartAdd(v.id).catch(e=>{CART.notes.set(v.id,{lost:!e.why,text:t+': '+(e.why==='refused'?'Carpet Cleaners Warehouse could not add it. Use the product link instead.':e.why==='moved'?'your cart changed on another page of the hall, so nothing was added. Check it, then try again.':e.why==='unread'?'this browser could not read your cart, so nothing was added. Try again.':e.why==='unsent'?'the shop did not answer, so nothing was added. Try again, or use the product link.':CART.url||e.unread?'we could not confirm that it was added. Check the quantity at checkout before you add it again.':'we could not confirm that it was added. Try again, or use the product link.')});cartShow();}).finally(()=>{b.disabled=false;});};row.append(b);
     }).catch(()=>{meta.textContent='Price unavailable here · see Carpet Cleaners Warehouse';});});
   d.append(el('div',{cls:'till'},[co,st]));upd();return d;}
 function storeList(S){const d=el('div',{cls:'store'},[el('div',{cls:'ex',text:S.title})]);

@@ -17,11 +17,11 @@ Lane A (Claude) had passed each of these. Codex did not, and was right each time
 | J2 | A slow answer about an old cart wrote over a newer one (the independent review blocked on this) | `booth.spec.ts`, "a late answer about one cart" |
 | J2 | After one refused save, a page went on writing the cart number that it no longer read | `booth.spec.ts`, "a page the browser refused to store for" |
 
-## One fault, five times
+## One fault, six times
 
 | Kind | Where it showed |
 | --- | --- |
-| A page trusted its own memory, or a late answer, over the tab's record | reload, stamps, closed cart, late answer, refused save |
+| A page trusted its own memory, or a late answer, over the tab's record | reload, stamps, closed cart, late answer, refused save, refused look |
 
 Repairing each case brought the next one, so the design was changed. Every question to the shop carries the cart number it was asked about.
 One function applies answers, and only if the tab still has that cart. A page that cannot trust the record does not write it.
@@ -37,7 +37,7 @@ now fails there.
 
 ## Found after the last judgement
 
-The second auditor's picture and log judgement is of commit df5d2268. Two later searches of the code found three more faults, repaired in
+The second auditor's picture and log judgement is of commit df5d2268. Later searches of the code found four more faults, repaired in
 the commits after it. Both auditors' tests were run again on the repaired page; the pictures were not judged again.
 
 | Fault | Test that failed on the page before the repair |
@@ -45,6 +45,8 @@ the commits after it. Both auditors' tests were run again on the repaired page; 
 | A cart number that differed only after its question mark counted as unchanged, so a late answer could write over the newer one | `booth.spec.ts`, "a late answer about one cart" |
 | A 503 that carried "no cart" was read as the shop closing the cart, and a second cart could be started | `booth.spec.ts`, "an answer that is not whole" |
 | The booth form was open while the page was still arriving, and what was typed then was overwritten | `booth.spec.ts`, "nothing can be typed while the page itself is still arriving" |
+| After the browser refused one look at the record, a page fell back on its own older cart and added to it | `booth.spec.ts`, "a page that cannot read the tab’s record" |
 
 The number is now compared to its last letter, also when the question fails, and no reply counts unless the shop answered with success.
+A page that has once seen the tab's record, and is then refused a look at it, now shows no cart and adds nothing until it can read it again.
 The booth form is now closed in the page itself, and opens once the hall has loaded and filled it in.
