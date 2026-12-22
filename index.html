@@ -155,6 +155,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 .hud.card .st{margin:4px 0 0;font-size:13px;color:#0F1626}
 .hud.card{max-height:calc(100% - 24px);overflow:auto;overflow-wrap:anywhere}
 .build{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 22px;background:var(--steel);border:1px solid var(--line);padding:20px;border-radius:4px}
+#b-fields{display:contents}
 .build label{display:grid;gap:6px;font:500 13px var(--body);color:#C9D2DA}
 .build input,.build select,.build textarea{font:15px var(--body);color:var(--paper);background:var(--night);border:1px solid var(--line);border-radius:3px;padding:9px 10px;width:100%;box-sizing:border-box;transition:border-color .15s}
 .build input:hover,.build select:hover,.build textarea:hover{border-color:var(--muted)}
@@ -216,6 +217,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <h2>Try your booth in the hall</h2>
   <p class="sub">See how your business would look in the hall. Pick a pod, add your details and press Preview to walk straight to it. Booth bookings open at launch.</p>
   <form class="build" id="builder" novalidate>
+  <!-- Closed until the hall has loaded and filled it in: words typed earlier would be overwritten. -->
+  <fieldset id="b-fields" disabled>
     <label>Pod<select id="b-slot"></select></label>
     <label>Booth colour<input id="b-col" type="color" value="#2A3D5F"></label>
     <label class="full">Business name<input id="b-name" maxlength="40" autocomplete="organization" aria-describedby="b-name-error"><span id="b-name-error" role="alert"></span></label>
@@ -238,6 +241,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     </div>
     <p id="b-files-note" class="full note" style="margin:0">Logo and video uploads open for the hall owner and editors. Send your files to the hall owner to add them.</p>
     <div class="full acts"><button id="b-save" type="submit">Save booth</button><button id="b-preview" type="button" class="ghost">Preview in the hall</button><p id="b-status" role="status">You can fill this in when the hall has loaded.</p></div>
+  </fieldset>
   </form>
 </section>
 
@@ -307,7 +311,7 @@ const hallStartup=(()=>{
   const slow=setTimeout(()=>{loading.textContent='The hall is taking longer than usual to load. You can keep waiting, or use the free tools below.';},20000);
   const settled=()=>{clearTimeout(slow);loading.hidden=true;};
   return {
-    ready(){settled();form.textContent='';stage.dataset.startup='ready';original.forEach(({el,disabled})=>{if(el.id!=='b-save')el.disabled=disabled;});canvas.tabIndex=0;},
+    ready(){settled();form.textContent='';stage.dataset.startup='ready';original.forEach(({el,disabled})=>{if(el.id!=='b-save')el.disabled=disabled;});document.getElementById('b-fields').disabled=false;canvas.tabIndex=0;},
     unavailable(error){
       if(stage.dataset.startup==='unavailable')return;
       const active=document.activeElement,moveFocus=controls.includes(active)||active===canvas;

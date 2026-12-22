@@ -1,3 +1,5 @@
+import {createServer} from 'node:http';
+import {type AddressInfo} from 'node:net';
 import {deflateSync} from 'node:zlib';
 
 import {type Page} from '@playwright/test';
@@ -504,6 +506,58 @@ test('J3 supplier unexpected: nothing typed is lost to a slow start, and a previ
   await page.getByRole('button', {name: 'Preview in the hall'}).click();
   await expect(page.locator('#zone b')).toHaveText('Supplier Boulevard');
   await expect(page.locator('#hint')).toContainText('Visit the Bayside Drying Pty Ltd booth');
+});
+
+test('J3 supplier unexpected: nothing can be typed while the page itself is still arriving', async ({page, baseURL}) => {
+  // A slow connection: the page stops just after the form, before any of its scripts.
+  let release = () => {};
+  const held = new Promise<void>(done => (release = done));
+  let holding = false;
+  const slow = createServer(async (request, response) => {
+    const reply = await fetch(baseURL + request.url!);
+    const type = reply.headers.get('content-type') ?? '';
+    const body = Buffer.from(await reply.arrayBuffer());
+    response.writeHead(reply.status, {'content-type': type});
+    if (request.url === HALL) {
+      const cut = body.indexOf('</form>') + '</form>'.length;
+      expect(cut, 'the page has the form').toBeGreaterThan(100);
+      expect(body.indexOf('<script'), 'no script comes before the cut').toBeGreaterThan(cut);
+      response.write(body.subarray(0, cut));
+      holding = true;
+      await held;
+      return void response.end(body.subarray(cut));
+    }
+    response.end(body);
+  });
+  await new Promise<void>(done => slow.listen(0, '127.0.0.1', done));
+  try {
+    await page.goto(`http://127.0.0.1:${(slow.address() as AddressInfo).port}${HALL}`, {waitUntil: 'commit'});
+    const name = page.locator('#b-name');
+    await expect(page.locator('#b-status')).toHaveText('You can fill this in when the hall has loaded.');
+    expect(holding, 'the rest of the page is held back').toBe(true);
+    const open = await page.locator('#builder').evaluate(form => [...form.querySelectorAll('input, select, textarea, button')].map(el => `${el.id}: ${el.matches(':disabled') ? 'closed' : 'open'}`));
+    expect(open.length).toBeGreaterThan(10);
+    expect(open.filter(line => line.endsWith('open')), 'what can be used too early').toEqual([]);
+    await name.click({force: true});
+    await page.keyboard.type('Too early');
+    await expect(name).toHaveValue('');
+    release();
+    await expect(name).toBeEnabled({timeout: 60_000});
+    await expect(name).toHaveValue('RestoreAssist');
+    for (const label of ['Booth colour', 'One-line description', 'What you offer the trade', 'Product 1', 'Product 2', 'Product 3']) await expect(page.getByLabel(label)).toBeEnabled();
+    await expect(page.getByRole('button', {name: 'Preview in the hall'})).toBeEnabled();
+    // The first words that can be typed are kept.
+    await name.fill('Bayside Drying');
+    await page.locator('#b-slot').selectOption('1');
+    await expect(name).toHaveValue('CARSI');
+    await page.locator('#b-slot').selectOption('0');
+    await expect(name).toHaveValue('Bayside Drying');
+  } finally {
+    release();
+    await page.goto('about:blank');
+    slow.closeAllConnections();
+    await new Promise(done => slow.close(done));
+  }
 });
 
 test('J3 supplier persistence: a draft is as it was typed after looking at another pod', async ({page}) => {
